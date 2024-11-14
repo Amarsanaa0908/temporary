@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { DatePicker, InputDouble, Select } from '@/ui';
 import { dataType, filterActions } from '@/lib/constants';
 import { CleanIcon } from '@/utils/icons';
@@ -8,6 +8,80 @@ import { callGet } from '@/axios/api';
 
 const Filters = ({ TABLE, filterMap, setFilterMap }) => {
   const [searchCols, setSearchCols] = useState();
+  const [subSecOptions, setSubSecOptions] = useState([]);
+
+  // const fetchOptionWithParent = useCallback(() => {
+  //   const _searchCols = [];
+
+  //   TABLE.getHeaderGroups().map((headerGroup) =>
+  //     headerGroup.headers.map(async (header) => {
+  //       if (header.isPlaceholder || header.column.getCanFilter()) {
+  //         const { columnDef } = header.column;
+
+  //         let _columnDef = columnDef;
+  //         _searchCols.push(columnDef); // zow daraalaltai def-iig _searchCols-nd anhdagch utgaar avav
+
+  //         if (columnDef?.parentCell) {
+  //           const apiOptions = [];
+
+  //           const res = await callGet(
+  //             `ref?filters=[["parent_code", "${}"]]`
+  //           );
+
+  //           if (res?.items?.length > 0) {
+  //             const { items } = res;
+
+  //             items.map((item) =>
+  //               apiOptions.push({ value: item.code, label: item.name })
+  //             );
+
+  //             _columnDef = { ...columnDef, optionItems: apiOptions };
+  //           }
+  //         }
+
+  //         const findIdx = _searchCols.indexOf(columnDef);
+  //         _searchCols.splice(findIdx, 1, _columnDef); // optionItems bolgoson utgiig zow daraalald oruulj bn
+  //       }
+  //     })
+  //   );
+
+  //   setSearchCols(_searchCols);
+  // }, [TABLE, filterMap]);
+
+  const fetchSubSecOptions = useCallback(() => {
+    TABLE.getHeaderGroups().map((headerGroup) =>
+      headerGroup.headers.map(async (header) => {
+        if (header.isPlaceholder || header.column.getCanFilter()) {
+          const { columnDef } = header.column;
+
+          if (columnDef?.parentCell) {
+            const parentCode = filterMap.get(columnDef.parentCell)?.filtering;
+
+            if (parentCode) {
+              callGet(`ref?filters=[["parent_code", "${parentCode}"]]`).then(
+                (res) => {
+                  if (res?.items?.length > 0) {
+                    const { items } = res;
+
+                    const _options = items.map((item) => ({
+                      value: item.code,
+                      label: item.name,
+                    }));
+
+                    setSubSecOptions(_options);
+                  }
+                }
+              );
+            }
+          }
+        }
+      })
+    );
+  }, [TABLE, filterMap]);
+
+  useEffect(() => {
+    fetchSubSecOptions();
+  }, [fetchSubSecOptions]);
 
   useEffect(() => {
     const _searchCols = [];
@@ -18,13 +92,14 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
           const { columnDef } = header.column;
 
           let _columnDef = columnDef;
+          _searchCols.push(columnDef); // zow daraalaltai def-iig _searchCols-nd anhdagch utgaar avav
 
           if (columnDef?.optionAPI) {
             const apiOptions = [];
 
             const res = await callGet(columnDef.optionAPI);
 
-            if (res?.items) {
+            if (res?.items?.length > 0) {
               const { items } = res;
 
               items.map((item) =>
@@ -35,7 +110,8 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
             }
           }
 
-          _searchCols.push(_columnDef);
+          const findIdx = _searchCols.indexOf(columnDef);
+          _searchCols.splice(findIdx, 1, _columnDef); // optionItems bolgoson utgiig zow daraalald oruulj bn
         }
       })
     );
@@ -105,6 +181,20 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
       INPUT = (
         <Select
           options={column?.optionItems ?? []}
+          rounded
+          hiddenClear
+          value={filterMap.get(KEY)?.filtering ?? ''}
+          onChange={(opt) =>
+            onChangeHandler(KEY, opt && opt.value, column.filterType)
+          }
+        />
+      );
+    }
+
+    if (column?.parentCell) {
+      INPUT = (
+        <Select
+          options={subSecOptions}
           rounded
           hiddenClear
           value={filterMap.get(KEY)?.filtering ?? ''}

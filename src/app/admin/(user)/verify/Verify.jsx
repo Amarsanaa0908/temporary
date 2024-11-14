@@ -20,7 +20,7 @@ const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const Verify = ({ title }) => {
   const { setReload } = useMainContext();
 
-  const [shownDoc, setShownDoc] = useState(false);
+  const [openDoc, setOpenDoc] = useState(false);
   const [docs, setDocs] = useState([]);
   const [isReject, setIsReject] = useState(false);
   const [reason, setReason] = useState('');
@@ -44,19 +44,19 @@ const Verify = ({ title }) => {
     callPost(`${apiList.admin}/file/check`, DATA).then((res) => {
       if (res?.status) {
         setReload(false);
-        setShownDoc(false);
+        setOpenDoc(false);
       }
     });
   };
 
   const onCloseHandler = () => {
-    setShownDoc(false);
+    setOpenDoc(false);
     setIsReject(false);
     setReason('');
   };
 
   const actionsHandler = (_, data) => {
-    setShownDoc(true);
+    setOpenDoc(true);
     setDocs(data);
   };
 
@@ -65,7 +65,7 @@ const Verify = ({ title }) => {
       <Modal
         className='overflow-auto !max-w-fit'
         title='Бичиг баримт'
-        open={shownDoc}
+        open={openDoc}
         onClose={onCloseHandler}
       >
         <div className='flex flex-col gap-4'>
@@ -157,7 +157,10 @@ const Verify = ({ title }) => {
         </div>
       </Modal>
 
-      <Box title={title} noDivider>
+      <Box
+        title={title}
+        noDivider
+      >
         <Table
           api='/admin/files'
           columns={verifyC}

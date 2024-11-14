@@ -6,10 +6,10 @@ import {
   flexRender,
   getCoreRowModel,
 } from '@tanstack/react-table';
-import { FaCaretUp, FaCaretDown } from 'react-icons/fa6';
+import { FaCaretUp, FaCaretDown, FaPlus } from 'react-icons/fa6';
 import Pagination from 'react-responsive-pagination';
 import { useMainContext } from '@/context/MainContext';
-import { getIfEmpty, getParamsTable } from '@/lib/helper';
+import { getIfEmpty, getParamsTable, numberWithCommas } from '@/lib/helper';
 import { ChevronArrow } from '@/utils/icons';
 import { callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
@@ -19,21 +19,32 @@ const Table = ({
   api = '',
   customQuery = '',
   columns = [],
+  /* ===== columns =====================
+    - accessorKey !* REQUIRED *!
+    - accessorFilterKey
+    - header !* REQUIRED *!
+    - parentCell
+    - enableColumnFilter
+    - shownSort
+    - hideFromTable
+    - filterType !* DEFAULT IS TEXT *!
+    - optionAPI || optionItems 
+  =================================== */
   actionHeader = 'Үйлдэл',
   actions = [],
-  /* ====================
-    actions
-      - key
-      - icon
-      - label 
-  ==================== */
+  /* ===== actions =======
+    - key
+    - icon
+    - label 
+   ==================== */
   rowCount = 50,
   noFilter = false,
   noActions = false,
   noPagination = false,
   /* Functions */
-  actionsHandler,
   rowOnClick,
+  actionsHandler,
+  createHandler,
 }) => {
   const { reload } = useMainContext();
 
@@ -72,7 +83,7 @@ const Table = ({
 
   useEffect(() => {
     fetchList();
-  }, [reload, fetchList]);
+  }, [reload, api, fetchList]);
 
   const DATA = useMemo(
     () =>
@@ -84,7 +95,7 @@ const Table = ({
   );
 
   const COLUMNS = GetColumns({
-    columns,
+    columns: columns.filter((col) => !col.hideFromTable),
     actionHeader,
     actions,
     noActions,
@@ -92,9 +103,11 @@ const Table = ({
     rowOnClick,
   });
 
+  const FOR_FILTER = useReactTable({ data: DATA, columns });
+
   const TABLE = useReactTable({
-    columns: COLUMNS,
     data: DATA,
+    columns: COLUMNS,
     getCoreRowModel: getCoreRowModel(),
   });
 
@@ -137,10 +150,19 @@ const Table = ({
     <div>
       {noFilter || (
         <Filters
-          TABLE={TABLE}
+          TABLE={FOR_FILTER}
           filterMap={filterMap}
           setFilterMap={setFilterMap}
         />
+      )}
+
+      {createHandler && (
+        <button
+          className='gap-1 ml-auto mb-3'
+          onClick={createHandler}
+        >
+          <FaPlus /> Нэмэх
+        </button>
       )}
 
       <div className='overflow-auto border rounded-4.5'>

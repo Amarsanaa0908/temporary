@@ -2,13 +2,22 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useAlert } from '@/context/AlertContext';
 import { destroyTokens } from '@/lib/auth';
-import { Warning } from '@/ui';
 import AuthLoyout from '@/layouts/AuthLoyout';
 
 const ChooseType = ({ userType, setUserType, changeStep }) => {
+  const { showAlert } = useAlert();
+
   const [visibleAlert, setVisibleAlert] = useState(false);
-  const [shownAlert, setShownWarning] = useState(false);
+
+  const logoutHandler = () => {
+    showAlert({
+      width: 400,
+      content: 'Та гарахдаа итгэлтэй байна уу?',
+      onYes: () => destroyTokens(),
+    });
+  };
 
   const continueOnClick = () => {
     if (userType === 'user' || userType === 'orga') {
@@ -21,13 +30,6 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
 
   return (
     <AuthLoyout title='Шинэ хэрэглэгч'>
-      <Warning
-        text='Та гарахдаа итгэлтэй байна уу?'
-        visible={shownAlert}
-        noOnClick={() => setShownWarning(false)}
-        yesOnClick={() => destroyTokens()}
-      />
-
       <p className='text-center text-sm -mt-6'>
         Та бүртгүүлэх төрлөө сонгоно уу.
       </p>
@@ -102,7 +104,7 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
 
         <button
           className='text_btn font-light'
-          onClick={() => setShownWarning(true)}
+          onClick={logoutHandler}
         >
           Бүртгэлээс гарах
         </button>

@@ -2,6 +2,7 @@ import { Slide, ToastContainer } from 'react-toastify';
 import { LoadBox } from '@/ui';
 import { BaseProvider } from '@/context/BaseContext';
 import { MainProvider } from '@/context/MainContext';
+import { AlertProvider } from '@/context/AlertContext';
 import MiddlewareStatus from '@/lib/MiddlewareStatus';
 
 import '../styles/main.css';
@@ -32,7 +33,9 @@ export default function RootLayout({ children }) {
               hideProgressBar
             />
 
-            <MiddlewareStatus>{children}</MiddlewareStatus>
+            <AlertProvider>
+              <MiddlewareStatus>{children}</MiddlewareStatus>
+            </AlertProvider>
           </MainProvider>
         </BaseProvider>
       </body>

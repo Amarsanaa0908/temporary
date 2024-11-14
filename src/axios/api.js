@@ -152,15 +152,20 @@ const callDeleteInstance = async (url, data) =>
   await baseAxios.delete(url, { data: data });
 
 const apiList = {
+  ref: '/ref?',
   permissionMenu: '/user/menu/permission',
   auth: '/auth',
   login: '/auth/login',
+  sadmin: '/sadmin',
   admin: '/admin',
   user: '/user',
   branch: '/branch',
   customer: '/customer',
   employee: '/employee',
   notification: '/notification',
+  info: '/info',
+  service: '/service',
+  contact: '/contact',
 };
 
 export {

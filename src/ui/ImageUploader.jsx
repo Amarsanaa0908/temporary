@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { LuUploadCloud } from 'react-icons/lu';
 import { v4 as uuid } from 'uuid';
 
-const NO_FILE = '/images/no-file.png';
-const NO_IMAGE = '/images/no-image.png';
+const NO_FILE = '/images/no_file.png';
+const NO_IMAGE = '/images/no_image.png';
 
 const ImageUploader = ({ file, getFile, avatar = false }) => {
   const [inputID, setInputID] = useState('');

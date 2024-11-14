@@ -42,7 +42,6 @@ const TestDatePicker = () => {
     formState: { errors },
     control,
     handleSubmit,
-    setValue,
   } = useForm({
     resolver: yupResolver(schema),
   });

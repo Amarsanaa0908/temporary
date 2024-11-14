@@ -26,6 +26,35 @@ export const checkAuthPage = () => {
   }
 };
 
+export const getIfEmpty = (value, enableNull = false) => {
+  // if (value && (value !== 'undefined' || value !== 'null')) {
+  //   return value;
+  // } else {
+  //   return enableNull ? null : 'Хоосон';
+  // }
+
+  if (!value || value === 'undefined' || value === 'null') {
+    return enableNull ? null : 'Хоосон';
+  } else {
+    return value;
+  }
+};
+
+export function numberWithCommas(number) {
+  try {
+    let parts = number?.toString().split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+
+    return parts.join('.');
+  } catch (e) {
+    return number;
+  }
+}
+
+export const formatNumberSpace = (number) => {
+  return number.replace(/(\d{2})(?=\d)/g, '$1 ');
+};
+
 export const getSmallMenu = () => {
   return localStorage.getItem(SMALL_MENU_KEY);
 };
@@ -133,27 +162,4 @@ export const getParamsTable = ({
   query += customQuery && `&${customQuery}`;
 
   return query + filters;
-};
-
-export const getIfEmpty = (value, enableNull = false) => {
-  if (value) {
-    return value;
-  } else {
-    return enableNull ? null : 'Хоосон';
-  }
-};
-
-export function numberWithCommas(number) {
-  try {
-    let parts = number?.toString().split('.');
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '’');
-
-    return parts.join('.');
-  } catch (e) {
-    return number;
-  }
-}
-
-export const formatNumberSpace = (number) => {
-  return number.replace(/(\d{2})(?=\d)/g, '$1 ');
 };

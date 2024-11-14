@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useMainContext } from '@/context/MainContext';
+import { useAlert } from '@/context/AlertContext';
 import { destroyTokens, getRole, getUserStatus } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
-import { Warning } from '@/ui';
 import { ChevronDoubleArrow, LogoutIcon, DollIcon } from '../icons';
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
@@ -20,10 +20,10 @@ const SMALL_MIN_ICON_WIDTH = 'min-w-[80px]';
 
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const { userInfo, fecthUserInfo } = useMainContext();
+  const { showAlert } = useAlert();
 
   const [role, setRole] = useState('');
   const [menu, setMenu] = useState([]);
-  const [shownAlert, setShownAlert] = useState(false);
 
   useEffect(() => {
     setRole(getRole());
@@ -83,6 +83,14 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     );
   };
 
+  const logoutHandler = () => {
+    showAlert({
+      width: 400,
+      content: 'Та гарахдаа итгэлтэй байна уу?',
+      onYes: () => destroyTokens(),
+    });
+  };
+
   const renderBadgeNumber = () => {
     if (badge) {
       return (
@@ -109,13 +117,6 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
   return (
     <>
-      <Warning
-        text='Та гарахдаа итгэлтэй байна уу?'
-        visible={shownAlert}
-        noOnClick={() => setShownAlert(false)}
-        yesOnClick={() => destroyTokens()}
-      />
-
       <MobileSbar
         role={role}
         profile={IMG_URL + userInfo?.profileImage}
@@ -123,7 +124,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
         lastName={userInfo?.lastName}
         menu={renderMenu()}
         badgeNumber={renderBadgeNumber()}
-        shownAlert={() => setShownAlert(true)}
+        logoutHandler={logoutHandler}
       />
 
       <aside
@@ -210,7 +211,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
           >
             <button
               className='text_btn group w-full justify-start overflow-hidden text-sm py-2 hover:bg-orange-400'
-              onClick={() => setShownAlert(true)}
+              onClick={logoutHandler}
             >
               <span
                 className={[

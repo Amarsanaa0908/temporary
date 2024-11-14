@@ -22,10 +22,6 @@ export const depositC = [
     accessorKey: 'amt',
     header: 'Төлбөр',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'accountNumber',

@@ -1,13 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { SlDocs } from 'react-icons/sl';
 import Modal from 'react-minimal-modal';
-import { Table, Warning } from '@/ui';
+import { Table } from '@/ui';
 import { userC } from '@/lib/TableColumns/Admin/User/userC';
 import { getIfEmpty } from '@/lib/helper';
 import { useMainContext } from '@/context/MainContext';
+import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -15,60 +17,61 @@ import AdminLayout from '@/layouts/AdminLayout';
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const User = ({ title }) => {
+  const router = useRouter();
+
   const { setReload } = useMainContext();
+  const { showAlert } = useAlert();
 
-  const [shownDoc, setShownDoc] = useState(false);
+  const [openDoc, setOpenDoc] = useState(false);
   const [docs, setDocs] = useState([]);
-
-  const [shownAlert, setShownAlert] = useState(false);
-  const [alertText, setAlertText] = useState('');
   const [id, setID] = useState('');
-
-  const deleteHandler = async () => {
-    setReload(true);
-
-    await callDelete(`${apiList.admin}/?id=${id}`);
-    setReload(false);
-  };
 
   const actionsHandler = (key, data) => {
     switch (key) {
       case 'DOC':
-        setShownDoc(true);
+        setOpenDoc(true);
         setDocs(data.images);
         break;
 
       case 'DELETE':
-        setAlertText(
-          `Та "${
-            data.name ? data.name : data.username
-          }" харилцагчийг устгахдаа итгэлтэй байна уу?`
-        );
-
-        setShownAlert(true);
         setID(data.id);
+
+        showAlert({
+          content: (
+            <p>
+              Та "<b>{data.name ? data.name : data.username}</b>" харилцагчийг
+              устгах гэж байна!
+            </p>
+          ),
+          yesText: 'Устгах',
+          noText: 'Хаах',
+          borderColor: 'red',
+          onYes: async () => {
+            setReload(true);
+
+            await callDelete(`${apiList.admin}/?id=${id}`);
+
+            setReload(false);
+          },
+        });
         break;
     }
   };
 
   return (
     <AdminLayout>
-      <Warning
-        visible={shownAlert}
-        text={alertText}
-        noOnClick={() => setShownAlert(false)}
-        yesOnClick={deleteHandler}
-      />
-
       <Modal
         title='Бичиг баримт'
-        open={shownDoc}
+        open={openDoc}
         className='overflow-auto'
-        onClose={() => setShownDoc(false)}
+        onClose={() => setOpenDoc(false)}
       >
         {docs?.length > 0
           ? docs?.map((doc) => (
-              <div key={doc.id} className='grid grid-cols-2 gap-4 pb-6'>
+              <div
+                key={doc.id}
+                className='grid grid-cols-2 gap-4 pb-6'
+              >
                 <figure>
                   <Image
                     className='w-full h-full object-cover'
@@ -84,7 +87,10 @@ const User = ({ title }) => {
           : getIfEmpty()}
       </Modal>
 
-      <Box title={title} noDivider>
+      <Box
+        title={title}
+        noDivider
+      >
         <Table
           api='/admin/user'
           columns={userC}
@@ -97,7 +103,7 @@ const User = ({ title }) => {
             { key: 'DELETE' },
           ]}
           actionsHandler={actionsHandler}
-          rowOnClick={(data) => alert(data.id)}
+          rowOnClick={(data) => router.push(`/admin/user/${data.id}`)}
         />
       </Box>
     </AdminLayout>

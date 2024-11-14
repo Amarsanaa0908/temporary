@@ -35,10 +35,6 @@ export const topC = (path) => {
       accessorKey: 'total',
       header: 'Орлого',
       filterType: dataType.AMOUNT,
-      cell: ({ getValue }) =>
-        getValue()
-          ? `${numberWithCommas(parseInt(getValue()))}₮`
-          : getIfEmpty(getValue()),
     },
     {
       accessorKey: 'cnt',

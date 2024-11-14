@@ -15,13 +15,13 @@ const Customers = ({ title }) => {
 
   const [id, setID] = useState('');
   const [note, setNote] = useState('');
-  const [shownNote, setShownNote] = useState('');
+  const [openNote, setOpenNote] = useState('');
 
   const modalOnClose = () => {
     setID('');
     setNote('');
 
-    setShownNote(false);
+    setOpenNote(false);
   };
 
   const saveNoteOnClick = () => {
@@ -40,20 +40,35 @@ const Customers = ({ title }) => {
     setID(data.customerId);
     setNote(data?.notes);
 
-    setShownNote(true);
+    setOpenNote(true);
   };
 
   return (
     <AdminLayout>
-      <Modal title='Тэмдэглэл нэмэх' open={shownNote} onClose={modalOnClose}>
-        <Textarea value={note} shownCount maxLength={200} onChange={setNote} />
+      <Modal
+        title='Тэмдэглэл нэмэх'
+        open={openNote}
+        onClose={modalOnClose}
+      >
+        <Textarea
+          value={note}
+          shownCount
+          maxLength={200}
+          onChange={setNote}
+        />
 
-        <button className='w-full mt-4.5' onClick={saveNoteOnClick}>
+        <button
+          className='w-full mt-4.5'
+          onClick={saveNoteOnClick}
+        >
           Хадгалах
         </button>
       </Modal>
 
-      <Box title={title} noDivider>
+      <Box
+        title={title}
+        noDivider
+      >
         <Table
           api='/customer'
           customQuery='sort=-firstOrder'

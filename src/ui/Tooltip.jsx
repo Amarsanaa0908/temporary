@@ -2,7 +2,7 @@
 
 import Tooltip from 'rc-tooltip';
 
-const TimexTooltip = ({ children, content, placement }) => {
+const TimexTooltip = ({ children, content, placement = '' }) => {
   return (
     <div className='red_tooltip'>
       <Tooltip

@@ -82,10 +82,6 @@ export const orderC = [
     accessorKey: 'prePayment',
     header: 'Урьдчилгаа төлбөр',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'companyName',

@@ -8,6 +8,7 @@ const Select = ({
   placeholder = 'Сонгох...',
   options,
   value,
+  alert = false,
   rounded = false,
   searchable = false,
   hiddenClear = false,
@@ -16,7 +17,6 @@ const Select = ({
   onChange,
 }) => {
   const [isMounted, setIsMounted] = useState(false);
-  const [isError, setIsError] = useState(false);
 
   useEffect(() => setIsMounted(true), []);
 
@@ -39,60 +39,50 @@ const Select = ({
     }
   };
 
-  return (
-    <div className='flex justify-center items-center gap-2'>
-      {!isMounted || disabled ? (
-        <div
-          className='cursor-not-allowed w-full h-[36px] flex items-center bg-light_grey text-gray-500 text-sm px-[8px]'
-          style={{ borderRadius: round }}
-        >
-          {getInitialValue() ? getInitialValue().label : _placeholder}
-        </div>
-      ) : (
-        <RctSelect
-          styles={CUSTOM_STYLES(round, searchable, isError)}
-          components={{
-            DropdownIndicator: ({ selectProps }) => (
-              <div className='w-[36px] grid place-content-center text-gray-400 text-lg'>
-                {searchable && selectProps.menuIsOpen ? (
-                  <IoSearchOutline />
-                ) : (
-                  <IoChevronDown />
-                )}
-              </div>
-            ),
-            ClearIndicator: (props) => (
-              <components.ClearIndicator {...props}>
-                <IoClose
-                  className='text-gray-400'
-                  size={18}
-                />
-              </components.ClearIndicator>
-            ),
-          }}
-          placeholder={_placeholder}
-          options={options}
-          value={getInitialValue()}
-          isClearable={!hiddenClear}
-          isSearchable={searchable}
-          isMulti={multiple}
-          isDisabled={disabled}
-          onChange={onChange}
-        />
-      )}
-
-      {/* <p>{getInitialValue()?.value}</p>
-
-      <button onClick={() => setIsError((prev) => !prev)}>
-        Toggle Error State
-      </button> */}
+  return !isMounted || disabled ? (
+    <div
+      className='cursor-not-allowed w-full h-[36px] flex items-center bg-light_grey text-gray-500 text-sm px-[8px]'
+      style={{ borderRadius: round }}
+    >
+      {getInitialValue() ? getInitialValue().label : _placeholder}
     </div>
+  ) : (
+    <RctSelect
+      styles={CUSTOM_STYLES(round, searchable, alert)}
+      components={{
+        DropdownIndicator: ({ selectProps }) => (
+          <div className='w-[36px] grid place-content-center text-gray-400 text-lg'>
+            {searchable && selectProps.menuIsOpen ? (
+              <IoSearchOutline />
+            ) : (
+              <IoChevronDown />
+            )}
+          </div>
+        ),
+        ClearIndicator: (props) => (
+          <components.ClearIndicator {...props}>
+            <IoClose
+              className='text-gray-400'
+              size={18}
+            />
+          </components.ClearIndicator>
+        ),
+      }}
+      placeholder={_placeholder}
+      options={options}
+      value={getInitialValue()}
+      isClearable={!hiddenClear}
+      isSearchable={searchable}
+      isMulti={multiple}
+      isDisabled={disabled}
+      onChange={onChange}
+    />
   );
 };
 
-const CUSTOM_STYLES = (round, searchable, isError) => {
+const CUSTOM_STYLES = (round, searchable, alert) => {
   function getBorderOutline(_menuIsOpen) {
-    if (isError) {
+    if (alert) {
       return {
         border: '1px solid rgba(255, 0, 0, 0.48)',
         outline: '3.2px solid rgba(255, 0, 0, 0.32)',

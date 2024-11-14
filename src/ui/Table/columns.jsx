@@ -2,29 +2,40 @@
 
 import { useMemo } from 'react';
 import moment from 'moment';
+import { v4 as uuid } from 'uuid';
 import { Tooltip } from '@/ui';
 import { dataType, dateFormats } from '@/lib/constants';
+import { getIfEmpty, numberWithCommas } from '@/lib/helper';
 import { BinIcon, SettingsIcon } from '@/utils/icons';
 
 const getStatus = (value) => {
   let bgColor = '';
 
   switch (value) {
-    case 'Ирсэн':
+    case `${'Ирсэн'.toUpperCase()}`:
+    case `${'Биелсэн'.toUpperCase()}`:
+    case `${'Зөвшөөрөгдсөн'.toUpperCase()}`:
       bgColor = '#87d068'; // green
       break;
 
-    case 'Идэвхтэй':
+    case `${'Идэвхтэй'.toUpperCase()}`:
+    case `${'Явуулсан'.toUpperCase()}`:
       bgColor = '#1e90ff'; // blue
       break;
 
-    case 'Хугацаа дууссан':
-    case 'Цуцлагдсан':
-    case 'Ирээгүй':
+    case `${'Хугацаа дууссан'.toUpperCase()}`:
+    case `${'Татгалзсан'.toUpperCase()}`:
+      bgColor = 'var(--dark-color)';
+      break;
+
+    case `${'Цуцлагдсан'.toUpperCase()}`:
+    case `${'Цуцалсан'.toUpperCase()}`:
+    case `${'Ирээгүй'.toUpperCase()}`:
       bgColor = '#ff5252'; // red
       break;
 
-    case 'Төлбөр хүлээгдэж буй':
+    case `${'Төлбөр хүлээгдэж буй'.toUpperCase()}`:
+    case `${'Хүлээгдэж буй'.toUpperCase()}`:
       bgColor = '#ffa500'; // orange
       break;
 
@@ -41,7 +52,8 @@ const getStatus = (value) => {
           color: bgColor ? 'white' : 'black',
         }}
       >
-        {value}
+        {String(value).charAt(0).toUpperCase() +
+          String(value).slice(1).toLowerCase()}
       </p>
     </span>
   );
@@ -56,7 +68,7 @@ export const GetColumns = ({
   rowOnClick,
 }) =>
   useMemo(() => {
-    const _columns = columns.map((col) => {
+    let _columns = columns.map((col) => {
       if (col?.filterType === dataType.DATETIME) {
         return {
           ...col,
@@ -67,6 +79,14 @@ export const GetColumns = ({
                 {moment(getValue()).format(dateFormats.WITH_TIME)}
               </center>
             ),
+        };
+      } else if (col?.filterType === dataType.AMOUNT) {
+        return {
+          ...col,
+          shownSort: true,
+          cell: ({ getValue }) =>
+            getIfEmpty(getValue(), true) &&
+            `${numberWithCommas(parseInt(getValue()))}₮`,
         };
       } else if (String(col.accessorKey).includes('status')) {
         return {
@@ -93,22 +113,57 @@ export const GetColumns = ({
         accessorKey: 'action',
         header: actionHeader,
         enableColumnFilter: false,
-        cell: ({ row }) => (
+        cell: ({ row: { original: data } }) => (
           <div className='flex justify-center items-center gap-1 text-[20px]'>
             {actions.map((action) => {
+              let content;
+              let disabled;
+
+              if (data?.statusCode) {
+                if (
+                  (action.key !== 'NOTE' &&
+                    data.statusCode === 'ORDER_STATUS_DONE') ||
+                  data.statusCode === 'ORDER_STATUS_CANCELLED'
+                ) {
+                  disabled = true;
+                } else {
+                  disabled = false;
+                }
+              }
+
+              if (data?.status) {
+                if (
+                  (action.key === 'EDIT' && data.status === 'APPROVED') ||
+                  data.status === 'CANCELLED' ||
+                  data.status === 'SENT' ||
+                  data.status === 'EXPIRED' ||
+                  data.status === 'DENIED' ||
+                  data.status === 'REJECTED' ||
+                  data.status === 'ACCEPTED'
+                ) {
+                  disabled = true;
+                } else {
+                  disabled = false;
+                }
+              }
+
               switch (action.key) {
                 case 'EDIT':
-                  return (
+                  content = (
                     <Tooltip
                       key={action.key}
                       placement='top'
-                      content={<p className='text-sm text-nowrap'>Засах</p>}
+                      content={
+                        <p className='text-sm text-nowrap'>
+                          {action?.label ? action.label : 'Засах'}
+                        </p>
+                      }
                     >
                       <button
                         className='text_btn click_effect p-[2px] hover:bg-sky-400'
                         onClick={
                           actionsHandler
-                            ? () => actionsHandler(action.key, row.original)
+                            ? () => actionsHandler(action.key, data)
                             : null
                         }
                       >
@@ -116,18 +171,24 @@ export const GetColumns = ({
                       </button>
                     </Tooltip>
                   );
+                  break;
+
                 case 'DELETE':
-                  return (
+                  content = (
                     <Tooltip
                       key={action.key}
                       placement='top'
-                      content={<p className='text-sm text-nowrap'>Устгах</p>}
+                      content={
+                        <p className='text-sm text-nowrap'>
+                          {action?.label ? action.label : 'Устгах'}
+                        </p>
+                      }
                     >
                       <button
                         className='text_btn click_effect p-[2px] hover:bg-red-500'
                         onClick={
                           actionsHandler
-                            ? () => actionsHandler(action.key, row.original)
+                            ? () => actionsHandler(action.key, data)
                             : null
                         }
                       >
@@ -135,9 +196,10 @@ export const GetColumns = ({
                       </button>
                     </Tooltip>
                   );
+                  break;
 
                 default:
-                  return (
+                  content = (
                     <Tooltip
                       key={action.key}
                       placement='top'
@@ -149,7 +211,7 @@ export const GetColumns = ({
                         className='text_btn click_effect p-[3px] hover:bg-gray-200 hover:text-dark'
                         onClick={
                           actionsHandler
-                            ? () => actionsHandler(action.key, row.original)
+                            ? () => actionsHandler(action.key, data)
                             : null
                         }
                       >
@@ -158,6 +220,15 @@ export const GetColumns = ({
                     </Tooltip>
                   );
               }
+
+              return (
+                <div
+                  key={uuid()}
+                  className={disabled ? 'pointer-events-none opacity-30' : ''}
+                >
+                  {content}
+                </div>
+              );
             })}
           </div>
         ),

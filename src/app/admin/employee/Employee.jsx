@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Modal from 'react-minimal-modal';
 import { v4 as uuid } from 'uuid';
+import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/employeeC';
 import { getIfEmpty } from '@/lib/helper';
@@ -14,12 +15,12 @@ import Box from '@/utils/Box';
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const Employee = ({ title }) => {
-  const [shownInfo, setShownInfo] = useState(false);
+  const [openInfo, setOpenInfo] = useState(false);
   const [id, setID] = useState('');
   const [info, setInfo] = useState({});
 
   useEffect(() => {
-    if (id && shownInfo) {
+    if (id && openInfo) {
       callGet(`${apiList.admin}/user/info?id=${id}`).then((res) => {
         if (res?.status) {
           setInfo(res.data);
@@ -28,16 +29,16 @@ const Employee = ({ title }) => {
     } else {
       setInfo({});
     }
-  }, [id, shownInfo]);
+  }, [id, openInfo]);
 
   const shownInfoHandler = (id) => {
     setID(id);
-    setShownInfo(true);
+    setOpenInfo(true);
   };
 
   const closeInfoHandler = () => {
     setID('');
-    setShownInfo(false);
+    setOpenInfo(false);
   };
 
   return (
@@ -45,17 +46,20 @@ const Employee = ({ title }) => {
       <Modal
         className='overflow-auto !max-w-fit'
         title='Ажилтаны мэдээлэл'
-        open={shownInfo}
+        open={openInfo}
         onClose={closeInfoHandler}
       >
-        <div className='flex flex-col gap-4'>
+        <div className='flex flex-col gap-4 pb-4 sm:pb-0'>
           {info?.images?.length > 0 && (
             <div className='flex flex-col gap-1'>
               <b className='font-medium'>Иргэний үнэмлэхийн зураг:</b>
 
               <span className='flex flex-col gap-2 sm:grid grid-cols-2 sm:gap-4'>
                 {info.images.map((image) => (
-                  <figure key={uuid()} className='sm:w-auto sm:h-[240px]'>
+                  <figure
+                    key={uuid()}
+                    className='sm:w-auto sm:h-[240px]'
+                  >
                     <Image
                       className='w-full h-full object-cover'
                       src={image ? IMG_URL + '/' + image : ''}
@@ -70,7 +74,7 @@ const Employee = ({ title }) => {
             </div>
           )}
 
-          <ul className='flex flex-col gap-1 pb-4 sm:pb-0'>
+          <Infos>
             <figure className='w-[48px] h-[48px]'>
               <Image
                 className='w-full h-full object-cover rounded-full'
@@ -86,57 +90,60 @@ const Employee = ({ title }) => {
               />
             </figure>
 
-            <li className='flex flex-col sm:grid grid-cols-2 gap-1 sm:gap-6'>
-              <span>
-                <b className='font-medium'>Овог: </b>
-                <span>{getIfEmpty(info?.lastname)}</span>
-              </span>
+            <InfoRow>
+              <InfoCol>
+                <InfoLabel label='Овог' />
+                <InfoData data={info?.lastname} />
+              </InfoCol>
 
-              <span>
-                <b className='font-medium'>Нэр: </b>
-                <span>{getIfEmpty(info?.firstname)}</span>
-              </span>
-            </li>
+              <InfoCol>
+                <InfoLabel label='Нэр' />
+                <InfoData data={info?.firstname} />
+              </InfoCol>
+            </InfoRow>
 
-            <li className='flex flex-col sm:grid grid-cols-2 gap-1 sm:gap-6'>
-              <span>
-                <b className='font-medium'>РД: </b>
-                <span>{getIfEmpty(info?.registerNo)}</span>
-              </span>
+            <InfoRow>
+              <InfoCol>
+                <InfoLabel label='Регистрийн дугаар' />
+                <InfoData data={info?.registerNo} />
+              </InfoCol>
 
-              <span>
-                <b className='font-medium'>Мэргэжил: </b>
-                <span>{getIfEmpty(info?.profession)}</span>
-              </span>
-            </li>
+              <InfoCol>
+                <InfoLabel label='Мэргэжил' />
+                <InfoData data={info?.profession} />
+              </InfoCol>
+            </InfoRow>
 
-            <li className='flex flex-col sm:grid grid-cols-2 gap-1 sm:gap-6'>
-              <span>
-                <b className='font-medium'>Туршлага: </b>
-                <span>
+            <InfoRow>
+              <InfoCol>
+                <InfoLabel label='Туршлага' />
+                <InfoData>
                   {info?.experience
                     ? `${info.experience} жил`
                     : getIfEmpty(info.experience)}
-                </span>
-              </span>
-            </li>
+                </InfoData>
+              </InfoCol>
+            </InfoRow>
 
-            <li className='flex flex-col sm:grid grid-cols-2 gap-1 sm:gap-6'>
-              <span>
-                <b className='font-medium'>Facebook линк: </b>
-                <span>{getIfEmpty(info?.facebookLink)}</span>
-              </span>
+            <InfoRow>
+              <InfoCol>
+                <InfoLabel label='Facebook линк' />
+                <InfoData data={info?.facebookLink} />
+              </InfoCol>
 
-              <span>
-                <b className='font-medium'>Instagram: </b>
-                <span>{getIfEmpty(info?.instagram)}</span>
-              </span>
-            </li>
-          </ul>
+              <InfoCol>
+                <InfoLabel label='Instagram' />
+                <InfoData data={info?.instagram} />
+              </InfoCol>
+            </InfoRow>
+          </Infos>
         </div>
       </Modal>
 
-      <Box title={title} noDivider>
+      <Box
+        title={title}
+        noDivider
+      >
         <Table
           api='/admin/employee'
           columns={employeeC}

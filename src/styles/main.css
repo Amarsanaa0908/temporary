@@ -53,6 +53,13 @@
   border-radius: 36px;
 }
 
+.hide_scrollbar {
+  scrollbar-width: none;
+}
+.hide_scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   color: var(--dark-color);
 }

@@ -41,10 +41,6 @@ export const orderC = [
     accessorKey: 'price',
     header: 'Төлбөр',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'statusName',

@@ -28,46 +28,26 @@ export const incomeC = [
     accessorKey: 'prePayment',
     header: 'Урьдчилгаа төлбөр',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'qpayFee',
     header: 'Qpay шимтгэл',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'price',
     header: 'Бүртгэсэн үнийн дүн',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'priceUpdated',
     header: 'Зассан дүн',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'sales',
     header: 'Орлогын дүн',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'companyName',

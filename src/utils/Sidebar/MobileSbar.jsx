@@ -11,7 +11,7 @@ const MobileSbar = ({
   firstName,
   menu,
   badgeNumber,
-  shownAlert,
+  logoutHandler,
 }) => {
   const drawerRef = useRef();
 
@@ -77,7 +77,7 @@ const MobileSbar = ({
 
                 <button
                   className='normal_btn px-[6px]'
-                  onClick={shownAlert}
+                  onClick={logoutHandler}
                 >
                   <LogoutIcon />
                 </button>

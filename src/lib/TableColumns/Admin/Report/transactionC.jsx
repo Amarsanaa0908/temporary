@@ -1,5 +1,4 @@
 import { dataType } from '@/lib/constants';
-import { getIfEmpty, numberWithCommas } from '@/lib/helper';
 
 export const transactionC = [
   {
@@ -22,10 +21,6 @@ export const transactionC = [
     accessorKey: 'amt',
     header: 'Орлого',
     filterType: dataType.AMOUNT,
-    cell: ({ getValue }) =>
-      getValue()
-        ? `${numberWithCommas(parseInt(getValue()))}₮`
-        : getIfEmpty(getValue()),
   },
   {
     accessorKey: 'createdAt',
