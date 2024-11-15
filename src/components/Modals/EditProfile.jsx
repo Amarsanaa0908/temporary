@@ -1,10 +1,13 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Modal from 'react-minimal-modal';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { FormElement, ImageUploader, InputPassword } from '@/ui';
-import { apiList, callPatch, callPost } from '@/axios/api';
+import { FormElement, ImageUploader, InputPassword, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
+import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
 const schema = {
   profile: Yup.object({
@@ -40,8 +43,28 @@ const schema = {
 const EditProfile = ({ which, data, open, setOpen }) => {
   const { setReload, fecthUserInfo } = useMainContext();
 
+  const [bankList, setBankList] = useState([]);
+
+  useEffect(() => {
+    if (open) {
+      callGet(`${apiList.ref}filters=["parent_code","BANK"]`).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+
+          const _list = items.map((item) => ({
+            value: item.code,
+            label: item.name,
+          }));
+
+          setBankList(_list);
+        }
+      });
+    }
+  }, [open]);
+
   const {
     formState: { errors },
+    control,
     register,
     setValue,
     getValues,
@@ -77,35 +100,47 @@ const EditProfile = ({ which, data, open, setOpen }) => {
   };
 
   const submitHandler = () => {
-    // setReload(true);
-    // if (which === 'profile') {
-    // } else if (which === 'email') {
-    //   callPost(`${apiList.user}/info/email`, {
-    //     email: getValues('email'),
-    //   }).then((res) => {
-    //     if (res?.status) {
-    //       closeHandler();
-    //       setReload(false);
-    //       fecthUserInfo();
-    //     } else {
-    //       setReload(false);
-    //     }
-    //   });
-    // } else if (which === 'password') {
-    //   callPatch(`${apiList.user}/password`, {
-    //     oldPassword: oldPassword,
-    //     password: getValues('password'),
-    //     passwordMatch: btoa(getValues('rePassword')),
-    //   }).then((res) => {
-    //     if (res?.status) {
-    //       closeHandler();
-    //       setReload(false);
-    //       fecthUserInfo();
-    //     } else {
-    //       setReload(false);
-    //     }
-    //   });
-    // }
+    setReload(true);
+
+    if (which === 'profile') {
+    } else if (which === 'email') {
+      callPost(`${apiList.user}/info/email`, {
+        email: getValues('email'),
+      }).then((res) => {
+        if (res?.status) {
+          closeHandler();
+          fecthUserInfo();
+        }
+
+        setReload(false);
+      });
+    } else if (which === 'accountInfo') {
+      callPost(`${apiList.info}/payment/`, {
+        bankCode: getValues('bank_code'),
+        accountNumber: getValues('account_number'),
+        accountName: getValues('account_name'),
+      }).then((res) => {
+        if (res?.status) {
+          closeHandler();
+          fecthUserInfo();
+        }
+
+        setReload(false);
+      });
+    } else if (which === 'password') {
+      callPatch(`${apiList.user}/password`, {
+        oldPassword: oldPassword,
+        password: getValues('password'),
+        passwordMatch: btoa(getValues('rePassword')),
+      }).then((res) => {
+        if (res?.status) {
+          closeHandler();
+          fecthUserInfo();
+        }
+
+        setReload(false);
+      });
+    }
   };
 
   const renderInput = () => {
@@ -143,13 +178,18 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           label='Банкны нэр'
           message={errors.bank_code?.message}
         >
-          <input
-            className={[
-              'rounded_input w-full',
-              errors.bank_code?.message ? 'alert_input' : '',
-            ].join(' ')}
-            value={data.bankCode}
-            {...register('bank_code')}
+          <Controller
+            name='bank_code'
+            control={control}
+            defaultValue={data.bankCode}
+            render={({ field: { value, onChange } }) => (
+              <Select
+                options={bankList}
+                value={value}
+                hiddenClear
+                onChange={(opt) => onChange(opt && opt.value)}
+              />
+            )}
           />
         </FormElement>
 
@@ -157,13 +197,19 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           label='Дансны дугаар'
           message={errors.account_number?.message}
         >
-          <input
-            className={[
-              'rounded_input w-full',
-              errors.account_number?.message ? 'alert_input' : '',
-            ].join(' ')}
-            value={data.accountNumber}
-            {...register('account_number')}
+          <Controller
+            name='account_number'
+            control={control}
+            defaultValue={data.accountNumber}
+            render={({ field }) => (
+              <input
+                className={[
+                  'rounded_input w-full',
+                  errors.account_number?.message ? 'alert_input' : '',
+                ].join(' ')}
+                {...field}
+              />
+            )}
           />
         </FormElement>
 
@@ -171,13 +217,19 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           label='Данс эзэмшигчийн нэр'
           message={errors.account_name?.message}
         >
-          <input
-            className={[
-              'rounded_input w-full',
-              errors.account_name?.message ? 'alert_input' : '',
-            ].join(' ')}
-            value={data.accountName}
-            {...register('account_name')}
+          <Controller
+            name='account_name'
+            control={control}
+            defaultValue={data.accountName}
+            render={({ field }) => (
+              <input
+                className={[
+                  'rounded_input w-full',
+                  errors.account_name?.message ? 'alert_input' : '',
+                ].join(' ')}
+                {...field}
+              />
+            )}
           />
         </FormElement>
       </>
@@ -186,13 +238,14 @@ const EditProfile = ({ which, data, open, setOpen }) => {
 
   return (
     <Modal
+      className='overflow-visible'
       title={`${getTitle()} солих`}
       width={which === 'profile' ? 600 : 400}
       open={open}
       onClose={closeHandler}
     >
       <form
-        className='flex flex-col gap-2'
+        className='flex flex-col gap-3'
         onSubmit={handleSubmit(submitHandler)}
       >
         {which === 'accountInfo' ? (
@@ -222,16 +275,21 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           </FormElement>
         )}
 
-        <div className='flex justify-end gap-3 mt-1'>
+        <div className='flex gap-3 mt-1'>
           <button
-            className='normal_btn'
+            className='normal_btn w-full'
             type='button'
             onClick={closeHandler}
           >
             Болих
           </button>
 
-          <button type='submit'>Солих</button>
+          <button
+            className='w-full'
+            type='submit'
+          >
+            Солих
+          </button>
         </div>
       </form>
     </Modal>

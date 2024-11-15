@@ -52,7 +52,7 @@ export function numberWithCommas(number) {
 }
 
 export const formatNumberSpace = (number) => {
-  return number.replace(/(\d{2})(?=\d)/g, '$1 ');
+  return number.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
 };
 
 export const getSmallMenu = () => {
