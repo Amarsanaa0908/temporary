@@ -16,15 +16,15 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [info, setInfo] = useState();
   const [userOptions, setUserOptions] = useState([]);
-  const [isTime, setIsTime] = useState(false);
+  const [isTime, setIsTime] = useState('');
 
   const schema = Yup.object({
     user: Yup.string().required('Харилцагчаа оруулна уу'),
     number: Yup.string().required('Илгээх эрхийн тоогоо оруулна уу'),
     is_time: Yup.string().required('Хоосон байна'),
 
-    startDate: isTime ? Yup.string().required('Хоосон байна') : '',
-    endDate: isTime ? Yup.string().required('Хоосон байна') : '',
+    start_date: isTime === 'yes' ? Yup.string().required('Хоосон байна') : '',
+    end_date: isTime === 'yes' ? Yup.string().required('Хоосон байна') : '',
   });
 
   const {
@@ -43,19 +43,13 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
       const _info = {
         user: data.userId + ', ' + data.firstName + ', ' + data.username,
         number: data.limitCnt,
-        is_time: data.startDate && data.endDate ? 'yes' : 'no',
-        startDate: data.startDate,
-        endDate: data.endDate,
+        isTime: data.startDate && data.endDate ? 'yes' : 'no',
+        startDate: data?.startDate || null,
+        endDate: data?.endDate || null,
       };
 
       setInfo(_info);
-      setIsTime(_info.is_time);
-
-      setValue('user', _info.user);
-      setValue('number', _info.number);
-      setValue('is_time', _info.is_time);
-      setValue('startDate', _info.startDate);
-      setValue('endDate', _info.endDate);
+      setIsTime(_info.isTime);
 
       callGet(`${apiList.admin}/user`).then((res) => {
         if (res?.items?.length > 0) {
@@ -72,15 +66,15 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
 
       setIsMounted(true);
     }
-  }, [open, data, setValue]);
+  }, [open, data]);
 
   const isTimeOnChange = (e, onChange) => {
-    onChange(e.target.checked);
-    setIsTime(e.target.checked);
+    onChange(e.target.value);
+    setIsTime(e.target.value);
 
-    if (e.target.checked === false) {
-      setValue('startDate', '');
-      setValue('endDate', '');
+    if (e.target.value !== 'yes') {
+      setValue('start_date', '');
+      setValue('end_date', '');
     }
   };
 
@@ -99,12 +93,19 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
     DATA = {
       userId,
       number: parseInt(getValues('number')),
-      startDate: isTime
-        ? moment(getValues('startDate')).format(dateFormats.WITHOUT_TIME)
-        : '',
-      endDate: isTime
-        ? moment(getValues('endDate')).format(dateFormats.WITHOUT_TIME)
-        : '',
+      startDate:
+        isTime == 'yes'
+          ? moment(new Date(getValues('start_date'))).format(
+              dateFormats.WITHOUT_TIME
+            )
+          : '',
+
+      endDate:
+        isTime === 'yes'
+          ? moment(new Date(getValues('end_date'))).format(
+              dateFormats.WITHOUT_TIME
+            )
+          : '',
     };
 
     callPost(`${apiList.notification}/count`, DATA).then((res) => {
@@ -175,14 +176,14 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
           <Controller
             name='is_time'
             control={control}
-            defaultValue={info?.is_time}
+            defaultValue={info?.isTime}
             render={({ field: { onChange, value } }) => (
               <div className='flex gap-4'>
                 <RadioButton
                   id='withTime'
                   name='is_time'
                   label='Тийм'
-                  value={true}
+                  value='yes'
                   defaultChecked={value === 'yes'}
                   onChange={(e) => isTimeOnChange(e, onChange)}
                 />
@@ -191,7 +192,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
                   id='withoutTime'
                   name='is_time'
                   label='Үгүй'
-                  value={false}
+                  value='no'
                   defaultChecked={value === 'no'}
                   onChange={(e) => isTimeOnChange(e, onChange)}
                 />
@@ -200,20 +201,20 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
           />
         </FormElement>
 
-        {isTime && (
+        {getValues('is_time') === 'yes' && (
           <>
             <FormElement
               label='Илгээх боломжит хугацаа (эхлэх)'
-              message={errors.startDate?.message}
+              message={errors.start_date?.message}
             >
               <Controller
-                name='startDate'
+                name='start_date'
                 control={control}
-                defaultValue={info?.startDate}
+                defaultValue={info?.startDate ? new Date(info.startDate) : null}
                 render={({ field: { onChange, value } }) => (
                   <DatePicker
-                    value={new Date(value)}
-                    alert={errors.startDate}
+                    value={value}
+                    alert={errors.start_date}
                     onChange={onChange}
                     shownCleaner
                   />
@@ -223,16 +224,16 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
 
             <FormElement
               label='Илгээх боломжит хугацаа (дуусах)'
-              message={errors.endDate?.message}
+              message={errors.end_date?.message}
             >
               <Controller
-                name='endDate'
+                name='end_date'
                 control={control}
-                defaultValue={info?.endDate}
+                defaultValue={info?.endDate ? new Date(info.endDate) : null}
                 render={({ field: { onChange, value } }) => (
                   <DatePicker
-                    value={new Date(value)}
-                    alert={errors.endDate}
+                    value={value}
+                    alert={errors.end_date}
                     onChange={onChange}
                     shownCleaner
                   />

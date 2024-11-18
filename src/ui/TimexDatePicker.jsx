@@ -60,17 +60,17 @@ const TimexDatePicker = ({
     setTempValue(value && value);
   }, [value]);
 
-  useEffect(() => {
-    let _value = value;
+  // useEffect(() => {
+  //   let _value = value;
 
-    if (range) {
-      _value = value?.length ? value[0] : value;
-    }
+  //   if (range) {
+  //     _value = value?.length ? value[0] : value;
+  //   }
 
-    if (shouldCloseCalendar && !_value?.calendar) {
-      setTempValue();
-    }
-  }, [range, shouldCloseCalendar, value]);
+  //   if (shouldCloseCalendar && !_value?.calendar) {
+  //     setTempValue();
+  //   }
+  // }, [range, shouldCloseCalendar, value]);
 
   const getPlaceholder = () => {
     if (placeholder) {
