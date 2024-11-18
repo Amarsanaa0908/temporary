@@ -1,17 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import moment from 'moment';
 import { v4 as uuid } from 'uuid';
 import { dateFormats } from '@/lib/constants';
-import { InputAddon, Select } from '@/ui';
+import { InputAddon, Photo, Select } from '@/ui';
 import { CleanIcon, SearchingIcon, StarOutline } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
-
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const EmployeeRate = ({ title }) => {
   const [employees, setEmployees] = useState([]);
@@ -83,24 +80,12 @@ const EmployeeRate = ({ title }) => {
           label: (
             <div className='flex justify-between items-center gap-6'>
               <span className='flex items-center gap-2'>
-                <figure className='w-[24px] h-[24px]'>
-                  <Image
-                    className='w-full h-full object-cover rounded-full'
-                    src={
-                      item.profileImg
-                        ? IMG_URL + item.profileImg
-                        : '/default_avatar.svg'
-                    }
-                    alt='Avatar'
-                    width={100}
-                    height={100}
-                    priority
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = '/default_avatar.svg';
-                    }}
-                  />
-                </figure>
+                <Photo
+                  width={24}
+                  height={24}
+                  image={item?.profileImg}
+                  rounded
+                />
 
                 <p>{item.nickname}</p>
               </span>
@@ -203,24 +188,15 @@ const EmployeeRate = ({ title }) => {
                 <p className='mt-3 mb-2'>{item.comment}</p>
 
                 <div className='flex items-center gap-2'>
-                  <figure className='relative w-[32px] h-[32px]'>
-                    <Image
-                      className='w-full h-full object-cover rounded-full'
-                      src={
-                        item.profileImg
-                          ? IMG_URL + item.profileImg
-                          : '/default_avatar.svg'
-                      }
-                      alt='Avatar'
-                      width={100}
-                      height={100}
-                      priority
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = '/default_avatar.svg';
-                      }}
+                  <div className='relative w-[32px] h-[32px]'>
+                    <Photo
+                      width={32}
+                      height={32}
+                      image={item?.profileImg}
+                      defaultImage='/default_avatar.svg'
+                      rounded
                     />
-                  </figure>
+                  </div>
 
                   <div className=''>
                     <span>{item.nickname}</span>

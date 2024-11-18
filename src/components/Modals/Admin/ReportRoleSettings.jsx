@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Modal from 'react-minimal-modal';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
-import { Switch } from '@/ui';
+import { Modal, Switch } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callPost } from '@/axios/api';
 
@@ -51,6 +50,7 @@ const ReportRoleSettings = ({ data, open, setOpen }) => {
     <Modal
       title='Тайлангын эрхийн тохиргоо'
       open={open}
+      onOK={saveOnClick}
       onClose={() => setOpen(false)}
     >
       <Infos>
@@ -131,13 +131,6 @@ const ReportRoleSettings = ({ data, open, setOpen }) => {
             onChange={(checked) => onChange('topExcel', checked)}
           />
         </li>
-
-        <button
-          className='w-full mt-2'
-          onClick={saveOnClick}
-        >
-          Хадгалах
-        </button>
       </ul>
     </Modal>
   );

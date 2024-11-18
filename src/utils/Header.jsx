@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { LuMenu, LuUser, LuPower } from 'react-icons/lu';
+import { LuMenu, LuPower } from 'react-icons/lu';
 import { useBaseContext } from '@/context/BaseContext';
 import Popover from '@/ui/Tooltip';
 import { destroyTokens, getRole, getToken } from '@/lib/auth';
+import { Picon1 } from './icons';
 
 const Header = () => {
   const { isUser, setIsUser } = useBaseContext();
@@ -64,10 +65,13 @@ const Header = () => {
         // </Popover>
 
         <Link
-          className='first_btn click_effect h-auto rounded-full p-2 hover:bg-primary hover:text-gray-300'
+          className='first_btn click_effect h-auto rounded-full p-[6px] hover:bg-primary hover:text-gray-300'
           href={`${role === 'SUPER_ADMIN' ? '/admin' : ''}/dashboard`}
         >
-          <LuUser size={18} />
+          <Picon1
+            size={22}
+            color='white'
+          />
         </Link>
       ) : (
         <div className='relative'>
@@ -75,7 +79,10 @@ const Header = () => {
             className='normal_btn p-2 sm:hidden'
             onClick={() => setShownToggle((prev) => !prev)}
           >
-            <LuMenu size={20} />
+            <Picon1
+              size={22}
+              color='white'
+            />
           </button>
 
           <div

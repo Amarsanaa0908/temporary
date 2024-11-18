@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Modal from 'react-minimal-modal';
-import { Select } from '@/ui';
+import { Modal, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch } from '@/axios/api';
 
@@ -60,32 +59,23 @@ const StatusModal = ({ userID, open, setOpen }) => {
 
   return (
     <Modal
-      className='overflow-visible'
       width={400}
       title='Мэдээлэл өгсөн эсэх хадгалах'
       open={open}
+      onOK={saveOnClick}
       onClose={onClose}
     >
-      <div className='flex flex-col gap-4'>
-        <div className='w-full flex flex-col'>
-          <Select
-            options={data}
-            value={selected}
-            onChange={(opt) => setSelected(opt.value)}
-          />
+      <span className='w-full flex flex-col'>
+        <Select
+          options={data}
+          value={selected}
+          onChange={(opt) => setSelected(opt.value)}
+        />
 
-          {shownAlert && (
-            <p className='text-red-500 text-sm ml-1'>Ажилтанаа сонгоно уу</p>
-          )}
-        </div>
-
-        <button
-          className='w-full'
-          onClick={saveOnClick}
-        >
-          Хадгалах
-        </button>
-      </div>
+        {shownAlert && (
+          <p className='text-red-500 text-sm ml-1'>Ажилтанаа сонгоно уу</p>
+        )}
+      </span>
     </Modal>
   );
 };

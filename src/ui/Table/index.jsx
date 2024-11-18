@@ -167,13 +167,13 @@ const Table = ({
 
       <div className='overflow-auto border rounded-4.5'>
         <table className='w-full border-collapse text-small'>
-          <thead className='bg-dark'>
+          <thead className='bg-primary/10'>
             {TABLE.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className='text-white font-medium border-r last-of-type:border-r-0 p-2'
+                    className='font-medium border-r last-of-type:border-r-0 p-2'
                     colSpan={header.colSpan}
                   >
                     <div className='flex justify-center gap-1'>

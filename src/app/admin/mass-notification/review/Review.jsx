@@ -2,14 +2,13 @@
 
 import { useState } from 'react';
 import { FaRegSquareCheck, FaRegRectangleXmark } from 'react-icons/fa6';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { reviewC } from '@/lib/TableColumns/Admin/MassNotification/reviewC';
 import AdminLayout from '@/layouts/AdminLayout';
 import Box from '@/utils/Box';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callPatch } from '@/axios/api';
-import Modal from 'react-minimal-modal';
 
 const Review = ({ title }) => {
   const { setReload } = useMainContext();
@@ -83,28 +82,23 @@ const Review = ({ title }) => {
         <Modal
           title='Татгалзах шалтгаан'
           open={openReason}
+          okText='Илгээх'
+          onOK={saveOnClick}
           onClose={onClose}
         >
-          <div className='flex flex-col gap-4'>
-            <span className='flex flex-col'>
-              <textarea
-                className='w-full'
-                value={reason}
-                rows={6}
-                onChange={(e) => setReason(e.target.value)}
-              />
-              {reasonAlert && (
-                <p className='text-red-500 test-sm'>Шалтгаанаа оруулна уу</p>
-              )}
-            </span>
-
-            <button
+          <span className='flex flex-col'>
+            <textarea
               className='w-full'
-              onClick={saveOnClick}
-            >
-              Илгээх
-            </button>
-          </div>
+              placeholder='Бичих...'
+              value={reason}
+              rows={6}
+              onChange={(e) => setReason(e.target.value)}
+            />
+
+            {reasonAlert && (
+              <p className='text-red-500 test-sm'>Шалтгаанаа оруулна уу</p>
+            )}
+          </span>
         </Modal>
 
         <Table

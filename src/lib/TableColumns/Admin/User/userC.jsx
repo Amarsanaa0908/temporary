@@ -3,7 +3,8 @@ import { dataType } from '@/lib/constants';
 export const userC = [
   {
     accessorKey: 'username',
-    header: 'Утасны дугаар',
+    header: 'Утас',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'typeName',
@@ -36,6 +37,7 @@ export const userC = [
   {
     accessorKey: 'registerNo',
     header: 'РД',
+    filterLabel: 'Регистрийн дугаар',
   },
   {
     accessorKey: 'createdAt',

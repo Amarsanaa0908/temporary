@@ -1,8 +1,8 @@
 import { Tabs } from '@/ui';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
-import PayLog from '@/components/Admin/Tnx/PayLog';
-import PayInfo from '@/components/Admin/Tnx/PayInfo';
+import PayLog from '@/components/Admin/Txn/PayLog';
+import PayInfo from '@/components/Admin/Txn/PayInfo';
 
 const Txn = ({ title }) => {
   const TAB_DATAS = [

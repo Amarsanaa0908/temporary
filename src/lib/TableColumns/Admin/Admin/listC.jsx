@@ -3,7 +3,8 @@ import { dataType } from '@/lib/constants';
 export const listC = [
   {
     accessorKey: 'username',
-    header: 'Утасны дугаар',
+    header: 'Утас',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'lastName',

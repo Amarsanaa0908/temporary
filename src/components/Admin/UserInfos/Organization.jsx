@@ -1,11 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { apiList, callGet } from '@/axios/api';
-
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
+import { Photo } from '@/ui';
 
 const Organization = ({ userID }) => {
   const [data, setData] = useState();
@@ -25,22 +23,11 @@ const Organization = ({ userID }) => {
       <div>
         <label>Лого:</label>
 
-        <figure className='w-24 h-24 border rounded-md'>
-          <Image
-            className='w-full h-full object-center rounded-md'
-            src={
-              data?.profile ? IMG_URL + data.profile : '/images/no-image.png'
-            }
-            alt='doc'
-            width={800}
-            height={800}
-            priority
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = '/images/no-image.png';
-            }}
-          />
-        </figure>
+        <Photo
+          width={96}
+          height={96}
+          image={data?.profile}
+        />
       </div>
 
       <InfoRow>

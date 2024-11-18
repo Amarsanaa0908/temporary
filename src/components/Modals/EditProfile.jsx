@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Modal from 'react-minimal-modal';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { FormElement, ImageUploader, InputPassword, Select } from '@/ui';
+import { FormElement, ImageUploader, InputPassword, Modal, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
@@ -238,60 +237,41 @@ const EditProfile = ({ which, data, open, setOpen }) => {
 
   return (
     <Modal
-      className='overflow-visible'
       title={`${getTitle()} солих`}
       width={which === 'profile' ? 600 : 400}
       open={open}
+      okText='Солих'
+      enableForm
+      onOK={handleSubmit(submitHandler)}
+      onCancel={closeHandler}
       onClose={closeHandler}
     >
-      <form
-        className='flex flex-col gap-3'
-        onSubmit={handleSubmit(submitHandler)}
-      >
-        {which === 'accountInfo' ? (
-          renderIfHasAccountInfo()
-        ) : (
-          <FormElement
-            label={which === 'password' && 'Нууц үг'}
-            message={errors[which]?.message}
-            hideAsterisk={which !== 'password'}
-            shownInputAsterrisk={which !== 'password'}
-          >
-            {renderInput()}
-          </FormElement>
-        )}
+      {which === 'accountInfo' ? (
+        renderIfHasAccountInfo()
+      ) : (
+        <FormElement
+          label={which === 'password' && 'Нууц үг'}
+          message={errors[which]?.message}
+          hideAsterisk={which !== 'password'}
+          shownInputAsterrisk={which !== 'password'}
+        >
+          {renderInput()}
+        </FormElement>
+      )}
 
-        {which === 'password' && (
-          <FormElement
-            label='Нууц үг давтах'
-            message={errors.rePassword?.message}
-          >
-            <InputPassword
-              id='rePassword'
-              alert={errors.rePassword}
-              rounded
-              register={register}
-            />
-          </FormElement>
-        )}
-
-        <div className='flex gap-3 mt-1'>
-          <button
-            className='normal_btn w-full'
-            type='button'
-            onClick={closeHandler}
-          >
-            Болих
-          </button>
-
-          <button
-            className='w-full'
-            type='submit'
-          >
-            Солих
-          </button>
-        </div>
-      </form>
+      {which === 'password' && (
+        <FormElement
+          label='Нууц үг давтах'
+          message={errors.rePassword?.message}
+        >
+          <InputPassword
+            id='rePassword'
+            alert={errors.rePassword}
+            rounded
+            register={register}
+          />
+        </FormElement>
+      )}
     </Modal>
   );
 };

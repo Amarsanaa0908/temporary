@@ -3,29 +3,34 @@ export const timetableC = [
     accessorKey: 'dayName',
     header: 'Гараг',
     shownSort: false,
+    cell: ({ getValue }) => <center>{getValue()}</center>,
   },
   {
     accessorKey: 'startTime',
-    header: 'Ажлын цаг эхлэх',
+    header: 'Ажлын цаг (Эхлэх)',
     shownSort: false,
+    cell: ({ getValue }) => <center>{getValue()}</center>,
   },
   {
     accessorKey: 'endTime',
-    header: 'Ажлын цаг дуусах',
+    header: 'Ажлын цаг (Дуусах)',
     shownSort: false,
+    cell: ({ getValue }) => <center>{getValue()}</center>,
   },
   {
     accessorKey: 'lunchStartTime',
-    header: 'Цайны цаг эхлэх',
+    header: 'Цайны цаг (Эхлэх)',
     shownSort: false,
-    cell: ({ row: { original: data }, getValue }) =>
-      data.active ? getValue() : '-',
+    cell: ({ row: { original: data }, getValue }) => (
+      <center>{data.active ? getValue() : '-'}</center>
+    ),
   },
   {
     accessorKey: 'lunchEndTime',
-    header: 'Цайны цаг дуусах',
+    header: 'Цайны цаг (Дуусах)',
     shownSort: false,
-    cell: ({ row: { original: data }, getValue }) =>
-      data.active ? getValue() : '-',
+    cell: ({ row: { original: data }, getValue }) => (
+      <center>{data.active ? getValue() : '-'}</center>
+    ),
   },
 ];

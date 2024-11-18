@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { DiApple, DiAndroid } from 'react-icons/di';
-import Modal from 'react-minimal-modal';
 import {
   InputAddon,
   InputPassword,
   InputPrefix,
+  Modal,
   Notification,
   Select,
   Textarea,
@@ -16,7 +16,7 @@ import TestDatePicker from './TestDatePicker';
 
 const About = () => {
   const [selectedOption, setSelectedOption] = useState('');
-  const [visibleModal, setVisibleModal] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
   const options = (which = '') => [
     { value: `${which + ' [chocolate]'}`, label: `${which + ' [Chocolate]'}` },
@@ -35,18 +35,16 @@ const About = () => {
     <BaseLayout>
       <div className='flex flex-col-reverse md:grid md:grid-cols-2 gap-8 p-4'>
         <div>
-          <button onClick={() => setVisibleModal(true)}>Open Modal</button>
+          <button onClick={() => setOpenModal(true)}>Open Modal</button>
+
           <Modal
             title='Hello'
+            open={openModal}
             width={340}
-            open={visibleModal}
-            hideIcon
-            footer={
-              <button onClick={() => setVisibleModal(false)}>Close</button>
-            }
-            // onOpenChange={setVisibleModal}
+            noCloseIcon
+            onCancel={() => setOpenModal(false)}
           >
-            <div>I am a modal</div>
+            I am a modal
           </Modal>
 
           <div className='flex flex-col gap-4 border-t border-b border-blue-400 py-6 my-4'>

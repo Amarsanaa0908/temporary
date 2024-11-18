@@ -8,7 +8,7 @@ const LoadBox = () => {
 
   if (reload) {
     return (
-      <main className='fixed z-load_box w-full h-full'>
+      <main className='fixed z-load_box w-full h-full grid place-content-center'>
         <LoadingBar
           className='rounded-[0_8px_8px_0]'
           color='var(--primary-color)'
@@ -16,12 +16,20 @@ const LoadBox = () => {
           progress={reload ? 60 : 100}
         />
 
-        <div className='w-full h-full flex flex-col justify-center items-center gap-4 bg-[rgba(255,255,255,0.6)]'>
+        {/* <div className='w-full h-full flex flex-col justify-center items-center gap-4 bg-[rgba(255,255,255,0.6)]'>
           <span className='load_spinner w-[36px]' />
-          <p className='text-primary' style={{ textShadow: '0 1px 2px white' }}>
+          <p
+            className='text-primary'
+            style={{ textShadow: '0 1px 2px white' }}
+          >
             Таны хүсэлтийг боловсруулж байна. Түр хүлээнэ үү...
           </p>
-        </div>
+        </div> */}
+
+        <img
+          src='/logo_loader.gif'
+          style={{ width: 152 }}
+        />
       </main>
     );
   }

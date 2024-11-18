@@ -3,12 +3,12 @@ import { RiSmartphoneLine, RiLockPasswordLine } from 'react-icons/ri';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import Modal from 'react-minimal-modal';
 import {
   Checkbox,
   FormElement,
   InputPassword,
   InputPrefix,
+  Modal,
   Notification,
 } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
@@ -33,7 +33,7 @@ const schema = Yup.object({
 const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
-  const [visibleTerms, setVisibleTerms] = useState(false);
+  const [openTerms, setOpenTerms] = useState(false);
   const [termsPer, setTermsPer] = useState(0);
 
   const {
@@ -47,14 +47,14 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
 
   const termsOnCheckHandler = () => {
     if (!agreeTerms) {
-      setVisibleTerms(true);
+      setOpenTerms(true);
     } else {
       setAgreeTerms(false);
     }
   };
 
   const allowTerms = () => {
-    setVisibleTerms(false);
+    setOpenTerms(false);
     setAgreeTerms(true);
   };
 
@@ -85,19 +85,18 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
       <Modal
         title='Үйлчилгээний нөхцөл'
         width={800}
-        open={visibleTerms}
-        onClose={() => setVisibleTerms(false)}
-        footer={
-          <button
-            className='w-full mt-6'
-            disabled={termsPer < 94}
-            onClick={allowTerms}
-          >
-            Зөвшөөрч байна
-          </button>
-        }
+        open={openTerms}
+        onClose={() => setOpenTerms(false)}
       >
         <TermsContent setTermsPer={setTermsPer} />
+
+        <button
+          className='w-full mt-4'
+          disabled={termsPer < 94}
+          onClick={allowTerms}
+        >
+          Зөвшөөрч байна
+        </button>
       </Modal>
 
       <form
@@ -117,7 +116,10 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
           />
         </FormElement>
 
-        <FormElement label='Нууц үг' message={errors.password?.message}>
+        <FormElement
+          label='Нууц үг'
+          message={errors.password?.message}
+        >
           <InputPassword
             id='password'
             before={<RiLockPasswordLine color='gray' />}
@@ -140,7 +142,10 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
           />
         </FormElement>
 
-        <Checkbox checked={agreeTerms} onChange={termsOnCheckHandler}>
+        <Checkbox
+          checked={agreeTerms}
+          onChange={termsOnCheckHandler}
+        >
           {`Үйлчилгээний нөхцөл${agreeTerms ? ' зөвшөөрсөн' : 'тэй танилцах'}`}
         </Checkbox>
 

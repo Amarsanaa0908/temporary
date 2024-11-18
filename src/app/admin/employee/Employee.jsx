@@ -1,18 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import Modal from 'react-minimal-modal';
 import { v4 as uuid } from 'uuid';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
-import { Table } from '@/ui';
+import { Modal, Photo, Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/employeeC';
 import { getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
 import Box from '@/utils/Box';
-
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const Employee = ({ title }) => {
   const [openInfo, setOpenInfo] = useState(false);
@@ -44,9 +40,9 @@ const Employee = ({ title }) => {
   return (
     <AdminLayout>
       <Modal
-        className='overflow-auto !max-w-fit'
         title='Ажилтаны мэдээлэл'
         open={openInfo}
+        widthFit
         onClose={closeInfoHandler}
       >
         <div className='flex flex-col gap-4 pb-4 sm:pb-0'>
@@ -56,39 +52,24 @@ const Employee = ({ title }) => {
 
               <span className='flex flex-col gap-2 sm:grid grid-cols-2 sm:gap-4'>
                 {info.images.map((image) => (
-                  <figure
+                  <Photo
                     key={uuid()}
-                    className='sm:w-auto sm:h-[240px]'
-                  >
-                    <Image
-                      className='w-full h-full object-cover'
-                      src={image ? IMG_URL + '/' + image : ''}
-                      alt='image'
-                      width={1000}
-                      height={1000}
-                      priority
-                    />
-                  </figure>
+                    height={240}
+                    image={image}
+                  />
                 ))}
               </span>
             </div>
           )}
 
           <Infos>
-            <figure className='w-[48px] h-[48px]'>
-              <Image
-                className='w-full h-full object-cover rounded-full'
-                src={info?.image ? IMG_URL + info.image : '/default_avatar.svg'}
-                alt='Avatar'
-                width={100}
-                height={100}
-                priority
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = '/default_avatar.svg';
-                }}
-              />
-            </figure>
+            <Photo
+              width={48}
+              height={48}
+              image={info?.image}
+              defaultImage='/default_avatar.svg'
+              rounded
+            />
 
             <InfoRow>
               <InfoCol>
@@ -101,7 +82,6 @@ const Employee = ({ title }) => {
                 <InfoData data={info?.firstname} />
               </InfoCol>
             </InfoRow>
-
             <InfoRow>
               <InfoCol>
                 <InfoLabel label='Регистрийн дугаар' />
@@ -113,7 +93,6 @@ const Employee = ({ title }) => {
                 <InfoData data={info?.profession} />
               </InfoCol>
             </InfoRow>
-
             <InfoRow>
               <InfoCol>
                 <InfoLabel label='Туршлага' />
@@ -124,7 +103,6 @@ const Employee = ({ title }) => {
                 </InfoData>
               </InfoCol>
             </InfoRow>
-
             <InfoRow>
               <InfoCol>
                 <InfoLabel label='Facebook линк' />

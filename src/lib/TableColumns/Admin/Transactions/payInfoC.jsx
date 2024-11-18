@@ -12,7 +12,8 @@ export const payInfoC = [
   },
   {
     accessorKey: 'phone',
-    header: 'Утасны дугаар',
+    header: 'Утас',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'promo',

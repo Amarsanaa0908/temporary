@@ -1,11 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import moment from 'moment';
-import Modal from 'react-minimal-modal';
 import { v4 as uuid } from 'uuid';
-import { Switch } from '@/ui';
+import { Modal, Photo, Switch } from '@/ui';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { dateFormats } from '@/lib/constants';
 import { useMainContext } from '@/context/MainContext';
@@ -88,8 +86,11 @@ const General = ({ userID, setUserType }) => {
     <>
       <Modal
         title='Татгалзсан шалтгаанаа бичнэ үү'
-        hideIcon
         open={openReason}
+        okText='Илгээх'
+        onOK={sendReason}
+        onCancel={() => setOpenReason(false)}
+        onClose={() => setOpenReason(false)}
       >
         <textarea
           className='w-full'
@@ -97,17 +98,6 @@ const General = ({ userID, setUserType }) => {
           rows={4}
           onChange={(e) => setReason(e.target.value)}
         />
-
-        <div className='flex justify-center gap-4.5 mt-3'>
-          <button
-            className='normal_btn'
-            onClick={() => setOpenReason(false)}
-          >
-            Болих
-          </button>
-
-          <button onClick={sendReason}>Илгээх</button>
-        </div>
       </Modal>
 
       <Infos>
@@ -170,20 +160,11 @@ const General = ({ userID, setUserType }) => {
 
             <div className='grid sm:grid-cols-2 xl:grid-cols-[400px_400px] gap-4.5 sm:gap-8'>
               {data.images.map((image) => (
-                <figure key={uuid()}>
-                  <Image
-                    className='w-full h-full object-center'
-                    src={image ? IMG_URL + image : '/identity_card_front.svg'}
-                    alt='doc'
-                    width={800}
-                    height={800}
-                    priority
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = '/identity_card_front.svg';
-                    }}
-                  />
-                </figure>
+                <Photo
+                  key={uuid()}
+                  image={image}
+                  defaultImage='identity_card_front.svg'
+                />
               ))}
             </div>
           </div>

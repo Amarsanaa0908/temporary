@@ -114,7 +114,7 @@ export const AlertProvider = ({ children }) => {
           )}
 
           <button
-            className='normal_btn text-white hover:text-white hover:border-transparent'
+            className='normal_btn text-white border-none hover:text-white hover:border-none'
             style={{ backgroundColor: config.borderColor }}
             disabled={isLoading}
             onClick={yesHandler}

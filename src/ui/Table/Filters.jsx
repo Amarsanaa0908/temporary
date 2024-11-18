@@ -260,7 +260,9 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
                   : '',
               ].join(' ')}
             >
-              <p className='text-gray-500 leading-none ml-1'>{col.header}</p>
+              <p className='text-gray-500 leading-none ml-1'>
+                {col?.filterLabel ? col.filterLabel : col.header}
+              </p>
 
               {renderFilterInput(col)}
             </span>

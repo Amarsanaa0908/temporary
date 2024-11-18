@@ -1,17 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { ImCamera } from 'react-icons/im';
 import { useMainContext } from '@/context/MainContext';
 import { formatNumberSpace, getIfEmpty } from '@/lib/helper';
 import { getRole } from '@/lib/auth';
 import { PencilIcon } from '@/utils/icons';
-import AdminLayout from '@/layouts/AdminLayout';
+import { Photo } from '@/ui';
 import Box from '@/utils/Box';
+import AdminLayout from '@/layouts/AdminLayout';
 import EditProfile from '@/components/Modals/EditProfile';
-
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const Profile = ({ title }) => {
   const { userInfo } = useMainContext();
@@ -38,24 +36,18 @@ const Profile = ({ title }) => {
         setOpen={setOpenModal}
       />
 
-      <Box title={title} widthFit>
+      <Box
+        title={title}
+        widthFit
+      >
         <center>
-          <figure className='relative w-[68px] h-[68px]'>
-            <Image
-              className='w-full h-full object-cover rounded-full'
-              src={
-                userInfo?.profileImage
-                  ? IMG_URL + userInfo.profileImage
-                  : '/default_avatar.svg'
-              }
-              alt='Avatar'
-              width={100}
-              height={100}
-              priority
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/default_avatar.svg';
-              }}
+          <div className='relative w-[68px] h-[68px]'>
+            <Photo
+              width={68}
+              height={68}
+              image={userInfo?.profileImage}
+              defaultImage='/default_avatar.svg'
+              rounded
             />
 
             <button
@@ -64,7 +56,7 @@ const Profile = ({ title }) => {
             >
               <ImCamera size={14} />
             </button>
-          </figure>
+          </div>
         </center>
 
         <ul className='w-full flex flex-col gap-3 mt-4'>

@@ -7,7 +7,8 @@ export const settingsC = [
   },
   {
     accessorKey: 'username',
-    header: 'Утасны дугаар',
+    header: 'Утас',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'limitCnt',

@@ -8,7 +8,8 @@ export const reportC = [
   },
   {
     accessorKey: 'phone',
-    header: 'Утасны дугаар',
+    header: 'Утас',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'name',

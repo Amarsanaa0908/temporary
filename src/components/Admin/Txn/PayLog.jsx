@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { FaRegSquareCheck } from 'react-icons/fa6';
-import Modal from 'react-minimal-modal';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { payLogC } from '@/lib/TableColumns/Admin/Transactions/payLogC';
 import { useMainContext } from '@/context/MainContext';
 
@@ -49,28 +48,21 @@ const PayLog = () => {
         width={400}
         title='Батлах'
         open={openCofirm}
+        okText='Батлах'
+        onOK={confirmOnClick}
         onClose={closeHandler}
       >
-        <div className='flex flex-col items-center gap-4'>
-          <div className='w-full flex flex-col'>
-            <input
-              className='w-full'
-              placeholder='ID'
-              value={id}
-              onChange={(e) => setID(e.target.value)}
-            />
-            {shownAlert && (
-              <p className='text-red-500 text-sm ml-1'>ID-гаа оруулна уу</p>
-            )}
-          </div>
-
-          <button
+        <span className='w-full flex flex-col'>
+          <input
             className='w-full'
-            onClick={confirmOnClick}
-          >
-            Батлах
-          </button>
-        </div>
+            placeholder='ID'
+            value={id}
+            onChange={(e) => setID(e.target.value)}
+          />
+          {shownAlert && (
+            <p className='text-red-500 text-sm ml-1'>ID-гаа оруулна уу</p>
+          )}
+        </span>
       </Modal>
 
       <Table

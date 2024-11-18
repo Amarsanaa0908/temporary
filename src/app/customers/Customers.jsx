@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import { LiaNotesMedicalSolid } from 'react-icons/lia';
-import Modal from 'react-minimal-modal';
 import { useMainContext } from '@/context/MainContext';
-import { Table, Textarea } from '@/ui';
+import { Modal, Table, Textarea } from '@/ui';
 import { customersC } from '@/lib/TableColumns/customersC';
 import Box from '@/utils/Box';
 import { apiList, callPost } from '@/axios/api';
@@ -48,6 +47,7 @@ const Customers = ({ title }) => {
       <Modal
         title='Тэмдэглэл нэмэх'
         open={openNote}
+        onOK={saveNoteOnClick}
         onClose={modalOnClose}
       >
         <Textarea
@@ -56,13 +56,6 @@ const Customers = ({ title }) => {
           maxLength={200}
           onChange={setNote}
         />
-
-        <button
-          className='w-full mt-4.5'
-          onClick={saveNoteOnClick}
-        >
-          Хадгалах
-        </button>
       </Modal>
 
       <Box

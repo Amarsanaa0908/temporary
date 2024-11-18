@@ -36,7 +36,8 @@ export const employeeC = () => {
     },
     {
       accessorKey: 'phoneNumber',
-      header: 'Утасны дугаар',
+      header: 'Утас',
+      filterLabel: 'Утасны дугаар',
     },
     {
       accessorKey: 'profession',
