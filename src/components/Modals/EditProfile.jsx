@@ -33,7 +33,7 @@ const schema = {
         /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,
         'Таны нууц үг латин үсгээр, ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт агуулсан байх ёстой'
       ),
-    rePassword: Yup.string()
+    re_password: Yup.string()
       .required('Нууц үгээ давтан оруулна уу')
       .oneOf([Yup.ref('password')], 'Нууц үг таарахгүй байна'),
   }),
@@ -64,7 +64,6 @@ const EditProfile = ({ which, data, open, setOpen }) => {
   const {
     formState: { errors },
     control,
-    register,
     setValue,
     getValues,
     clearErrors,
@@ -142,7 +141,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
     }
   };
 
-  const renderInput = () => {
+  const renderInput = (field) => {
     switch (which) {
       case 'profile':
         return <ImageUploader getFile={(val) => setValue('profile', val)} />;
@@ -152,7 +151,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
             id='password'
             alert={errors.password}
             rounded
-            register={register}
+            {...field}
           />
         );
 
@@ -163,8 +162,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
               'rounded_input w-full',
               errors[which]?.message ? 'alert_input' : '',
             ].join(' ')}
-            value={data ? data[which] : ''}
-            {...register(which)}
+            {...field}
           />
         );
     }
@@ -255,7 +253,12 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           hideAsterisk={which !== 'password'}
           shownInputAsterrisk={which !== 'password'}
         >
-          {renderInput()}
+          <Controller
+            name={which}
+            control={control}
+            defaultValue={data && data[which]}
+            render={({ field }) => renderInput(field)}
+          />
         </FormElement>
       )}
 
@@ -264,11 +267,18 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           label='Нууц үг давтах'
           message={errors.rePassword?.message}
         >
-          <InputPassword
-            id='rePassword'
-            alert={errors.rePassword}
-            rounded
-            register={register}
+          <Controller
+            name='rePassword'
+            control={control}
+            defaultValue={data && data[which]}
+            render={({ field }) => (
+              <InputPassword
+                id='rePassword'
+                alert={errors.rePassword}
+                rounded
+                {...field}
+              />
+            )}
           />
         </FormElement>
       )}

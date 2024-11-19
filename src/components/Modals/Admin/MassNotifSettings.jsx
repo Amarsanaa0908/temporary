@@ -89,7 +89,6 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
     const userId = String(getValues('user')).split(',')[0];
 
     let DATA;
-
     DATA = {
       userId,
       number: parseInt(getValues('number')),
@@ -99,7 +98,6 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
               dateFormats.WITHOUT_TIME
             )
           : '',
-
       endDate:
         isTime === 'yes'
           ? moment(new Date(getValues('end_date'))).format(
@@ -132,7 +130,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
           <Controller
             name='user'
             control={control}
-            defaultValue={info?.user}
+            defaultValue={info && info.user}
             render={({ field: { onChange, value } }) => (
               <span className='w-full'>
                 <Select
@@ -155,7 +153,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
           <Controller
             name='number'
             control={control}
-            defaultValue={info?.number}
+            defaultValue={info && info.number}
             render={({ field }) => (
               <input
                 className={[
@@ -176,7 +174,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
           <Controller
             name='is_time'
             control={control}
-            defaultValue={info?.isTime}
+            defaultValue={info && info.isTime}
             render={({ field: { onChange, value } }) => (
               <div className='flex gap-4'>
                 <RadioButton
