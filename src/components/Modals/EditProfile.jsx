@@ -129,7 +129,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
       callPatch(`${apiList.user}/password`, {
         oldPassword: oldPassword,
         password: getValues('password'),
-        passwordMatch: btoa(getValues('rePassword')),
+        passwordMatch: btoa(getValues('re_password')),
       }).then((res) => {
         if (res?.status) {
           closeHandler();
@@ -265,16 +265,16 @@ const EditProfile = ({ which, data, open, setOpen }) => {
       {which === 'password' && (
         <FormElement
           label='Нууц үг давтах'
-          message={errors.rePassword?.message}
+          message={errors.re_password?.message}
         >
           <Controller
-            name='rePassword'
+            name='re_password'
             control={control}
             defaultValue={data && data[which]}
             render={({ field }) => (
               <InputPassword
-                id='rePassword'
-                alert={errors.rePassword}
+                id='re_password'
+                alert={errors.re_password}
                 rounded
                 {...field}
               />
