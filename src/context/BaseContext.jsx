@@ -19,21 +19,27 @@ export const BaseProvider = ({ children }) => {
   }, [pathname]);
 
   const renderChildren = () => {
-    // if (pathname === '/' || pathname === '/login' || pathname === '/register') {
-    //   if (typeof isUser === 'boolean') {
-    //     return children;
-    //   } else {
-    //     return (
-    //       <div className='background_img_2 h-screen grid place-content-center text-2xl'>
-    //         Уншиж байна...
-    //       </div>
-    //     );
-    //   }
-    // } else {
-    //   return children;
-    // }
+    if (pathname === '/' || pathname === '/login' || pathname === '/register') {
+      if (typeof isUser === 'boolean') {
+        return children;
+      } else {
+        return (
+          // <div className='background_img_2 h-screen grid place-content-center text-2xl'>
+          //   Уншиж байна...
+          // </div>
+          <div className='fixed z-load_box w-full h-full grid place-content-center'>
+            <img
+              src='/logo_loader.gif'
+              style={{ width: 152 }}
+            />
+          </div>
+        );
+      }
+    } else {
+      return children;
+    }
 
-    return children;
+    // return children;
   };
 
   return (
@@ -47,7 +53,6 @@ export const BaseProvider = ({ children }) => {
       )}
     >
       {renderChildren()}
-      {/* {children} */}
     </BaseContext.Provider>
   );
 };
