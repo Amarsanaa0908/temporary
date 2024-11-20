@@ -23,8 +23,14 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
     number: Yup.string().required('Илгээх эрхийн тоогоо оруулна уу'),
     is_time: Yup.string().required('Хоосон байна'),
 
-    start_date: isTime === 'yes' ? Yup.string().required('Хоосон байна') : '',
-    end_date: isTime === 'yes' ? Yup.string().required('Хоосон байна') : '',
+    start_date:
+      isTime === 'yes'
+        ? Yup.string().required('Эхлэх хугацаагаа оруулна уу')
+        : '',
+    end_date:
+      isTime === 'yes'
+        ? Yup.string().required('Дуусах хугацаагаа оруулна уу')
+        : '',
   });
 
   const {
@@ -178,7 +184,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
             render={({ field: { onChange, value } }) => (
               <div className='flex gap-4'>
                 <RadioButton
-                  id='withTime'
+                  id='yes'
                   name='is_time'
                   label='Тийм'
                   value='yes'
@@ -187,7 +193,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
                 />
 
                 <RadioButton
-                  id='withoutTime'
+                  id='no'
                   name='is_time'
                   label='Үгүй'
                   value='no'

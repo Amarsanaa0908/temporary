@@ -8,6 +8,7 @@ const Select = ({
   placeholder = 'Сонгох...',
   options,
   value,
+  defaultValue,
   alert = false,
   rounded = false,
   searchable = false,
@@ -71,6 +72,7 @@ const Select = ({
       placeholder={_placeholder}
       options={options}
       value={getInitialValue()}
+      defaultValue={defaultValue}
       isClearable={!hiddenClear}
       isSearchable={searchable}
       isMulti={multiple}

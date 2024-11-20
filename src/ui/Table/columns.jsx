@@ -9,32 +9,57 @@ import { getIfEmpty, numberWithCommas } from '@/lib/helper';
 import { BinIcon, SettingsIcon } from '@/utils/icons';
 
 const getStatus = (value) => {
+  let _status = value;
   let bgColor = '';
 
   switch (value) {
+    case 'ACTIVE':
+      _status = `${'Идэвхтэй'.toUpperCase()}`;
+      break;
+    case 'SOON':
+      _status = `${'Хүлээгдэж буй'.toUpperCase()}`;
+      break;
+    case 'CANCELLED':
+      _status = `${'Цуцалсан'.toUpperCase()}`;
+      break;
+  }
+
+  switch (value) {
+    case 'Ирсэн':
     case `${'Ирсэн'.toUpperCase()}`:
+    case 'Биелсэн':
     case `${'Биелсэн'.toUpperCase()}`:
+    case 'Зөвшөөрөгдсөн':
     case `${'Зөвшөөрөгдсөн'.toUpperCase()}`:
       bgColor = '#87d068'; // green
       break;
 
+    case 'Идэвхтэй':
     case `${'Идэвхтэй'.toUpperCase()}`:
+    case 'Явуулсан':
     case `${'Явуулсан'.toUpperCase()}`:
       bgColor = '#1e90ff'; // blue
       break;
 
+    case 'Хугацаа дууссан':
     case `${'Хугацаа дууссан'.toUpperCase()}`:
+    case 'Татгалзсан':
     case `${'Татгалзсан'.toUpperCase()}`:
       bgColor = 'var(--dark-color)';
       break;
 
+    case 'Цуцлагдсан':
     case `${'Цуцлагдсан'.toUpperCase()}`:
+    case 'Цуцалсан':
     case `${'Цуцалсан'.toUpperCase()}`:
+    case 'Ирээгүй':
     case `${'Ирээгүй'.toUpperCase()}`:
       bgColor = '#ff5252'; // red
       break;
 
+    case 'Төлбөр хүлээгдэж буй':
     case `${'Төлбөр хүлээгдэж буй'.toUpperCase()}`:
+    case 'Хүлээгдэж буй':
     case `${'Хүлээгдэж буй'.toUpperCase()}`:
       bgColor = '#ffa500'; // orange
       break;
@@ -77,6 +102,17 @@ export const GetColumns = ({
             getValue() && (
               <center>
                 {moment(getValue()).format(dateFormats.WITH_TIME)}
+              </center>
+            ),
+        };
+      } else if (col?.filterType === dataType.DATE) {
+        return {
+          ...col,
+          shownSort: true,
+          cell: ({ getValue }) =>
+            getValue() && (
+              <center>
+                {moment(getValue()).format(dateFormats.WITHOUT_TIME)}
               </center>
             ),
         };

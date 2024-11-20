@@ -9,7 +9,7 @@ import {
 import { FaCaretUp, FaCaretDown, FaPlus } from 'react-icons/fa6';
 import Pagination from 'react-responsive-pagination';
 import { useMainContext } from '@/context/MainContext';
-import { getIfEmpty, getParamsTable, numberWithCommas } from '@/lib/helper';
+import { getIfEmpty, getParamsTable } from '@/lib/helper';
 import { ChevronArrow } from '@/utils/icons';
 import { callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
@@ -31,6 +31,11 @@ const Table = ({
     - optionAPI || optionItems 
   =================================== */
   actionHeader = 'Үйлдэл',
+  createButtonText = (
+    <>
+      <FaPlus /> Нэмэх
+    </>
+  ),
   actions = [],
   /* ===== actions =======
     - key
@@ -42,9 +47,9 @@ const Table = ({
   noActions = false,
   noPagination = false,
   /* Functions */
+  createHandler,
   rowOnClick,
   actionsHandler,
-  createHandler,
 }) => {
   const { reload } = useMainContext();
 
@@ -161,7 +166,7 @@ const Table = ({
           className='gap-1 ml-auto mb-3'
           onClick={createHandler}
         >
-          <FaPlus /> Нэмэх
+          {createButtonText}
         </button>
       )}
 

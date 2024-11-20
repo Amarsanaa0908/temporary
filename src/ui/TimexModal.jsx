@@ -10,6 +10,7 @@ const TimexModal = ({
   enableForm = false,
   noCloseIcon = false,
   widthFit = false,
+  scrolling = false,
   onOK,
   onCancel,
   onClose,
@@ -34,7 +35,10 @@ const TimexModal = ({
 
   return (
     <Modal
-      className={['overflow-visible', widthFit ? '!max-w-fit' : ''].join(' ')}
+      className={[
+        scrolling ? 'overflow-scroll' : 'overflow-visible',
+        widthFit ? '!max-w-fit' : '',
+      ].join(' ')}
       title={title}
       width={width}
       animation='slide'
