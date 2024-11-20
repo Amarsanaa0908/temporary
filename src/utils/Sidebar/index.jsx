@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { destroyTokens, getRole, getUserStatus } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
-import { ChevronDoubleArrow, LogoutIcon, DollIcon } from '../icons';
+import { Photo } from '@/ui';
+import {
+  ChevronDoubleArrow,
+  LogoutIcon,
+  DollIcon,
+  UserLevel_1,
+  UserLevel_2,
+  UserLevel_3,
+  VerifyIcon,
+} from '../icons';
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
 
 let badge = 1;
-
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const MENU_WIDTH = 'w-[260px]';
 const SMALL_MENU_WIDTH = 'w-[80px]';
@@ -115,15 +121,77 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     }
   };
 
+  const renderUserLevel = (size = 32) => {
+    const level = '1';
+
+    switch (level) {
+      case '1':
+        return (
+          <div className='relative w-fit h-fit'>
+            <UserLevel_1 size={size} />
+
+            <b
+              className={[
+                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
+                size < 32 ? 'text-xs' : '',
+              ].join(' ')}
+            >
+              1
+            </b>
+          </div>
+        );
+
+      case '2':
+        return (
+          <div className='relative w-fit h-fit'>
+            <UserLevel_2 size={size} />
+
+            <b
+              className={[
+                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
+                size < 32 ? 'text-xs' : '',
+              ].join(' ')}
+            >
+              2
+            </b>
+          </div>
+        );
+
+      case '3':
+        return (
+          <div className='relative w-fit h-fit'>
+            <UserLevel_3 size={size} />
+
+            <b
+              className={[
+                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
+                size < 32 ? 'text-xs' : '',
+              ].join(' ')}
+            >
+              3
+            </b>
+          </div>
+        );
+
+      case 'ok':
+        return (
+          <div className=' w-fit h-fit'>
+            <VerifyIcon size={size >= 32 ? 24 : size} />
+          </div>
+        );
+    }
+  };
+
   return (
     <>
       <MobileSbar
         role={role}
-        profile={IMG_URL + userInfo?.profileImage}
+        profile={userInfo?.profileImage}
         firstName={userInfo?.firstName}
         lastName={userInfo?.lastName}
         menu={renderMenu()}
         badgeNumber={renderBadgeNumber()}
+        userLevel={renderUserLevel}
         logoutHandler={logoutHandler}
       />
 
@@ -150,13 +218,11 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
                 ].join(' ')}
               >
-                <Image
-                  className='w-8 h-8 object-contain'
-                  src='/images/logo.png'
-                  alt='Logo'
-                  width={100}
-                  height={100}
-                  priority
+                <Photo
+                  width={32}
+                  height={32}
+                  image='/images/logo.png'
+                  noIMG_URL
                 />
               </span>
 
@@ -206,7 +272,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               'my_effect absolute bottom-0 h-[120px] flex flex-col justify-center bg-white rounded-b-2xl border-t border-gray-100 px-2',
               smallMenu
                 ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:rounded-2xl`
-                : MENU_WIDTH,
+                : `${MENU_WIDTH}`,
             ].join(' ')}
           >
             <button
@@ -228,37 +294,40 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             <hr className='mx-2 my-2' />
 
             <Link
-              className='flex items-center text-nowrap overflow-hidden text-sm rounded-lg mt-1 hover:bg-white'
+              className='flex justify-between items-center text-nowrap overflow-hidden mt-1'
               href='/profile'
             >
-              <span
-                className={[
-                  'my_effect flex justify-center hover:opacity-65',
-                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
-                ].join(' ')}
-              >
-                <Image
-                  className='w-[34px] h-[34px] object-cover rounded-full'
-                  src={
-                    userInfo?.profileImage
-                      ? IMG_URL + userInfo.profileImage
-                      : '/default_avatar.svg'
-                  }
-                  alt='Avatar'
-                  width={100}
-                  height={100}
-                  priority
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/default_avatar.svg';
-                  }}
-                />
-              </span>
+              <div className='flex items-center text-sm rounded-lg hover:bg-white'>
+                <span
+                  className={[
+                    'my_effect flex justify-center hover:opacity-65',
+                    smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  ].join(' ')}
+                >
+                  <div className='relative m-1'>
+                    <Photo
+                      width={34}
+                      height={34}
+                      image={userInfo?.profileImage}
+                      defaultImage='/default_avatar.svg'
+                      rounded
+                    />
 
-              <span className='flex flex-col ml-[6px]'>
-                {role === 'SUPER_ADMIN' ? 'SUPER ADMIN' : userInfo?.lastName}
-                <b className='font-semibold'>{userInfo?.firstName}</b>
-              </span>
+                    {smallMenu && (
+                      <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
+                        {renderUserLevel(18)}
+                      </div>
+                    )}
+                  </div>
+                </span>
+
+                <span className='flex flex-col ml-[6px]'>
+                  {role === 'SUPER_ADMIN' ? 'SUPER ADMIN' : userInfo?.lastName}
+                  <b className='font-semibold'>{userInfo?.firstName}</b>
+                </span>
+              </div>
+
+              <div className={smallMenu ? 'ml-4' : ''}>{renderUserLevel()}</div>
             </Link>
           </div>
         </nav>

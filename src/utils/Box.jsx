@@ -10,7 +10,7 @@ const Box = ({
   return (
     <div
       className={[
-        'flex flex-col bg-white rounded-4.5 shadow',
+        'h-fit flex flex-col bg-white rounded-4.5 shadow',
         widthFit ? 'lg:w-fit' : '',
       ].join(' ')}
     >

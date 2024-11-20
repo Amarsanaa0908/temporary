@@ -150,7 +150,6 @@ const EditProfile = ({ which, data, open, setOpen }) => {
           <InputPassword
             id='password'
             alert={errors.password}
-            rounded
             {...field}
           />
         );
@@ -159,7 +158,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
         return (
           <input
             className={[
-              'rounded_input w-full',
+              'w-full',
               errors[which]?.message ? 'alert_input' : '',
             ].join(' ')}
             {...field}
@@ -201,7 +200,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
             render={({ field }) => (
               <input
                 className={[
-                  'rounded_input w-full',
+                  'w-full',
                   errors.account_number?.message ? 'alert_input' : '',
                 ].join(' ')}
                 {...field}
@@ -221,7 +220,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
             render={({ field }) => (
               <input
                 className={[
-                  'rounded_input w-full',
+                  'w-full',
                   errors.account_name?.message ? 'alert_input' : '',
                 ].join(' ')}
                 {...field}
@@ -275,7 +274,6 @@ const EditProfile = ({ which, data, open, setOpen }) => {
               <InputPassword
                 id='re_password'
                 alert={errors.re_password}
-                rounded
                 {...field}
               />
             )}

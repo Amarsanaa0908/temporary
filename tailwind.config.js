@@ -36,6 +36,7 @@ module.exports = {
         grey: 'var(--grey-color)',
         dark_grey: 'var(--dark-grey-color)',
         light_grey: 'var(--light-grey-color)',
+        main_orange: 'var(--main-orange)',
       },
       width: {
         menu: 'var(--menu-width)',
@@ -46,6 +47,7 @@ module.exports = {
       height: {
         header: 'var(--header-height)',
         home_top: 'calc(100vh - var(--header-height))',
+        profile_body_box: 'calc(100vh - 82px)',
         notification: 'calc(100vh - 138px)',
       },
       minHeight: {

@@ -1,5 +1,10 @@
 export { default as GetMenuIcon } from './menu/getIcon';
 
+export { default as UserLevel_1 } from './UserLevel_1';
+export { default as UserLevel_2 } from './UserLevel_2';
+export { default as UserLevel_3 } from './UserLevel_3';
+export { default as VerifyIcon } from './Verify';
+
 export { default as DefaultAvatarIcon } from './DefaultAvatar';
 export { default as ChevronDoubleArrow } from './ChevronDoubleArrow';
 export { default as ChevronArrow } from './ChevronArrow';
@@ -19,6 +24,12 @@ export { default as RangeIcon } from './Range';
 export { default as DoubleMailIcon } from './DoubleMail';
 export { default as LockIcon } from './Lock';
 export { default as CloseIcon } from './Close';
+export { default as IdCardIcon } from './IdCard';
+export { default as WalletIcon } from './Wallet';
+export { default as KeyIcon } from './Key';
+export { default as PhoneIcon } from './Phone';
+export { default as MailIcon } from './Mail';
+export { default as AskCircleIcon } from './AskCircle';
 
 export { default as Picon1 } from './picons/Picon1';
 export { default as Picon2 } from './picons/Picon2';

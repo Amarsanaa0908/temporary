@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
@@ -10,7 +13,19 @@ const Photo = ({
   rounded = false,
   noIMG_URL = false,
 }) => {
-  const _image = image ? `${noIMG_URL ? '' : IMG_URL}${image}` : defaultImage;
+  const [photo, setPhoto] = useState(defaultImage);
+
+  useEffect(() => {
+    if (image) {
+      if (noIMG_URL) {
+        setPhoto(image);
+      } else {
+        setPhoto(IMG_URL + image);
+      }
+    } else {
+      setPhoto(defaultImage);
+    }
+  }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
     <figure style={{ width: width, height: height }}>
@@ -19,15 +34,12 @@ const Photo = ({
           'w-full h-full object-cover',
           rounded ? 'rounded-full' : 'rounded',
         ].join(' ')}
-        src={_image}
+        src={photo}
         alt='photo'
         width={800}
         height={800}
         priority
-        onError={(e) => {
-          e.target.onerror = null;
-          e.target.src = defaultImage;
-        }}
+        onError={() => setPhoto(defaultImage)}
       />
     </figure>
   );

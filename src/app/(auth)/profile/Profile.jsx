@@ -3,13 +3,25 @@
 import { useEffect, useState } from 'react';
 import { ImCamera } from 'react-icons/im';
 import { useMainContext } from '@/context/MainContext';
-import { formatNumberSpace, getIfEmpty } from '@/lib/helper';
 import { getRole } from '@/lib/auth';
-import { PencilIcon } from '@/utils/icons';
+import {
+  AskCircleIcon,
+  IdCardIcon,
+  KeyIcon,
+  MailIcon,
+  PencilIcon,
+  PhoneIcon,
+  UserLevel_1,
+  UserLevel_2,
+  UserLevel_3,
+  VerifyIcon,
+} from '@/utils/icons';
 import { Photo } from '@/ui';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
 import EditProfile from '@/components/Modals/EditProfile';
+
+const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Profile = ({ title }) => {
   const { userInfo } = useMainContext();
@@ -36,104 +48,186 @@ const Profile = ({ title }) => {
         setOpen={setOpenModal}
       />
 
-      <Box
-        title={title}
-        widthFit
-      >
-        <center>
-          <div className='relative w-[68px] h-[68px]'>
-            <Photo
-              width={68}
-              height={68}
-              image={userInfo?.profileImage}
-              defaultImage='/default_avatar.svg'
-              rounded
-            />
+      <div className='grid lg:grid-cols-[5fr_2fr] gap-4'>
+        <Box
+          title={title}
+          subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
+        >
+          <EditProfile
+            which={which}
+            data={userInfo}
+            open={openModal}
+            setOpen={setOpenModal}
+          />
 
-            <button
-              className='absolute -bottom-1 -right-1 h-auto p-[6px] rounded-full'
-              onClick={() => openModalHandler('profile')}
-            >
-              <ImCamera size={14} />
-            </button>
-          </div>
-        </center>
+          <div className='flex flex-col gap-4'>
+            <div className='flex flex-col items-center gap-4 border-2 rounded-xl p-16'>
+              <div className='relative w-[68px] h-[68px]'>
+                <Photo
+                  width={68}
+                  height={68}
+                  image={userInfo?.profileImage}
+                  defaultImage='/default_avatar.svg'
+                  rounded
+                />
 
-        <ul className='w-full flex flex-col gap-3 mt-4'>
-          <li className='flex items-center border-b pb-3'>
-            <div className='flex flex-col lg:flex-row'>
-              <p className='w-40 text-gray-500'>Нэр</p>
-              <b className='lg:w-96 font-medium'>
+                <button
+                  className='absolute -bottom-1 -right-1 h-auto p-[6px] rounded-full'
+                  onClick={() => openModalHandler('profile')}
+                >
+                  <ImCamera size={14} />
+                </button>
+              </div>
+
+              <b className='font-medium'>
                 {role === 'SUPER_ADMIN'
                   ? 'SUPER ADMIN'
                   : `${userInfo?.lastName} ${userInfo?.firstName}`}
               </b>
             </div>
-          </li>
 
-          <li className='relative flex justify-between md:justify-start items-center border-b pb-3'>
-            <div className='flex flex-col lg:flex-row'>
-              <p className='w-40 text-gray-500'>Утасны дугаар</p>
-              <b className='lg:w-96 font-medium'>
-                {getIfEmpty(userInfo?.phoneNumber)}
-              </b>
+            <div className='grid sm:grid-cols-2 gap-4'>
+              <button
+                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                onClick={() => openModalHandler('phoneNumber')}
+              >
+                <div className='w-full flex justify-between'>
+                  <PhoneIcon />
+                  <PencilIcon />
+                </div>
+
+                <p className='text-dark font-medium mt-4'>Утасны дугаар</p>
+                <p className={['text-primary']}>Баталгаажсан</p>
+              </button>
+
+              <button
+                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                onClick={() => openModalHandler('email')}
+              >
+                <div className='w-full flex justify-between'>
+                  <MailIcon />
+                  <PencilIcon />
+                </div>
+
+                <p className='text-dark font-medium mt-4'>Имэйл</p>
+                <p className={['text-primary']}>Баталгаажсан</p>
+              </button>
+
+              <button
+                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                onClick={() => openModalHandler('password')}
+              >
+                <div className='w-full flex justify-between'>
+                  <KeyIcon />
+                  <PencilIcon />
+                </div>
+
+                <p
+                  className='text-dark font-medium mt-4'
+                  onClick={() => openModalHandler('password')}
+                >
+                  Нууц үг
+                </p>
+                <p className={['text-gray-400']}>Шинэчлэх</p>
+              </button>
+
+              <button className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'>
+                <div className='w-full flex justify-between'>
+                  <IdCardIcon />
+                  <PencilIcon />
+                </div>
+
+                <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
+                <p className={['text-main_orange']}>Баталгаажуулах</p>
+              </button>
             </div>
+          </div>
+        </Box>
 
-            <button
-              className='normal_btn absolute right-0'
-              onClick={() => openModalHandler('phoneNumber')}
-            >
-              <PencilIcon color='var(--primary-color)' />
-            </button>
-          </li>
+        <Box noDivider>
+          <div className='!h-full xl:!h-profile_body_box flex flex-col justify-between gap-20 xl:gap-0'>
+            <ul>
+              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <div className='relative w-fit h-fit'>
+                  <UserLevel_1 size={42} />
 
-          <li className='relative flex justify-between md:justify-start items-center border-b pb-3'>
-            <div className='flex flex-col lg:flex-row'>
-              <p className='w-40 text-gray-500'>И-Мэйл</p>
-              <b className='lg:w-96 font-medium'>
-                {getIfEmpty(userInfo?.email)}
-              </b>
+                  <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                    1
+                  </b>
+                </div>
+
+                <div>
+                  <b className='text-sm xl:text-base'>Утасны дугаар</b>
+                  <p className='text-sm'>Баталгаажуулах код хүлээн авах</p>
+                </div>
+              </li>
+
+              <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
+
+              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <div className='relative w-fit h-fit'>
+                  <UserLevel_2 size={42} />
+
+                  <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                    2
+                  </b>
+                </div>
+
+                <div>
+                  <b className='text-sm xl:text-base'>Байгууллагын тохиргоо</b>
+                  <p className='text-sm'>Мэдээллээ бүрэн оруулах</p>
+                </div>
+              </li>
+
+              <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
+
+              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <div className='relative w-fit h-fit'>
+                  <UserLevel_3 size={42} />
+
+                  <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                    3
+                  </b>
+                </div>
+
+                <div>
+                  <b className='text-sm xl:text-base'>Бичиг баримт</b>
+                  <p className='text-sm'>Бичиг баримт баталгаажуулах</p>
+                </div>
+              </li>
+
+              <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
+
+              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <div className='w-fit h-fit'>
+                  <VerifyIcon size={42} />
+                </div>
+
+                <div>
+                  <b className='text-sm xl:text-base'>Баталгаажсан</b>
+                  <p className='text-sm'>Бүрэн баталгаажсан байна</p>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <AskCircleIcon />
+
+              <b className='block my-2'>Танд асуудал тулгарсан уу? 🤔</b>
+              <p className='text-gray-500'>
+                Бидэнтэй холбоо бариарай, бид танд туслах болно.
+              </p>
+
+              <a
+                className='block w-fit border-2 rounded-2xl px-2 py-1 mt-3'
+                href={`tel:${CONTACT_PHONE}`}
+              >
+                {CONTACT_PHONE}
+              </a>
             </div>
-
-            <button
-              className='normal_btn absolute right-0'
-              onClick={() => openModalHandler('email')}
-            >
-              <PencilIcon color='var(--primary-color)' />
-            </button>
-          </li>
-
-          <li className='relative flex justify-between md:justify-start items-center border-b pb-3'>
-            <div className='flex flex-col lg:flex-row'>
-              <p className='w-40 text-gray-500'>Дансны мэдээлэл</p>
-              <b className='lg:w-96 font-medium'>
-                {formatNumberSpace(getIfEmpty(userInfo?.accountNumber))}
-              </b>
-            </div>
-
-            <button
-              className='normal_btn absolute right-0'
-              onClick={() => openModalHandler('accountInfo')}
-            >
-              <PencilIcon color='var(--primary-color)' />
-            </button>
-          </li>
-
-          <li className='relative flex justify-between sm:justify-start items-center'>
-            <div className='flex flex-col lg:flex-row'>
-              <p className='w-40 text-gray-500'>Нууц үг</p>
-              <b className='lg:w-96 font-medium'>••••••</b>
-            </div>
-
-            <button
-              className='normal_btn absolute right-0'
-              onClick={() => openModalHandler('password')}
-            >
-              <PencilIcon color='var(--primary-color)' />
-            </button>
-          </li>
-        </ul>
-      </Box>
+          </div>
+        </Box>
+      </div>
     </AdminLayout>
   );
 };

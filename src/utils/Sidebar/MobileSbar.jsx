@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { LuMenu } from 'react-icons/lu';
+import { Photo } from '@/ui';
 import { DollIcon, LogoutIcon } from '../icons';
 
 const MobileSbar = ({
@@ -12,6 +12,7 @@ const MobileSbar = ({
   menu,
   badgeNumber,
   logoutHandler,
+  userLevel,
 }) => {
   const drawerRef = useRef();
 
@@ -57,18 +58,19 @@ const MobileSbar = ({
                   className='flex items-center gap-2'
                   href='/profile'
                 >
-                  <Image
-                    className='min-w-[36px] min-h-[36px] w-[36px] h-[36px] object-cover rounded-full'
-                    src={profile}
-                    alt='Profile'
-                    width={100}
-                    height={100}
-                    priority
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = '/default_avatar.svg';
-                    }}
-                  />
+                  <div className='relative'>
+                    <Photo
+                      width={36}
+                      height={36}
+                      image={profile}
+                      defaultImage='/default_avatar.svg'
+                      rounded
+                    />
+
+                    <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
+                      {userLevel(18)}
+                    </div>
+                  </div>
 
                   <span className='font-semibold leading-tight'>
                     {firstName ? firstName : lastName}
