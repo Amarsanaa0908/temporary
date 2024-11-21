@@ -1,4 +1,4 @@
-const User = ({ size = 24, color = '#703EFE' }) => {
+const User = ({ size = 24, color = '#6c30ed' }) => {
   return (
     <svg
       width={size}

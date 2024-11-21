@@ -17,8 +17,11 @@ export const employeeC = () => {
     }
 
     showAlert({
-      title: 'Анхааруулга',
-      content: `"${nickname}" ажилтанг ${type} болгохдоо итгэлтэй байна уу?`,
+      content: (
+        <p>
+          Та "<b>{nickname}</b>" ажилтанг {type} болгох гэж байна!
+        </p>
+      ),
       onYes: async () => {
         setReload(true);
 

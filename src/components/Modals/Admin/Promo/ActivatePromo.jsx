@@ -66,7 +66,7 @@ const ActivatePromo = ({ data, open, setOpen }) => {
   };
 
   const saveHandler = () => {
-    // setReload(true);
+    setReload(true);
 
     const DATA = {
       id: getValues('code'),

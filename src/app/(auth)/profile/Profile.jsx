@@ -14,7 +14,7 @@ import {
   UserLevel_1,
   UserLevel_2,
   UserLevel_3,
-  VerifyIcon,
+  VerifyFill,
 } from '@/utils/icons';
 import { Photo } from '@/ui';
 import Box from '@/utils/Box';
@@ -200,7 +200,7 @@ const Profile = ({ title }) => {
 
               <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                 <div className='w-fit h-fit'>
-                  <VerifyIcon size={42} />
+                  <VerifyFill size={42} />
                 </div>
 
                 <div>

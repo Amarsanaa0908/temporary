@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { HiOutlineLocationMarker } from 'react-icons/hi';
-import { TbPhone, TbMail } from 'react-icons/tb';
 import { SiFacebook, SiInstagram } from 'react-icons/si';
+import { CallingPhoneIcon, LocationIcon, MailIcon } from './icons';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -60,11 +59,9 @@ const Footer = () => {
           <ul className='flex flex-col gap-2 mt-2'>
             <li className='flex items-start gap-2'>
               <span className='mt-1'>
-                <HiOutlineLocationMarker
-                  color='var(--primary-color)'
-                  size={20}
-                />
+                <LocationIcon size={20} />
               </span>
+
               <p>
                 Улаанбаатар хот, Сүхбаатар дүүрэг, 1-р хороо, Реженси резиденс,
                 201 тоот
@@ -72,23 +69,33 @@ const Footer = () => {
             </li>
 
             <li className='flex items-center gap-2'>
-              <span>
-                <TbPhone
-                  color='var(--primary-color)'
-                  size={20}
-                />
+              <span className='mr-[2px]'>
+                <CallingPhoneIcon />
               </span>
+
               <p>{CONTACT_PHONE}</p>
             </li>
 
             <li className='flex items-center gap-2'>
               <span>
-                <TbMail
-                  color='var(--primary-color)'
+                <MailIcon
                   size={20}
+                  color='var(--primary-color)'
                 />
               </span>
-              <p>info@timex.mn</p>
+
+              <p>Харилцагчийн туслах: support@timex.mn</p>
+            </li>
+
+            <li className='flex items-center gap-2'>
+              <span>
+                <MailIcon
+                  size={20}
+                  color='var(--primary-color)'
+                />
+              </span>
+
+              <p>Борлуулалт: sales@timex.mn</p>
             </li>
           </ul>
         </li>
@@ -166,7 +173,7 @@ const Footer = () => {
               <SiInstagram
                 className='mt-[2px]'
                 size={20}
-              />{' '}
+              />
               @timex.mn
             </Link>
           </div>

@@ -16,8 +16,12 @@ const RoleSettings = () => {
         break;
       case 'DELETE':
         showAlert({
-          title: 'Анхааруулга',
-          content: `Та "${data.username}" утасны дугаартай админийг устгах гэж байна`,
+          content: (
+            <p>
+              Та "<b>{data.username}</b>" утасны дугаартай админийг устгах гэж
+              байна!
+            </p>
+          ),
           borderColor: 'red',
           onYes: async () => {
             setReload(true);

@@ -1,0 +1,605 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { SiFacebook, SiInstagram } from 'react-icons/si';
+import { Controller, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as Yup from 'yup';
+import dynamic from 'next/dynamic';
+import { FormElement, InputAddon, Modal, Photo, Select, Textarea } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
+import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+import { getIfEmpty } from '@/lib/helper';
+import { LinkIcon } from '@/utils/icons';
+
+const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
+
+const schema = Yup.object({
+  profile: Yup.string().required('Логогоо оруулна уу'),
+  name: Yup.string().required('Салбарын нэрээ оруулна уу'),
+  phoneNumber: null,
+  categoryName: Yup.string().required('Үйл ажиллагааны төрлөө оруулна уу'),
+  operatingYears: Yup.string().required('Ажилласан жилээ оруулна уу'),
+  fbLink: null,
+  igLink: null,
+  webSite: null,
+  introduction: Yup.string(),
+  aimag: Yup.string().required('Хот/Аймагаа оруулна уу'),
+  soumDuureg: Yup.string().required('Дүүрэг/Сумаа оруулна уу'),
+  bagKhoroo: Yup.string().required('Хороо/Багаа оруулна уу'),
+  bairToot: Yup.string().required('Байр, тоотоо оруулна уу'),
+  detail: null,
+  imap_location: Yup.object().required('Байршилаа оруулна уу'),
+});
+
+const EditOrgaInfo = ({ data, open, setOpen }) => {
+  const { setReload } = useMainContext();
+
+  const [categoryList, setCategoryList] = useState([]);
+  const [aimagList, setAimagList] = useState([]);
+  const [changedAimag, setChangedAimag] = useState(false);
+  const [duuregList, setDuuregList] = useState([]);
+  const [horooList, setHorooList] = useState([]);
+  const [openMap, setOpenMap] = useState(false);
+
+  const {
+    formState: { errors },
+    control,
+    watch,
+    getValues,
+    setValue,
+    reset,
+    handleSubmit,
+  } = useForm({
+    resolver: yupResolver(schema),
+  });
+
+  useEffect(() => {
+    if (open) {
+      callGet(`${apiList.ref}filters=["parent_code","AIMAG"]`).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+
+          const _options = items.map((item) => ({
+            value: item.code,
+            label: item.name,
+          }));
+
+          setAimagList(_options);
+        }
+      });
+    }
+  }, [open]);
+
+  const getDataHandler = useCallback(async () => {
+    const getListValue = (value, list) => {
+      if (value && list?.length > 0) {
+        const find = list.find((item) => item.label === value);
+
+        return find ? find.value : null;
+      }
+    };
+
+    const aimagRes = await callGet(
+      `${apiList.ref}filters=["parent_code","AIMAG"]`
+    );
+    const _aimagList = aimagRes?.items?.map((item) => ({
+      value: item.code,
+      label: item.name,
+    }));
+    const aimagCode = getListValue(data?.aimag, _aimagList);
+
+    const duuregRes = await callGet(
+      `${apiList.ref}filters=["parent_code", "${aimagCode}"]`
+    );
+    const _duuregList = duuregRes?.items?.map((item) => ({
+      value: item.code,
+      label: item.name,
+    }));
+    const duuregCode = getListValue(data?.soumDuureg, _duuregList);
+
+    const horooRes = await callGet(
+      `${apiList.ref}filters=["parent_code", "${duuregCode}"]`
+    );
+    const _horooList = horooRes?.items?.map((item) => ({
+      value: item.code,
+      label: item.name,
+    }));
+    const horooCode = getListValue(data?.bagKhoroo, _horooList);
+
+    let DATA = {
+      ...data,
+      aimag: aimagCode,
+      soumDuureg: duuregCode,
+      bagKhoroo: horooCode,
+    };
+
+    let _latitude = data?.latitude;
+    let _longitude = data?.longitude;
+
+    if (
+      !data?.latitude ||
+      data?.latitude === 'undefined' ||
+      data?.latitude === 'null'
+    ) {
+      _latitude = null;
+    }
+
+    if (
+      !data?.longitude ||
+      data?.longitude === 'undefined' ||
+      data?.longitude === 'null'
+    ) {
+      _longitude = null;
+    }
+
+    if (_latitude && _longitude) {
+      DATA = {
+        ...DATA,
+        imap_location: {
+          lt: _latitude,
+          lng: _longitude,
+        },
+      };
+    }
+
+    reset(DATA);
+
+    setDuuregList(_duuregList);
+    setHorooList(_horooList);
+  }, [data]);
+
+  useEffect(() => {
+    if (open) {
+      getDataHandler();
+
+      callGet(`${apiList.ref}filters=["parent_code", "OPERATION_TYPE"]`).then(
+        (res) => {
+          if (res?.items?.length > 0) {
+            const { items } = res;
+
+            const _options = items.map((item) => ({
+              value: item.code,
+              label: item.name,
+            }));
+
+            setCategoryList(_options);
+          }
+        }
+      );
+    }
+  }, [open, getDataHandler]);
+
+  const setSubOptions = (setOptions, setSubOptions, code) => {
+    callGet(`${apiList.ref}filters=["parent_code", "${code}"]`).then((res) => {
+      if (res?.items?.length > 0) {
+        const { items } = res;
+
+        const _options = items.map((item) => ({
+          value: item.code,
+          label: item.name,
+        }));
+
+        setOptions(_options);
+        setSubOptions && setSubOptions([]);
+
+        setChangedAimag(false);
+      }
+    });
+  };
+
+  const aimagOnChange = (option, onChange) => {
+    setChangedAimag(true);
+
+    setDuuregList([]);
+    setHorooList([]);
+
+    onChange(option.value);
+    setValue('soumDuureg', '');
+    setValue('bagKhoroo', '');
+
+    setSubOptions(setDuuregList, setHorooList, option.value);
+  };
+
+  const duuregOnChange = (option, onChange) => {
+    setHorooList([]);
+
+    onChange(option.value);
+    setValue('bagKhoroo', '');
+
+    setSubOptions(setHorooList, null, option.value);
+  };
+
+  const saveMapOnClick = async () => {
+    setOpenMap(false);
+
+    const FindLocation = await import('@/components/iMap/FindLocation');
+    const latlng = FindLocation.getLocation();
+
+    setValue('imap_location', {
+      lt: latlng?.lat,
+      lng: latlng?.lng,
+    });
+  };
+
+  const saveOnSubmit = () => {
+    setReload(true);
+
+    const formData = new FormData();
+
+    const _phone = getValues('phoneNumber') ? getValues('phoneNumber') : '';
+    const _web = getValues('webSite') ? getValues('webSite') : '';
+    const _intro = getValues('introduction') ? getValues('introduction') : '';
+    const _detail = getValues('detail') ? getValues('detail') : '';
+
+    formData.append('profile', getValues('profile'));
+    formData.append('name', getValues('name'));
+    formData.append('phoneNumber', _phone);
+    formData.append('categoryName', getValues('categoryName'));
+    formData.append('operatingYears', getValues('operatingYears'));
+    formData.append('fbLink', getValues('fbLink'));
+    formData.append('igLink', getValues('igLink'));
+    formData.append('webSite', _web);
+    formData.append('introduction', _intro);
+    formData.append('aimag', getValues('aimag'));
+    formData.append('soumDuureg', getValues('soumDuureg'));
+    formData.append('bagKhoroo', getValues('bagKhoroo'));
+    formData.append('bairToot', getValues('bairToot'));
+    formData.append('detail', _detail);
+    formData.append('latitude', getValues('imap_location').lt);
+    formData.append('longitude', getValues('imap_location').lng);
+
+    if (data) {
+      callPatch(`${apiList.info}/`, formData).then(() => {
+        setReload(false);
+      });
+    } else {
+      callPost(`${apiList.info}/`, formData).then(() => {
+        setReload(false);
+      });
+    }
+  };
+
+  return (
+    <Modal
+      title='Ажлын газрын мэдээлэл засах'
+      open={open}
+      width={800}
+      scrolling
+      enableForm
+      onOK={handleSubmit(saveOnSubmit)}
+      onClose={() => setOpen(false)}
+    >
+      <Modal
+        title='Байршил сонгох'
+        open={openMap}
+        widthFit
+        okText='Сонгох'
+        onOK={saveMapOnClick}
+        onCancel={() => setOpenMap(false)}
+      >
+        {openMap && <FindLocation />}
+      </Modal>
+
+      <Photo
+        width={80}
+        height={80}
+      />
+
+      <div className='flex flex-col gap-3'>
+        <b className='text-primary -mb-2'>Үндсэн мэдээлэл</b>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Салбарын нэр'
+            message={errors.name?.message}
+          >
+            <Controller
+              name='name'
+              control={control}
+              defaultValue={watch('name') ?? ''}
+              render={({ field }) => (
+                <input
+                  className={['w-full', errors.name ? 'alert_input' : ''].join(
+                    ' '
+                  )}
+                  {...field}
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Утасны дугаар'
+            message={errors.phoneNumber?.message}
+            hideAsterisk
+          >
+            <Controller
+              name='phoneNumber'
+              control={control}
+              defaultValue={watch('phoneNumber') ?? ''}
+              render={({ field }) => (
+                <input
+                  className={[
+                    'w-full',
+                    errors.phoneNumber ? 'alert_input' : '',
+                  ].join(' ')}
+                  {...field}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Үйл ажиллагааны төрөл'
+            message={errors.categoryName?.message}
+          >
+            <Controller
+              name='categoryName'
+              control={control}
+              render={({ field: { onChange } }) => (
+                <Select
+                  options={categoryList}
+                  value={watch('categoryName')}
+                  alert={errors.categoryName}
+                  hiddenClear
+                  onChange={(opt) => onChange(opt && opt.value)}
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Ажилласан жил'
+            message={errors.operatingYears?.message}
+          >
+            <Controller
+              name='operatingYears'
+              control={control}
+              defaultValue={watch('operatingYears') ?? ''}
+              render={({ field }) => (
+                <input
+                  className={[
+                    'w-full',
+                    errors.operatingYears ? 'alert_input' : '',
+                  ].join(' ')}
+                  type='number'
+                  {...field}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Facebook линк'
+            message={errors.fbLink?.message}
+            hideAsterisk
+          >
+            <Controller
+              name='fbLink'
+              control={control}
+              defaultValue={watch('fbLink') ?? ''}
+              render={({ field: { onChange, value } }) => (
+                <InputAddon
+                  before={
+                    <SiFacebook
+                      size={16}
+                      color='blue'
+                    />
+                  }
+                  value={value}
+                  alert={errors.fbLink}
+                  onChange={onChange}
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Instagram линк'
+            message={errors.igLink?.message}
+            hideAsterisk
+          >
+            <Controller
+              name='igLink'
+              control={control}
+              defaultValue={watch('igLink') ?? ''}
+              render={({ field: { onChange, value } }) => (
+                <InputAddon
+                  before={
+                    <SiInstagram
+                      size={16}
+                      color='purple'
+                    />
+                  }
+                  value={value}
+                  alert={errors.igLink}
+                  onChange={onChange}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Вебсайтын линк'
+            message={errors.webSite?.message}
+            hideAsterisk
+          >
+            <Controller
+              name='webSite'
+              control={control}
+              defaultValue={watch('webSite') ?? ''}
+              render={({ field: { onChange, value } }) => (
+                <InputAddon
+                  before={<LinkIcon size={20} />}
+                  value={value}
+                  alert={errors.webSite}
+                  onChange={onChange}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <FormElement
+          label='Танилцуулга'
+          message={errors.introduction?.message}
+          hideAsterisk
+        >
+          <Controller
+            name='introduction'
+            control={control}
+            defaultValue={watch('introduction')}
+            render={({ field: { onChange, value } }) => (
+              <Textarea
+                className='w-full'
+                rows={4}
+                value={value}
+                maxLength={200}
+                shownCount
+                onChange={onChange}
+              />
+            )}
+          />
+        </FormElement>
+      </div>
+
+      <div className='flex flex-col gap-3'>
+        <b className='text-primary -mb-2'>Хаягийн мэдээлэл</b>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Хот/Аймаг'
+            message={errors.aimag?.message}
+          >
+            <Controller
+              name='aimag'
+              control={control}
+              render={({ field: { onChange } }) => (
+                <Select
+                  options={aimagList}
+                  value={watch('aimag')}
+                  alert={errors.aimag}
+                  hiddenClear
+                  onChange={(opt) => aimagOnChange(opt, onChange)}
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Дүүрэг/Сум'
+            message={errors.soumDuureg?.message}
+          >
+            <Controller
+              name='soumDuureg'
+              control={control}
+              render={({ field: { onChange } }) => (
+                <Select
+                  options={duuregList}
+                  value={watch('soumDuureg')}
+                  alert={errors.soumDuureg}
+                  hiddenClear
+                  onChange={(opt) => duuregOnChange(opt, onChange)}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Хороо/Баг'
+            message={errors.bagKhoroo?.message}
+          >
+            <Controller
+              name='bagKhoroo'
+              control={control}
+              render={({ field: { onChange } }) =>
+                changedAimag ? (
+                  <Select disabled />
+                ) : (
+                  <Select
+                    options={horooList}
+                    value={watch('bagKhoroo')}
+                    alert={errors.bagKhoroo}
+                    hiddenClear
+                    onChange={(opt) => onChange(opt && opt.value)}
+                  />
+                )
+              }
+            />
+          </FormElement>
+
+          <FormElement
+            label='Байр, Тоот'
+            message={errors.bairToot?.message}
+          >
+            <Controller
+              name='bairToot'
+              control={control}
+              defaultValue={watch('bairToot') ?? ''}
+              render={({ field }) => (
+                <input
+                  className={[
+                    'w-full',
+                    errors.bairToot ? 'alert_input' : '',
+                  ].join(' ')}
+                  {...field}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <FormElement
+          label='Хаягийн дэлгэрэнгүй'
+          message={errors.detail?.message}
+          hideAsterisk
+        >
+          <Controller
+            name='detail'
+            control={control}
+            render={({ field }) => (
+              <textarea
+                className={['w-full', errors.detail ? 'alert_input' : ''].join(
+                  ' '
+                )}
+                rows={4}
+                {...field}
+              />
+            )}
+          />
+        </FormElement>
+      </div>
+
+      <FormElement
+        label='Байршил'
+        message={errors.imap_location?.message}
+      >
+        <div className='w-full flex flex-col gap-1'>
+          <button
+            className='normal_btn w-full rounded-full'
+            type='button'
+            onClick={() => setOpenMap(true)}
+          >
+            Газрын зургаас сонгох
+          </button>
+
+          <ul className='text-sm'>
+            <li>Өргөрөг: {getIfEmpty(watch('imap_location')?.lt)}</li>
+            <li>Уртраг: {getIfEmpty(watch('imap_location')?.lng)}</li>
+          </ul>
+        </div>
+      </FormElement>
+    </Modal>
+  );
+};
+
+export default EditOrgaInfo;

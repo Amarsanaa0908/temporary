@@ -1,7 +1,7 @@
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { dataType } from '@/lib/constants';
-import { getIfEmpty, numberWithCommas } from '@/lib/helper';
+import { getIfEmpty } from '@/lib/helper';
 import { Switch, Tooltip } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
 
@@ -17,8 +17,11 @@ export const servicesC = () => {
     }
 
     showAlert({
-      title: 'Анхааруулга',
-      content: `"${name}" үйлчилгээг ${type} болгохдоо итгэлтэй байна уу?`,
+      content: (
+        <p>
+          Та "<b>{name}</b>" үйлчилгээг {type} болгох гэж байна!
+        </p>
+      ),
       onYes: async () => {
         setReload(true);
 

@@ -1,4 +1,4 @@
-const Verify = ({ size = 24 }) => {
+const VerifyFill = ({ size = 24 }) => {
   return (
     <svg
       width={size}
@@ -37,4 +37,4 @@ const Verify = ({ size = 24 }) => {
   );
 };
 
-export default Verify;
+export default VerifyFill;

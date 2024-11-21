@@ -16,19 +16,30 @@ const getStatus = (value) => {
     case 'ACTIVE':
       _status = `${'Идэвхтэй'.toUpperCase()}`;
       break;
+    case 'ACCEPTED':
+      _status = `${'Зөвшөөрсөн'.toUpperCase()}`;
+      break;
     case 'SOON':
       _status = `${'Хүлээгдэж буй'.toUpperCase()}`;
       break;
     case 'CANCELLED':
       _status = `${'Цуцалсан'.toUpperCase()}`;
       break;
+    case 'QUIT':
+      _status = `${'Ажлаас хассан'.toUpperCase()}`;
+      break;
+    case 'REJECTED':
+      _status = `${'Татгалзсан'.toUpperCase()}`;
+      break;
   }
 
-  switch (value) {
+  switch (_status) {
     case 'Ирсэн':
     case `${'Ирсэн'.toUpperCase()}`:
     case 'Биелсэн':
     case `${'Биелсэн'.toUpperCase()}`:
+    case 'Зөвшөөрсөн':
+    case `${'Зөвшөөрсөн'.toUpperCase()}`:
     case 'Зөвшөөрөгдсөн':
     case `${'Зөвшөөрөгдсөн'.toUpperCase()}`:
       bgColor = '#87d068'; // green
@@ -59,6 +70,8 @@ const getStatus = (value) => {
 
     case 'Төлбөр хүлээгдэж буй':
     case `${'Төлбөр хүлээгдэж буй'.toUpperCase()}`:
+    case 'Ажлаас хассан':
+    case `${'Ажлаас хассан'.toUpperCase()}`:
     case 'Хүлээгдэж буй':
     case `${'Хүлээгдэж буй'.toUpperCase()}`:
       bgColor = '#ffa500'; // orange
@@ -77,8 +90,8 @@ const getStatus = (value) => {
           color: bgColor ? 'white' : 'black',
         }}
       >
-        {String(value).charAt(0).toUpperCase() +
-          String(value).slice(1).toLowerCase()}
+        {String(_status).charAt(0).toUpperCase() +
+          String(_status).slice(1).toLowerCase()}
       </p>
     </span>
   );

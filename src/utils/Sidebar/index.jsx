@@ -12,7 +12,7 @@ import {
   UserLevel_1,
   UserLevel_2,
   UserLevel_3,
-  VerifyIcon,
+  VerifyFill,
 } from '../icons';
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
@@ -176,7 +176,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
       case 'ok':
         return (
           <div className=' w-fit h-fit'>
-            <VerifyIcon size={size >= 32 ? 24 : size} />
+            <VerifyFill size={size >= 32 ? 24 : size} />
           </div>
         );
     }

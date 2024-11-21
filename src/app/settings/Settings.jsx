@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   CalendarIcon,
   DollIcon,
@@ -8,9 +8,11 @@ import {
   SearchingIcon,
   TimeSettingsIcon,
 } from '@/utils/icons';
-import AdminLayout from '@/layouts/AdminLayout';
 import Box from '@/utils/Box';
 import { Steps } from '@/ui';
+import { apiList, callGet } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
+import AdminLayout from '@/layouts/AdminLayout';
 import OrgaInfo from '@/components/Settings/OrgaInfo';
 import Services from '@/components/Settings/Services';
 import Employees from '@/components/Settings/Employees';
@@ -18,6 +20,8 @@ import Timetable from '@/components/Settings/Timetable';
 import TimeOrder from '@/components/Settings/TimeOrder';
 
 const Settings = ({ title }) => {
+  const { reload } = useMainContext();
+
   const activeIconColor = 'var(--primary-color)';
   const initialSteps = [
     {
@@ -60,6 +64,86 @@ const Settings = ({ title }) => {
   const [steps, setSteps] = useState(initialSteps);
   const [currentStep, setCurrentStep] = useState(0);
   const [openedStep, setOpenedStep] = useState(0);
+
+  const getOrgaIsDone = useCallback(() => {
+    callGet(`${apiList.info}/`).then((res) => {
+      if (res?.status) {
+        if (res?.data) {
+          const done = { ...steps[0], isDone: true };
+          steps.splice(0, 1, done);
+
+          setSteps(steps);
+
+          if (openedStep < 1) {
+            setOpenedStep(1);
+          }
+        }
+      }
+    });
+  }, [openedStep]);
+
+  const getServicesIsDone = useCallback(() => {
+    callGet(`${apiList.service}/list`).then((res) => {
+      if (res?.items?.length > 0) {
+        const done = { ...steps[1], isDone: true };
+        steps.splice(1, 1, done);
+
+        setSteps(steps);
+
+        if (openedStep < 2) {
+          setOpenedStep(2);
+        }
+      }
+    });
+  }, [openedStep]);
+
+  const getEmployeesIsDone = useCallback(() => {
+    const done = { ...steps[2], isDone: true };
+    steps.splice(2, 1, done);
+
+    setSteps(steps);
+
+    if (openedStep < 3) {
+      setOpenedStep(3);
+    }
+  }, [openedStep]);
+
+  const getTimetableIsDone = useCallback(() => {
+    const done = { ...steps[3], isDone: true };
+    steps.splice(3, 1, done);
+
+    setSteps(steps);
+
+    if (openedStep < 4) {
+      setOpenedStep(4);
+    }
+  }, [openedStep]);
+
+  const getOrderIsDone = useCallback(() => {
+    const done = { ...steps[4], isDone: true };
+    steps.splice(4, 1, done);
+
+    setSteps(steps);
+
+    if (openedStep < 5) {
+      setOpenedStep(5);
+    }
+  }, [openedStep]);
+
+  useEffect(() => {
+    getOrgaIsDone();
+    getServicesIsDone();
+    // getEmployeesIsDone();
+    // getTimetableIsDone();
+    // getOrderIsDone();
+  }, [
+    reload,
+    getOrgaIsDone,
+    getServicesIsDone,
+    getEmployeesIsDone,
+    getTimetableIsDone,
+    getOrderIsDone,
+  ]);
 
   const handleNextClick = () => {
     const last_idx = steps.length - 1;

@@ -89,7 +89,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
     reset();
   };
 
-  const saveOnClick = () => {
+  const saveOnSubmit = () => {
     setReload(true);
 
     const userId = String(getValues('user')).split(',')[0];
@@ -126,7 +126,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
         title={`Эрх ${type}`}
         open={open}
         enableForm
-        onOK={handleSubmit(saveOnClick)}
+        onOK={handleSubmit(saveOnSubmit)}
         onClose={onClose}
       >
         <FormElement

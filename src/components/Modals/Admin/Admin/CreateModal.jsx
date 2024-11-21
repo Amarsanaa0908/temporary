@@ -33,7 +33,7 @@ const CreateModal = ({ open, setOpen }) => {
     reset();
   };
 
-  const saveOnClick = () => {
+  const saveOnSubmit = () => {
     setReload(true);
 
     callPost(`${apiList.sadmin}/`, { ...getValues() }).then((res) => {
@@ -50,7 +50,7 @@ const CreateModal = ({ open, setOpen }) => {
       title='Админ нэмэх'
       open={open}
       enableForm
-      onOK={handleSubmit(saveOnClick)}
+      onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >
       <FormElement

@@ -16,7 +16,6 @@ const List = () => {
 
   const actionsHandler = (_, data) => {
     showAlert({
-      title: 'Анхааруулга',
       content: (
         <p>
           Та "<b>{data.username}</b>" утасны дугаартай админийг устгах гэж

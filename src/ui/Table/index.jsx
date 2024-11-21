@@ -6,7 +6,8 @@ import {
   flexRender,
   getCoreRowModel,
 } from '@tanstack/react-table';
-import { FaCaretUp, FaCaretDown, FaPlus } from 'react-icons/fa6';
+import { FaCaretUp, FaCaretDown } from 'react-icons/fa6';
+import { FiPlusCircle } from 'react-icons/fi';
 import Pagination from 'react-responsive-pagination';
 import { useMainContext } from '@/context/MainContext';
 import { getIfEmpty, getParamsTable } from '@/lib/helper';
@@ -33,7 +34,7 @@ const Table = ({
   actionHeader = 'Үйлдэл',
   createButtonText = (
     <>
-      <FaPlus /> Нэмэх
+      <FiPlusCircle /> Нэмэх
     </>
   ),
   actions = [],

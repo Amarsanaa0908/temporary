@@ -57,7 +57,10 @@ const TimexModal = ({
       )}
 
       <Wrapper
-        className={enableForm ? 'flex flex-col gap-3' : ''}
+        className={[
+          enableForm ? 'flex flex-col gap-3' : '',
+          scrolling ? 'pb-4' : '',
+        ].join(' ')}
         onSubmit={onOK}
       >
         {children}

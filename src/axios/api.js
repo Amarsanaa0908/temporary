@@ -153,6 +153,7 @@ const callDeleteInstance = async (url, data) =>
 
 const apiList = {
   ref: '/ref?',
+  imap: '/imap',
   permissionMenu: '/user/menu/permission',
   auth: '/auth',
   login: '/auth/login',

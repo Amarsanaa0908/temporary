@@ -3,7 +3,8 @@ export { default as GetMenuIcon } from './menu/getIcon';
 export { default as UserLevel_1 } from './UserLevel_1';
 export { default as UserLevel_2 } from './UserLevel_2';
 export { default as UserLevel_3 } from './UserLevel_3';
-export { default as VerifyIcon } from './Verify';
+export { default as VerifyFill } from './VerifyFill';
+export { default as VerifyOutline } from './VerifyOutline';
 
 export { default as DefaultAvatarIcon } from './DefaultAvatar';
 export { default as ChevronDoubleArrow } from './ChevronDoubleArrow';
@@ -28,8 +29,12 @@ export { default as IdCardIcon } from './IdCard';
 export { default as WalletIcon } from './Wallet';
 export { default as KeyIcon } from './Key';
 export { default as PhoneIcon } from './Phone';
+export { default as CallingPhoneIcon } from './CallingPhone';
 export { default as MailIcon } from './Mail';
 export { default as AskCircleIcon } from './AskCircle';
+export { default as LinkIcon } from './Link';
+export { default as LocationIcon } from './Location';
+export { default as OfficeIcon } from './Office';
 
 export { default as Picon1 } from './picons/Picon1';
 export { default as Picon2 } from './picons/Picon2';
