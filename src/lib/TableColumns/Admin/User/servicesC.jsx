@@ -7,7 +7,7 @@ import { apiList, callPatch } from '@/axios/api';
 
 export const servicesC = () => {
   const { setReload } = useMainContext();
-  const { showAlert } = useAlert();
+  const { showAlert, hideAlert } = useAlert();
 
   const handleSwitchChange = (id, name, checked) => {
     let type = 'идэвхгүй';
@@ -29,6 +29,7 @@ export const servicesC = () => {
           id,
           isActive: checked,
         });
+        hideAlert();
 
         setReload(false);
       },

@@ -1,0 +1,429 @@
+'use client';
+
+import { useEffect } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as Yup from 'yup';
+import { useAlert } from '@/context/AlertContext';
+import {
+  Checkbox,
+  FormElement,
+  InputAddon,
+  InputPrefix,
+  Modal,
+  Notification,
+} from '@/ui';
+import { numberWithCommas } from '@/lib/helper';
+import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
+import { apiList, callPost } from '@/axios/api';
+
+const schema = Yup.object({
+  isPrePayment: Yup.boolean(),
+  prePayment: Yup.number(),
+  orderOpenDay: Yup.number(),
+  orderCloseDay: Yup.number(),
+  orderCloseHour: Yup.number(),
+  orderCloseMin: Yup.number(),
+  orderEditDay: Yup.number(),
+  orderEditHour: Yup.number(),
+  orderEditMin: Yup.number(),
+});
+
+const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
+  const { showAlert, hideAlert } = useAlert();
+
+  const { control, watch, setValue, reset, getValues, handleSubmit } = useForm({
+    resolver: yupResolver(schema),
+  });
+
+  useEffect(() => {
+    if (open) {
+      reset(data);
+    }
+  }, [open, data, reset]);
+
+  const calculateQpAmount = () => {
+    if (watch('prePayment')) {
+      const prePayment = watch('prePayment');
+
+      const qp = prePayment / 100;
+      const acc = prePayment - qp;
+
+      return {
+        qp: numberWithCommas(qp),
+        acc: numberWithCommas(acc),
+      };
+    }
+  };
+
+  const onClose = () => {
+    setOpen(false);
+    reset({});
+  };
+
+  const saveHandler = () => {
+    setIsLoading(true);
+
+    if (watch('isPrePayment')) {
+      const DATA = {
+        isPrePayment: true,
+        prePayment: parseFloat(getValues('prePayment')),
+        orderOpenDay: parseFloat(getValues('orderOpenDay')),
+        orderCloseDay: parseFloat(getValues('orderCloseDay')),
+        orderCloseHour: parseFloat(getValues('orderCloseHour')),
+        orderCloseMin: parseFloat(getValues('orderCloseMin')),
+        orderEditDay: parseFloat(getValues('orderEditDay')),
+        orderEditHour: parseFloat(getValues('orderEditHour')),
+        orderEditMin: parseFloat(getValues('orderEditMin')),
+      };
+
+      callPost(`${apiList.order}/conf/`, DATA, true).then((res) => {
+        if (res?.status) {
+          onClose();
+        } else if (res.msg[0] === 'CONTRACT_ERROR') {
+          showAlert({
+            content: (
+              <span>
+                <p>
+                  Уучлаарай, та TIMEX цаг захиалгын системийн төлбөрийн
+                  хэрэгслийг ашиглахын тулд манай дээр биечлэн ирж цаасан гэрээ
+                  байгуулсан байх шаарлагатай.
+                </p>
+
+                <p className='font-medium sm:text-end mt-2'>{CONTACT_PHONE}</p>
+              </span>
+            ),
+            yesText: 'Ойлголоо',
+            hiddenNoButton: true,
+            onYes: () => hideAlert(),
+          });
+        } else {
+          Notification.error({ desc: res.msg[0] });
+        }
+
+        setIsLoading(false);
+      });
+    } else {
+      const DATA = {
+        isPrePayment: true,
+        orderOpenDay: parseFloat(getValues('orderOpenDay')),
+        orderCloseDay: parseFloat(getValues('orderCloseDay')),
+        orderCloseHour: parseFloat(getValues('orderCloseHour')),
+        orderCloseMin: parseFloat(getValues('orderCloseMin')),
+        orderEditDay: parseFloat(getValues('orderEditDay')),
+        orderEditHour: parseFloat(getValues('orderEditHour')),
+        orderEditMin: parseFloat(getValues('orderEditMin')),
+      };
+
+      callPost(`${apiList.order}/conf/`, DATA).then((res) => {
+        if (res?.status) {
+          onClose();
+        }
+
+        setIsLoading(false);
+      });
+    }
+  };
+
+  const onSubmit = () => {
+    if (watch('isPrePayment')) {
+      showAlert({
+        content: (
+          <>
+            <p className='font-medium'>QPay шимтгэл 1.0%</p>
+
+            <p>
+              Системээр дамжуулан хийсэн гүйлгээ тутамд Qpay үйлчилгээний
+              шимтгэл хасагдсан дүнгээр таны дансанд орох болохыг анхаарна уу !!
+            </p>
+          </>
+        ),
+        yesText: 'Ойлголоо',
+        noText: 'Хаах',
+        onYes: () => {
+          saveHandler();
+          hideAlert();
+        },
+      });
+    } else {
+      saveHandler();
+    }
+  };
+
+  return (
+    <Modal
+      title='Цаг захиалга'
+      open={open}
+      enableForm
+      scrolling
+      onOK={handleSubmit(onSubmit)}
+      onClose={onClose}
+    >
+      <div className='flex flex-col gap-4.5'>
+        <div className='flex flex-col gap-2'>
+          <FormElement
+            label='Цаг баталгаажуулах уу?'
+            hideAsterisk
+          >
+            <Controller
+              name='isPrePayment'
+              control={control}
+              defaultValue={watch('isPrePayment')}
+              render={({ field: { value } }) => (
+                <Checkbox
+                  checked={value}
+                  onChange={(e) => setValue('isPrePayment', e.target.checked)}
+                >
+                  <p className='text-primary'>Урьдчилгаа төлбөр авна</p>
+                </Checkbox>
+              )}
+            />
+          </FormElement>
+
+          {watch('isPrePayment') && (
+            <>
+              <FormElement label='Цаг баталгаажуулах дүн'>
+                <Controller
+                  name='prePayment'
+                  control={control}
+                  defaultValue={watch('prePayment')}
+                  render={({ field: { onChange, value } }) => (
+                    <InputAddon
+                      id='prePayment'
+                      after='%'
+                      placeholder='Урьдчилгаа төлбөр авах хувь'
+                      type='number'
+                      value={value}
+                      onChange={onChange}
+                    />
+                  )}
+                />
+              </FormElement>
+
+              <ul className='list-disc flex flex-col gap-2 bg-grey text-sm text-justify rounded-xl py-4.5'>
+                <li className='mx-8'>
+                  Хэрэглэгчийн цаг захиалсан үйлчилгээний нийт үнийн дүнгээс
+                  дээрх хувиар тооцож урьдчилгаа төлбөрийг бодно.
+                </li>
+                <li className='mx-8'>
+                  Timex-ээр дамжуулсан урьдчилгаа төлбөрөөс QPay үйлчилгээний
+                  1.0%-ийн шимтгэл хасагдсан дүнгээр даны дансанд тухай бүр шууд
+                  орно.
+                </li>
+                <li className='mx-8'>
+                  Цаг баталгаажуулах урьдчилгаа төлбөрийг үйлчилгээний төлбөрөөс
+                  хасаж тооцно уу!
+                </li>
+
+                <div className='text-base text-start ml-4.5 mt-2'>
+                  Үйлчилгээний төлбөр - Урьдчилгаа төлбөр = Үлдэгдэл төлбөр
+                </div>
+
+                <ul className='flex flex-col gap-1 mx-4.5'>
+                  <li className='flex justify-between'>
+                    <p>Үйлчилгээний төлбөр:</p>
+                    <p>300’000₮</p>
+                  </li>
+
+                  <li className='flex justify-between'>
+                    <p>Урьдчилгаа төлбөр:</p>
+                    <p className='text-red-500'>-30’000₮</p>
+                  </li>
+
+                  <li className='flex justify-between text-primary'>
+                    <p>Үлдэгдэл(Хэрэглэгчээс авах) төлбөр:</p>
+                    <p>270’000₮</p>
+                  </li>
+                </ul>
+              </ul>
+
+              <ul className='grid grid-cols-2 gap-4.5 bg-grey rounded-xl p-4.5'>
+                <li>
+                  <CardMinusIcon />
+
+                  <p className='text-gray-500 my-1'>Qpay шимтгэл 1.0%</p>
+                  <b>
+                    {calculateQpAmount() ? `${calculateQpAmount().qp}₮` : '---'}
+                  </b>
+                </li>
+
+                <li>
+                  <CardPlusIcon />
+
+                  <p className='text-gray-500 my-1'>Дансанд орох дүн</p>
+                  <b>
+                    {calculateQpAmount()
+                      ? `${calculateQpAmount().acc}₮`
+                      : '---'}
+                  </b>
+                </li>
+              </ul>
+            </>
+          )}
+        </div>
+
+        <div>
+          <p className='font-medium mb-1'>Захиалга нээх хугацаа</p>
+
+          <FormElement hideAsterisk>
+            <Controller
+              name='orderOpenDay'
+              control={control}
+              defaultValue={
+                watch('orderOpenDay') ? watch('orderOpenDay') : '90'
+              }
+              render={({ field: { onChange, value } }) => (
+                <InputPrefix
+                  id='orderOpenDay'
+                  placeholder='---'
+                  after={
+                    <p className='whitespace-nowrap pr-1'>хоногийн өмнө</p>
+                  }
+                  type='number'
+                  value={value}
+                  rounded
+                  onChange={onChange}
+                />
+              )}
+            />
+          </FormElement>
+        </div>
+
+        <div>
+          <p className='font-medium mb-1'>Захиалга хаах хугацаа</p>
+
+          <div className='grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2'>
+            <span className='col-span-2 md:col-span-1'>
+              <FormElement hideAsterisk>
+                <Controller
+                  name='orderCloseDay'
+                  control={control}
+                  defaultValue={watch('orderCloseDay')}
+                  render={({ field: { onChange, value } }) => (
+                    <InputPrefix
+                      id='orderCloseDay'
+                      placeholder='---'
+                      after={<p className='whitespace-nowrap pr-1'>хоног</p>}
+                      type='number'
+                      value={value}
+                      rounded
+                      onChange={onChange}
+                    />
+                  )}
+                />
+              </FormElement>
+            </span>
+
+            <FormElement hideAsterisk>
+              <Controller
+                name='orderCloseHour'
+                control={control}
+                defaultValue={watch('orderCloseHour')}
+                render={({ field: { onChange, value } }) => (
+                  <InputPrefix
+                    id='orderCloseHour'
+                    placeholder='---'
+                    after={<p className='whitespace-nowrap pr-1'>цаг</p>}
+                    type='number'
+                    value={value}
+                    rounded
+                    onChange={onChange}
+                  />
+                )}
+              />
+            </FormElement>
+
+            <FormElement hideAsterisk>
+              <Controller
+                name='orderCloseMin'
+                control={control}
+                defaultValue={
+                  watch('orderCloseMin') ? watch('orderCloseMin') : '30'
+                }
+                render={({ field: { onChange, value } }) => (
+                  <InputPrefix
+                    id='orderCloseMin'
+                    after={<p className='whitespace-nowrap pr-1'>минут</p>}
+                    type='number'
+                    value={value}
+                    rounded
+                    onChange={onChange}
+                  />
+                )}
+              />
+            </FormElement>
+          </div>
+        </div>
+
+        <div>
+          <p className='font-medium mb-1'>Захиалга өөрчлөх боломжит хугацаа</p>
+
+          <div className='grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2'>
+            <span className='col-span-2 md:col-span-1'>
+              <FormElement hideAsterisk>
+                <Controller
+                  name='orderEditDay'
+                  control={control}
+                  defaultValue={watch('orderEditDay')}
+                  render={({ field: { onChange, value } }) => (
+                    <InputPrefix
+                      id='orderEditDay'
+                      placeholder='---'
+                      after={<p className='whitespace-nowrap pr-1'>хоног</p>}
+                      type='number'
+                      value={value}
+                      rounded
+                      onChange={onChange}
+                    />
+                  )}
+                />
+              </FormElement>
+            </span>
+
+            <FormElement hideAsterisk>
+              <Controller
+                name='orderEditHour'
+                control={control}
+                defaultValue={
+                  watch('orderEditHour') ? watch('orderEditHour') : '3'
+                }
+                render={({ field: { onChange, value } }) => (
+                  <InputPrefix
+                    id='orderEditHour'
+                    placeholder='---'
+                    after={<p className='whitespace-nowrap pr-1'>цаг</p>}
+                    type='number'
+                    value={value}
+                    rounded
+                    onChange={onChange}
+                  />
+                )}
+              />
+            </FormElement>
+
+            <FormElement hideAsterisk>
+              <Controller
+                name='orderEditMin'
+                control={control}
+                defaultValue={watch('orderEditMin')}
+                render={({ field: { onChange, value } }) => (
+                  <InputPrefix
+                    id='orderEditMin'
+                    placeholder='---'
+                    after={<p className='whitespace-nowrap pr-1'>минут</p>}
+                    type='number'
+                    value={value}
+                    rounded
+                    onChange={onChange}
+                  />
+                )}
+              />
+            </FormElement>
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default EditTimeOrder;

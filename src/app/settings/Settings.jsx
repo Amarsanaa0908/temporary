@@ -11,7 +11,6 @@ import {
 import Box from '@/utils/Box';
 import { Steps } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
-import { useMainContext } from '@/context/MainContext';
 import AdminLayout from '@/layouts/AdminLayout';
 import OrgaInfo from '@/components/Settings/OrgaInfo';
 import Services from '@/components/Settings/Services';
@@ -20,8 +19,6 @@ import Timetable from '@/components/Settings/Timetable';
 import TimeOrder from '@/components/Settings/TimeOrder';
 
 const Settings = ({ title }) => {
-  const { reload } = useMainContext();
-
   const activeIconColor = 'var(--primary-color)';
   const initialSteps = [
     {
@@ -97,47 +94,59 @@ const Settings = ({ title }) => {
     });
   }, [openedStep]);
 
-  const getEmployeesIsDone = useCallback(() => {
-    const done = { ...steps[2], isDone: true };
-    steps.splice(2, 1, done);
+  const getEmployeesIsDone = useCallback(async () => {
+    const listRes = await callGet(`${apiList.employee}/list`);
+    const invitedRes = await callGet(`${apiList.employee}/invited`);
 
-    setSteps(steps);
+    if (listRes?.items?.length > 0 && invitedRes?.items?.length > 0) {
+      const done = { ...steps[2], isDone: true };
+      steps.splice(2, 1, done);
 
-    if (openedStep < 3) {
-      setOpenedStep(3);
+      setSteps(steps);
+
+      if (openedStep < 3) {
+        setOpenedStep(3);
+      }
     }
   }, [openedStep]);
 
   const getTimetableIsDone = useCallback(() => {
-    const done = { ...steps[3], isDone: true };
-    steps.splice(3, 1, done);
+    callGet(`${apiList.timetable}`).then((res) => {
+      if (res?.items?.length > 0) {
+        const done = { ...steps[3], isDone: true };
+        steps.splice(3, 1, done);
 
-    setSteps(steps);
+        setSteps(steps);
 
-    if (openedStep < 4) {
-      setOpenedStep(4);
-    }
+        if (openedStep < 4) {
+          setOpenedStep(4);
+        }
+      }
+    });
   }, [openedStep]);
 
   const getOrderIsDone = useCallback(() => {
-    const done = { ...steps[4], isDone: true };
-    steps.splice(4, 1, done);
+    callGet(`${apiList.order}/conf/`).then((res) => {
+      if (res?.status) {
+        const done = { ...steps[4], isDone: true };
+        steps.splice(4, 1, done);
 
-    setSteps(steps);
+        setSteps(steps);
 
-    if (openedStep < 5) {
-      setOpenedStep(5);
-    }
+        if (openedStep < 5) {
+          setOpenedStep(5);
+        }
+      }
+    });
   }, [openedStep]);
 
   useEffect(() => {
     getOrgaIsDone();
     getServicesIsDone();
-    // getEmployeesIsDone();
-    // getTimetableIsDone();
-    // getOrderIsDone();
+    getEmployeesIsDone();
+    getTimetableIsDone();
+    getOrderIsDone();
   }, [
-    reload,
     getOrgaIsDone,
     getServicesIsDone,
     getEmployeesIsDone,

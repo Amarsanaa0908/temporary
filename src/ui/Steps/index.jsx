@@ -94,6 +94,7 @@ const Steps = ({
 
             <button
               className='first_btn rounded-full'
+              disabled={current + 1 > opened}
               onClick={nextOnClick}
             >
               {current === LAST_IDX ? 'Болсон' : 'Дараах'}

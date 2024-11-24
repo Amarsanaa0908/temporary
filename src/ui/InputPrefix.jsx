@@ -1,9 +1,9 @@
 const InputPrefix = ({
-  id,
-  placeholder,
+  id = '',
+  placeholder = '',
   before,
   after,
-  type,
+  type = '',
   value,
   alert = false,
   disabled = false,
@@ -34,8 +34,8 @@ const InputPrefix = ({
       {before && <span className='pl-[6px]'>{before}</span>}
 
       <input
-        {...props}
         {...(register ? register(id) : {})}
+        {...props}
         className={[
           'no_input w-full',
           rounded === true ? 'rounded_input' : '',

@@ -31,6 +31,7 @@ const Table = ({
     - filterType !* DEFAULT IS TEXT *!
     - optionAPI || optionItems 
   =================================== */
+  refresh,
   actionHeader = 'Үйлдэл',
   createButtonText = (
     <>
@@ -89,7 +90,7 @@ const Table = ({
 
   useEffect(() => {
     fetchList();
-  }, [reload, api, fetchList]);
+  }, [reload, refresh, api, fetchList]);
 
   const DATA = useMemo(
     () =>

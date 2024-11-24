@@ -1,0 +1,223 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as Yup from 'yup';
+import { v4 as uuid } from 'uuid';
+import { FormElement, InputAddon, Modal, Photo, Switch } from '@/ui';
+import { getIfEmpty } from '@/lib/helper';
+import { SearchingIcon } from '@/utils/icons';
+import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+
+const schema = (id) =>
+  Yup.object().shape({
+    phone_number: id
+      ? null
+      : Yup.string()
+          .required('Утасны дугаараа оруулна уу')
+          .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+  });
+
+const Action = ({ data, type, open, setTbRefresh, setOpen }) => {
+  const [phone, setPhone] = useState('');
+  const [employees, setEmployees] = useState([]);
+  const [services, setServices] = useState([]);
+  const [servicesObj, setServicesObj] = useState({});
+
+  const {
+    formState: { errors },
+    register,
+    setValue,
+    reset,
+    handleSubmit,
+  } = useForm({
+    resolver: yupResolver(schema(data?.id)),
+  });
+
+  const fetchEmployees = useCallback((phone) => {
+    callGet(`${apiList.employee}/all?filters=["phoneNumber","${phone}"]`).then(
+      (res) => {
+        if (res?.items?.length > 0) {
+          setEmployees(res.items);
+        }
+      }
+    );
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      setServicesObj(data.services);
+
+      callGet(`${apiList.service}/list`).then((res) => {
+        if (res?.items?.length > 0) {
+          setServices(res.items);
+        }
+      });
+    }
+  }, [open, data]);
+
+  useEffect(() => {
+    if (open && String(phone).length === 8) {
+      fetchEmployees(phone);
+    }
+  }, [open, phone, fetchEmployees]);
+
+  const phoneOnChange = (e) => {
+    setPhone(e.target.value);
+    setValue('phone_number', e.target.value);
+  };
+
+  const onSwitch = (service) => {
+    let tmpObj = servicesObj;
+
+    if (tmpObj[service.id]) {
+      delete tmpObj[service.id];
+    } else {
+      tmpObj[service.id] = service.duration_code;
+    }
+
+    setServicesObj(tmpObj);
+  };
+
+  const onClose = () => {
+    reset();
+    setOpen(false);
+
+    setPhone('');
+    setEmployees([]);
+    setServices([]);
+  };
+
+  const saveOnSubmit = () => {
+    setTbRefresh(true);
+
+    const DATA = {
+      id: data.id,
+      phoneNumber: phone,
+      service: [],
+    };
+
+    for (const id in servicesObj) {
+      DATA.service.push({
+        id,
+        duration: servicesObj[id],
+      });
+    }
+
+    if (data?.id) {
+      callPatch(`${apiList.employee}/`, DATA).then((res) => {
+        if (res?.status) {
+          onClose();
+        }
+
+        setTbRefresh(false);
+      });
+    } else {
+      callPost(`${apiList.employee}/`, DATA).then((res) => {
+        if (res?.status) {
+          onClose();
+        }
+
+        setTbRefresh(false);
+      });
+    }
+  };
+
+  return (
+    <Modal
+      title={`Ажилтан ${type}`}
+      open={open}
+      enableForm
+      onOK={handleSubmit(saveOnSubmit)}
+      onClose={onClose}
+    >
+      <div className='no_arrow flex flex-col gap-3'>
+        {data?.id ? (
+          <input
+            className='w-full'
+            value={data?.phoneNumber}
+            disabled
+          />
+        ) : (
+          <>
+            <p className='text-gray-500 text-sm'>
+              Ажилтны бүртгэлтэй утасны дугаараар хайж нэмнэ үү
+            </p>
+
+            <FormElement
+              label='Утасны дугаар'
+              message={errors.phone_number?.message}
+            >
+              <InputAddon
+                id='phone_number'
+                before={<SearchingIcon />}
+                placeholder='Хайх...'
+                type='number'
+                noArrow
+                register={register}
+                onChange={phoneOnChange}
+              />
+            </FormElement>
+
+            <div className='flex gap-4'>
+              <b className='font-medium'>Ажилтан</b>
+
+              <ul className='flex flex-col gap-3'>
+                {employees?.length > 0 &&
+                  employees.map((user) => (
+                    <li
+                      key={uuid()}
+                      className='flex items-center gap-2'
+                    >
+                      <Photo
+                        width={38}
+                        height={38}
+                        image={user?.profileImg}
+                        rounded
+                      />
+
+                      <div className='flex flex-col text-sm'>
+                        <p>{getIfEmpty(user?.nickname, true)}</p>
+                        <p className='text-gray-500'>
+                          {getIfEmpty(user?.profession, true)}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </>
+        )}
+
+        <div className='flex gap-4'>
+          <b className='font-medium whitespace-nowrap'>Үзүүлэх үйлчилгээ</b>
+
+          <ul className='w-full flex flex-col gap-3'>
+            {services?.length > 0 &&
+              services.map((service) => (
+                <li
+                  key={uuid()}
+                  className='w-full flex justify-between'
+                >
+                  <span className='flex items-center gap-2'>
+                    <Switch
+                      name={service.id}
+                      checked={servicesObj && servicesObj[service.id]}
+                      onChange={() => onSwitch(service)}
+                    />
+
+                    {service.name}
+                  </span>
+
+                  {service.duration}
+                </li>
+              ))}
+          </ul>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default Action;

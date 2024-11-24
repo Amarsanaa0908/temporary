@@ -169,6 +169,9 @@ const apiList = {
   contact: '/contact',
   banner: '/banner',
   promo: '/promo',
+  timetable: '/timetable',
+  vacation: '/vacation',
+  order: '/order',
 };
 
 export {

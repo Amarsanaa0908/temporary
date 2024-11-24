@@ -7,7 +7,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import dynamic from 'next/dynamic';
 import { FormElement, InputAddon, Modal, Photo, Select, Textarea } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { getIfEmpty } from '@/lib/helper';
 import { LinkIcon } from '@/utils/icons';
@@ -32,9 +31,7 @@ const schema = Yup.object({
   imap_location: Yup.object().required('Байршилаа оруулна уу'),
 });
 
-const EditOrgaInfo = ({ data, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [aimagList, setAimagList] = useState([]);
   const [changedAimag, setChangedAimag] = useState(false);
@@ -223,7 +220,7 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
   };
 
   const saveOnSubmit = () => {
-    setReload(true);
+    setIsLoading(true);
 
     const formData = new FormData();
 
@@ -250,12 +247,20 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
     formData.append('longitude', getValues('imap_location').lng);
 
     if (data) {
-      callPatch(`${apiList.info}/`, formData).then(() => {
-        setReload(false);
+      callPatch(`${apiList.info}/`, formData).then((res) => {
+        if (res?.status) {
+          setOpen(false);
+        }
+
+        setIsLoading(false);
       });
     } else {
-      callPost(`${apiList.info}/`, formData).then(() => {
-        setReload(false);
+      callPost(`${apiList.info}/`, formData).then((res) => {
+        if (res?.status) {
+          setOpen(false);
+        }
+
+        setIsLoading(false);
       });
     }
   };

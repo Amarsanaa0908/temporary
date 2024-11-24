@@ -1,0 +1,209 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as Yup from 'yup';
+import { DatePicker, FormElement, Modal, Select, SelectTimes } from '@/ui';
+import { apiList, callGet, callPost } from '@/axios/api';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
+
+const schema = (typeCode) =>
+  Yup.object().shape({
+    toDate: Yup.lazy((value) =>
+      Array.isArray(value)
+        ? Yup.array()
+            .required('Хамрах хугацаагаа сонгоно уу')
+            .min(2, 'Хамрах хугацаагаа бүрэн оруулна уу')
+        : Yup.string().required('Хамрах хугацаагаа сонгоно уу')
+    ),
+    typeCode: Yup.string().required('Амралтын төрөлөө сонгоно уу'),
+    startTime:
+      typeCode === 'VACATION_TYPE_HOUR'
+        ? Yup.string().required('Эхлэх цагаа сонгоно уу')
+        : null,
+    endTime:
+      typeCode === 'VACATION_TYPE_HOUR'
+        ? Yup.string().required('Дуусах цагаа сонгоно уу')
+        : null,
+  });
+
+const ActionVacation = ({ data, type, open, setIsLoading, setOpen }) => {
+  const [vacationTypes, setVacationTypes] = useState([]);
+  const [choseType, setChoseType] = useState('');
+
+  const {
+    formState: { errors },
+    control,
+    watch,
+    getValues,
+    reset,
+    handleSubmit,
+  } = useForm({
+    resolver: yupResolver(schema(choseType)),
+  });
+
+  useEffect(() => {
+    if (open) {
+      reset(data);
+    } else {
+      reset({});
+    }
+  }, [open, data, reset]);
+
+  useEffect(() => {
+    if (open) {
+      callGet(`${apiList.ref}filters=["parent_code","VACATION_TYPE"]`).then(
+        (res) => {
+          if (res?.items?.length > 0) {
+            const { items } = res;
+            const _options = items.map((item) => ({
+              value: item.code,
+              label: item.name,
+            }));
+
+            setVacationTypes(_options);
+          }
+        }
+      );
+    }
+  }, [open]);
+
+  const typeOnChange = (option, onChange) => {
+    onChange(option && option.value);
+    setChoseType(option && option.value);
+  };
+
+  const onClose = () => {
+    setOpen(false);
+    reset({});
+  };
+
+  const saveOnSubmit = () => {
+    setIsLoading(true);
+
+    callPost(`${apiList.vacation}/`, {
+      id: data?.id ? data.id : null,
+      dayCode: 'ALL_VACATION',
+      startDate: moment(getValues('toDate')[0]).format(
+        dateFormats.WITHOUT_TIME
+      ),
+      endDate: moment(getValues('toDate')[1]).format(dateFormats.WITHOUT_TIME),
+      startTime: getValues('startTime'),
+      endTime: getValues('endTime'),
+      typeCode: getValues('typeCode'),
+    }).then((res) => {
+      if (res?.status) {
+        onClose();
+      }
+
+      setIsLoading(false);
+    });
+  };
+
+  return (
+    <Modal
+      title={`Амралт ${type}`}
+      open={open}
+      enableForm
+      onOK={handleSubmit(saveOnSubmit)}
+      onClose={onClose}
+    >
+      <FormElement
+        label='Хамрах хугацаа'
+        message={errors.toDate?.message}
+      >
+        <Controller
+          name='toDate'
+          control={control}
+          defaultValue={watch('toDate')}
+          render={({ field: { onChange, value } }) => {
+            const getDates = (dates) =>
+              dates?.length > 0 ? dates.map((date) => new Date(date)) : [];
+
+            return (
+              <DatePicker
+                value={getDates(value)}
+                alert={errors.toDate}
+                onChange={(date) => onChange(getDates(date))}
+                range
+                shownCleaner
+              />
+            );
+          }}
+        />
+      </FormElement>
+
+      <FormElement
+        label='Амралтын төрөл'
+        message={errors.typeCode?.message}
+      >
+        <Controller
+          name='typeCode'
+          control={control}
+          defaultValue={watch('typeCode')}
+          render={({ field: { onChange, value } }) => (
+            <span className='w-full'>
+              <Select
+                options={vacationTypes}
+                value={value}
+                alert={errors.typeCode}
+                hiddenClear
+                onChange={(opt) => typeOnChange(opt, onChange)}
+              />
+            </span>
+          )}
+        />
+      </FormElement>
+
+      {watch('typeCode') === 'VACATION_TYPE_HOUR' && (
+        <>
+          <FormElement
+            label='Эхлэх цаг'
+            message={errors.startTime?.message}
+          >
+            <Controller
+              name='startTime'
+              control={control}
+              defaultValue={watch('startTime')}
+              render={({ field: { onChange, value } }) => (
+                <span className='w-full'>
+                  <SelectTimes
+                    value={value}
+                    alert={errors.startTime}
+                    hiddenClear
+                    onChange={(opt) => onChange(opt && opt.value)}
+                  />
+                </span>
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Дуусах цаг'
+            message={errors.endTime?.message}
+          >
+            <Controller
+              name='endTime'
+              control={control}
+              defaultValue={watch('endTime')}
+              render={({ field: { onChange, value } }) => (
+                <span className='w-full'>
+                  <SelectTimes
+                    value={value}
+                    alert={errors.endTime}
+                    hiddenClear
+                    onChange={(opt) => onChange(opt && opt.value)}
+                  />
+                </span>
+              )}
+            />
+          </FormElement>
+        </>
+      )}
+    </Modal>
+  );
+};
+
+export default ActionVacation;

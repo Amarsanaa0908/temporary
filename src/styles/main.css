@@ -189,10 +189,11 @@ body *:disabled::placeholder {
     display: none;
   }
 
-  input[type='checkbox']:hover,
-  input[type='radio']:focus {
+  input[type='checkbox'],
+  input[type='radio'] {
     outline: unset;
     border: unset;
+    height: auto;
   }
 
   input,

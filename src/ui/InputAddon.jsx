@@ -1,9 +1,16 @@
 const InputAddon = ({
+  id,
+  placeholder,
   before,
   after,
-  alert,
-  disabled,
+  type,
+  value,
+  alert = false,
+  disabled = false,
   widthFit = false,
+  noArrow = false,
+  rounded = false,
+  register,
   ...props
 }) => {
   let addon_style = 'grid place-content-center bg-grey text-sm px-3';
@@ -23,6 +30,7 @@ const InputAddon = ({
       )}
 
       <input
+        {...(register ? register(id) : {})}
         {...props}
         className={[
           'z-10',
@@ -31,7 +39,11 @@ const InputAddon = ({
           before ? 'rounded-[0_8px_8px_0]' : '',
           after ? 'rounded-[8px_0_0_8px]' : '',
           before && after ? 'rounded-none' : '',
+          noArrow ? 'no_arrow' : '',
         ].join(' ')}
+        placeholder={placeholder}
+        type={type}
+        value={value}
       />
 
       {after && (

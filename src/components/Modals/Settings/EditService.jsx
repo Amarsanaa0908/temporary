@@ -5,7 +5,6 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { FormElement, Modal, Select, Textarea } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet } from '@/axios/api';
 
 const schema = Yup.object({
@@ -20,9 +19,7 @@ const schema = Yup.object({
   memo: Yup.object().required('Үйлчилгээний санамжаа оруулна уу'),
 });
 
-const EditService = ({ type, data, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const EditService = ({ type, data, open, setTbRefresh, setOpen }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [subCateList, setSubCateList] = useState([]);
   const [typeList, setTypeList] = useState([]);

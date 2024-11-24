@@ -35,6 +35,8 @@ export { default as AskCircleIcon } from './AskCircle';
 export { default as LinkIcon } from './Link';
 export { default as LocationIcon } from './Location';
 export { default as OfficeIcon } from './Office';
+export { default as CardMinusIcon } from './CardMinus';
+export { default as CardPlusIcon } from './CardPlus';
 
 export { default as Picon1 } from './picons/Picon1';
 export { default as Picon2 } from './picons/Picon2';

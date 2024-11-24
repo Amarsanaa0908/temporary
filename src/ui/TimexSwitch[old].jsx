@@ -2,7 +2,7 @@
 
 import Switch from 'react-switch';
 
-const TimexSwitch = ({ checked, onChange }) => {
+const TimexSwitch = ({ value, checked, onChange }) => {
   return (
     <Switch
       width={44}
@@ -13,6 +13,7 @@ const TimexSwitch = ({ checked, onChange }) => {
       uncheckedIcon={false}
       checked={checked}
       onChange={onChange}
+      value={value}
     />
   );
 };

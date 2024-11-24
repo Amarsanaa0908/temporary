@@ -3,15 +3,14 @@
 import { useState } from 'react';
 import { Table } from '@/ui';
 import { servicesC } from '@/lib/TableColumns/Admin/User/servicesC';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import EditService from '../Modals/Settings/EditService';
 
 const Services = () => {
-  const { setReload } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
+  const [tbRefresh, setTbRefresh] = useState(false);
   const [data, setData] = useState();
   const [type, setType] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
@@ -37,12 +36,12 @@ const Services = () => {
             </p>
           ),
           onYes: async () => {
-            setReload(true);
+            setTbRefresh(true);
 
             await callDelete(`${apiList.service}/?id=${data.id}`);
             hideAlert();
 
-            setReload(false);
+            setTbRefresh(false);
           },
         });
         break;
@@ -55,12 +54,14 @@ const Services = () => {
         type={type}
         data={data}
         open={openEdit}
+        setTbRefresh={setTbRefresh}
         setOpen={setOpenEdit}
       />
 
       <Table
         api='/service/list'
         columns={servicesC()}
+        refresh={tbRefresh}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
         createHandler={createHandler}
         actionsHandler={actionsHandler}

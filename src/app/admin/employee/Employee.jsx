@@ -97,9 +97,7 @@ const Employee = ({ title }) => {
               <InfoCol>
                 <InfoLabel label='Туршлага' />
                 <InfoData>
-                  {info?.experience
-                    ? `${info.experience} жил`
-                    : getIfEmpty(info.experience)}
+                  {info?.experience ? `${info.experience} жил` : getIfEmpty()}
                 </InfoData>
               </InfoCol>
             </InfoRow>

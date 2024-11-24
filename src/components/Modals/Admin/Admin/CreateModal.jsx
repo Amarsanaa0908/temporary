@@ -3,9 +3,9 @@
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { useMainContext } from '@/context/MainContext';
 import { FormElement, Modal } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
-import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   firstName: Yup.string().required('Нэрээ оруулна уу'),

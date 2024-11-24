@@ -25,12 +25,7 @@ const TimexModal = ({
   };
 
   const okHandler = () => {
-    if (enableForm) {
-      onOK();
-      return;
-    }
-
-    onOK();
+    enableForm || onOK();
   };
 
   return (

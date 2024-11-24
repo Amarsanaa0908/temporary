@@ -7,7 +7,7 @@ import { apiList, callPut } from '@/axios/api';
 
 export const employeeC = () => {
   const { setReload } = useMainContext();
-  const { showAlert } = useAlert();
+  const { showAlert, hideAlert } = useAlert();
 
   const handleSwitchChange = (id, nickname, checked) => {
     let type = 'идэвхгүй';
@@ -26,6 +26,7 @@ export const employeeC = () => {
         setReload(true);
 
         await callPut(`${apiList.employee}/?id=${id}`);
+        hideAlert();
 
         setReload(false);
       },
