@@ -1,25 +1,92 @@
 'use client';
 
-import AdminLayout from '@/layouts/AdminLayout';
-// import BasicTable from '@/utils/Table/BasicTable';
-// import SortingTable from '@/utils/Table/SortingTable';
-// import GlobalFiltering from '@/utils/Table/GlobalFiltering';
-// import ColumnFiltering from '@/utils/Table/ColumnFiltering';
-// import PaginationTable from '@/utils/Table/PaginationTable';
-// import SelectingRow from '@/utils/Table/SelectingRow';
-import { Table } from '@/ui';
+import { useEffect, useState } from 'react';
+import { getRole } from '@/lib/auth';
+import { ADMIN_TYPES } from '@/lib/constants';
+import { incomeC } from '@/lib/TableColumns/Admin/Report/incomeC';
 import Box from '@/utils/Box';
+import ReportTable from '@/utils/ReportTable';
+import AdminLayout from '@/layouts/AdminLayout';
 
 const Income = ({ title }) => {
-  const actionsHandler = (key, data) => {
-    switch (key) {
-      case 'EDIT':
-        alert(`This is edit action: ${data.phone}`);
-        break;
-      case 'DELETE':
-        alert(`This is delete action: ${data.phone}`);
-        break;
+  const [role, setRole] = useState('');
+
+  useEffect(() => {
+    setRole(getRole());
+  }, []);
+
+  const getFilters = () => {
+    const FILTERS = [
+      {
+        required: true,
+        key: 'dates',
+        childKeys: ['startDate', 'endDate'],
+        label: 'Захиалгын огноо',
+        type: 'rangeDate',
+      },
+      {
+        key: 'times',
+        childKeys: ['startTime', 'endTime'],
+        label: 'Захиалгын цаг',
+        type: 'rangeTime',
+      },
+      {
+        key: 'serviceId',
+        label: 'Үйлчилгээ',
+        type: 'select',
+      },
+      {
+        key: 'employeeId',
+        label: 'Ажилтны нэр',
+        type: 'select',
+      },
+      {
+        key: 'orderDates',
+        childKeys: ['qpayDateStart', 'qpayDateEnd'],
+        label: 'Урьдчилгаа төлсөн огноо',
+        type: 'rangeDate',
+      },
+      {
+        key: 'prePayment',
+        childKeys: ['prePaymentMin', 'prePaymentMax'],
+        label: 'Урьдчилгаа төлбөр',
+        type: 'amount',
+      },
+      {
+        key: 'price',
+        childKeys: ['priceMin', 'priceMax'],
+        label: 'Бүртгэсэн үнийн дүн',
+        type: 'amount',
+      },
+      {
+        key: 'priceUpdated',
+        childKeys: ['priceUpdatedMin', 'priceUpdatedMax'],
+        label: 'Зассан үнийн дүн',
+        type: 'amount',
+      },
+      {
+        key: 'sales',
+        childKeys: ['salesMin', 'salesMax'],
+        label: 'Орлогын дүн',
+        type: 'amount',
+      },
+      {
+        label: 'Төлөв',
+        key: 'statusCode',
+        type: 'multiSelect',
+      },
+    ];
+
+    if (role === ADMIN_TYPES.company) {
+      FILTERS.unshift({
+        required: true,
+        key: 'branch',
+        label: 'Салбар',
+        type: 'select',
+      });
     }
+
+    return FILTERS;
   };
 
   return (
@@ -28,10 +95,11 @@ const Income = ({ title }) => {
         title={title}
         noDivider
       >
-        <Table
-          actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
-          actionsHandler={actionsHandler}
-          // rowOnClick={(data) => alert(JSON.stringify(data, null, 2))}
+        <ReportTable
+          urlType='income'
+          filters={getFilters()}
+          columns={incomeC}
+          excelName={title}
         />
       </Box>
     </AdminLayout>

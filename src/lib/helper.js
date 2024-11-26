@@ -1,6 +1,7 @@
 import { apiList, callGet } from '@/axios/api';
 import { filterActions } from './constants';
 import { getToken } from './auth';
+import { Notification } from '@/ui';
 
 const SMALL_MENU_KEY = 'SMALL_MENU';
 
@@ -24,6 +25,17 @@ export const checkAuthPage = () => {
   } else {
     return false;
   }
+};
+
+export const copyClipboard = (id) => {
+  let copyText = document.getElementById(id);
+
+  copyText.select();
+  copyText.setSelectionRange(0, 99999);
+
+  navigator.clipboard.writeText(copyText.value);
+
+  Notification.success({ title: 'Амжилттай хуулагдлаа' });
 };
 
 export const getIfEmpty = (value, enableNull = false) => {

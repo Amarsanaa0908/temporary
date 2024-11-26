@@ -134,7 +134,11 @@ const TimexDatePicker = ({
 
   const cleanerHandler = () => {
     onChange();
-    setTempValue();
+    if (range) {
+      setTempValue([]);
+    } else {
+      setTempValue();
+    }
 
     hideCalendar();
   };
@@ -144,6 +148,10 @@ const TimexDatePicker = ({
 
     if (range) {
       _value = String(inputVal).split(' ~ ');
+
+      if (!inputVal) {
+        _value = ['', ''];
+      }
     }
 
     return (

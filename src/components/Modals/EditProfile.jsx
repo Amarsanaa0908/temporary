@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { FormElement, ImageUploader, InputPassword, Modal, Select } from '@/ui';
+import { FormElement, InputPassword, Modal, PhotoUploader, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
@@ -101,6 +101,17 @@ const EditProfile = ({ which, data, open, setOpen }) => {
     setReload(true);
 
     if (which === 'profile') {
+      const formData = new FormData();
+      formData.append('profile', getValues('profile'));
+
+      callPatch(`${apiList.user}/info`, formData).then((res) => {
+        if (res.status) {
+          closeHandler();
+          fecthUserInfo();
+        }
+
+        setReload(false);
+      });
     } else if (which === 'email') {
       callPost(`${apiList.user}/info/email`, {
         email: getValues('email'),
@@ -144,7 +155,15 @@ const EditProfile = ({ which, data, open, setOpen }) => {
   const renderInput = (field) => {
     switch (which) {
       case 'profile':
-        return <ImageUploader getFile={(val) => setValue('profile', val)} />;
+        return (
+          <PhotoUploader
+            file={data?.profileImage}
+            width={80}
+            getFile={(val) => setValue('profile', val)}
+            center
+            avatar
+          />
+        );
       case 'password':
         return (
           <InputPassword

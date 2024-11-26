@@ -10,6 +10,7 @@ export { default as DefaultAvatarIcon } from './DefaultAvatar';
 export { default as ChevronDoubleArrow } from './ChevronDoubleArrow';
 export { default as ChevronArrow } from './ChevronArrow';
 export { default as CheckedOutline } from './CheckedOutline';
+export { default as CheckedFill } from './CheckedFill';
 export { default as StarOutline } from './StarOutline';
 export { default as UsersIcon } from './Users';
 export { default as LogoutIcon } from './Logout';
@@ -37,6 +38,16 @@ export { default as LocationIcon } from './Location';
 export { default as OfficeIcon } from './Office';
 export { default as CardMinusIcon } from './CardMinus';
 export { default as CardPlusIcon } from './CardPlus';
+
+export { default as PersonIcon } from './Person';
+export { default as InfinityIcon } from './Infinity';
+export { default as TransactionIcon } from './Transaction';
+export { default as ThunderIcon } from './Thunder';
+export { default as PeopleTeamIcon } from './PeopleTeam';
+export { default as PeopleIcon } from './People';
+export { default as ParkIncomeIcon } from './ParkIncome';
+export { default as CorporateIcon } from './Corporate';
+export { default as DashboardIcon } from './Dashboard';
 
 export { default as Picon1 } from './picons/Picon1';
 export { default as Picon2 } from './picons/Picon2';

@@ -2,13 +2,16 @@ const FormElement = ({
   children,
   label = '',
   message,
+  rounded = false,
   hideAsterisk = false,
   shownInputAsterrisk = false,
 }) => {
   return (
-    <div>
-      <div className='flex flex-col'>
-        <span className='flex'>
+    <div className='h-full flex flex-col justify-end'>
+      <div className='w-full flex flex-col'>
+        <span
+          className={[rounded && hideAsterisk ? 'pl-2' : '', 'flex'].join(' ')}
+        >
           {hideAsterisk || (
             <span className='text-red-500 leading-snug mr-[2px]'>*</span>
           )}

@@ -1,4 +1,10 @@
-const dataType = {
+export const ADMIN_TYPES = {
+  super: 'SUPER_ADMIN',
+  company: 'COMPANY_ADMIN',
+  branch: 'BRANCH_ADMIN',
+};
+
+export const dataType = {
   TEXT: 'text',
   NUMBER: 'number',
   DATE: 'date',
@@ -13,16 +19,16 @@ const dataType = {
   SEPARATOR: 'separator',
 };
 
-const dateFormats = {
+export const dateFormats = {
   WITHOUT_TIME: 'YYYY-MM-DD',
   WITH_TIME: 'YYYY-MM-DD HH:mm:ss',
 };
 
-const filterActions = {
+export const filterActions = {
   THAN_EQUAL: '<=>',
   EQUALS: '=',
   CONTAINS: 'like',
   IN_RANGE: 'between',
 };
 
-export { dataType, dateFormats, filterActions };
+// export { dataType, dateFormats, filterActions };

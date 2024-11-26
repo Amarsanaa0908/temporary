@@ -3,7 +3,8 @@ const RadioButton = ({
   name = '',
   label = '',
   value,
-  defaultChecked = false,
+  checked,
+  defaultChecked,
   onChange,
 }) => {
   return (
@@ -18,6 +19,7 @@ const RadioButton = ({
           name={name}
           type='radio'
           value={value}
+          checked={checked}
           defaultChecked={defaultChecked}
           onChange={onChange}
         />

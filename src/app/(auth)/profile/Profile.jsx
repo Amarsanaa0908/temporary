@@ -53,13 +53,6 @@ const Profile = ({ title }) => {
           title={title}
           subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
         >
-          <EditProfile
-            which={which}
-            data={userInfo}
-            open={openModal}
-            setOpen={setOpenModal}
-          />
-
           <div className='flex flex-col gap-4'>
             <div className='flex flex-col items-center gap-4 border-2 rounded-xl p-16'>
               <div className='relative w-[68px] h-[68px]'>

@@ -1,4 +1,5 @@
 .rc-tooltip {
+  z-index: 99999;
   opacity: 1 !important;
 }
 

@@ -60,6 +60,10 @@
 }
 
 @layer base {
+  .click_effect {
+    cursor: pointer;
+  }
+
   button:active,
   .like_btn:active,
   .click_effect:active {

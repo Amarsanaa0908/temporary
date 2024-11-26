@@ -33,7 +33,11 @@ const Select = ({
     round = '58px';
   }
 
-  const getInitialValue = () => {
+  const getObjValue = () => {
+    if (multiple) {
+      return value;
+    }
+
     if (options?.length > 0) {
       const find = options.find((item) => item.value === value);
 
@@ -46,11 +50,11 @@ const Select = ({
       className='cursor-not-allowed w-full h-[36px] flex items-center bg-light_grey text-gray-500 text-sm px-[8px]'
       style={{ borderRadius: round }}
     >
-      {getInitialValue() ? getInitialValue().label : _placeholder}
+      {getObjValue() ? getObjValue().label : _placeholder}
     </div>
   ) : (
     <RctSelect
-      styles={CUSTOM_STYLES(widthFit, round, searchable, alert)}
+      styles={CUSTOM_STYLES(multiple, widthFit, round, searchable, alert)}
       components={{
         DropdownIndicator: ({ selectProps }) => (
           <div className='w-[36px] grid place-content-center text-gray-400 text-lg'>
@@ -72,7 +76,7 @@ const Select = ({
       }}
       placeholder={_placeholder}
       options={options}
-      value={getInitialValue()}
+      value={getObjValue()}
       defaultValue={defaultValue}
       isClearable={!hiddenClear}
       isSearchable={searchable}
@@ -83,7 +87,7 @@ const Select = ({
   );
 };
 
-const CUSTOM_STYLES = (widthFit, round, searchable, alert) => {
+const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
   function getBorderOutline(_menuIsOpen) {
     if (alert) {
       return {
@@ -126,7 +130,7 @@ const CUSTOM_STYLES = (widthFit, round, searchable, alert) => {
       ...base,
       cursor: getCursor(state.isDisabled, state.menuIsOpen, searchable),
       minHeight: '34px',
-      height: '34px',
+      height: multiple ? 'min-content' : '34px',
       flexWrap: 'nowrap',
       boxShadow: 'none',
       color: 'var(--dark-color)',
@@ -140,8 +144,7 @@ const CUSTOM_STYLES = (widthFit, round, searchable, alert) => {
     }),
     valueContainer: (base) => ({
       ...base,
-      minHeight: '34px',
-      height: '34px',
+      height: '100%',
       display: 'flex',
       alignItems: 'center',
       padding: '0 8px',
@@ -160,9 +163,6 @@ const CUSTOM_STYLES = (widthFit, round, searchable, alert) => {
       lineHeight: '30px',
       backgroundColor: 'white',
       color: state.isSelected ? 'var(--primary-color)' : 'black',
-      // whiteSpace: 'nowrap',
-      // overflow: 'hidden',
-      // textOverflow: 'ellipsis',
       padding: '0 8px',
       '&:hover': {
         backgroundColor: 'var(--primary-color)',
@@ -176,8 +176,9 @@ const CUSTOM_STYLES = (widthFit, round, searchable, alert) => {
     }),
     placeholder: (base) => ({
       ...base,
-      margin: '0',
-      padding: '0',
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center',
     }),
     multiValue: (base) => ({
       ...base,

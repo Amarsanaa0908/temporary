@@ -1,0 +1,346 @@
+'use client';
+
+import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { v4 as uuid } from 'uuid';
+import {
+  CorporateIcon,
+  DashboardIcon,
+  InfinityIcon,
+  ParkIncomeIcon,
+  PeopleTeamIcon,
+  PersonIcon,
+  ThunderIcon,
+  TransactionIcon,
+} from '@/utils/icons';
+import { numberWithCommas } from '@/lib/helper';
+import { useAlert } from '@/context/AlertContext';
+import Setting from '../Modals/Packages/Setting';
+import Activation from '../Modals/Packages/Activation';
+
+const Items = ({
+  role,
+  interval,
+  activatedPack,
+  packPro,
+  packTeam,
+  packBusiness,
+}) => {
+  const searchParams = useSearchParams();
+  const payType = searchParams.get('type');
+
+  const { showAlert, hideAlert } = useAlert();
+
+  const [selectedPack, setSelectedPack] = useState({});
+  const [amount, setAmount] = useState('');
+  const [openActivation, setOpenActivation] = useState(false);
+  const [openSetting, setOpenSetting] = useState(false);
+
+  let PACK_PRO;
+  let PACK_TEAM;
+  let PACK_BUSINESS;
+
+  if (packPro) {
+    PACK_PRO = {
+      icon: <ThunderIcon />,
+      desc: 'Хувиараа бие даасан үйлчилгээ эрхлэгчдэд тохиромжтой',
+      texts: [
+        {
+          icon: <PersonIcon />,
+          title: `1-${packPro.employeeCnt} ажилтан`,
+          text: `${packPro.employeeCnt} хүртэл бүртгэх боломжтой`,
+        },
+        {
+          icon: <InfinityIcon />,
+          title: 'Хязгааргүй үйлчилгээ бүртгэх',
+          text: 'Бүх төрлийн үйлчилгээнүүд',
+        },
+        {
+          icon: <TransactionIcon />,
+          title: 'Гүйлгээний тайлан харах эрх',
+          text: 'Timex дээр хийгдсэн гүйлгээ бүр',
+        },
+      ],
+    };
+  }
+
+  if (packTeam) {
+    PACK_TEAM = {
+      icon: <PeopleTeamIcon />,
+      desc: 'Хоёроос дээш хүнтэй хамт олон байгууллагад тохиромжтой',
+      texts: [
+        {
+          icon: <PersonIcon />,
+          title: `1-${packTeam.employeeCnt} ажилтан`,
+          text: `${packTeam.employeeCnt} хүртэл бүртгэх боломжтой`,
+        },
+        {
+          icon: <InfinityIcon />,
+          title: 'Хязгааргүй үйлчилгээ бүртгэх',
+          text: 'Бүх төрлийн үйлчилгээнүүд',
+        },
+        {
+          icon: <ParkIncomeIcon />,
+          title: 'Тайлан харах эрх',
+          text: 'Захиалга, гүйлгээ, орлого',
+        },
+      ],
+    };
+  }
+
+  if (packBusiness) {
+    PACK_BUSINESS = {
+      icon: <CorporateIcon />,
+      desc: 'Олон салбартай томоохон бизнесийн үйл ажиллагааг дээшлүүлэхэд тохиромжтой',
+      texts: [
+        {
+          icon: <InfinityIcon />,
+          title: 'Ажилтны тоо хязгааргүй',
+          text: 'Хэдэн ч ажилтантай байж болно',
+        },
+        {
+          icon: <InfinityIcon />,
+          title: 'Хязгааргүй үйлчилгээ бүртгэх',
+          text: 'Бүх төрлийн үйлчилгээнүүд',
+        },
+        {
+          icon: <DashboardIcon />,
+          title: 'Салбарын нэгдсэн удирдлага',
+          text: 'Нэгдсэн дашбоард харах',
+        },
+      ],
+    };
+  }
+
+  const getButtonDisabled = (_package) => {
+    if (payType === 'upgrade') {
+      const credit = parseFloat(activatedPack?.credit);
+      const amt = parseFloat(_package?.amt);
+
+      return credit > amt;
+    }
+
+    if (payType === 'extend') {
+      return role !== 'super_admin' && activatedPack?.id !== _package.id;
+    }
+  };
+
+  const activeHandler = (num) => {
+    if (role === 'super_admin') {
+      setOpenSetting(true);
+    } else {
+      setOpenActivation(true);
+    }
+
+    switch (num) {
+      case 1:
+        setSelectedPack(packPro);
+        break;
+
+      case 2:
+        setSelectedPack(packTeam);
+        break;
+      case 3:
+        setSelectedPack(packBusiness);
+        break;
+    }
+  };
+
+  const onClickHandler = (num) => {
+    if (role !== 'super_admin' && (num === 1 || num === 2)) {
+      showAlert({
+        content: (
+          <div className='flex flex-col gap-4'>
+            <p>
+              Таны сонгосон багц нь салбаруудын нэгдсэн удирдлагын дэлгэцэнд
+              мэдээллээ харуулах боломжгүй багц болохыг анхаарна уу!
+            </p>
+
+            <p>
+              Санал болгох багц: <b>Timex Business</b>
+            </p>
+          </div>
+        ),
+        yesText: 'Ойлголоо',
+        noText: 'Буцах',
+        onYes: () => {
+          activeHandler(num);
+          hideAlert();
+        },
+      });
+    } else {
+      activeHandler(num);
+    }
+  };
+
+  return (
+    <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
+      <Activation
+        payType={payType}
+        id={selectedPack.id}
+        open={openActivation}
+        setOpen={setOpenActivation}
+      />
+
+      <Setting
+        selectedPack={selectedPack}
+        open={openSetting}
+        setOpen={setOpenSetting}
+      />
+
+      <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
+        <div className='flex flex-col gap-2'>
+          <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+            {PACK_PRO.icon}
+          </div>
+
+          <b>{packPro.name}</b>
+          <p className='text-sm text-gray-500'>{PACK_PRO.desc}</p>
+
+          <span className='flex items-end'>
+            <b className='text-xl'>
+              {numberWithCommas(parseInt(packPro?.amt))}₮
+            </b>
+            <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
+          </span>
+
+          <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
+            {PACK_PRO.texts.map((item) => (
+              <li
+                key={uuid()}
+                className='flex items-center gap-2 text-sm'
+              >
+                <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+                  {item.icon}
+                </div>
+
+                <span>
+                  <b className='font-medium'>{item.title}</b>
+                  <p className='text-gray-500'>{item.text}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className='border-t pt-2'>
+          <button
+            className='normal_btn w-full bg-grey text-dark mt-2'
+            disabled={getButtonDisabled(packPro, 'Pro')}
+            onClick={() => onClickHandler(1)}
+          >
+            {role === 'super_admin' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+          </button>
+        </div>
+      </div>
+
+      <div
+        className='flex flex-col justify-between border rounded-3xl p-4.5'
+        style={{
+          background:
+            'radial-gradient(88.95% 88.95% at 50% 11.05%,rgba(236, 0, 255, 0.11) 7.19%,rgba(239, 204, 94, 0.12) 50.73%,rgba(64, 255, 61, 0.05) 77.62%,rgba(255, 255, 255, 0.15) 100%),#fff',
+        }}
+      >
+        <div className='flex flex-col gap-2'>
+          <div className='flex justify-between'>
+            <div className='w-10 h-10 flex justify-center items-center bg-white border rounded-full'>
+              {PACK_TEAM.icon}
+            </div>
+
+            {role === 'super_admin' || (
+              <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
+                Санал болгох
+              </p>
+            )}
+          </div>
+
+          <b>{packTeam.name}</b>
+          <p className='text-sm text-gray-500'>{PACK_TEAM.desc}</p>
+
+          <span className='flex items-end'>
+            <b className='text-xl'>
+              {numberWithCommas(parseInt(packTeam?.amt))}₮
+            </b>
+            <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
+          </span>
+
+          <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
+            {PACK_TEAM.texts.map((item) => (
+              <li
+                key={uuid()}
+                className='flex items-center gap-2 text-sm'
+              >
+                <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+                  {item.icon}
+                </div>
+
+                <span>
+                  <b className='font-medium'>{item.title}</b>
+                  <p className='text-gray-500'>{item.text}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className='border-t pt-2'>
+          <button
+            className='normal_btn w-full bg-dark text-grey mt-2'
+            disabled={getButtonDisabled(packPro, 'Pro')}
+            onClick={() => onClickHandler(2)}
+          >
+            {role === 'super_admin' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+          </button>
+        </div>
+      </div>
+
+      <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
+        <div className='flex flex-col gap-2'>
+          <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+            {PACK_BUSINESS.icon}
+          </div>
+
+          <b>{packBusiness.name}</b>
+          <p className='text-sm text-gray-500'>{PACK_BUSINESS.desc}</p>
+
+          <span className='flex items-end'>
+            <b className='text-xl'>
+              {numberWithCommas(parseInt(packBusiness?.amt))}₮
+            </b>
+            <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
+          </span>
+
+          <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
+            {PACK_BUSINESS.texts.map((item) => (
+              <li
+                key={uuid()}
+                className='flex items-center gap-2 text-sm'
+              >
+                <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+                  {item.icon}
+                </div>
+
+                <span>
+                  <b className='font-medium'>{item.title}</b>
+                  <p className='text-gray-500'>{item.text}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className='border-t pt-2'>
+          <button
+            className='normal_btn w-full bg-grey text-dark mt-2'
+            disabled={getButtonDisabled(packPro, 'Pro')}
+            onClick={() => onClickHandler(3)}
+          >
+            {role === 'super_admin' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Items;

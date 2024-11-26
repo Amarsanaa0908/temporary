@@ -1,6 +1,3 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import { RangeIcon } from '@/utils/icons';
 
 const InputDouble = ({
@@ -23,18 +20,11 @@ const InputDouble = ({
   const DISABLED_INPUT =
     'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-grey has-[input:disabled]:border-grey';
 
-  const [values, setValues] = useState(value);
-
-  useEffect(() => {
-    setValues(value);
-  }, [value]);
-
   const onChangeHandler = (e, index) => {
-    const updatedValues = [values[0] || '', values[1] || ''];
+    const updatedValues = [value[0] || '', value[1] || ''];
 
     updatedValues[index] = e.target.value ?? '';
 
-    setValues(updatedValues);
     onChange && onChange(updatedValues);
   };
 
@@ -58,7 +48,7 @@ const InputDouble = ({
             ].join(' ')}
             placeholder={placeholder[0]}
             type={type}
-            value={values[0]}
+            value={value[0] || ''}
             readOnly={readOnly}
             onChange={(e) => onChangeHandler(e, 0)}
           />
@@ -76,7 +66,7 @@ const InputDouble = ({
             ].join(' ')}
             placeholder={placeholder[1]}
             type={type}
-            value={values[1]}
+            value={value[1] || ''}
             readOnly={readOnly}
             onChange={(e) => onChangeHandler(e, 1)}
           />

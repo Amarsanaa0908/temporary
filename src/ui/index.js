@@ -9,7 +9,6 @@ export { default as Modal } from './TimexModal';
 export { default as FormElement } from './FormElement';
 export { default as Photo } from './Photo';
 export { default as PhotoUploader } from './PhotoUploader';
-export { default as ImageUploader } from './ImageUploader';
 export { default as InputAddon } from './InputAddon';
 export { default as InputPrefix } from './InputPrefix';
 export { default as InputPassword } from './InputPassword';

@@ -1,6 +1,6 @@
 import { Select } from '.';
 
-const SelectTimes = ({ placeholder, value, onChange }) => {
+const SelectTimes = ({ placeholder, value, rounded, onChange }) => {
   let times = [
     '--:--',
     '00:00',
@@ -64,6 +64,7 @@ const SelectTimes = ({ placeholder, value, onChange }) => {
       options={_options}
       placeholder={placeholder}
       value={value}
+      rounded={rounded}
       hiddenClear
       onChange={onChange}
     />

@@ -172,6 +172,8 @@ const apiList = {
   timetable: '/timetable',
   vacation: '/vacation',
   order: '/order',
+  payment: '/payment',
+  report: '/report',
 };
 
 export {

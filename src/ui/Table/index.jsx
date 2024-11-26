@@ -19,6 +19,7 @@ import Filters from './Filters';
 const Table = ({
   api = '',
   customQuery = '',
+  data,
   columns = [],
   /* ===== columns =====================
     - accessorKey !* REQUIRED *!
@@ -64,22 +65,27 @@ const Table = ({
   const [totalPages, setTotalPages] = useState(null);
 
   const fetchList = useCallback(async () => {
-    const params = getParamsTable({
-      customQuery,
-      filterMap,
-      sortingCol,
-      currentPage,
-      pageSize,
-      noPagination,
-    });
+    if (data) {
+      setTotalCount(data?.length);
+    } else {
+      const params = getParamsTable({
+        customQuery,
+        filterMap,
+        sortingCol,
+        currentPage,
+        pageSize,
+        noPagination,
+      });
 
-    const res = await callGetList(`${api}${params}`);
+      const res = await callGetList(`${api}${params}`);
 
-    setFetchData(res?.items || []);
-    setTotalCount(res?.total);
-    setTotalPages(res?.total_pages);
+      setFetchData(res?.items || []);
+      setTotalCount(res?.total);
+      setTotalPages(res?.total_pages);
+    }
   }, [
     api,
+    data,
     customQuery,
     filterMap,
     sortingCol,
@@ -92,14 +98,18 @@ const Table = ({
     fetchList();
   }, [reload, refresh, api, fetchList]);
 
-  const DATA = useMemo(
-    () =>
-      fetchData.map((item, idx) => ({
-        ...item,
-        number: (currentPage - 1) * pageSize + idx + 1,
-      })),
-    [fetchData, currentPage, pageSize]
-  );
+  const DATA = useMemo(() => {
+    let _data = fetchData;
+
+    if (data) {
+      _data = data;
+    }
+
+    return _data.map((item, idx) => ({
+      ...item,
+      number: (currentPage - 1) * pageSize + idx + 1,
+    }));
+  }, [data, fetchData, currentPage, pageSize]);
 
   const COLUMNS = GetColumns({
     columns: columns.filter((col) => !col.hideFromTable),
@@ -172,7 +182,12 @@ const Table = ({
         </button>
       )}
 
-      <div className='overflow-auto border rounded-4.5'>
+      <div
+        className={[
+          'overflow-auto border',
+          DATA?.length > 0 ? 'rounded-4.5' : 'rounded-t-4.5',
+        ].join(' ')}
+      >
         <table className='w-full border-collapse text-small'>
           <thead className='bg-primary/10'>
             {TABLE.getHeaderGroups().map((headerGroup) => (
@@ -255,9 +270,12 @@ const Table = ({
             ))}
           </tbody>
         </table>
-
-        {DATA?.length > 0 || <center className='p-2'>{getIfEmpty()}</center>}
       </div>
+      {DATA?.length > 0 || (
+        <center className='border rounded-b-4.5 text-sm p-2'>
+          {getIfEmpty()}
+        </center>
+      )}
 
       {noPagination || (
         <div className='flex justify-between items-center gap-2 sm:gap-4 mt-3'>

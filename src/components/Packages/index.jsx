@@ -1,0 +1,138 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { RadioButton } from '@/ui';
+import { useAlert } from '@/context/AlertContext';
+import { apiList, callGet, callPost } from '@/axios/api';
+import Box from '@/utils/Box';
+import Items from './Items';
+
+const Packages = ({ role, title = '', subtitle }) => {
+  const router = useRouter();
+
+  const { showAlert, hideAlert } = useAlert();
+
+  const [activatedPack, setActivatedPack] = useState();
+  const [intervals, setIntervals] = useState([]);
+  const [checkedIntervalName, setCheckedIntervalName] = useState('Сараар');
+  const [checkedIntervalCode, setCheckedIntervalCode] = useState(
+    'PAYMENT_INTERVAL_MONTH'
+  );
+
+  const [packPro, setPackPro] = useState({});
+  const [packTeam, setPackTeam] = useState({});
+  const [packBusiness, setPackBusiness] = useState({});
+
+  useEffect(() => {
+    callGet(`${apiList.ref}filters=["parent_code","PAYMENT_INTERVAL"]`).then(
+      (res) => {
+        if (res?.items?.length > 0) {
+          setIntervals(res.items);
+        }
+      }
+    );
+  }, []);
+
+  useEffect(() => {
+    if (role !== 'super_admin') {
+      callGet(`${apiList.payment}/user`).then((res) => {
+        if (res?.status) {
+          setActivatedPack(res.data);
+        }
+      });
+    }
+  }, [role]);
+
+  useEffect(() => {
+    let API = `${apiList.payment}/conf`;
+
+    if (role === 'super_admin') {
+      API = `${apiList.admin}/package`;
+    }
+
+    callGet(`${API}?filters=["intervalCode", "${checkedIntervalCode}"]`).then(
+      (res) => {
+        if (res?.items) {
+          const { items } = res;
+
+          const pack_pro = items?.find((item) =>
+            String(item.name).includes('Pro')
+          );
+          const pack_team = items?.find((item) =>
+            String(item.name).includes('Team')
+          );
+          const pack_business = items?.find((item) =>
+            String(item.name).includes('Business')
+          );
+
+          setPackPro(pack_pro);
+          setPackTeam(pack_team);
+          setPackBusiness(pack_business);
+        }
+      }
+    );
+  }, [role, checkedIntervalCode]);
+
+  const activeFreePack = () => {
+    showAlert({
+      width: 400,
+      content: 'Та үнэгүй хувилбарыг авах гэж байна',
+      onYes: () => {
+        callPost(`${apiList.payment}/free`).then((res) => {
+          if (res?.status) {
+            router.push('/package-info');
+            hideAlert();
+          }
+        });
+      },
+    });
+  };
+
+  return (
+    <Box
+      title={title}
+      subtitle={subtitle}
+      right={
+        role === 'super_admin' || activatedPack ? null : (
+          <button onClick={activeFreePack}>Үнэгүй турших</button>
+        )
+      }
+    >
+      <b className='text-lg font-medium'>Багцын хугацаа</b>
+      <div className='flex flex-wrap gap-x-4.5 gap-y-2 mt-1 mb-6'>
+        {intervals.map((item) => (
+          <button
+            key={item.code}
+            className='normal_btn h-auto gap-4.5 text-gray-600 font-semibold rounded-2xl px-3 py-2 hover:border-gray-200 hover:shadow-none'
+            onClick={() => {
+              setCheckedIntervalCode(item.code);
+              setCheckedIntervalName(item.name);
+            }}
+          >
+            {item.name}
+
+            <RadioButton
+              id={item.code}
+              name='interval'
+              value={item.code}
+              checked={checkedIntervalCode === item.code}
+              onChange={(e) => setCheckedIntervalCode(e.target.value)}
+            />
+          </button>
+        ))}
+      </div>
+
+      <Items
+        role={role}
+        interval={checkedIntervalName}
+        activatedPack={activatedPack}
+        packPro={packPro}
+        packTeam={packTeam}
+        packBusiness={packBusiness}
+      />
+    </Box>
+  );
+};
+
+export default Packages;

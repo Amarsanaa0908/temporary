@@ -2,8 +2,8 @@ const Box = ({
   children,
   title,
   subtitle = '',
+  right,
   widthFit = false,
-  rightSubtitle = false,
   noDivider = false,
   noBodyPadding = false,
 }) => {
@@ -16,19 +16,19 @@ const Box = ({
     >
       <div
         className={[
-          'flex flex-wrap gap-2',
+          'flex justify-between items-center p-4.5',
           noDivider ? '' : 'border-b mb-4.5',
-          title || subtitle ? 'p-4.5' : 'p-3',
-          rightSubtitle ? 'justify-between items-center' : 'flex-col',
         ].join(' ')}
       >
-        {title && (
-          <h3 className='text-xl font-semibold leading-none'>{title}</h3>
-        )}
+        <span className={['flex flex-col gap-1'].join(' ')}>
+          {title && (
+            <h3 className='text-xl font-semibold leading-none'>{title}</h3>
+          )}
 
-        {subtitle && (
-          <p className={rightSubtitle ? '' : 'text-gray-500'}>{subtitle}</p>
-        )}
+          {subtitle && <p className='text-gray-500'>{subtitle}</p>}
+        </span>
+
+        {right}
       </div>
 
       <div className={noBodyPadding ? '' : 'px-4.5 pb-4.5'}>{children}</div>
