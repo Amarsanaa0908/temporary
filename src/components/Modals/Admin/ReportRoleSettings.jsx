@@ -3,12 +3,9 @@
 import { useEffect, useState } from 'react';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { Modal, Switch } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callPost } from '@/axios/api';
 
-const ReportRoleSettings = ({ data, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
   const [roles, setRoles] = useState({});
 
   useEffect(() => {
@@ -24,7 +21,7 @@ const ReportRoleSettings = ({ data, open, setOpen }) => {
   };
 
   const saveOnClick = () => {
-    setReload(true);
+    setIsLoading(true);
 
     const ROLES = {
       code: data.code,
@@ -41,7 +38,7 @@ const ReportRoleSettings = ({ data, open, setOpen }) => {
     callPost(`${apiList.admin}/report`, ROLES).then((res) => {
       if (res?.status) {
         setOpen(false);
-        setReload(false);
+        setIsLoading(false);
       }
     });
   };

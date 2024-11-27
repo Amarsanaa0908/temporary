@@ -1,12 +1,10 @@
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { dataType } from '@/lib/constants';
 import { getIfEmpty } from '@/lib/helper';
 import { Switch, Tooltip } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
 
-export const servicesC = () => {
-  const { setReload } = useMainContext();
+export const servicesC = (setIsLoading) => {
   const { showAlert, hideAlert } = useAlert();
 
   const handleSwitchChange = (id, name, checked) => {
@@ -23,7 +21,7 @@ export const servicesC = () => {
         </p>
       ),
       onYes: async () => {
-        setReload(true);
+        setIsLoading(true);
 
         await callPatch(`${apiList.service}/`, {
           id,
@@ -31,7 +29,7 @@ export const servicesC = () => {
         });
         hideAlert();
 
-        setReload(false);
+        setIsLoading(false);
       },
     });
   };

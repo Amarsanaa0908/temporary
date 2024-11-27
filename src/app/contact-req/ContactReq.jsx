@@ -15,8 +15,8 @@ import ResultModal from '@/components/Modals/Admin/ContactReq/ResultModal';
 import StatusModal from '@/components/Modals/Admin/ContactReq/StatusModal';
 
 const ContactReq = ({ title }) => {
+  const [isLoading, setIsLoading] = useState(false);
   const [userID, setUserID] = useState();
-
   const [openAssignModal, setOpenAssignModal] = useState(false);
   const [openResultModal, setOpenResultModal] = useState(false);
   const [openStatusModal, setOpenStatusModal] = useState(false);
@@ -46,24 +46,28 @@ const ContactReq = ({ title }) => {
         <AssignModal
           userID={userID}
           open={openAssignModal}
+          setIsLoading={setIsLoading}
           setOpen={setOpenAssignModal}
         />
 
         <ResultModal
           userID={userID}
           open={openResultModal}
+          setIsLoading={setIsLoading}
           setOpen={setOpenResultModal}
         />
 
         <StatusModal
           userID={userID}
           open={openStatusModal}
+          setIsLoading={setIsLoading}
           setOpen={setOpenStatusModal}
         />
 
         <Table
           api='/contact/req/list'
           columns={contactReqC}
+          loading={isLoading}
           actionHeader='Хадгалах'
           actions={[
             {

@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { useMainContext } from '@/context/MainContext';
 import { FormElement, Modal } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
@@ -15,9 +14,7 @@ const schema = Yup.object({
   code: Yup.string().required('Промо кодоо оруулна уу'),
 });
 
-const EditRegistration = ({ type, data, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const EditRegistration = ({ type, data, open, setIsLoading, setOpen }) => {
   const {
     formState: { errors },
     register,
@@ -42,7 +39,7 @@ const EditRegistration = ({ type, data, open, setOpen }) => {
   };
 
   const saveHandler = () => {
-    setReload(true);
+    setIsLoading(true);
 
     let DATA = getValues();
 
@@ -55,7 +52,7 @@ const EditRegistration = ({ type, data, open, setOpen }) => {
         onClose();
       }
 
-      setReload(false);
+      setIsLoading(false);
     });
   };
 

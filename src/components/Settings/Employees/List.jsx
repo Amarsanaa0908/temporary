@@ -12,7 +12,7 @@ import Action from '@/components/Modals/Settings/EmployeeList/Action';
 const List = () => {
   const { showAlert } = useAlert();
 
-  const [tbRefresh, setTbRefresh] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [openInfo, setOpenInfo] = useState(false);
   const [actionType, setActionType] = useState('');
@@ -56,11 +56,11 @@ const List = () => {
           noText: 'Хаах',
           borderColor: 'red',
           onYes: async () => {
-            setTbRefresh(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.employee}/?id=${data.id}`);
 
-            setTbRefresh(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -79,14 +79,14 @@ const List = () => {
         data={data}
         type={actionType}
         open={openAction}
-        setTbRefresh={setTbRefresh}
+        setIsLoading={setIsLoading}
         setOpen={setOpenAction}
       />
 
       <Table
         api='/employee/list'
         columns={employeeC()}
-        refresh={tbRefresh}
+        loading={isLoading}
         actions={[
           { key: 'INFO', icon: <AiOutlineEye />, label: 'Ажилтаны мэдээлэл' },
           { key: 'EDIT' },

@@ -1,6 +1,6 @@
 import { Tabs } from '@/ui';
 import List from './List';
-import Requests from './Requests';
+import Invited from './Invited';
 
 const Employees = () => {
   const TAB_DATAS = [
@@ -10,7 +10,7 @@ const Employees = () => {
     },
     {
       title: 'Ажилтан нэмэх хүсэлтүүд',
-      content: <Requests />,
+      content: <Invited />,
     },
   ];
 

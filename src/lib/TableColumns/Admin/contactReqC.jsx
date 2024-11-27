@@ -22,16 +22,16 @@ export const contactReqC = [
     ),
   },
   {
-    accessorKey: 'status',
-    header: 'Мэдээлэл өгсөн эсэх',
-  },
-  {
     accessorKey: 'assigned_to',
     header: 'Хариуцсан ажилтан',
   },
   {
     accessorKey: 'result',
     header: 'Үр дүн',
+  },
+  {
+    accessorKey: 'status',
+    header: 'Мэдээлэл өгсөн эсэх',
   },
   {
     accessorKey: 'created_at',

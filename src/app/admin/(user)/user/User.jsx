@@ -15,9 +15,9 @@ import AdminLayout from '@/layouts/AdminLayout';
 const User = ({ title }) => {
   const router = useRouter();
 
-  const { setReload } = useMainContext();
   const { showAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [openDoc, setOpenDoc] = useState(false);
   const [docs, setDocs] = useState([]);
   const [id, setID] = useState('');
@@ -43,11 +43,11 @@ const User = ({ title }) => {
           noText: 'Хаах',
           borderColor: 'red',
           onYes: async () => {
-            setReload(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.admin}/?id=${id}`);
 
-            setReload(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -80,6 +80,7 @@ const User = ({ title }) => {
         <Table
           api='/admin/user'
           columns={userC}
+          loading={isLoading}
           actions={[
             {
               key: 'DOC',

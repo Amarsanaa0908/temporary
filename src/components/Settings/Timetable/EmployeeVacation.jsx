@@ -73,7 +73,7 @@ const EmployeeVacation = () => {
       <Table
         api='/vacation/employee'
         columns={employeeVacationC}
-        refresh={isLoading}
+        loading={isLoading}
         noFilter
         noPagination
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}

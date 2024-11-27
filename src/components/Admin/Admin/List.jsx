@@ -3,15 +3,14 @@
 import { useState } from 'react';
 import { Table } from '@/ui';
 import { listC } from '@/lib/TableColumns/Admin/Admin/listC';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import CreateModal from '@/components/Modals/Admin/Admin/CreateModal';
 
 const List = () => {
-  const { setReload } = useMainContext();
   const { showAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [openCreate, setOpenCreate] = useState(false);
 
   const actionsHandler = (_, data) => {
@@ -26,11 +25,11 @@ const List = () => {
       noText: 'Хаах',
       borderColor: 'red',
       onYes: async () => {
-        setReload(true);
+        setIsLoading(true);
 
         await callDelete(`${apiList.sadmin}/?id=${data.id}`);
 
-        setReload(false);
+        setIsLoading(false);
       },
     });
   };
@@ -39,12 +38,14 @@ const List = () => {
     <>
       <CreateModal
         open={openCreate}
+        setIsLoading={setIsLoading}
         setOpen={setOpenCreate}
       />
 
       <Table
         api='admin/sadmin'
         columns={listC}
+        loading={isLoading}
         actions={[{ key: 'DELETE' }]}
         actionsHandler={actionsHandler}
         createHandler={() => setOpenCreate(true)}

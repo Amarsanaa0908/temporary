@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
 import { Table } from '@/ui';
 import { settingsC } from '@/lib/TableColumns/Admin/MassNotification/settingsC';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Box from '@/utils/Box';
@@ -12,9 +11,9 @@ import AdminLayout from '@/layouts/AdminLayout';
 import MassNotifSettings from '@/components/Modals/Admin/MassNotifSettings';
 
 const Settings = ({ title }) => {
-  const { setReload } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [modalType, setModalType] = useState('');
   const [openModal, setOpenModal] = useState(false);
@@ -43,12 +42,12 @@ const Settings = ({ title }) => {
           noText: 'Хаах',
           borderColor: 'red',
           onYes: async () => {
-            setReload(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.notification}/count?id=${data.id}`);
             hideAlert();
 
-            setReload(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -65,6 +64,7 @@ const Settings = ({ title }) => {
           data={data}
           type={modalType}
           open={openModal}
+          setIsLoading={setIsLoading}
           setOpen={setOpenModal}
         />
 
@@ -72,6 +72,7 @@ const Settings = ({ title }) => {
           api='/notification/count'
           customQuery='&sort=-createdAt'
           columns={settingsC}
+          loading={isLoading}
           actions={[
             { key: 'EDIT' },
             { key: 'CANCEL', icon: <AiOutlineStop />, label: 'Цуцлах' },

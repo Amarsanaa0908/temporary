@@ -45,7 +45,7 @@ const List = () => {
       <Table
         api='/branch/list'
         columns={listC}
-        refresh={isLoading}
+        loading={isLoading}
         actions={[{ key: 'DELETE' }]}
         createHandler={() => setOpenCreate(true)}
         actionsHandler={actionsHandler}

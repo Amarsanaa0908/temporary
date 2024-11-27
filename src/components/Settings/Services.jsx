@@ -10,7 +10,7 @@ import EditService from '../Modals/Settings/EditService';
 const Services = () => {
   const { showAlert, hideAlert } = useAlert();
 
-  const [tbRefresh, setTbRefresh] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [type, setType] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
@@ -36,12 +36,12 @@ const Services = () => {
             </p>
           ),
           onYes: async () => {
-            setTbRefresh(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.service}/?id=${data.id}`);
             hideAlert();
 
-            setTbRefresh(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -54,14 +54,14 @@ const Services = () => {
         type={type}
         data={data}
         open={openEdit}
-        setTbRefresh={setTbRefresh}
+        setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
       />
 
       <Table
         api='/service/list'
         columns={servicesC()}
-        refresh={tbRefresh}
+        loading={isLoading}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
         createHandler={createHandler}
         actionsHandler={actionsHandler}

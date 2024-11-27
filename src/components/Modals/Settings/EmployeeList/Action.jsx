@@ -19,7 +19,7 @@ const schema = (id) =>
           .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
   });
 
-const Action = ({ data, type, open, setTbRefresh, setOpen }) => {
+const Action = ({ data, type, open, setIsLoading, setOpen }) => {
   const [phone, setPhone] = useState('');
   const [employees, setEmployees] = useState([]);
   const [services, setServices] = useState([]);
@@ -90,7 +90,7 @@ const Action = ({ data, type, open, setTbRefresh, setOpen }) => {
   };
 
   const saveOnSubmit = () => {
-    setTbRefresh(true);
+    setIsLoading(true);
 
     const DATA = {
       id: data.id,
@@ -111,7 +111,7 @@ const Action = ({ data, type, open, setTbRefresh, setOpen }) => {
           onClose();
         }
 
-        setTbRefresh(false);
+        setIsLoading(false);
       });
     } else {
       callPost(`${apiList.employee}/`, DATA).then((res) => {
@@ -119,7 +119,7 @@ const Action = ({ data, type, open, setTbRefresh, setOpen }) => {
           onClose();
         }
 
-        setTbRefresh(false);
+        setIsLoading(false);
       });
     }
   };

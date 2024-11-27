@@ -38,7 +38,7 @@ const Invited = () => {
       api='/branch/invited'
       customQuery='&sort=-createdAt'
       columns={invitedC}
-      refresh={isLoading}
+      loading={isLoading}
       actions={[{ key: 'CANCEL', icon: <AiOutlineStop />, label: 'Цуцлах' }]}
       actionsHandler={actionsHandler}
     />

@@ -4,14 +4,13 @@ import { useState } from 'react';
 import { Table } from '@/ui';
 import { registrationC } from '@/lib/TableColumns/Admin/Promo/registrationC';
 import { apiList, callDelete } from '@/axios/api';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import EditRegistration from '@/components/Modals/Admin/Promo/EditRegistration';
 
 const Registration = () => {
-  const { setReload } = useMainContext();
   const { showAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [type, setType] = useState('');
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
@@ -37,11 +36,11 @@ const Registration = () => {
             </p>
           ),
           onYes: async () => {
-            setReload(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.promo}?id=${data.id}`);
 
-            setReload(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -56,6 +55,7 @@ const Registration = () => {
         type={type}
         data={data}
         open={openEdit}
+        setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
       />
 
@@ -63,6 +63,7 @@ const Registration = () => {
         api='/promo/'
         customQuery='&sort=-createdAt'
         columns={registrationC}
+        loading={isLoading}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
         createHandler={createHandler}
         actionsHandler={actionsHandler}

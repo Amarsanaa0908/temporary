@@ -6,6 +6,7 @@ import { webC } from '@/lib/TableColumns/Admin/Banner/webC';
 import EditWeb from '@/components/Modals/Admin/Banner/EditWeb';
 
 const Web = () => {
+  const [isLoading, setIsLoading] = useState(false);
   const [code, setCode] = useState('');
   const [banner, setBanner] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
@@ -26,6 +27,7 @@ const Web = () => {
         code={code}
         banner={banner}
         open={openEdit}
+        setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
       />
 
@@ -33,6 +35,7 @@ const Web = () => {
         api='/admin/banner/web'
         customQuery='&filters=["parent", "WEB"]&sort=sort_order'
         columns={webC}
+        loading={isLoading}
         actions={[{ key: 'EDIT' }]}
         actionsHandler={actionsHandler}
         noFilter

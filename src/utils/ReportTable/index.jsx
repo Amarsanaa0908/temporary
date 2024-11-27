@@ -31,7 +31,7 @@ const ReportTable = ({
         <Table
           data={data}
           columns={columns}
-          refresh={isLoading}
+          loading={isLoading}
           noFilter
         />
       ) : (

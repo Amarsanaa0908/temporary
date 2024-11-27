@@ -24,6 +24,7 @@ const PayInfo = () => {
     <Table
       api='/admin/payment/info'
       columns={payInfoC}
+      actionHeader='ID хуулах'
       actions={[
         {
           key: 'COPY',

@@ -6,14 +6,13 @@ import { Modal, Table } from '@/ui';
 import { reviewC } from '@/lib/TableColumns/Admin/MassNotification/reviewC';
 import AdminLayout from '@/layouts/AdminLayout';
 import Box from '@/utils/Box';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callPatch } from '@/axios/api';
 
 const Review = ({ title }) => {
-  const { setReload } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [rejectingID, setRejectingID] = useState('');
   const [openReason, setOpenReason] = useState(false);
   const [reason, setReason] = useState('');
@@ -26,12 +25,12 @@ const Review = ({ title }) => {
           width: 400,
           content: 'Та зөвшөөрөхдөө итгэлтэй байна уу?',
           onYes: async () => {
-            setReload(true);
+            setIsLoading(true);
 
             const DATA = { id: data.id, approved: true };
             await callPatch(`${apiList.notification}/review`, DATA);
 
-            setReload(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -57,7 +56,7 @@ const Review = ({ title }) => {
   };
 
   const saveOnClick = () => {
-    setReload(true);
+    setIsLoading(true);
 
     const DATA = {
       id: rejectingID,
@@ -67,7 +66,7 @@ const Review = ({ title }) => {
 
     callPatch(`${apiList.notification}/review`, DATA).then((res) => {
       if (res?.status) {
-        setReload(false);
+        setIsLoading(false);
         onClose();
       }
     });
@@ -105,6 +104,7 @@ const Review = ({ title }) => {
           api='/notification/review'
           customQuery='&sort=-createdAt'
           columns={reviewC}
+          loading={isLoading}
           actions={[
             {
               key: 'APPROVE',

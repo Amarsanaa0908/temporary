@@ -2,12 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { Modal, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch } from '@/axios/api';
 
-const ResultModal = ({ userID, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const ResultModal = ({ userID, open, setIsLoading, setOpen }) => {
   const [data, setData] = useState([]);
   const [selected, setSelected] = useState();
   const [shownAlert, setShownAlert] = useState(false);
@@ -40,7 +37,7 @@ const ResultModal = ({ userID, open, setOpen }) => {
 
   const saveOnClick = () => {
     if (userID && selected) {
-      setReload(true);
+      setIsLoading(true);
 
       callPatch(`${apiList.contact}/result/status`, {
         id: userID,
@@ -49,7 +46,7 @@ const ResultModal = ({ userID, open, setOpen }) => {
         if (res.status) {
           onClose();
 
-          setReload(false);
+          setIsLoading(false);
         }
       });
     } else {

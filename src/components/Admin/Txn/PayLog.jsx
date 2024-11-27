@@ -4,11 +4,9 @@ import { useState } from 'react';
 import { FaRegSquareCheck } from 'react-icons/fa6';
 import { Modal, Table } from '@/ui';
 import { payLogC } from '@/lib/TableColumns/Admin/Transactions/payLogC';
-import { useMainContext } from '@/context/MainContext';
 
 const PayLog = () => {
-  const { setReload } = useMainContext();
-
+  const [isLoading, setIsLoading] = useState(false);
   const [id, setID] = useState('');
   const [confID, setConfID] = useState();
   const [openCofirm, setOpenConfirm] = useState(false);
@@ -28,14 +26,14 @@ const PayLog = () => {
     if (id) {
       setShownAlert(false);
 
-      setReload(true);
+      setIsLoading(true);
 
       callPost('/admin/payment', { confId: confID, id }).then((res) => {
         if (res?.status) {
           setOpenConfirm(false);
         }
 
-        setReload(false);
+        setIsLoading(false);
       });
     } else {
       setShownAlert(true);
@@ -69,6 +67,7 @@ const PayLog = () => {
         api='/admin/payment/log'
         customQuery='&sort=-date'
         columns={payLogC}
+        loading={isLoading}
         actions={[
           {
             key: 'CONFIRM',

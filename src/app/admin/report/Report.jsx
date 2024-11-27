@@ -8,6 +8,7 @@ import AdminLayout from '@/layouts/AdminLayout';
 import ReportRoleSettings from '@/components/Modals/Admin/ReportRoleSettings';
 
 const Report = ({ title }) => {
+  const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [openSettings, setOpenSettings] = useState(false);
 
@@ -26,12 +27,14 @@ const Report = ({ title }) => {
         <ReportRoleSettings
           data={data}
           open={openSettings}
+          setIsLoading={setIsLoading}
           setOpen={setOpenSettings}
         />
 
         <Table
           api='/report/permission'
           columns={reportC}
+          loading={isLoading}
           actions={[{ key: 'EDIT', label: 'Тохиргоо' }]}
           actionsHandler={actionsHandler}
         />

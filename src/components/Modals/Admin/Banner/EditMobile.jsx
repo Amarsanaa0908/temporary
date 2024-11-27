@@ -13,7 +13,6 @@ import {
   RadioButton,
 } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
-import { useMainContext } from '@/context/MainContext';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 
@@ -28,9 +27,7 @@ const schema = Yup.object({
   banner: Yup.string().required('Баннераа оруулна уу'),
 });
 
-const EditMobile = ({ type, data, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const EditMobile = ({ type, data, open, setIsLoading, setOpen }) => {
   const [mainCatetories, setMainCategories] = useState([]);
   const [choseMainCate, setChoseMainCate] = useState([]);
   const [cateCategories, setCategories] = useState([]);
@@ -164,7 +161,7 @@ const EditMobile = ({ type, data, open, setOpen }) => {
   };
 
   const saveHandler = async () => {
-    setReload(true);
+    setIsLoading(true);
 
     let _banner;
 
@@ -199,7 +196,7 @@ const EditMobile = ({ type, data, open, setOpen }) => {
         onClose();
       }
 
-      setReload(false);
+      setIsLoading(false);
     });
   };
 

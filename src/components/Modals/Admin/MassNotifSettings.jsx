@@ -6,13 +6,10 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { DatePicker, FormElement, Modal, RadioButton, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { dateFormats } from '@/lib/constants';
 import { apiList, callGet, callPost } from '@/axios/api';
 
-const MassNotifSettings = ({ data, type, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [info, setInfo] = useState();
   const [userOptions, setUserOptions] = useState([]);
@@ -90,7 +87,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
   };
 
   const saveOnSubmit = () => {
-    setReload(true);
+    setIsLoading(true);
 
     const userId = String(getValues('user')).split(',')[0];
 
@@ -114,7 +111,7 @@ const MassNotifSettings = ({ data, type, open, setOpen }) => {
 
     callPost(`${apiList.notification}/count`, DATA).then((res) => {
       if (res?.status) {
-        setReload(false);
+        setIsLoading(false);
         onClose();
       }
     });

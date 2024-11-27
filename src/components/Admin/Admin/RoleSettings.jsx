@@ -1,14 +1,15 @@
 'use client';
 
+import { useState } from 'react';
 import { Table } from '@/ui';
 import { roleSettingsC } from '@/lib/TableColumns/Admin/Admin/roleSettingsC';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 
 const RoleSettings = () => {
-  const { setReload } = useMainContext();
   const { showAlert } = useAlert();
+
+  const [isLoading, setIsLoading] = useState(false);
 
   const actionsHandler = (key, data) => {
     switch (key) {
@@ -24,11 +25,11 @@ const RoleSettings = () => {
           ),
           borderColor: 'red',
           onYes: async () => {
-            setReload(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.sadmin}/?id=${data.id}`);
 
-            setReload(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -39,6 +40,7 @@ const RoleSettings = () => {
     <Table
       api='admin/sadmin'
       columns={roleSettingsC}
+      loading={isLoading}
       actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
       actionsHandler={actionsHandler}
     />

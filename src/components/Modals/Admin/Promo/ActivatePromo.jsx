@@ -5,7 +5,6 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import moment from 'moment';
-import { useMainContext } from '@/context/MainContext';
 import { DatePicker, FormElement, Modal, Select } from '@/ui';
 import { dateFormats } from '@/lib/constants';
 import { apiList, callGet, callPost } from '@/axios/api';
@@ -17,9 +16,7 @@ const schema = Yup.object({
   end_date: Yup.string().required('Дуусах хугацаагаа оруулна уу'),
 });
 
-const ActivatePromo = ({ data, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const ActivatePromo = ({ data, open, setIsLoading, setOpen }) => {
   const [isMounted, setIsMounted] = useState(false);
   const [codes, setCodes] = useState([]);
 
@@ -66,7 +63,7 @@ const ActivatePromo = ({ data, open, setOpen }) => {
   };
 
   const saveHandler = () => {
-    setReload(true);
+    setIsLoading(true);
 
     const DATA = {
       id: getValues('code'),
@@ -82,7 +79,7 @@ const ActivatePromo = ({ data, open, setOpen }) => {
         onClose();
       }
 
-      setReload(false);
+      setIsLoading(false);
     });
   };
 

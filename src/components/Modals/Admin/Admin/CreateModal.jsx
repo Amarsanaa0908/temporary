@@ -3,7 +3,6 @@
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { useMainContext } from '@/context/MainContext';
 import { FormElement, Modal } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
@@ -15,9 +14,7 @@ const schema = Yup.object({
     .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
 });
 
-const CreateModal = ({ open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const CreateModal = ({ open, setIsLoading, setOpen }) => {
   const {
     formState: { errors },
     register,
@@ -34,14 +31,14 @@ const CreateModal = ({ open, setOpen }) => {
   };
 
   const saveOnSubmit = () => {
-    setReload(true);
+    setIsLoading(true);
 
     callPost(`${apiList.sadmin}/`, { ...getValues() }).then((res) => {
       if (res?.status) {
         onClose();
       }
 
-      setReload(false);
+      setIsLoading(false);
     });
   };
 

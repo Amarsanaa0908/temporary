@@ -1,12 +1,10 @@
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { dataType } from '@/lib/constants';
 import { getIfEmpty } from '@/lib/helper';
 import { Switch, Tooltip } from '@/ui';
 import { apiList, callPut } from '@/axios/api';
 
-export const employeeC = () => {
-  const { setReload } = useMainContext();
+export const employeeC = (setIsLoading) => {
   const { showAlert, hideAlert } = useAlert();
 
   const handleSwitchChange = (id, nickname, checked) => {
@@ -23,12 +21,12 @@ export const employeeC = () => {
         </p>
       ),
       onYes: async () => {
-        setReload(true);
+        setIsLoading(true);
 
         await callPut(`${apiList.employee}/?id=${id}`);
         hideAlert();
 
-        setReload(false);
+        setIsLoading(false);
       },
     });
   };

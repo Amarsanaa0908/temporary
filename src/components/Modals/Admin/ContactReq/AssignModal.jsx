@@ -2,12 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { Modal, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPost } from '@/axios/api';
 
-const AssignModal = ({ userID, open, setOpen }) => {
-  const { setReload } = useMainContext();
-
+const AssignModal = ({ userID, open, setIsLoading, setOpen }) => {
   const [data, setData] = useState([]);
   const [selected, setSelected] = useState();
   const [shownAlert, setShownAlert] = useState(false);
@@ -38,7 +35,7 @@ const AssignModal = ({ userID, open, setOpen }) => {
 
   const saveOnClick = () => {
     if (userID && selected) {
-      setReload(true);
+      setIsLoading(true);
 
       callPost(`${apiList.contact}/assign`, {
         id: userID,
@@ -47,7 +44,7 @@ const AssignModal = ({ userID, open, setOpen }) => {
         if (res.status) {
           onClose();
 
-          setReload(false);
+          setIsLoading(false);
         }
       });
     } else {

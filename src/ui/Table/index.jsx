@@ -9,7 +9,6 @@ import {
 import { FaCaretUp, FaCaretDown } from 'react-icons/fa6';
 import { FiPlusCircle } from 'react-icons/fi';
 import Pagination from 'react-responsive-pagination';
-import { useMainContext } from '@/context/MainContext';
 import { getIfEmpty, getParamsTable } from '@/lib/helper';
 import { ChevronArrow } from '@/utils/icons';
 import { callGetList } from '@/axios/api';
@@ -32,7 +31,7 @@ const Table = ({
     - filterType !* DEFAULT IS TEXT *!
     - optionAPI || optionItems 
   =================================== */
-  refresh,
+  loading,
   actionHeader = 'Үйлдэл',
   createButtonText = (
     <>
@@ -54,8 +53,6 @@ const Table = ({
   rowOnClick,
   actionsHandler,
 }) => {
-  const { reload } = useMainContext();
-
   const [fetchData, setFetchData] = useState([]);
   const [filterMap, setFilterMap] = useState(new Map());
   const [sortingCol, setSortingCol] = useState({});
@@ -96,7 +93,7 @@ const Table = ({
 
   useEffect(() => {
     fetchList();
-  }, [reload, refresh, api, fetchList]);
+  }, [loading, api, fetchList]);
 
   const DATA = useMemo(() => {
     let _data = fetchData;
@@ -182,100 +179,111 @@ const Table = ({
         </button>
       )}
 
-      <div
-        className={[
-          'overflow-auto border',
-          DATA?.length > 0 ? 'rounded-4.5' : 'rounded-t-4.5',
-        ].join(' ')}
-      >
-        <table className='w-full border-collapse text-small'>
-          <thead className='bg-primary/10'>
-            {TABLE.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    className='font-medium border-r last-of-type:border-r-0 p-2'
-                    colSpan={header.colSpan}
-                  >
-                    <div className='flex justify-center gap-1'>
-                      {header.isPlaceholder ||
-                        flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
+      <div className='relative rounded-4.5'>
+        {loading && (
+          <div className='absolute w-full h-full flex justify-center items-center rounded-4.5 bg-gray-400/20 backdrop-blur-[1px]'>
+            <span className='load_spinner w-6' />
+          </div>
+        )}
+
+        <div
+          className={[
+            'overflow-auto border',
+            DATA?.length > 0 ? 'rounded-4.5' : 'rounded-t-4.5',
+          ].join(' ')}
+        >
+          <table className='w-full border-collapse text-small'>
+            <thead className='bg-primary/10'>
+              {TABLE.getHeaderGroups().map((headerGroup) => (
+                <tr key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <th
+                      key={header.id}
+                      className='font-medium border-r last-of-type:border-r-0 p-2'
+                      colSpan={header.colSpan}
+                    >
+                      <div className='flex justify-center gap-1'>
+                        {header.isPlaceholder ||
+                          flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+
+                        {header.column.columnDef?.shownSort && (
+                          <button
+                            className='text_btn h-auto p-0'
+                            onClick={() => sortClickHandler(header.id)}
+                          >
+                            <div className='flex flex-col'>
+                              <FaCaretUp
+                                className={[
+                                  '-my-[2.4px] text-sm',
+                                  sortingCol[header.id] === 'asc'
+                                    ? 'text-white'
+                                    : 'text-gray-400',
+                                ].join(' ')}
+                              />
+
+                              <FaCaretDown
+                                className={[
+                                  '-my-[2.4px] text-sm',
+                                  sortingCol[header.id] === 'desc'
+                                    ? 'text-white'
+                                    : 'text-gray-400',
+                                ].join(' ')}
+                              />
+                            </div>
+                          </button>
                         )}
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
 
-                      {header.column.columnDef?.shownSort && (
-                        <button
-                          className='text_btn h-auto p-0'
-                          onClick={() => sortClickHandler(header.id)}
-                        >
-                          <div className='flex flex-col'>
-                            <FaCaretUp
-                              className={[
-                                '-my-[2.4px] text-sm',
-                                sortingCol[header.id] === 'asc'
-                                  ? 'text-white'
-                                  : 'text-gray-400',
-                              ].join(' ')}
-                            />
-
-                            <FaCaretDown
-                              className={[
-                                '-my-[2.4px] text-sm',
-                                sortingCol[header.id] === 'desc'
-                                  ? 'text-white'
-                                  : 'text-gray-400',
-                              ].join(' ')}
-                            />
-                          </div>
-                        </button>
+            <tbody>
+              {TABLE.getRowModel().rows.map((row) => (
+                <tr
+                  key={row.id}
+                  className={[
+                    'group border-b last-of-type:border-b-0',
+                    rowOnClick
+                      ? 'cursor-pointer active:text-white hover:bg-primary/10'
+                      : 'cursor-default hover:bg-gray-100/65',
+                  ].join(' ')}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className={[
+                        'text-nowrap border-r last-of-type:border-r-0 p-2',
+                        cell.column.id === 'number' ? 'w-12 text-center' : '',
+                        cell.column.id === 'action'
+                          ? 'group-hover:bg-gray-100/65'
+                          : '',
+                      ].join(' ')}
+                      onClick={() =>
+                        rowOnClickHandler(row.original, cell.column.id)
+                      }
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
                       )}
-                    </div>
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-
-          <tbody>
-            {TABLE.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                className={[
-                  'group border-b last-of-type:border-b-0',
-                  rowOnClick
-                    ? 'cursor-pointer active:text-white hover:bg-primary/10'
-                    : 'cursor-default hover:bg-gray-100/65',
-                ].join(' ')}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={[
-                      'text-nowrap border-r last-of-type:border-r-0 p-2',
-                      cell.column.id === 'number' ? 'w-12 text-center' : '',
-                      cell.column.id === 'action'
-                        ? 'group-hover:bg-gray-100/65'
-                        : '',
-                    ].join(' ')}
-                    onClick={() =>
-                      rowOnClickHandler(row.original, cell.column.id)
-                    }
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {DATA?.length > 0 || (
+          <center className='border rounded-b-4.5 text-sm p-2'>
+            {getIfEmpty()}
+          </center>
+        )}
       </div>
-      {DATA?.length > 0 || (
-        <center className='border rounded-b-4.5 text-sm p-2'>
-          {getIfEmpty()}
-        </center>
-      )}
 
       {noPagination || (
         <div className='flex justify-between items-center gap-2 sm:gap-4 mt-3'>

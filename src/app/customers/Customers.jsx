@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { LiaNotesMedicalSolid } from 'react-icons/lia';
-import { useMainContext } from '@/context/MainContext';
 import { Modal, Table, Textarea } from '@/ui';
 import { customersC } from '@/lib/TableColumns/customersC';
 import Box from '@/utils/Box';
@@ -10,8 +9,7 @@ import { apiList, callPost } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
 
 const Customers = ({ title }) => {
-  const { setReload } = useMainContext();
-
+  const [isLoading, setIsLoading] = useState(false);
   const [id, setID] = useState('');
   const [note, setNote] = useState('');
   const [openNote, setOpenNote] = useState('');
@@ -24,14 +22,14 @@ const Customers = ({ title }) => {
   };
 
   const saveNoteOnClick = () => {
-    setReload(true);
+    setIsLoading(true);
 
     callPost(`${apiList.customer}/note`, { id, note }).then((res) => {
       if (res?.status) {
         modalOnClose();
       }
 
-      setReload(false);
+      setIsLoading(false);
     });
   };
 
@@ -66,6 +64,7 @@ const Customers = ({ title }) => {
           api='/customer'
           customQuery='sort=-firstOrder'
           columns={customersC}
+          loading={isLoading}
           actionHeader='Тэмдэглэл'
           actions={[
             {
@@ -75,7 +74,6 @@ const Customers = ({ title }) => {
             },
           ]}
           actionsHandler={actionsHandler}
-          // rowOnClick={() => alert('This is row on clicked')}
         />
       </Box>
     </AdminLayout>

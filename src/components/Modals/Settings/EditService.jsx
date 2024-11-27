@@ -19,7 +19,7 @@ const schema = Yup.object({
   memo: Yup.object().required('Үйлчилгээний санамжаа оруулна уу'),
 });
 
-const EditService = ({ type, data, open, setTbRefresh, setOpen }) => {
+const EditService = ({ type, data, open, setIsLoading, setOpen }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [subCateList, setSubCateList] = useState([]);
   const [typeList, setTypeList] = useState([]);

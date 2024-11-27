@@ -3,15 +3,14 @@
 import { useState } from 'react';
 import { Table } from '@/ui';
 import { mobileC } from '@/lib/TableColumns/Admin/Banner/mobileC';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import EditMobile from '@/components/Modals/Admin/Banner/EditMobile';
 
 const Mobile = () => {
-  const { setReload } = useMainContext();
   const { showAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [type, setType] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
@@ -33,11 +32,11 @@ const Mobile = () => {
         showAlert({
           content: 'Баннерыг устгахдаа итгэлтэй байна уу?',
           onYes: async () => {
-            setReload(true);
+            setIsLoading(true);
 
             await callDelete(`${apiList.banner}/?id=${data.id}`);
 
-            setReload(false);
+            setIsLoading(false);
           },
         });
         break;
@@ -50,6 +49,7 @@ const Mobile = () => {
         type={type}
         data={data}
         open={openEdit}
+        setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
       />
 
@@ -57,6 +57,7 @@ const Mobile = () => {
         api='/banner/'
         customQuery='&sort=-startDate,sortOrder'
         columns={mobileC}
+        loading={isLoading}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
         createHandler={createHandler}
         actionsHandler={actionsHandler}

@@ -225,6 +225,7 @@ body *:disabled::placeholder {
 .load_spinner {
   aspect-ratio: 1;
 
+  display: block;
   border-radius: 100%;
 
   background: radial-gradient(farthest-side, var(--primary-color) 94%, #0000)

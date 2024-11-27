@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { SlDocs } from 'react-icons/sl';
 import { v4 as uuid } from 'uuid';
 import moment from 'moment';
-import { useMainContext } from '@/context/MainContext';
 import { getIfEmpty } from '@/lib/helper';
 import { dateFormats } from '@/lib/constants';
 import { verifyC } from '@/lib/TableColumns/Admin/User/verifyC';
@@ -14,15 +13,14 @@ import AdminLayout from '@/layouts/AdminLayout';
 import { apiList, callPost } from '@/axios/api';
 
 const Verify = ({ title }) => {
-  const { setReload } = useMainContext();
-
+  const [isLoading, setIsLoading] = useState(false);
   const [openDoc, setOpenDoc] = useState(false);
   const [docs, setDocs] = useState([]);
   const [isReject, setIsReject] = useState(false);
   const [reason, setReason] = useState('');
 
   const checkFilesOnClick = (type) => {
-    setReload(true);
+    setIsLoading(true);
 
     let accepted = '';
 
@@ -39,7 +37,7 @@ const Verify = ({ title }) => {
 
     callPost(`${apiList.admin}/file/check`, DATA).then((res) => {
       if (res?.status) {
-        setReload(false);
+        setIsLoading(false);
         setOpenDoc(false);
       }
     });
@@ -130,6 +128,7 @@ const Verify = ({ title }) => {
         <Table
           api='/admin/files'
           columns={verifyC}
+          loading={isLoading}
           actions={[
             {
               key: 'DOC',

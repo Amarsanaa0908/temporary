@@ -1,7 +1,7 @@
 import { Table } from '@/ui';
 import { employeeInvitedC } from '@/lib/TableColumns/employeeInvitedC';
 
-const Requests = () => {
+const Invited = () => {
   return (
     <Table
       api='/employee/invited'
@@ -10,4 +10,4 @@ const Requests = () => {
   );
 };
 
-export default Requests;
+export default Invited;
