@@ -6,20 +6,34 @@ import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
 import { apiList, callGet } from '@/axios/api';
 import EditTimeOrder from '../Modals/Settings/EditTimeOrder';
 
-const TimeOrder = () => {
+const TimeOrder = ({ role = '', id }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
-    callGet(`${apiList.order}/conf/`).then((res) => {
-      if (res?.status) {
-        setData(res.data);
-      }
+    if (role === 'super_admin' && id) {
+      callGet(`${apiList.order}/conf/?id=${id}`).then((res) => {
+        if (res?.status) {
+          setData(res.data);
+        }
 
-      setIsLoading(false);
-    });
-  }, [isLoading]);
+        setIsLoading(false);
+      });
+    }
+  }, [role, id]);
+
+  useEffect(() => {
+    if (role !== 'super_admin') {
+      callGet(`${apiList.order}/conf/`).then((res) => {
+        if (res?.status) {
+          setData(res.data);
+        }
+
+        setIsLoading(false);
+      });
+    }
+  }, [role, isLoading]);
 
   const calculateQpAmount = () => {
     if (data?.prePayment) {
@@ -50,12 +64,14 @@ const TimeOrder = () => {
           Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'}
         </p>
 
-        <button
-          className='normal_btn gap-2'
-          onClick={() => setOpenEdit(true)}
-        >
-          <PencilIcon color='var(--primary-color)' /> Өөрчлөх
-        </button>
+        {role === 'super_admin' || (
+          <button
+            className='normal_btn gap-2'
+            onClick={() => setOpenEdit(true)}
+          >
+            <PencilIcon color='var(--primary-color)' /> Өөрчлөх
+          </button>
+        )}
       </div>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
@@ -105,33 +121,35 @@ const TimeOrder = () => {
           </div>
         </div>
 
-        <div className='flex flex-col gap-4.5'>
-          <p>
-            Цаг баталгаажуулах төлбөр: <b>{`${data?.prePayment}%`}</b>
-          </p>
-
-          <div>
-            <p className='font-medium mb-1'>
-              Цаг баталгаажуулах урьдчилгаа төлбөрийг үйлчилгээний төлбөрөөс
-              хасаж тооцно уу! Жишээ нь
+        <div className='flex flex-col justify-between gap-4.5'>
+          <div className='flex flex-col gap-4.5'>
+            <p>
+              Цаг баталгаажуулах төлбөр: <b>{`${data?.prePayment}%`}</b>
             </p>
 
-            <ul className='flex flex-col gap-1'>
-              <li className='flex justify-between'>
-                <p>Үйлчилгээний төлбөр:</p>
-                <p>300’000₮</p>
-              </li>
+            <div>
+              <p className='font-medium mb-1'>
+                Цаг баталгаажуулах урьдчилгаа төлбөрийг үйлчилгээний төлбөрөөс
+                хасаж тооцно уу! Жишээ нь
+              </p>
 
-              <li className='flex justify-between'>
-                <p>Урьдчилгаа төлбөр:</p>
-                <p className='text-red-500'>-30’000₮</p>
-              </li>
+              <ul className='flex flex-col gap-1'>
+                <li className='flex justify-between'>
+                  <p>Үйлчилгээний төлбөр:</p>
+                  <p>300’000₮</p>
+                </li>
 
-              <li className='flex justify-between text-primary'>
-                <p>Хэрэглэгчээс авах төлбөр:</p>
-                <p>270’000₮</p>
-              </li>
-            </ul>
+                <li className='flex justify-between'>
+                  <p>Урьдчилгаа төлбөр:</p>
+                  <p className='text-red-500'>-30’000₮</p>
+                </li>
+
+                <li className='flex justify-between text-primary'>
+                  <p>Хэрэглэгчээс авах төлбөр:</p>
+                  <p>270’000₮</p>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div>

@@ -11,7 +11,7 @@ import Organization from '@/components/Admin/UserInfos/Organization';
 import Services from '@/components/Admin/UserInfos/Services';
 import Employee from '@/components/Admin/UserInfos/Employee';
 import Timetable from '@/components/Admin/UserInfos/Timetable';
-import TimeOrder from '@/components/Admin/UserInfos/TimeOrder';
+import TimeOrderTab from '@/components/Admin/UserInfos/TimeOrderTab';
 import Memo from '@/components/Admin/UserInfos/Memo';
 
 const Info = ({ userID, title }) => {
@@ -48,7 +48,7 @@ const Info = ({ userID, title }) => {
     { title: 'Үйлчилгээ', content: <Services userID={userID} /> },
     { title: 'Ажилтан', content: <Employee userID={userID} /> },
     { title: 'Цагийн хуваарь', content: <Timetable userID={userID} /> },
-    { title: 'Цаг захиалга', content: <TimeOrder userID={userID} /> },
+    { title: 'Цаг захиалга', content: <TimeOrderTab userID={userID} /> },
 
     userType !== 'ORG_BRANCH' && {
       title: 'Тэмдэглэл',
