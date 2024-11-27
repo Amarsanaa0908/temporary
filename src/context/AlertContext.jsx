@@ -9,7 +9,7 @@ const AlertContext = createContext();
 export const AlertProvider = ({ children }) => {
   const [config, setConfig] = useState({
     width: false,
-    icon: false,
+    icon: null,
     title: '',
     content: '',
     yesText: 'Тийм',
@@ -83,17 +83,16 @@ export const AlertProvider = ({ children }) => {
         hideIcon
       >
         <div className='flex gap-4'>
-          {config.icon ? (
-            config.icon
-          ) : (
-            <div className='min-w-fit'>
+          <span className='min-w-fit mt-1'>
+            {config.icon ? (
+              config.icon
+            ) : (
               <BiSolidError
-                className='mt-1'
                 size={28}
                 color={config.borderColor}
               />
-            </div>
-          )}
+            )}
+          </span>
 
           <div className='flex flex-col gap-1'>
             {config.title && <b className='font-semibold'>{config.title}</b>}

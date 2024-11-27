@@ -67,7 +67,7 @@ const Employee = ({ title }) => {
               width={48}
               height={48}
               image={info?.image}
-              defaultImage='/default_avatar.svg'
+              defaultImage='/images/default_avatar.svg'
               rounded
             />
 

@@ -27,7 +27,7 @@ const LoadBox = () => {
         </div> */}
 
         <img
-          src='/logo_loader.gif'
+          src='/images/logo_loader.gif'
           style={{ width: 152 }}
         />
       </main>

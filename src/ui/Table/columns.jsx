@@ -29,6 +29,7 @@ const getStatus = (value) => {
       _status = `${'Ажлаас хассан'.toUpperCase()}`;
       break;
     case 'REJECTED':
+    case 'DENIED':
       _status = `${'Татгалзсан'.toUpperCase()}`;
       break;
   }

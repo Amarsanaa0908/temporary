@@ -29,7 +29,7 @@ export const BaseProvider = ({ children }) => {
           // </div>
           <div className='fixed z-load_box w-full h-full grid place-content-center'>
             <img
-              src='/logo_loader.gif'
+              src='/images/logo_loader.gif'
               style={{ width: 152 }}
             />
           </div>

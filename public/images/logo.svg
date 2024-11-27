@@ -1,0 +1,24 @@
+<svg width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo Background">
+<rect x="0.696952" y="0.696952" width="39.6033" height="39.6033" rx="9.14237" fill="#222222"/>
+<rect x="0.696952" y="0.696952" width="39.6033" height="39.6033" rx="9.14237" stroke="url(#paint0_angular_12017_26746)" stroke-width="1.3939"/>
+<path id="Vector" d="M16.8333 13.8333H23.6667V7H16.8333V13.8333ZM16.8333 13.8333H30.5V20.6667H16.8333M16.8333 13.8333L16.8333 20.6667M16.8333 20.6667H23.6667V27.5M16.8333 20.6667L16.8333 27.5M23.6667 27.5H16.8333M23.6667 27.5V34.3333C19.8927 34.3333 16.8333 31.274 16.8333 27.5M16.8333 17.25C16.8333 19.137 15.3036 20.6667 13.4167 20.6667C11.5297 20.6667 10 19.137 10 17.25C10 15.363 11.5297 13.8333 13.4167 13.8333C15.3036 13.8333 16.8333 15.363 16.8333 17.25ZM30.5 30.9167C30.5 32.8036 28.9703 34.3333 27.0833 34.3333C25.1964 34.3333 23.6667 32.8036 23.6667 30.9167C23.6667 29.0297 25.1964 27.5 27.0833 27.5C28.9703 27.5 30.5 29.0297 30.5 30.9167Z" stroke="white" stroke-width="1.47748" stroke-miterlimit="16" stroke-linecap="round"/>
+</g>
+<defs>
+<radialGradient id="paint0_angular_12017_26746" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20.4986 20.4986) rotate(90) scale(20.4986)">
+<stop offset="0.00103398" stop-color="#1C1C1C"/>
+<stop offset="0.0759373" stop-color="#1D1D1D"/>
+<stop offset="0.12515" stop-color="#757272"/>
+<stop offset="0.1586" stop-color="#323232"/>
+<stop offset="0.248518" stop-color="#373737"/>
+<stop offset="0.340179" stop-color="#383838"/>
+<stop offset="0.404033" stop-color="#313131"/>
+<stop offset="0.483337" stop-color="#A1A1A1"/>
+<stop offset="0.607626"/>
+<stop offset="0.67517" stop-color="#404040"/>
+<stop offset="0.72658" stop-color="#313131"/>
+<stop offset="0.748948" stop-color="#2A2A2A"/>
+<stop offset="0.883559" stop-color="#292929"/>
+</radialGradient>
+</defs>
+</svg>

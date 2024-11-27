@@ -163,7 +163,7 @@ const General = ({ userID, setUserType }) => {
                 <Photo
                   key={uuid()}
                   image={image}
-                  defaultImage='identity_card_front.svg'
+                  defaultImage='/images/identity_card_front.svg'
                 />
               ))}
             </div>

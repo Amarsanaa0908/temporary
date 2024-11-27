@@ -221,7 +221,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 <Photo
                   width={32}
                   height={32}
-                  image='/images/logo.png'
+                  image='/images/logo.svg'
                   noIMG_URL
                 />
               </span>
@@ -309,7 +309,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                       width={34}
                       height={34}
                       image={userInfo?.profileImage}
-                      defaultImage='/default_avatar.svg'
+                      defaultImage='/images/default_avatar.svg'
                       rounded
                     />
 
@@ -321,9 +321,15 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   </div>
                 </span>
 
-                <span className='flex flex-col ml-[6px]'>
-                  {role === 'SUPER_ADMIN' ? 'SUPER ADMIN' : userInfo?.lastName}
-                  <b className='font-semibold'>{userInfo?.firstName}</b>
+                <span className='w-40 flex flex-col ml-[6px]'>
+                  <p className='truncate'>
+                    {role === 'SUPER_ADMIN'
+                      ? 'SUPER ADMIN'
+                      : userInfo?.lastName}
+                  </p>
+                  <b className='font-semibold truncate'>
+                    {userInfo?.firstName}
+                  </b>
                 </span>
               </div>
 

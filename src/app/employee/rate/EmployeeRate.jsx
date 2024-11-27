@@ -193,7 +193,7 @@ const EmployeeRate = ({ title }) => {
                       width={32}
                       height={32}
                       image={item?.profileImg}
-                      defaultImage='/default_avatar.svg'
+                      defaultImage='/images/default_avatar.svg'
                       rounded
                     />
                   </div>

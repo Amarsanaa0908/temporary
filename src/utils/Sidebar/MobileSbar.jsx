@@ -63,7 +63,7 @@ const MobileSbar = ({
                       width={36}
                       height={36}
                       image={profile}
-                      defaultImage='/default_avatar.svg'
+                      defaultImage='/images/default_avatar.svg'
                       rounded
                     />
 
