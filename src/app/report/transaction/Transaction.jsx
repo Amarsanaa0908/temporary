@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getRole } from '@/lib/auth';
 import { ADMIN_TYPES } from '@/lib/constants';
-import { transactionC } from '@/lib/TableColumns/Admin/Report/transactionC';
+import { transactionC } from '@/lib/TableColumns/Report/transactionC';
 import Box from '@/utils/Box';
 import ReportTable from '@/utils/ReportTable';
 import AdminLayout from '@/layouts/AdminLayout';

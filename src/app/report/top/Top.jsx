@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 import { getRole } from '@/lib/auth';
 import { ADMIN_TYPES } from '@/lib/constants';
-import { topC } from '@/lib/TableColumns/Admin/Report/topC';
+import { topC } from '@/lib/TableColumns/Report/topC';
 import Box from '@/utils/Box';
 import ReportTable from '@/utils/ReportTable';
 import AdminLayout from '@/layouts/AdminLayout';
 
 const Top = ({ title }) => {
   const [role, setRole] = useState('');
+  const [topType, setTopType] = useState('');
 
   useEffect(() => {
     setRole(getRole());
@@ -72,8 +73,10 @@ const Top = ({ title }) => {
         <ReportTable
           urlType='top'
           filters={getFilters()}
-          columns={topC}
+          columns={topC(topType)}
+          topType={topType}
           excelName={title}
+          setTopType={setTopType}
         />
       </Box>
     </AdminLayout>

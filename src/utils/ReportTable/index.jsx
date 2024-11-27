@@ -6,6 +6,7 @@ const ReportTable = ({
   urlType = '',
   filters = [],
   columns,
+  topType,
   excelName,
   setTopType,
 }) => {
@@ -18,6 +19,7 @@ const ReportTable = ({
       <Filters
         urlType={urlType}
         filters={filters}
+        topType={topType}
         excelName={excelName}
         setIsValid={setIsValid}
         setIsLoading={setIsLoading}

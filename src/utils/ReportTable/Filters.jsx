@@ -14,7 +14,6 @@ import {
 } from '@/ui';
 import { CleanIcon } from '../icons';
 import { apiList, callGet, callGetExcelInstance } from '@/axios/api';
-// import DatePicker from 'react-multi-date-picker';
 
 const Filters = ({
   urlType,
