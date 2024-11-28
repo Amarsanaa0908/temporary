@@ -104,7 +104,7 @@ const Packages = ({ role, title = '', subtitle }) => {
         {intervals.map((item) => (
           <button
             key={item.code}
-            className='normal_btn h-auto gap-4.5 text-gray-600 font-semibold rounded-2xl px-3 py-2 hover:border-gray-200 hover:shadow-none'
+            className='normal_btn h-auto gap-4.5 text-gray-600 font-medium rounded-2xl px-3 py-2 hover:border-gray-200 hover:shadow-none'
             onClick={() => {
               setCheckedIntervalCode(item.code);
               setCheckedIntervalName(item.name);

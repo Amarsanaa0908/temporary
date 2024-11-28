@@ -47,6 +47,7 @@ const EnterPhone = ({ setPhone, changeStep }) => {
       <FormElement
         label='Та бүртгэлтэй утасны дугаараа оруулна уу'
         message={errors.phone_number?.message}
+        rounded
       >
         <InputPrefix
           id='phone_number'

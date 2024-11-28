@@ -91,20 +91,20 @@ const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
   function getBorderOutline(_menuIsOpen) {
     if (alert) {
       return {
-        border: '1px solid rgba(255, 0, 0, 0.48)',
-        outline: '3.2px solid rgba(255, 0, 0, 0.32)',
+        border: '2px solid rgba(255, 0, 0, 0.48)',
+        // outline: '3.2px solid rgba(255, 0, 0, 0.32)',
       };
     }
 
     if (_menuIsOpen) {
       return {
-        border: '1px solid rgba(108, 48, 237, 0.48)',
-        outline: '3.2px solid rgba(108, 48, 237, 0.32)',
+        border: '2px solid rgba(108, 48, 237, 0.48)',
+        // outline: '3.2px solid rgba(108, 48, 237, 0.32)',
       };
     } else {
       return {
-        border: '1px solid var(--grey-color)',
-        outline: 'none',
+        border: '2px solid var(--grey-color)',
+        // outline: 'none',
       };
     }
   }
@@ -139,12 +139,10 @@ const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
       outline: getBorderOutline(state.menuIsOpen).outline,
       fontSize: '14px',
       '&:hover': {
-        border: '1px solid rgba(108, 48, 237, 0.48)',
+        border: '2px solid rgba(108, 48, 237, 0.48)',
       },
     }),
-    valueContainer: (base) => ({
-      ...base,
-      height: '100%',
+    valueContainer: () => ({
       display: 'flex',
       alignItems: 'center',
       padding: '0 8px',
@@ -169,16 +167,11 @@ const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
         color: 'white',
       },
     }),
-    input: (base) => ({
-      ...base,
-      margin: '0',
-      padding: '0',
-    }),
-    placeholder: (base) => ({
-      ...base,
+    placeholder: () => ({
       height: '100%',
       display: 'flex',
       alignItems: 'center',
+      color: '#a9a9a9',
     }),
     multiValue: (base) => ({
       ...base,

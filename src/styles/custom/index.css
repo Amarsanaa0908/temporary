@@ -1,6 +1,7 @@
 @import './pagination.css';
 @import './rc_tooltip.css';
 @import './date_picker.css';
+@import './imap.css';
 
 .Toastify__close-button {
   height: auto;

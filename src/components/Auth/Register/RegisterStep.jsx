@@ -106,6 +106,7 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
         <FormElement
           label='Утасны дугаар'
           message={errors.phone_number?.message}
+          rounded
         >
           <InputPrefix
             id='phone_number'
@@ -119,6 +120,7 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
         <FormElement
           label='Нууц үг'
           message={errors.password?.message}
+          rounded
         >
           <InputPassword
             id='password'
@@ -132,6 +134,7 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
         <FormElement
           label='Нууц үг давтах'
           message={errors.rePassword?.message}
+          rounded
         >
           <InputPassword
             id='rePassword'

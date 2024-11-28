@@ -9,13 +9,16 @@ const FormElement = ({
   return (
     <div className='h-full flex flex-col justify-end'>
       <div className='w-full flex flex-col'>
-        <span
-          className={[rounded && hideAsterisk ? 'pl-2' : '', 'flex'].join(' ')}
-        >
+        <span className='flex gap-[2px]'>
+          {label && (
+            <p className={['text-sm', rounded ? 'pl-2' : ''].join(' ')}>
+              {label}
+            </p>
+          )}
+
           {hideAsterisk || (
             <span className='text-red-500 leading-snug mr-[2px]'>*</span>
           )}
-          {label && <p className='text-sm'>{label}</p>}
         </span>
 
         <span className='flex gap-1'>

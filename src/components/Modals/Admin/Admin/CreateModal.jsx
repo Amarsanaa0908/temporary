@@ -55,10 +55,7 @@ const CreateModal = ({ open, setIsLoading, setOpen }) => {
         message={errors.lastName?.message}
       >
         <input
-          className={[
-            'rounded_input w-full',
-            errors.lastName ? 'alert_input' : '',
-          ].join(' ')}
+          className={['w-full', errors.lastName ? 'alert_input' : ''].join(' ')}
           {...register('lastName')}
         />
       </FormElement>
@@ -68,10 +65,9 @@ const CreateModal = ({ open, setIsLoading, setOpen }) => {
         message={errors.firstName?.message}
       >
         <input
-          className={[
-            'rounded_input w-full',
-            errors.firstName ? 'alert_input' : '',
-          ].join(' ')}
+          className={['w-full', errors.firstName ? 'alert_input' : ''].join(
+            ' '
+          )}
           {...register('firstName')}
         />
       </FormElement>
@@ -81,10 +77,7 @@ const CreateModal = ({ open, setIsLoading, setOpen }) => {
         message={errors.username?.message}
       >
         <input
-          className={[
-            'rounded_input w-full',
-            errors.username ? 'alert_input' : '',
-          ].join(' ')}
+          className={['w-full', errors.username ? 'alert_input' : ''].join(' ')}
           {...register('username')}
         />
       </FormElement>

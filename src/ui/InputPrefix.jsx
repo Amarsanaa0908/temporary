@@ -12,10 +12,10 @@ const InputPrefix = ({
   ...props
 }) => {
   const HOVER_INPUT =
-    'has-[input:hover]:border has-[input:hover]:border-[rgba(108,48,237,0.48)]';
+    'has-[input:hover]:border-2 has-[input:hover]:border-[rgba(108,48,237,0.48)]';
 
-  const FOCUS_INPUT =
-    'has-[input:focus]:outline has-[input:focus]:outline-[3.2px] has-[input:focus]:outline-[rgba(108,48,237,0.32)]';
+  // const FOCUS_INPUT =
+  //   'has-[input:focus]:outline has-[input:focus]:outline-[3.2px] has-[input:focus]:outline-[rgba(108,48,237,0.32)]';
 
   const DISABLED_INPUT =
     'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:bg-grey has-[input:disabled]:border-grey';
@@ -23,11 +23,11 @@ const InputPrefix = ({
   return (
     <div
       className={[
-        'w-full flex justify-between items-center border border-grey rounded-lg',
+        'w-full flex justify-between items-center border-2 border-grey rounded-lg',
         rounded === true ? '!rounded_input' : '',
         alert && !disabled ? 'alert_input' : '',
         HOVER_INPUT,
-        FOCUS_INPUT,
+        // FOCUS_INPUT,
         disabled ? DISABLED_INPUT : '',
       ].join(' ')}
     >

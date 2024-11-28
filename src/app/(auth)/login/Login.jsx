@@ -88,6 +88,7 @@ const Login = ({ title }) => {
           <FormElement
             label='Утасны дугаар'
             message={errors.phone_number?.message}
+            rounded
           >
             {/* <input
               className={[
@@ -109,6 +110,7 @@ const Login = ({ title }) => {
           <FormElement
             label='Нууц үг'
             message={errors.password?.message}
+            rounded
           >
             <InputPassword
               id='password'

@@ -141,7 +141,6 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
                   value={value}
                   alert={errors.user}
                   hiddenClear
-                  rounded
                   onChange={(opt) => onChange(opt && opt.value)}
                 />
               </span>
@@ -159,10 +158,9 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
             defaultValue={info && info.number}
             render={({ field }) => (
               <input
-                className={[
-                  'rounded_input w-full',
-                  errors.number ? 'alert_input' : '',
-                ].join(' ')}
+                className={['w-full', errors.number ? 'alert_input' : ''].join(
+                  ' '
+                )}
                 type='number'
                 {...field}
               />

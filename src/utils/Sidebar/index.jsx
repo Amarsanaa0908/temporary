@@ -209,7 +209,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             ].join(' ')}
           >
             <Link
-              className='flex text-nowrap overflow-hidden hover:text-dark'
+              className='flex items-center gap-1 text-nowrap overflow-hidden hover:text-dark'
               href='/'
             >
               <span
@@ -219,17 +219,17 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 ].join(' ')}
               >
                 <Photo
-                  width={32}
-                  height={32}
+                  width={34}
+                  height={34}
                   image='/images/logo.svg'
                   noIMG_URL
                 />
               </span>
 
-              <b className='text-2xl'>timex</b>
+              <b className='text-xl'>timex</b>
             </Link>
 
-            <div className='flex gap-3'>
+            <div className='flex items-center gap-3'>
               {role === 'SUPER_ADMIN' || smallMenu || (
                 <Link
                   className='normal_btn click_effect relative w-8 h-8 grid place-content-center rounded-xl'

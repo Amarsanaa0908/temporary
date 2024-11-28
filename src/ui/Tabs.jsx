@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { v4 as uuid } from 'uuid';
 import { useTabsScrolling } from '@/lib/hook/tabsScrolling';
+import { ChevronArrow } from '@/utils/icons';
 
 const Tabs = ({ tabs }) => {
   const [activeTab, setActiveTab] = useState(0);
@@ -37,6 +38,7 @@ const Tabs = ({ tabs }) => {
                           ? 'text-primary border-primary'
                           : 'text-dark bg-gray-100 hover:border-none',
                       ].join(' ')}
+                      style={{ borderWidth: 1 }}
                       onClick={() => setActiveTab(idx)}
                     >
                       {tab.title}
@@ -56,19 +58,22 @@ const Tabs = ({ tabs }) => {
 
           {canScrollLeft && (
             <button
-              className='first_btn absolute top-1/2 left-0 -translate-y-1/2 h-auto opacity-80 px-2'
+              className='group first_btn absolute top-1/2 left-0 -translate-y-1/2 h-auto opacity-80 p-1'
               onClick={scrollListLeft}
             >
-              {'<'}
+              <ChevronArrow
+                rotate='left'
+                styles='stroke-white group-hover:stroke-primary'
+              />
             </button>
           )}
 
           {canScrollRight && (
             <button
-              className='first_btn absolute top-1/2 right-0 -translate-y-1/2 h-auto opacity-80 px-2'
+              className='group first_btn absolute top-1/2 right-0 -translate-y-1/2 h-auto opacity-80 p-1'
               onClick={scrollListRight}
             >
-              {'>'}
+              <ChevronArrow styles='stroke-white group-hover:stroke-primary' />
             </button>
           )}
         </div>

@@ -199,10 +199,21 @@ const Table = ({
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
-                      className='font-medium border-r last-of-type:border-r-0 p-2'
+                      className='font-medium border-r last-of-type:border-r-0 border-r-gray-300 p-2'
                       colSpan={header.colSpan}
                     >
-                      <div className='flex justify-center gap-1'>
+                      <button
+                        className={[
+                          'text_btn mx-auto',
+                          header.column.columnDef?.shownSort
+                            ? ''
+                            : 'hover:cursor-default hover:text-dark',
+                        ].join(' ')}
+                        onClick={() =>
+                          header.column.columnDef?.shownSort &&
+                          sortClickHandler(header.id)
+                        }
+                      >
                         {header.isPlaceholder ||
                           flexRender(
                             header.column.columnDef.header,
@@ -210,32 +221,27 @@ const Table = ({
                           )}
 
                         {header.column.columnDef?.shownSort && (
-                          <button
-                            className='text_btn h-auto p-0'
-                            onClick={() => sortClickHandler(header.id)}
-                          >
-                            <div className='flex flex-col'>
-                              <FaCaretUp
-                                className={[
-                                  '-my-[2.4px] text-sm',
-                                  sortingCol[header.id] === 'asc'
-                                    ? 'text-white'
-                                    : 'text-gray-400',
-                                ].join(' ')}
-                              />
+                          <div className='flex flex-col'>
+                            <FaCaretUp
+                              className={[
+                                '-my-[2.4px] text-sm',
+                                sortingCol[header.id] === 'asc'
+                                  ? 'text-blue-500'
+                                  : 'text-gray-400',
+                              ].join(' ')}
+                            />
 
-                              <FaCaretDown
-                                className={[
-                                  '-my-[2.4px] text-sm',
-                                  sortingCol[header.id] === 'desc'
-                                    ? 'text-white'
-                                    : 'text-gray-400',
-                                ].join(' ')}
-                              />
-                            </div>
-                          </button>
+                            <FaCaretDown
+                              className={[
+                                '-my-[2.4px] text-sm',
+                                sortingCol[header.id] === 'desc'
+                                  ? 'text-blue-500'
+                                  : 'text-gray-400',
+                              ].join(' ')}
+                            />
+                          </div>
                         )}
-                      </div>
+                      </button>
                     </th>
                   ))}
                 </tr>

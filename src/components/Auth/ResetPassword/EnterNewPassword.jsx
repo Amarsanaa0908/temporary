@@ -71,6 +71,7 @@ const EnterNewPassword = ({ phone }) => {
       <FormElement
         label='Баталгаажуулах код'
         message={errors.code?.message}
+        rounded
       >
         <InputPrefix
           id='code'
@@ -84,6 +85,7 @@ const EnterNewPassword = ({ phone }) => {
       <FormElement
         label='Нууц үг'
         message={errors.password?.message}
+        rounded
       >
         <InputPassword
           id='password'
@@ -97,6 +99,7 @@ const EnterNewPassword = ({ phone }) => {
       <FormElement
         label='Нууц үг давтах'
         message={errors.rePassword?.message}
+        rounded
       >
         <InputPassword
           id='rePassword'
