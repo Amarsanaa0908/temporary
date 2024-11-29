@@ -56,11 +56,11 @@ export const employeeC = (setIsLoading) => {
         return (
           <ul className='flex gap-1 text-sm'>
             <li className='bg-primary/20 text-primary px-[6px] rounded-full'>
-              {_services[0].name}
+              {_services[0]?.name}
             </li>
 
             <li className='bg-primary/20 text-primary px-[6px] rounded-full'>
-              {_services[1].name}
+              {_services[1]?.name}
             </li>
 
             {_services?.length > 2 && (
@@ -73,7 +73,7 @@ export const employeeC = (setIsLoading) => {
                         key={service.id}
                         className='bg-primary/20 text-primary px-[6px] rounded-full'
                       >
-                        {service.name}
+                        {service?.name}
                       </li>
                     ))}
                   </ul>
