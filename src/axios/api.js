@@ -159,6 +159,7 @@ const apiList = {
   login: '/auth/login',
   sadmin: '/sadmin',
   admin: '/admin',
+  dashboard: '/dashboard',
   user: '/user',
   branch: '/branch',
   customer: '/customer',

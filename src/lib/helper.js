@@ -46,7 +46,11 @@ export const getIfEmpty = (value, enableNull = false) => {
   // }
 
   if (!value || value === 'undefined' || value === 'null') {
-    return enableNull ? null : 'Хоосон';
+    if (enableNull) {
+      return null;
+    } else {
+      return value == 0 ? 0 : 'Хоосон';
+    }
   } else {
     return value;
   }
