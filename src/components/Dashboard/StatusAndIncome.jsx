@@ -45,51 +45,55 @@ const StatusAndIncome = ({ branchID }) => {
   }, [fetchStatus, fetchIncome]);
 
   const getStatusData = () => {
-    const statusMonths = [...new Set(statusData.map((item) => item.month))];
-    const statuses = [...new Set(statusData.map((item) => item.status))];
+    if (statusData?.length > 0) {
+      const statusMonths = [...new Set(statusData.map((item) => item.month))];
+      const statuses = [...new Set(statusData.map((item) => item.status))];
 
-    const statusDataset = statuses.map((status) => {
+      const statusDataset = statuses.map((status) => {
+        return {
+          label: status,
+          data: statusMonths.map((month) => {
+            const total = statusData
+              .filter((item) => item.month === month && item.status === status)
+              .reduce((acc, item) => acc + item.totalOrders, 0);
+            return total;
+          }),
+          backgroundColor:
+            status === 'Ирсэн'
+              ? '#6c30ed'
+              : status === 'Ирээгүй'
+              ? '#ffb84d'
+              : '#f44336',
+          borderRadius: 18,
+          barThickness: 10,
+        };
+      });
+
       return {
-        label: status,
-        data: statusMonths.map((month) => {
-          const total = statusData
-            .filter((item) => item.month === month && item.status === status)
-            .reduce((acc, item) => acc + item.totalOrders, 0);
-          return total;
-        }),
-        backgroundColor:
-          status === 'Ирсэн'
-            ? '#6c30ed'
-            : status === 'Ирээгүй'
-            ? '#ffb84d'
-            : '#f44336',
-        borderRadius: 18,
-        barThickness: 10,
+        labels: statusMonths,
+        datasets: statusDataset,
       };
-    });
-
-    return {
-      labels: statusMonths,
-      datasets: statusDataset,
-    };
+    }
   };
 
   const getIncomeData = () => {
-    const labels = incomeData.map((item) => item.name);
-    const data = incomeData.map((item) => item.value);
+    if (incomeData?.length > 0) {
+      const labels = incomeData.map((item) => item.name);
+      const data = incomeData.map((item) => item.value);
 
-    return {
-      labels,
-      datasets: [
-        {
-          label: 'Орлого',
-          data,
-          backgroundColor: '#6c30ed',
-          borderRadius: 18,
-          barThickness: 10,
-        },
-      ],
-    };
+      return {
+        labels,
+        datasets: [
+          {
+            label: 'Орлого',
+            data,
+            backgroundColor: '#6c30ed',
+            borderRadius: 18,
+            barThickness: 10,
+          },
+        ],
+      };
+    }
   };
 
   return (
