@@ -84,12 +84,10 @@ const Count = ({ branchID }) => {
           </span>
         </div>
 
-        <div className='h-full flex justify-center items-center'>
-          <Photo
-            image='/images/mini_chart.svg'
-            noIMG_URL
-          />
-        </div>
+        <Photo
+          image='/images/mini_chart.svg'
+          noIMG_URL
+        />
       </li>
     </ul>
   );
