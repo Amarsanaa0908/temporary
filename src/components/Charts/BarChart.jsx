@@ -39,7 +39,7 @@ const BarChart = ({ data, noLegend = false, height = 120 }) => {
   };
 
   return (
-    <div style={{ height: 260 }}>
+    <div style={{ height: 216 }}>
       {data && (
         <Bar
           data={data}
