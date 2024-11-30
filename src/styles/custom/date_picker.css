@@ -96,20 +96,6 @@
   display: none;
 }
 
-.only_calendar.disable_days .rmdp-day-picker {
-  pointer-events: none;
-  opacity: 0.26;
-}
-
-.only_calendar.disable_days
-  .rmdp-day-picker
-  .rmdp-day.rmdp-selected
-  span:not(.highlight) {
-  background-color: white !important;
-  color: black;
-  box-shadow: none;
-}
-
 .only_calendar .rmdp-day:not(.rmdp-selected).rmdp-today span {
   background-color: white !important;
   color: var(--dark-color);

@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { Calendar } from 'react-multi-date-picker';
+import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { ChevronArrow } from '@/utils/icons';
-import moment from 'moment';
 
 const MONTHS = [
   '1-р сар',
@@ -55,13 +55,12 @@ const TimexCalendar = ({ value, disableDays = false, onChange }) => {
       </button>
 
       <Calendar
-        className={['only_calendar', disableDays ? 'disable_days' : ''].join(
-          ' '
-        )}
+        className='only_calendar'
         headerOrder={['YEAR_MONTH', 'LEFT_BUTTON', 'RIGHT_BUTTON']}
         months={MONTHS}
         weekDays={WEEK_DAYS}
         monthYearSeparator=' '
+        onlyMonthPicker={disableDays}
         format={dateFormats.WITHOUT_TIME}
         value={moment(value).format(dateFormats.WITHOUT_TIME)}
         onMonthChange={onChangeHandler}
@@ -70,30 +69,37 @@ const TimexCalendar = ({ value, disableDays = false, onChange }) => {
         formatYear={(year) => (
           <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
             {year}
-            <ChevronArrow
-              styles='stroke-white'
-              rotate='down'
-            />
+            <span className='mt-[2px]'>
+              <ChevronArrow
+                styles='stroke-white'
+                rotate='down'
+              />
+            </span>
           </div>
         )}
         formatMonth={(month) => (
           <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
             {month}
-            <ChevronArrow
-              styles='stroke-white'
-              rotate='down'
-            />
+            <span className='mt-[2px]'>
+              <ChevronArrow
+                styles='stroke-white'
+                rotate='down'
+              />
+            </span>
           </div>
         )}
         renderButton={(direction, handleClick) => (
           <button
-            className='normal_btn px-1 ml-2'
+            className='normal_btn group rounded-xl px-1 ml-2'
             onClick={handleClick}
           >
             {direction === 'right' ? (
-              <ChevronArrow />
+              <ChevronArrow styles='stroke-dark group-hover:stroke-primary' />
             ) : (
-              <ChevronArrow rotate='left' />
+              <ChevronArrow
+                styles='stroke-dark group-hover:stroke-primary'
+                rotate='left'
+              />
             )}
           </button>
         )}
