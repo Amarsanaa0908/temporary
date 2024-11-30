@@ -28,7 +28,7 @@ const Photo = ({
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
-    <figure style={{ width: width, height: height }}>
+    <figure style={{ minWidth: width, height: height }}>
       <Image
         className={[
           'w-full h-full object-cover',

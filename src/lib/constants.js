@@ -30,5 +30,3 @@ export const filterActions = {
   CONTAINS: 'like',
   IN_RANGE: 'between',
 };
-
-// export { dataType, dateFormats, filterActions };

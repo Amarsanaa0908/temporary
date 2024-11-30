@@ -197,7 +197,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-20 h-screen p-5',
+          'my_effect hidden sm:block fixed top-0 z-10 h-screen p-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >
@@ -242,12 +242,15 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
               <button
                 className={[
-                  'normal_btn p-0 w-[32px] h-[32px]',
+                  'group normal_btn p-0 w-[32px] h-[32px]',
                   smallMenu ? 'absolute -right-4.5' : '',
                 ].join(' ')}
                 onClick={smallMenuHandler}
               >
-                <ChevronDoubleArrow rotate={smallMenu ? 'right' : ''} />
+                <ChevronDoubleArrow
+                  styles='stroke-dark group-hover:stroke-primary'
+                  rotate={smallMenu ? 'right' : ''}
+                />
 
                 {smallMenu && role !== 'SUPER_ADMIN' && renderBadgeNumber()}
               </button>

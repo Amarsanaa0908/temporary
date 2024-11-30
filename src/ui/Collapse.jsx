@@ -1,0 +1,45 @@
+'use client';
+
+import { useState } from 'react';
+import { ChevronArrow } from '@/utils/icons';
+
+const Collapse = ({ children, title, opened = false }) => {
+  const [isOpen, setIsOpen] = useState(opened);
+
+  return (
+    <div>
+      <button
+        onClick={() => setIsOpen((prev) => !prev)}
+        className='text_btn group w-full justify-between py-2'
+      >
+        {title}
+
+        <span
+          className={[
+            'transition-transform duration-300',
+            isOpen ? 'rotate-180' : 'rotate-0',
+          ].join(' ')}
+        >
+          <ChevronArrow
+            rotate='down'
+            styles='stroke-dark group-hover:stroke-primary'
+          />
+        </span>
+      </button>
+
+      {/* <div
+        ref={contentRef}
+        className='overflow-hidden transition-all duration-300 ease-in-out'
+        style={{
+          maxHeight: isOpen ? contentRef.current.scrollHeight : 0,
+        }}
+      >
+        {children}
+      </div> */}
+
+      {isOpen && children}
+    </div>
+  );
+};
+
+export default Collapse;

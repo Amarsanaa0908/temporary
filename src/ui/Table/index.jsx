@@ -45,6 +45,7 @@ const Table = ({
     - label 
    ==================== */
   rowCount = 50,
+  noParams = false,
   noFilter = false,
   noActions = false,
   noPagination = false,
@@ -71,6 +72,7 @@ const Table = ({
         sortingCol,
         currentPage,
         pageSize,
+        noParams,
         noPagination,
       });
 
@@ -88,6 +90,7 @@ const Table = ({
     sortingCol,
     currentPage,
     pageSize,
+    noParams,
     noPagination,
   ]);
 

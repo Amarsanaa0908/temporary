@@ -10,14 +10,14 @@ export const dashboardTopEmpC = (type) => [
         <Photo
           width={36}
           height={36}
-          image={data.img}
+          image={data?.img}
           rounded
           defaultImage='/images/default_avatar.svg'
         />
 
         <div>
-          <b className='font-semibold'>{data.name}</b>
-          <p className='text-sm'>{data.categories}</p>
+          <b className='font-semibold'>{data?.name}</b>
+          <p className='text-sm'>{data?.categories}</p>
         </div>
       </div>
     ),

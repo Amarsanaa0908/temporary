@@ -59,9 +59,11 @@ export const employeeC = (setIsLoading) => {
               {_services[0]?.name}
             </li>
 
-            <li className='bg-primary/20 text-primary px-[6px] rounded-full'>
-              {_services[1]?.name}
-            </li>
+            {_services[1]?.name && (
+              <li className='bg-primary/20 text-primary px-[6px] rounded-full'>
+                {_services[1].name}
+              </li>
+            )}
 
             {_services?.length > 2 && (
               <Tooltip

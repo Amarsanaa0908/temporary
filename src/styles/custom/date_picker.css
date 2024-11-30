@@ -67,3 +67,58 @@
 
   margin-block: 6px;
 }
+
+/* ================================================================= */
+.only_calendar .rmdp-day-picker div {
+  width: 300px;
+}
+
+.only_calendar.rmdp-wrapper {
+  background-color: unset;
+  box-shadow: none;
+}
+
+.only_calendar .rmdp-calendar {
+  padding: 0;
+}
+
+.only_calendar .rmdp-header {
+  padding: 0;
+}
+
+.only_calendar .rmdp-header-values {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.only_calendar .rmdp-header-values span:nth-child(2) {
+  display: none;
+}
+
+.only_calendar.disable_days .rmdp-day-picker {
+  pointer-events: none;
+  opacity: 0.26;
+}
+
+.only_calendar.disable_days
+  .rmdp-day-picker
+  .rmdp-day.rmdp-selected
+  span:not(.highlight) {
+  background-color: white !important;
+  color: black;
+  box-shadow: none;
+}
+
+.only_calendar .rmdp-day:not(.rmdp-selected).rmdp-today span {
+  background-color: white !important;
+  color: var(--dark-color);
+  border: 1px solid var(--primary-color);
+}
+
+.only_calendar .rmdp-day-picker .rmdp-today span,
+.only_calendar .rmdp-day-picker .rmdp-day.rmdp-selected span:not(.highlight),
+.only_calendar .rmdp-day-picker span:hover {
+  width: 28px;
+  margin-inline: auto;
+}

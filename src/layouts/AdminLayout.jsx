@@ -39,6 +39,7 @@ const AdminLayout = ({ children }) => {
               ? 'left-small_menu sm:w-adn_small_content'
               : 'left-menu sm:pl-0 sm:pr-5 sm:w-adn_content',
           ].join(' ')}
+          style={{ minHeight: 'calc(100vh - 60px)' }}
         >
           {children}
         </div>

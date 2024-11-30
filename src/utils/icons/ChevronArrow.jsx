@@ -1,4 +1,8 @@
-const ChevronArrow = ({ styles = 'stroke-[#1C1C1C]', rotate = 'right' }) => {
+const ChevronArrow = ({
+  styles = 'stroke-[#1C1C1C]',
+  rotate = 'right',
+  size = 20,
+}) => {
   const getRotate = () => {
     switch (rotate) {
       case 'down':
@@ -15,8 +19,8 @@ const ChevronArrow = ({ styles = 'stroke-[#1C1C1C]', rotate = 'right' }) => {
   return (
     <svg
       className={[getRotate(), styles].join(' ')}
-      width='20'
-      height='20'
+      width={size}
+      height={size}
       viewBox='0 0 20 20'
       fill='none'
       xmlns='http://www.w3.org/2000/svg'

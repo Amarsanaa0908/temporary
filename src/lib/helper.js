@@ -112,7 +112,6 @@ export const fetchMenu = async (setMenu) => {
 
     MENU = Object.values(_menu).sort((a, b) => a.sort_order - b.sort_order);
 
-    console.log('MENU', MENU);
     setMenu(MENU);
   }
 };
@@ -123,11 +122,14 @@ export const getParamsTable = ({
   sortingCol,
   currentPage,
   pageSize,
+  noParams = false,
   noPagination = false,
 }) => {
-  let query = noPagination
-    ? '?no_paginate=1&is_excel=1'
-    : `?page=${Number(currentPage) - 1}&size=${pageSize}`;
+  let query =
+    (noParams ? '&' : '?') +
+    (noPagination
+      ? 'no_paginate=1&is_excel=1'
+      : `page=${Number(currentPage) - 1}&size=${pageSize}`);
 
   let filters = '';
   const filterItems = [];
@@ -177,5 +179,83 @@ export const getParamsTable = ({
 
   query += customQuery && `&${customQuery}`;
 
-  return query + filters;
+  return query;
+};
+
+/* ============ CALENDAR API ============================================================ */
+export const weekToMGL = ({ day, isShort = false }) => {
+  switch (day) {
+    case 'Monday':
+      return isShort ? 'Да' : 'Даваа';
+    case 'Tuesday':
+      return isShort ? 'Мя' : 'Мягмар';
+    case 'Wednesday':
+      return isShort ? 'Лх' : 'Лхагва';
+    case 'Thursday':
+      return isShort ? 'Пү' : 'Пүрэв';
+    case 'Friday':
+      return isShort ? 'Ба' : 'Баасан';
+    case 'Saturday':
+      return isShort ? 'Бя' : 'Бямба';
+    case 'Sunday':
+      return isShort ? 'Ня' : 'Ням';
+    default:
+      return '';
+  }
+};
+
+const getCalendarNormalAPI = (mainAPI, defaultFilter, onTable) => {
+  if (onTable) {
+    return mainAPI + (defaultFilter ? `?&filters=[${defaultFilter}]` : '');
+  }
+
+  return mainAPI + (defaultFilter ? `?filters=[${defaultFilter}]` : '');
+};
+
+export const getOrderCalenderAPI = ({
+  defaultFilter,
+  subFilter,
+  filterEmployees,
+  filterService,
+  onTable = false,
+}) => {
+  const _defaultFilter = defaultFilter ? defaultFilter + ',' : '';
+
+  let mainAPI = `${apiList.order}/list`;
+  let empFilter = '';
+  let serFilter = '';
+
+  if (filterEmployees?.length > 0 && filterService) {
+    empFilter = `["employeeId","IN",[${filterEmployees.map(
+      (item) => `"${item}"`
+    )}]]`;
+
+    serFilter = `["serviceIds","LIKE","${filterService}"]`;
+
+    mainAPI =
+      mainAPI +
+      `?${
+        onTable ? '' : ''
+      }filters=[${_defaultFilter}${empFilter},${serFilter}]`;
+  } else if (filterService && !filterEmployees?.length > 0) {
+    serFilter = `["serviceIds","LIKE","${filterService}"]`;
+
+    mainAPI =
+      mainAPI + `?${onTable ? '' : ''}filters=[${_defaultFilter}${serFilter}]`;
+  } else if (filterEmployees?.length > 0 && !filterService) {
+    empFilter = `["employeeId","IN",[${filterEmployees.map(
+      (item) => `"${item}"`
+    )}]]`;
+
+    mainAPI =
+      mainAPI + `?${onTable ? '' : ''}filters=[${_defaultFilter}${empFilter}]`;
+  } else {
+    mainAPI = getCalendarNormalAPI(mainAPI, defaultFilter, onTable);
+  }
+
+  if (subFilter) {
+    mainAPI = mainAPI + subFilter;
+  }
+
+  return mainAPI;
 };
