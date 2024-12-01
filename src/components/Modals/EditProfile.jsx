@@ -157,11 +157,11 @@ const EditProfile = ({ which, data, open, setOpen }) => {
       case 'profile':
         return (
           <PhotoUploader
-            file={data?.profileImage}
+            initial={data?.profileImage}
             width={80}
-            getFile={(val) => setValue('profile', val)}
             center
-            avatar
+            rounded
+            getUploadedIMG={(val) => setValue('profile', val)}
           />
         );
       case 'password':

@@ -8,6 +8,7 @@
 @import 'swiper/css';
 @import 'rc-tooltip/assets/bootstrap.css';
 @import 'react-responsive-pagination/themes/classic.css';
+@import 'react-advanced-cropper/dist/style.css';
 
 @import './custom';
 @import './layouts.css';

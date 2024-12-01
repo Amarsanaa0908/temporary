@@ -28,7 +28,7 @@ const Photo = ({
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
-    <figure style={{ minWidth: width, height: height }}>
+    <figure style={{ minWidth: width, width: width, height: height }}>
       <Image
         className={[
           'w-full h-full object-cover',
@@ -36,8 +36,8 @@ const Photo = ({
         ].join(' ')}
         src={photo}
         alt='photo'
-        width={800}
-        height={800}
+        width={480}
+        height={480}
         priority
         onError={() => setPhoto(defaultImage)}
       />

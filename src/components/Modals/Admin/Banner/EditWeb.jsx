@@ -8,7 +8,7 @@ const EditWeb = ({ code, banner, open, setIsLoading, setOpen }) => {
       onClose={() => setOpen(false)}
       onOK={() => setOpen()}
     >
-      <PhotoUploader flie={banner} />
+      <PhotoUploader initial={banner} />
     </Modal>
   );
 };
