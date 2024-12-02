@@ -46,15 +46,15 @@
 } */
 
 *::-webkit-scrollbar {
-  width: var(--scrollbar-width);
-  height: 4px;
+  width: var(--scrollbar-width) !important;
+  height: 4px !important;
 
-  background-color: rgba(112, 62, 254, 0);
-  border-radius: 58px;
+  background-color: rgba(112, 62, 254, 0) !important;
+  border-radius: 58px !important;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: var(--primary-color);
-  border-radius: 36px;
+  background-color: var(--primary-color) !important;
+  border-radius: 36px !important;
 }
 
 .hide_scrollbar {

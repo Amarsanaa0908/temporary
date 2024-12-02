@@ -1,3 +1,5 @@
+export const PLANBY_DEFAULT_SIZE = 4200;
+
 export const ADMIN_TYPES = {
   super: 'SUPER_ADMIN',
   company: 'COMPANY_ADMIN',

@@ -33,13 +33,15 @@ const WEEK_DAYS = [
 const TimexCalendar = ({ value, disableDays = false, onChange }) => {
   const [visibleToday, setVisibleToday] = useState(false);
 
-  const onChangeHandler = (date) => {
-    const _date = date.format(dateFormats.WITHOUT_TIME);
-    const today = moment().format(dateFormats.WITHOUT_TIME);
+  const onChangeHandler = (date, todo) => {
+    if (todo) {
+      const _date = date.format(dateFormats.WITHOUT_TIME);
+      const today = moment().format(dateFormats.WITHOUT_TIME);
 
-    setVisibleToday(_date !== today);
+      setVisibleToday(_date !== today);
 
-    onChange(_date);
+      onChange(_date);
+    }
   };
 
   return (
@@ -63,9 +65,9 @@ const TimexCalendar = ({ value, disableDays = false, onChange }) => {
         onlyMonthPicker={disableDays}
         format={dateFormats.WITHOUT_TIME}
         value={moment(value).format(dateFormats.WITHOUT_TIME)}
-        onMonthChange={onChangeHandler}
-        onYearChange={onChangeHandler}
-        onChange={onChangeHandler}
+        onMonthChange={(date) => onChangeHandler(date, disableDays)}
+        onYearChange={(date) => onChangeHandler(date, disableDays)}
+        onChange={(date) => onChangeHandler(date, true)}
         formatYear={(year) => (
           <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
             {year}

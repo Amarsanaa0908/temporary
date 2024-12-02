@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { getUserStatus } from '@/lib/auth';
+import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
 import { getOrderCalenderAPI, weekToMGL } from '@/lib/helper';
 import { useAlert } from '@/context/AlertContext';
 import { Calendar, Photo, Popover, Select } from '@/ui';
@@ -36,7 +37,7 @@ const Order = ({ title }) => {
   const [orderID, setOrderID] = useState('');
   const [memoType, setMemoType] = useState('');
 
-  const [calendarSize, setCalendarSize] = useState(4200);
+  const [calendarSize, setCalendarSize] = useState(PLANBY_DEFAULT_SIZE);
   const [startDate, setStartDate] = useState(moment());
   const [selectMonth, setSelectMonth] = useState(
     moment().format(dateFormats.WITHOUT_TIME)
@@ -48,11 +49,6 @@ const Order = ({ title }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isCanceling, setIsCanceling] = useState(false);
   const [onCalendar, setOnCalendar] = useState(true);
-
-  employees.push({ id: 'empty', nickname: 'Ажилтан нэмэх' });
-
-  const employeesData = useMemo(() => employees, [employees]);
-  const ordersData = useMemo(() => orders, [orders]);
 
   const getDatas = useCallback(async () => {
     const formattedDate = moment(startDate).format(dateFormats.WITHOUT_TIME);
@@ -249,32 +245,6 @@ const Order = ({ title }) => {
 
           <div className='flex flex-col lg:flex-row lg:justify-between gap-4 lg:gap-4.5'>
             <span className='flex gap-3'>
-              {onCalendar && timeFilter === TIME_FILTER_DAY && (
-                <Select
-                  options={[
-                    {
-                      label: 'Жижиг',
-                      value: 1400,
-                    },
-                    {
-                      label: 'Дунд',
-                      value: 2800,
-                    },
-                    {
-                      label: 'Энгийн',
-                      value: 4200,
-                    },
-                    {
-                      label: 'Том',
-                      value: 5600,
-                    },
-                  ]}
-                  value={calendarSize}
-                  hiddenClear
-                  onChange={(selected) => setCalendarSize(selected.value)}
-                />
-              )}
-
               {onCalendar && (
                 <Select
                   options={[
@@ -290,6 +260,32 @@ const Order = ({ title }) => {
                   value={timeFilter}
                   hiddenClear
                   onChange={(selected) => timeFilterOnChange(selected.value)}
+                />
+              )}
+
+              {onCalendar && timeFilter === TIME_FILTER_DAY && (
+                <Select
+                  options={[
+                    {
+                      label: 'Жижиг',
+                      value: 1400,
+                    },
+                    {
+                      label: 'Дунд',
+                      value: 2800,
+                    },
+                    {
+                      label: 'Энгийн',
+                      value: PLANBY_DEFAULT_SIZE,
+                    },
+                    {
+                      label: 'Том',
+                      value: 5600,
+                    },
+                  ]}
+                  value={calendarSize}
+                  hiddenClear
+                  onChange={(selected) => setCalendarSize(selected.value)}
                 />
               )}
             </span>
@@ -350,8 +346,8 @@ const Order = ({ title }) => {
           {onCalendar ? (
             <CalendarMode
               isLoading={isLoading}
-              employeesData={employeesData}
-              ordersData={ordersData}
+              employees={employees}
+              orders={orders}
               startDate={startDate}
               selectMonth={selectMonth}
               calendarSize={calendarSize}

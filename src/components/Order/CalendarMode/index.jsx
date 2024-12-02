@@ -1,10 +1,11 @@
+import OrdersByDay from './OrdersByDay';
 import OrdersByMonth from './OrdersByMonth';
 
 const CalendarMode = ({
   calendarSize,
   isLoading,
-  employeesData,
-  ordersData,
+  employees,
+  orders,
   startDate,
   selectMonth,
   timeFilter,
@@ -22,18 +23,17 @@ const CalendarMode = ({
       filterEmployees={filterEmployees}
     />
   ) : (
-    ''
-    // <OrdersByDay
-    //   isLoading={isLoading}
-    //   calendarSize={calendarSize}
-    //   employeesData={employeesData}
-    //   ordersData={ordersData}
-    //   startDate={startDate}
-    //   setIsLoading={setIsLoading}
-    //   setIsCanceling={setIsCanceling}
-    //   showMemoModal={showMemoModal}
-    //   showCreateDrawer={showCreateDrawer}
-    // />
+    <OrdersByDay
+      isLoading={isLoading}
+      calendarSize={calendarSize}
+      employees={employees}
+      orders={orders}
+      startDate={startDate}
+      setIsLoading={setIsLoading}
+      setIsCanceling={setIsCanceling}
+      showMemoModal={showMemoModal}
+      showCreateDrawer={showCreateDrawer}
+    />
   );
 };
 

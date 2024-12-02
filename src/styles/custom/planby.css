@@ -1,0 +1,59 @@
+#planby-wrapper {
+  border-radius: 0;
+}
+
+.planby-corner-box {
+  @apply border-b border-r;
+}
+
+.planby-line {
+  left: 60px !important;
+
+  background: var(--primary-color) !important;
+  border-radius: 62px;
+}
+
+.planby-timeline-box {
+  @apply border-r;
+}
+
+.planby-timeline-divider {
+  font-size: 10px;
+}
+.planby-timeline-divider::after {
+  position: absolute;
+  bottom: 0;
+}
+
+.planby-timeline-divider:nth-child(2)::after {
+  content: "15'";
+}
+.planby-timeline-divider:nth-child(3)::after {
+  content: "30'";
+}
+.planby-timeline-divider:nth-child(4)::after {
+  content: "45'";
+}
+
+.small_planby .planby-timeline-divider {
+  display: none;
+}
+.small_planby .planby-timeline-divider:nth-child(2)::after {
+  content: unset;
+}
+.small_planby .planby-timeline-divider:nth-child(3)::after {
+  content: unset;
+}
+.small_planby .planby-timeline-divider:nth-child(4)::after {
+  content: unset;
+}
+
+/* Wrapper */
+.e1ra9c6c3 {
+  border-radius: 0 !important;
+}
+
+/* Program Content */
+.e1f8qikj5 {
+  padding: 4px !important;
+}
