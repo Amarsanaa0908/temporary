@@ -51,7 +51,7 @@ const TimexCalendar = ({ value, disableDays = false, onChange }) => {
           'h-auto mx-auto mb-2',
           visibleToday ? 'flex' : 'hidden',
         ].join(' ')}
-        onClick={() => onChangeHandler(moment())}
+        onClick={() => onChangeHandler(moment(), true)}
       >
         Өнөөдөр
       </button>

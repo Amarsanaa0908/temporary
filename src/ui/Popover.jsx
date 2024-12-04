@@ -10,13 +10,13 @@ const Popover = ({
 }) => {
   const popoverRef = useRef(null);
 
-  const [visibleMenu, setVisibleMenu] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
 
   const hangleClickOutside = useCallback((e) => {
     if (popoverRef.current && popoverRef.current.contains(e.target)) {
-      setVisibleMenu(true);
+      setOpenMenu(true);
     } else {
-      setVisibleMenu(false);
+      setOpenMenu(false);
     }
   }, []);
 
@@ -50,7 +50,7 @@ const Popover = ({
         className={[
           'block absolute overflow-auto bg-white rounded shadow-tooltip',
           getContentDirection(),
-          visibleMenu ? '' : 'hidden',
+          openMenu ? '' : 'hidden',
         ].join(' ')}
         style={{ marginTop: topSpace }}
       >

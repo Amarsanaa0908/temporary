@@ -64,10 +64,10 @@ const OrdersByDay = ({
   return (
     <div
       className={[
-        'border-t -mx-4.5',
+        'border-t -mx-4.5 -mb-4.5',
         calendarSize < PLANBY_DEFAULT_SIZE ? 'small_planby' : '',
       ].join(' ')}
-      style={{ height: 'calc(100vh - 230px)' }}
+      style={{ height: 'calc(100vh - 212px)' }}
     >
       <Epg
         {...getEpgProps()}
