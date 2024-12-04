@@ -34,7 +34,7 @@ const ChannelsItem = ({ channel, ...rest }) => {
           <GoPlusCircle size={38} />
         ) : (
           <ChannelLogo
-            className='rounded-full'
+            className='min-w-12 min-h-12 rounded-full'
             src={id === 'empty' || IMG_URL + profileImg}
             width={42}
             height={42}

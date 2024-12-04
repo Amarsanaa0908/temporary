@@ -197,7 +197,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-10 h-screen p-5',
+          'my_effect hidden sm:block fixed top-0 z-modal h-screen p-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >

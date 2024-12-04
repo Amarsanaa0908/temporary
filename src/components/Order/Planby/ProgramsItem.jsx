@@ -10,9 +10,10 @@ import {
   ProgramText,
   useProgram,
 } from 'planby';
-// import OrderDetail from '@components/Order/OrderDetail/OrderDetail';
+import { MailDotIcon } from '@/utils/icons';
+import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 
-const ProgramsItem = ({ program, ...rest }) => {
+const ProgramsItem = ({ employees, program, ...rest }) => {
   const [openDetail, setOpenDetail] = useState(false);
 
   const {
@@ -48,74 +49,73 @@ const ProgramsItem = ({ program, ...rest }) => {
   };
 
   return (
-    <ProgramBox
-      style={{ ...styles.position, padding: employeeID ? 4 : 0 }}
-      width={styles.width}
-    >
-      {/* <OrderDetail
+    <>
+      <DetailDrawer
+        open={openDetail}
         id={id}
-        rest={rest}
-        openDetail={openDetail}
-        handleIsLoading={rest.handleIsLoading}
-        detailOnCancel={() => setOpenDetail(false)}
+        employees={employees}
+        setIsLoading={rest.handleIsLoading}
+        setOpen={setOpenDetail}
         showMemoModal={showMemoModal}
-      /> */}
+      />
 
-      <ProgramContent
-        className={
-          employeeID
-            ? 'click_effect hover:shadow-2xl'
-            : '!cursor-default !bg-light_grey !rounded-lg'
-        }
-        style={{
-          background: employeeID && '#f3eefd',
-          backgroundImage: employeeID || "url('/images/free_time_bck.svg')",
-        }}
+      <ProgramBox
+        style={{ ...styles.position, padding: employeeID ? 4 : 0 }}
         width={styles.width}
       >
-        <ProgramFlex
-          className='flex items-center p-1'
-          // draggable={true}
-          // onDragEnd={async (e) => console.log('On Drag', e)}
-          onClick={() => employeeID && setOpenDetail(true)}
+        <ProgramContent
+          className={
+            employeeID
+              ? 'hover:shadow-2xl'
+              : '!cursor-default !bg-light_grey !rounded-lg'
+          }
+          style={{
+            background: employeeID && '#f3eefd',
+            backgroundImage: employeeID || "url('/images/free_time_bck.svg')",
+          }}
+          width={styles.width}
         >
-          <ProgramStack>
-            <ProgramTitle>
-              {customerName ? customerName : customerPhoneNumber}
-            </ProgramTitle>
-
-            <ProgramText>
-              {sinceTime} - {tillTime}
-            </ProgramText>
-
-            {employeeID && (
-              <div className='flex items-center gap-2 mt-3'>
-                {services?.map((item) => (
-                  <ProgramText
-                    key={item.id}
-                    className='w-fit bg-cyan-500/10 !text-cyan-500 rounded-2xl px-2'
-                  >
-                    {item.name}
-                  </ProgramText>
-                ))}
-              </div>
-            )}
-          </ProgramStack>
-        </ProgramFlex>
-
-        {note && (
-          <button
-            className='{css.noteBtn}'
-            onClick={() => showMemoModal('order')}
+          <ProgramFlex
+            className='flex items-center p-1'
+            // draggable={true}
+            // onDragEnd={async (e) => console.log('On Drag', e)}
+            onClick={() => employeeID && setOpenDetail(true)}
           >
-            <img
-              src='/memo.svg'
-              alt='icon'
-            />
-          </button>
-        )}
-      </ProgramContent>
-    </ProgramBox>
+            <ProgramStack>
+              <ProgramTitle>
+                {customerName ? customerName : customerPhoneNumber}
+              </ProgramTitle>
+
+              <ProgramText>
+                {sinceTime} - {tillTime}
+              </ProgramText>
+
+              {employeeID && (
+                <div className='flex items-center gap-2 mt-3'>
+                  {services?.map((item) => (
+                    <ProgramText
+                      key={item.id}
+                      className='w-fit bg-cyan-500/10 !text-cyan-500 rounded-2xl px-2'
+                    >
+                      {item.name}
+                    </ProgramText>
+                  ))}
+                </div>
+              )}
+            </ProgramStack>
+          </ProgramFlex>
+
+          {note && (
+            <button
+              className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1 m-[2px]'
+              onClick={() => showMemoModal('order')}
+            >
+              <MailDotIcon />
+            </button>
+          )}
+        </ProgramContent>
+      </ProgramBox>
+    </>
   );
 };
 

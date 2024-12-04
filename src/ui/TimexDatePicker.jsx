@@ -39,6 +39,7 @@ const TimexDatePicker = ({
   shownCleaner = false,
   alert = false,
   rounded = false,
+  disabled = false,
   onChange,
 }) => {
   const ref = useRef();
@@ -168,6 +169,7 @@ const TimexDatePicker = ({
             value={_value}
             alert={alert}
             rounded={rounded}
+            disabled={disabled}
             readOnly
           />
         ) : (
@@ -182,6 +184,7 @@ const TimexDatePicker = ({
             value={_value}
             alert={alert}
             rounded={rounded}
+            disabled={disabled}
             readOnly
           />
         )}
@@ -204,6 +207,7 @@ const TimexDatePicker = ({
         rangeHover={getRange()}
         fixRelativePosition={0}
         numberOfMonths={getRange() && 2}
+        disabled={disabled}
         plugins={getPlugins()}
         onChange={onChangeHandler}
         onOpen={() => setShouldCloseCalendar(false)}

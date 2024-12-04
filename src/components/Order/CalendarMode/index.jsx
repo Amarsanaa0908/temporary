@@ -11,9 +11,7 @@ const CalendarMode = ({
   timeFilter,
   filterEmployees,
   setIsLoading,
-  setIsCanceling,
   showMemoModal,
-  showCreateDrawer,
 }) => {
   return timeFilter === '1month' ? (
     <OrdersByMonth
@@ -30,9 +28,7 @@ const CalendarMode = ({
       orders={orders}
       startDate={startDate}
       setIsLoading={setIsLoading}
-      setIsCanceling={setIsCanceling}
       showMemoModal={showMemoModal}
-      showCreateDrawer={showCreateDrawer}
     />
   );
 };

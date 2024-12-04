@@ -4,7 +4,6 @@
 
 @import 'leaflet/dist/leaflet.css';
 @import 'react-toastify/dist/ReactToastify.css';
-@import 'react-modern-drawer/dist/index.css';
 @import 'swiper/css';
 @import 'rc-tooltip/assets/bootstrap.css';
 @import 'react-responsive-pagination/themes/classic.css';
@@ -46,22 +45,15 @@
 } */
 
 *::-webkit-scrollbar {
-  width: var(--scrollbar-width) !important;
-  height: 4px !important;
+  width: var(--scrollbar-width);
+  height: 4px;
 
-  background-color: rgba(112, 62, 254, 0) !important;
-  border-radius: 58px !important;
+  background-color: rgba(112, 62, 254, 0);
+  border-radius: 58px;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: var(--primary-color) !important;
-  border-radius: 36px !important;
-}
-
-.hide_scrollbar {
-  scrollbar-width: none;
-}
-.hide_scrollbar::-webkit-scrollbar {
-  display: none;
+  background-color: var(--primary-color);
+  border-radius: 36px;
 }
 
 body {

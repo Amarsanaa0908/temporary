@@ -14,24 +14,26 @@ const Box = ({
         widthFit ? 'lg:w-fit' : '',
       ].join(' ')}
     >
-      <div
-        className={[
-          'flex justify-between items-center p-4.5',
-          noDivider ? '' : 'border-b mb-4.5',
-        ].join(' ')}
-      >
-        <span className={['flex flex-col gap-1'].join(' ')}>
-          {title && (
-            <h3 className='text-xl font-semibold leading-none'>{title}</h3>
-          )}
+      {(title || subtitle || right) && (
+        <div
+          className={[
+            'flex justify-between items-center p-4.5',
+            noDivider ? '' : 'border-b mb-4.5',
+          ].join(' ')}
+        >
+          <span className={['flex flex-col gap-1'].join(' ')}>
+            {title && (
+              <h3 className='text-xl font-semibold leading-none'>{title}</h3>
+            )}
 
-          {subtitle && <p className='text-gray-500'>{subtitle}</p>}
-        </span>
+            {subtitle && <p className='text-gray-500'>{subtitle}</p>}
+          </span>
 
-        {right}
-      </div>
+          {right}
+        </div>
+      )}
 
-      <div className={noBodyPadding ? '' : 'px-4.5 pb-4.5'}>{children}</div>
+      <div className={noBodyPadding ? '' : 'p-4.5'}>{children}</div>
     </div>
   );
 };

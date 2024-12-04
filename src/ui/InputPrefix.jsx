@@ -43,6 +43,7 @@ const InputPrefix = ({
         placeholder={placeholder}
         type={type}
         value={value}
+        disabled={disabled}
       />
 
       {after && <span className='pr-[6px]'>{after}</span>}

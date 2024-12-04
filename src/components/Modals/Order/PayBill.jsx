@@ -1,0 +1,60 @@
+import { numberWithCommas } from '@/lib/helper';
+import { Modal, Photo } from '@/ui';
+import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
+
+const PayBill = ({ open, qrCode, onClose, totalAmount }) => {
+  const calculateAmount = () => {
+    let commission;
+    let amount;
+
+    commission = totalAmount().int / 100;
+    amount = totalAmount().int - commission;
+
+    return { commission, amount };
+  };
+
+  return (
+    <Modal
+      width={400}
+      open={open}
+      cancelText='Гарах'
+      noCloseIcon
+      onCancel={onClose}
+    >
+      <div className='flex flex-col gap-3'>
+        <center>
+          <Photo
+            width={180}
+            image={`data:image/jpeg;charset=utf-8;base64, ${qrCode}`}
+            noIMG_URL
+          />
+        </center>
+
+        <span className='flex flex-col items-center gap-0'>
+          <p>Төлөлт хийх дүн:</p>
+          <b className='text-center text-primary text-lg leading-none'>
+            {totalAmount().string}
+          </b>
+        </span>
+
+        <ul className='flex justify-between bg-light_grey text-sm border border-dark_grey rounded-xl p-4.5'>
+          <li>
+            <CardMinusIcon />
+
+            <p className='text-gray-500 my-1'>Qpay шимтгэл 1.0%</p>
+            <b>{numberWithCommas(calculateAmount().commission)}₮</b>
+          </li>
+
+          <li>
+            <CardPlusIcon />
+
+            <p className='text-gray-500 my-1'>Дансанд орох дүн</p>
+            <b>{numberWithCommas(calculateAmount().amount)}₮</b>
+          </li>
+        </ul>
+      </div>
+    </Modal>
+  );
+};
+
+export default PayBill;

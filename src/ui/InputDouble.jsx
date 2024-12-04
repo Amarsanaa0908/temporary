@@ -49,6 +49,7 @@ const InputDouble = ({
             placeholder={placeholder[0]}
             type={type}
             value={value[0] || ''}
+            disabled={disabled}
             readOnly={readOnly}
             onChange={(e) => onChangeHandler(e, 0)}
           />
@@ -67,6 +68,7 @@ const InputDouble = ({
             placeholder={placeholder[1]}
             type={type}
             value={value[1] || ''}
+            disabled={disabled}
             readOnly={readOnly}
             onChange={(e) => onChangeHandler(e, 1)}
           />

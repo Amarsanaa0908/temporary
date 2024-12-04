@@ -26,7 +26,7 @@ const MobileSbar = ({
 
   return (
     <div className='h-header block sm:hidden'>
-      <div className='background_img_1 fixed z-10 w-screen h-header bg-white border-b border-white'>
+      <div className='background_img_1 fixed z-modal w-screen h-header bg-white border-b border-white'>
         <div className='h-full flex justify-between items-center px-3'>
           <button
             className='normal_btn p-2'

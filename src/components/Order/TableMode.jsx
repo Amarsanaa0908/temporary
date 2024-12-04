@@ -12,7 +12,7 @@ const TableMode = ({
   filterEmployees,
   filterService,
   showMemoModal,
-  showCreateDrawer,
+  showActionDrawer,
   setIsCanceling,
 }) => {
   const getApiURL = () => {
@@ -35,11 +35,11 @@ const TableMode = ({
         showMemoModal(data.id);
         break;
       case 'EDIT':
-        showCreateDrawer(data.id);
+        showActionDrawer(data.id);
         break;
       case 'CANCEL':
         setIsCanceling(true);
-        showCreateDrawer(data.id);
+        showActionDrawer(data.id);
         break;
       default:
         return null;

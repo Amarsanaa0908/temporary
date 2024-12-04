@@ -13,10 +13,11 @@ import { ChevronArrow } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
-import CreateDrawer from '@/components/Modals/Order/CreateDrawer';
+import ActionDrawer from '@/components/Modals/Order/ActionDrawer';
 import PopoverFilter from '@/components/Order/PopoverFilter';
 import CalendarMode from '@/components/Order/CalendarMode';
 import TableMode from '@/components/Order/TableMode';
+import AddMemo from '@/components/Modals/Order/AddMemo';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -34,8 +35,6 @@ const Order = ({ title }) => {
 
   const [employees, setEmployees] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [orderID, setOrderID] = useState('');
-  const [memoType, setMemoType] = useState('');
 
   const [calendarSize, setCalendarSize] = useState(PLANBY_DEFAULT_SIZE);
   const [startDate, setStartDate] = useState(moment());
@@ -43,11 +42,13 @@ const Order = ({ title }) => {
     moment().format(dateFormats.WITHOUT_TIME)
   );
 
-  const [openCreate, setOpenCreate] = useState(false);
+  const [openAction, setOpenAction] = useState(false);
+
+  const [orderID, setOrderID] = useState('');
+  const [memoType, setMemoType] = useState('');
   const [openMemo, setOpenMemo] = useState(false);
 
   const [isLoading, setIsLoading] = useState(true);
-  const [isCanceling, setIsCanceling] = useState(false);
   const [onCalendar, setOnCalendar] = useState(true);
 
   const getDatas = useCallback(async () => {
@@ -84,7 +85,7 @@ const Order = ({ title }) => {
     getDatas();
   }, [getDatas]);
 
-  const createOnclick = () => {
+  const addOnclick = () => {
     if (USER_STATUS === 'STATUS_INACTIVE') {
       showAlert({
         title: 'Таны үйлчилгээний эрхийг хаасан байна.',
@@ -94,7 +95,7 @@ const Order = ({ title }) => {
         onYes: () => hideAlert(),
       });
     } else {
-      setOpenCreate(true);
+      setOpenAction(true);
     }
   };
 
@@ -157,24 +158,10 @@ const Order = ({ title }) => {
   };
 
   const showMemoModal = (id, type) => {
-    closeCreateDrawer();
-
     setOrderID(id);
     setMemoType(type);
 
     setOpenMemo(true);
-  };
-
-  const showCreateDrawer = (id) => {
-    setOrderID(id);
-    setOpenCreate(true);
-  };
-
-  const closeCreateDrawer = () => {
-    setOrderID('');
-    setOpenCreate(false);
-
-    setIsCanceling(false);
   };
 
   const closeMemoModal = () => {
@@ -188,9 +175,19 @@ const Order = ({ title }) => {
         title={title}
         subtitle='Бүх ажилтны захиалгууд'
       >
-        <CreateDrawer
-          open={openCreate}
-          setOpen={setOpenCreate}
+        <ActionDrawer
+          employees={employees}
+          open={openAction}
+          setIsLoading={setIsLoading}
+          onClose={() => setOpenAction(false)}
+        />
+
+        <AddMemo
+          orderID={orderID}
+          type={memoType}
+          open={openMemo}
+          setIsLoading={setIsLoading}
+          onClose={closeMemoModal}
         />
 
         <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5'>
@@ -332,7 +329,7 @@ const Order = ({ title }) => {
 
                 <button
                   className='gap-1 px-[6px]'
-                  onClick={createOnclick}
+                  onClick={addOnclick}
                 >
                   <TbCirclePlus size={20} />
                   Захиалга нэмэх
@@ -354,9 +351,7 @@ const Order = ({ title }) => {
               timeFilter={timeFilter}
               filterEmployees={filterEmployees}
               setIsLoading={setIsLoading}
-              setIsCanceling={setIsCanceling}
               showMemoModal={showMemoModal}
-              showCreateDrawer={showCreateDrawer}
             />
           ) : (
             <TableMode
@@ -365,8 +360,6 @@ const Order = ({ title }) => {
               filterEmployees={filterEmployees}
               filterService={filterService}
               showMemoModal={showMemoModal}
-              showCreateDrawer={showCreateDrawer}
-              setIsCanceling={setIsCanceling}
             />
           )}
         </div>

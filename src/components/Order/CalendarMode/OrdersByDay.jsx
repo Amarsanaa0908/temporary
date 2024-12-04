@@ -5,6 +5,7 @@ import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
 import ChannelsItem from '../Planby/ChannelsItem';
 import GridCell from '../Planby/GridCell';
 import ProgramsItem from '../Planby/ProgramsItem';
+import CurrentTime from '../Planby/CurentTime';
 
 const OrdersByDay = ({
   isLoading,
@@ -12,6 +13,8 @@ const OrdersByDay = ({
   employees,
   orders,
   startDate,
+  setIsLoading,
+  showMemoModal,
 }) => {
   const _employees = [
     ...employees,
@@ -28,6 +31,7 @@ const OrdersByDay = ({
     startDate: startDate
       ? moment(startDate).format('YYYY-MM-DDT00:00:00')
       : moment().format('YYYY-MM-DDT00:00:00'),
+    isCurrentTime: true,
     isVerticalMode: true,
     itemHeight: 200,
     dayWidth: calendarSize,
@@ -63,7 +67,7 @@ const OrdersByDay = ({
         'border-t -mx-4.5',
         calendarSize < PLANBY_DEFAULT_SIZE ? 'small_planby' : '',
       ].join(' ')}
-      style={{ height: 'calc(100vh - 212px)' }}
+      style={{ height: 'calc(100vh - 230px)' }}
     >
       <Epg
         {...getEpgProps()}
@@ -78,6 +82,7 @@ const OrdersByDay = ({
         <Layout
           {...getLayoutProps()}
           // dragMouseUp={async () => console.log('BOOOM')}
+          renderCurrentTime={(props) => <CurrentTime {...props} />}
           renderChannel={({ channel, ...rest }) => (
             <ChannelsItem
               key={channel.id}
@@ -95,7 +100,10 @@ const OrdersByDay = ({
           renderProgram={({ program, ...rest }) => (
             <ProgramsItem
               key={program.data.id}
+              employees={employees}
               program={program}
+              handleIsLoading={setIsLoading}
+              handleShowMemoModal={showMemoModal}
               {...rest}
             />
           )}

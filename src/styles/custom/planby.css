@@ -2,6 +2,18 @@
   border-radius: 0;
 }
 
+.planby-layout::-webkit-scrollbar {
+  width: var(--scrollbar-width) !important;
+  height: 4px !important;
+
+  background-color: rgba(112, 62, 254, 0) !important;
+  border-radius: 58px !important;
+}
+.planby-layout::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color) !important;
+  border-radius: 36px !important;
+}
+
 .planby-corner-box {
   @apply border-b border-r;
 }
@@ -46,14 +58,4 @@
 }
 .small_planby .planby-timeline-divider:nth-child(4)::after {
   content: unset;
-}
-
-/* Wrapper */
-.e1ra9c6c3 {
-  border-radius: 0 !important;
-}
-
-/* Program Content */
-.e1f8qikj5 {
-  padding: 4px !important;
 }

@@ -32,6 +32,7 @@ export { default as KeyIcon } from './Key';
 export { default as PhoneIcon } from './Phone';
 export { default as CallingPhoneIcon } from './CallingPhone';
 export { default as MailIcon } from './Mail';
+export { default as MailDotIcon } from './MailDot';
 export { default as AskCircleIcon } from './AskCircle';
 export { default as LinkIcon } from './Link';
 export { default as LocationIcon } from './Location';

@@ -45,12 +45,26 @@ const Select = ({
     }
   };
 
+  const getDisabledLabel = () => {
+    if (getObjValue()) {
+      const _value = getObjValue();
+
+      if (_value?.length > 0) {
+        const _labels = _value.map((val) => val.label);
+
+        return _labels.join(', ');
+      } else {
+        return _value.label;
+      }
+    }
+  };
+
   return !isMounted || disabled ? (
     <div
       className='cursor-not-allowed w-full h-[36px] flex items-center bg-light_grey text-gray-500 text-sm px-[8px]'
       style={{ borderRadius: round }}
     >
-      {getObjValue() ? getObjValue().label : _placeholder}
+      {getDisabledLabel() ? getDisabledLabel() : _placeholder}
     </div>
   ) : (
     <RctSelect

@@ -1,7 +1,3 @@
-'use client';
-
-import { useState } from 'react';
-
 const Textarea = ({
   containerClassName = '',
   className = '',
@@ -14,14 +10,6 @@ const Textarea = ({
   disabled = false,
   onChange,
 }) => {
-  const [text, setText] = useState('');
-
-  const onChangeHandler = (e) => {
-    setText(e.target.value);
-
-    onChange && onChange(e.target.value);
-  };
-
   return (
     <div
       className={[
@@ -40,12 +28,12 @@ const Textarea = ({
         rows={rows}
         maxLength={maxLength}
         disabled={disabled}
-        onChange={onChangeHandler}
+        onChange={onChange}
       />
 
       {shownCount && (
         <p className='text-gray-400 text-sm'>
-          {String(text).length}/{maxLength}
+          {String(value ?? '').length}/{maxLength}
         </p>
       )}
     </div>

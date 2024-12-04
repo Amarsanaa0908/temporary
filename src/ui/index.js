@@ -5,7 +5,7 @@ export { default as Table } from './Table';
 export { default as Steps } from './Steps';
 export { default as Tabs } from './Tabs';
 
-export { default as Drawer } from './TimexDrawer';
+export { default as Drawer } from './Drawer';
 export { default as Modal } from './TimexModal';
 export { default as FormElement } from './FormElement';
 export { default as Photo } from './Photo';

@@ -1,7 +1,7 @@
 'use client';
 
+import { useLayoutEffect, useState } from 'reactß';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
@@ -15,7 +15,7 @@ const Photo = ({
 }) => {
   const [photo, setPhoto] = useState(defaultImage);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (image) {
       if (noIMG_URL) {
         setPhoto(image);
@@ -28,7 +28,14 @@ const Photo = ({
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
-    <figure style={{ minWidth: width, width: width, height: height }}>
+    <figure
+      style={{
+        minWidth: width,
+        width: width,
+        minHeight: height,
+        height: height,
+      }}
+    >
       <Image
         className={[
           'w-full h-full object-cover',
