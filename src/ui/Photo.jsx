@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useState } from 'reactß';
+import { useLayoutEffect, useState } from 'react';
 import Image from 'next/image';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
