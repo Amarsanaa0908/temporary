@@ -9,7 +9,8 @@ const Photo = ({
   width,
   height,
   image,
-  defaultImage = '/images/no_image.png',
+  avatar = false,
+  defaultImage = avatar ? '/images/default_avatar.svg' : '/images/no_image.png',
   rounded = false,
   noIMG_URL = false,
 }) => {
@@ -39,7 +40,7 @@ const Photo = ({
       <Image
         className={[
           'w-full h-full object-cover',
-          rounded ? 'rounded-full' : 'rounded',
+          avatar || rounded ? 'rounded-full' : 'rounded',
         ].join(' ')}
         src={photo}
         alt='photo'

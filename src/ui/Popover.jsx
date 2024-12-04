@@ -38,17 +38,14 @@ const Popover = ({
   };
 
   return (
-    <div
-      ref={popoverRef}
-      className='relative z-10 w-fit h-fit'
-    >
-      <div className='cursor-pointer flex active:scale-75 active:duration-500'>
+    <div ref={popoverRef}>
+      <div className='cursor-pointer active:scale-75 active:duration-500'>
         {content}
       </div>
 
       <div
         className={[
-          'block absolute overflow-auto bg-white rounded shadow-tooltip',
+          'block absolute bg-white rounded shadow-tooltip p-1',
           getContentDirection(),
           openMenu ? '' : 'hidden',
         ].join(' ')}

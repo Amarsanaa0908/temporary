@@ -36,7 +36,7 @@ const Info = ({ data, open, setOpen }) => {
           width={62}
           height={62}
           image={info?.image}
-          rounded
+          avatar
         />
 
         <InfoRow>

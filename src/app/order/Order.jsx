@@ -14,7 +14,7 @@ import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
 import ActionDrawer from '@/components/Modals/Order/ActionDrawer';
-import PopoverFilter from '@/components/Order/PopoverFilter';
+import FilterPopover from '@/components/Order/FilterPopover';
 import CalendarMode from '@/components/Order/CalendarMode';
 import TableMode from '@/components/Order/TableMode';
 import AddMemo from '@/components/Modals/Order/AddMemo';
@@ -24,11 +24,10 @@ const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 const Order = ({ title }) => {
   const { showAlert, hideAlert } = useAlert();
 
-  const USER_STATUS = getUserStatus();
-
   const TIME_FILTER_DAY = '1day';
   const TIME_FILTER_MONTH = '1month';
 
+  const [userStatus, setUserStatus] = useState('');
   const [timeFilter, setTimeFilter] = useState(TIME_FILTER_DAY);
   const [filterEmployees, setFilterEmployees] = useState([]);
   const [filterService, setFilterService] = useState('');
@@ -82,11 +81,12 @@ const Order = ({ title }) => {
   }, [isLoading, onCalendar, startDate, filterEmployees, filterService]);
 
   useEffect(() => {
+    setUserStatus(getUserStatus());
     getDatas();
   }, [getDatas]);
 
   const addOnclick = () => {
-    if (USER_STATUS === 'STATUS_INACTIVE') {
+    if (userStatus === 'STATUS_INACTIVE') {
       showAlert({
         title: 'Таны үйлчилгээний эрхийг хаасан байна.',
         content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу`,
@@ -319,7 +319,7 @@ const Order = ({ title }) => {
               </span>
 
               <span className='flex gap-2'>
-                <PopoverFilter
+                <FilterPopover
                   filterService={filterService}
                   hideService={timeFilter === TIME_FILTER_MONTH}
                   setFilterEmployees={setFilterEmployees}

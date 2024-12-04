@@ -174,7 +174,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
                         width={38}
                         height={38}
                         image={user?.profileImg}
-                        rounded
+                        avatar
                       />
 
                       <div className='flex flex-col text-sm'>

@@ -114,7 +114,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                 width={20}
                 height={20}
                 image={item?.profileImg}
-                rounded
+                avatar
               />
 
               <p>{item?.nickname}</p>

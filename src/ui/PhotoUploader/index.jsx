@@ -14,6 +14,7 @@ const PhotoUploader = ({
   initial,
   width,
   noIMG_URL = false,
+  avatar = false,
   rounded = false,
   center = false,
   getUploadedIMG,
@@ -103,15 +104,15 @@ const PhotoUploader = ({
 
   return (
     <div
-      className='flex flex-col items-center'
-      style={{
-        margin: center ? '0 auto' : '',
-      }}
+      className={[
+        'w-fit flex flex-col items-center',
+        center ? 'mx-auto' : '',
+      ].join(' ')}
     >
       <CropperModal
         open={openCropper}
         file={file}
-        rounded={rounded}
+        circle={avatar || rounded}
         setOpen={setOpenCropper}
         setCropped={setImage}
         getUploadedIMG={getUploadedIMG}
@@ -124,6 +125,7 @@ const PhotoUploader = ({
           width={width}
           height={rounded && width}
           image={image}
+          avatar={avatar}
           rounded={rounded}
           noIMG_URL
         />
@@ -132,7 +134,7 @@ const PhotoUploader = ({
       <input
         type='file'
         id={INPUT_ID}
-        // accept='image/jpeg, image/png'
+        accept='image/jpeg, image/png'
         onChange={onChange}
       />
       <label

@@ -148,7 +148,7 @@ const ActionDrawer = ({
                 width={20}
                 height={20}
                 image={item?.profileImg}
-                rounded
+                avatar
               />
 
               <p>{item?.nickname}</p>

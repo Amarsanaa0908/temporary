@@ -84,7 +84,7 @@ const EmployeeRate = ({ title }) => {
                   width={24}
                   height={24}
                   image={item?.profileImg}
-                  rounded
+                  avatar
                 />
 
                 <p>{item.nickname}</p>
@@ -193,8 +193,7 @@ const EmployeeRate = ({ title }) => {
                       width={32}
                       height={32}
                       image={item?.profileImg}
-                      defaultImage='/images/default_avatar.svg'
-                      rounded
+                      avatar
                     />
                   </div>
 

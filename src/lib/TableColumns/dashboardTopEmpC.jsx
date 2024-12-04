@@ -11,8 +11,7 @@ export const dashboardTopEmpC = (type) => [
           width={36}
           height={36}
           image={data?.img}
-          rounded
-          defaultImage='/images/default_avatar.svg'
+          avatar
         />
 
         <div>

@@ -35,7 +35,7 @@ const TimetableTab = () => {
             width={20}
             height={20}
             image={userInfo?.profileImage}
-            rounded
+            avatar
           />
 
           <p>{userInfo?.lastName + ' ' + userInfo?.firstName}</p>
@@ -53,7 +53,7 @@ const TimetableTab = () => {
                 width={20}
                 height={20}
                 image={item?.profileImg}
-                rounded
+                avatar
               />
 
               <p>{item?.nickname}</p>

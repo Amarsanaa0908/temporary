@@ -34,7 +34,7 @@ const AdminLayout = ({ children }) => {
 
         <div
           className={[
-            'my_effect sm:absolute z-10 sm:h-screen overflow-auto p-5',
+            'my_effect sm:absolute sm:h-screen overflow-auto p-5',
             smallMenu
               ? 'left-small_menu sm:w-adn_small_content'
               : 'left-menu sm:pl-0 sm:pr-5 sm:w-adn_content',

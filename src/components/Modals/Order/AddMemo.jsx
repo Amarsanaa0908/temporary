@@ -82,7 +82,6 @@ const AddMemo = ({ orderID, type, open, setIsLoading, onClose }) => {
       <Textarea
         placeholder='Тэмдэглэл бичих'
         value={memo ?? ''}
-        rows={6}
         maxLength={200}
         shownCount
         onChange={(e) => setMemo(e.target.value)}

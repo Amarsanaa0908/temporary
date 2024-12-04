@@ -67,7 +67,10 @@ const User = ({ title }) => {
                 key={doc.id}
                 className='grid grid-cols-2 gap-4 pb-6'
               >
-                <Photo image={doc} />
+                <Photo
+                  image={doc}
+                  avatar
+                />
               </div>
             ))
           : getIfEmpty()}

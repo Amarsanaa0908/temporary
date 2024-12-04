@@ -89,8 +89,7 @@ const TempTable = ({ isLoading, selectMonth, timeFilter, filterEmployees }) => {
               width={32}
               height={32}
               image={rowData?.profileImg}
-              defaultImage='/images/default_avatar.svg'
-              rounded
+              avatar
             />
 
             <div>

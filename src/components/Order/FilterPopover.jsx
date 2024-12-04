@@ -3,7 +3,7 @@ import { TbFilterSearch } from 'react-icons/tb';
 import { Checkbox, Collapse, Photo, Popover } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 
-const PopoverFilter = ({
+const FilterPopover = ({
   filterService,
   hideService,
   setFilterEmployees,
@@ -81,12 +81,12 @@ const PopoverFilter = ({
         </button>
       }
     >
-      <div className='w-48 flex flex-col gap-2 px-4.5'>
+      <div className='min-w-48 h-full flex flex-col gap-3 px-3 py-1'>
         <Collapse
           title='Ажилчид'
           opened
         >
-          <div className='flex flex-col gap-2'>
+          <div className='flex flex-col gap-3'>
             {employees?.length > 0 &&
               employees.map((employee) => (
                 <Checkbox
@@ -101,8 +101,7 @@ const PopoverFilter = ({
                       width={36}
                       height={36}
                       image={employee?.profileImg}
-                      defaultImage='/images/default_avatar.svg'
-                      rounded
+                      avatar
                     />
 
                     {employee?.nickname}
@@ -117,7 +116,7 @@ const PopoverFilter = ({
             title='Үйлчилгээ'
             opened
           >
-            <div className='flex flex-col gap-2'>
+            <div className='flex flex-col gap-3'>
               {services?.length > 0 &&
                 services.map((service) => (
                   <Checkbox
@@ -127,7 +126,7 @@ const PopoverFilter = ({
                     checked={service.id === filterService}
                     onChange={servicesOnChange}
                   >
-                    {service?.name}
+                    <p className='whitespace-nowrap'>{service?.name}</p>
                   </Checkbox>
                 ))}
             </div>
@@ -138,4 +137,4 @@ const PopoverFilter = ({
   );
 };
 
-export default PopoverFilter;
+export default FilterPopover;

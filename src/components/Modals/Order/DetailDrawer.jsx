@@ -265,8 +265,7 @@ const DetailDrawer = ({
                     <Photo
                       width={48}
                       image={data?.customerImg}
-                      defaultImage='/images/default_avatar.svg'
-                      rounded
+                      avatar
                     />
 
                     <span className='flex flex-col gap-0'>

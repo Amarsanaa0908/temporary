@@ -60,8 +60,7 @@ const Profile = ({ title }) => {
                   width={68}
                   height={68}
                   image={userInfo?.profileImage}
-                  defaultImage='/images/default_avatar.svg'
-                  rounded
+                  avatar
                 />
 
                 <button

@@ -3,7 +3,7 @@ import { ChevronDoubleArrow, PencilIcon } from '@/utils/icons';
 const Container = ({ children, open, onClick }) => (
   <main
     className={[
-      'fixed inset-0 z-modal bg-black bg-opacity-50 transition-opacity',
+      'fixed inset-0 z-50 bg-black bg-opacity-50 transition-opacity',
       open
         ? 'opacity-100 duration-300'
         : 'pointer-events-none opacity-0 duration-500',

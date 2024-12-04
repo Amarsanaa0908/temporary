@@ -9,8 +9,8 @@ const Collapse = ({ children, title, opened = false }) => {
   return (
     <div>
       <button
+        className='text_btn group w-full justify-between py-1'
         onClick={() => setIsOpen((prev) => !prev)}
-        className='text_btn group w-full justify-between py-2'
       >
         {title}
 
@@ -37,7 +37,7 @@ const Collapse = ({ children, title, opened = false }) => {
         {children}
       </div> */}
 
-      {isOpen && children}
+      {isOpen && <div className='mt-1 pb-2'> {children}</div>}
     </div>
   );
 };

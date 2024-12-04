@@ -197,7 +197,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-modal h-screen p-5',
+          'my_effect hidden sm:block fixed top-0 z-20 h-screen p-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >
@@ -259,9 +259,9 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'my_effect absolute top-[50px] overflow-auto py-[10px] mt-1',
+              'my_effect overflow-auto py-[10px] mt-1',
               smallMenu
-                ? `${SMALL_MENU_WIDTH} hover:w-[260px] bg-white rounded-lg`
+                ? `${SMALL_MENU_WIDTH} hover:w-[260px] bg-white rounded-lg hover:shadow`
                 : MENU_WIDTH,
             ].join(' ')}
             /* calc(VH - [sidebar's Y padding] - [header's height] - [footer's height]) */
@@ -274,7 +274,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             className={[
               'my_effect absolute bottom-0 h-[120px] flex flex-col justify-center bg-white rounded-b-2xl border-t border-gray-100 px-2',
               smallMenu
-                ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:rounded-2xl`
+                ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:shadow hover:rounded-2xl`
                 : `${MENU_WIDTH}`,
             ].join(' ')}
           >
@@ -312,8 +312,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                       width={34}
                       height={34}
                       image={userInfo?.profileImage}
-                      defaultImage='/images/default_avatar.svg'
-                      rounded
+                      avatar
                     />
 
                     {smallMenu && (

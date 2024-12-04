@@ -6,7 +6,14 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import dynamic from 'next/dynamic';
-import { FormElement, InputAddon, Modal, Photo, Select, Textarea } from '@/ui';
+import {
+  FormElement,
+  InputAddon,
+  Modal,
+  PhotoUploader,
+  Select,
+  Textarea,
+} from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { getIfEmpty } from '@/lib/helper';
 import { LinkIcon } from '@/utils/icons';
@@ -32,6 +39,7 @@ const schema = Yup.object({
 });
 
 const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
+  const [logo, setLogo] = useState('');
   const [categoryList, setCategoryList] = useState([]);
   const [aimagList, setAimagList] = useState([]);
   const [changedAimag, setChangedAimag] = useState(false);
@@ -140,6 +148,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
       };
     }
 
+    setLogo(data?.profile);
     reset(DATA);
 
     setDuuregList(_duuregList);
@@ -207,6 +216,11 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
     setSubOptions(setHorooList, null, option.value);
   };
 
+  const onClose = () => {
+    reset({});
+    setOpen(false);
+  };
+
   const saveMapOnClick = async () => {
     setOpenMap(false);
 
@@ -249,18 +263,18 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
     if (data) {
       callPatch(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setOpen(false);
+          setIsLoading(false);
         }
 
-        setIsLoading(false);
+        onClose();
       });
     } else {
       callPost(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setOpen(false);
+          setIsLoading(false);
         }
 
-        setIsLoading(false);
+        onClose();
       });
     }
   };
@@ -273,7 +287,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
       scrolling
       enableForm
       onOK={handleSubmit(saveOnSubmit)}
-      onClose={() => setOpen(false)}
+      onClose={onClose}
     >
       <Modal
         title='Байршил сонгох'
@@ -286,9 +300,11 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
         {openMap && <FindLocation />}
       </Modal>
 
-      <Photo
+      <PhotoUploader
+        initial={logo}
         width={80}
-        height={80}
+        rounded
+        getUploadedIMG={(val) => setValue('profile', val)}
       />
 
       <div className='flex flex-col gap-3'>

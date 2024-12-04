@@ -15,7 +15,7 @@ import { Checkbox, Modal, Select } from '..';
 const CropperModal = ({
   open,
   file,
-  rounded = false,
+  circle = false,
   setOpen,
   setCropped,
   getUploadedIMG,
@@ -24,7 +24,7 @@ const CropperModal = ({
 
   const [fileURL, setFileURL] = useState('');
   const [aspectSize, setAspectSize] = useState('0');
-  const [isCircle, setIsCircle] = useState(rounded);
+  const [isCircle, setIsCircle] = useState(circle);
 
   useEffect(() => {
     if (file) {

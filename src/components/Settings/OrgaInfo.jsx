@@ -59,7 +59,7 @@ const OrgaInfo = () => {
                 width={68}
                 height={68}
                 image={data?.profile}
-                rounded
+                avatar
               />
 
               <span>

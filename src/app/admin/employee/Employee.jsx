@@ -67,8 +67,7 @@ const Employee = ({ title }) => {
               width={48}
               height={48}
               image={info?.image}
-              defaultImage='/images/default_avatar.svg'
-              rounded
+              avatar
             />
 
             <InfoRow>

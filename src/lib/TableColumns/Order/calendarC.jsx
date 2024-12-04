@@ -74,8 +74,7 @@ export const calendarC = [
           width={36}
           height={36}
           image={data?.profileImg}
-          rounded
-          defaultImage='/images/default_avatar.svg'
+          avatar
         />
 
         <div>

@@ -63,8 +63,7 @@ const MobileSbar = ({
                       width={36}
                       height={36}
                       image={profile}
-                      defaultImage='/images/default_avatar.svg'
-                      rounded
+                      avatar
                     />
 
                     <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>

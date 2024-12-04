@@ -12,7 +12,7 @@ export const employeeVacationC = [
           width={38}
           height={38}
           image={data?.profile_img}
-          rounded
+          avatar
         />
 
         <p className='flex flex-col text-sm'>{data?.nickname}</p>

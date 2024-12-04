@@ -117,8 +117,7 @@ const ExampleTbl = ({ selectMonth }) => {
               width={32}
               height={32}
               image={rowData?.image}
-              defaultImage='/images/default_avatar.svg'
-              rounded
+              avatar
             />
 
             <div>

@@ -60,18 +60,17 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
       />
 
       <ProgramBox
-        style={{ ...styles.position, padding: employeeID ? 4 : 0 }}
+        style={{ ...styles.position, padding: 0 }}
         width={styles.width}
       >
         <ProgramContent
           className={
-            employeeID
-              ? 'hover:shadow-2xl'
-              : '!cursor-default !bg-light_grey !rounded-lg'
+            employeeID ? '' : '!cursor-default !bg-light_grey !rounded-lg'
           }
           style={{
             background: employeeID && '#f3eefd',
             backgroundImage: employeeID || "url('/images/free_time_bck.svg')",
+            padding: 8,
           }}
           width={styles.width}
         >
@@ -107,7 +106,7 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
 
           {note && (
             <button
-              className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1 m-[2px]'
+              className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1'
               onClick={() => showMemoModal('order')}
             >
               <MailDotIcon />
