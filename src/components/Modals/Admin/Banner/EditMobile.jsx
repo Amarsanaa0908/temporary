@@ -113,51 +113,9 @@ const EditMobile = ({ type, data, open, setIsLoading, setOpen }) => {
     setLinkType(e.target.value);
   };
 
-  const beforeCropUpload = (file, beforeType) => {
-    const isJpgOrPng = file.type === 'image/jpeg' || file.type === 'image/png';
-
-    if (!isJpgOrPng) {
-      switch (beforeType) {
-        case 'crop':
-          message.error('Формат нь PNG/JPG/JPEG байх ёстой!');
-          break;
-        case 'upload':
-          setUploadFile(null);
-          break;
-        default:
-          return false;
-      }
-
-      return false; /*↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓*/
-      /* Zuragnii format buruu bval:
-          beforeCrop - Crop modal garch irehgui
-          beforeUpload - Zurag upload hiigdehgui */
-    }
-
-    const isLimit5M = file.size / 1024 / 1024 < 5;
-
-    if (!isLimit5M) {
-      switch (beforeType) {
-        case 'crop':
-          message.error('Багтаамж нь ихдээ 5MB байх ёстой!');
-          break;
-        case 'upload':
-          setUploadFile(null);
-          break;
-        default:
-          return false;
-      }
-
-      return false; /*↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓*/
-      /* Zuragnii size 5MB-ees ih bval:
-          beforeCrop - Crop modal garch irehgui
-          beforeUpload - Zurag upload hiigdehgui */
-    }
-  };
-
   const onClose = () => {
+    reset({});
     setOpen(false);
-    reset();
   };
 
   const saveHandler = async () => {
@@ -356,7 +314,7 @@ const EditMobile = ({ type, data, open, setIsLoading, setOpen }) => {
           name='banner'
           control={control}
           defaultValue={data && data.banner}
-          render={({ field }) => <PhotoUploader />}
+          render={({ field }) => <PhotoUploader center />}
         />
       </FormElement>
     </Modal>

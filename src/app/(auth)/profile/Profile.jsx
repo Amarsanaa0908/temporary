@@ -48,7 +48,11 @@ const Profile = ({ title }) => {
         setOpen={setOpenModal}
       />
 
-      <div className='grid lg:grid-cols-[5fr_2fr] gap-4'>
+      <div
+        className={
+          role === 'SUPER_ADMIN' ? '' : 'grid lg:grid-cols-[5fr_2fr] gap-4'
+        }
+      >
         <Box
           title={title}
           subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
@@ -136,89 +140,93 @@ const Profile = ({ title }) => {
           </div>
         </Box>
 
-        <Box noDivider>
-          <div className='!h-full xl:!h-profile_body_box flex flex-col justify-between gap-20 xl:gap-0'>
-            <ul>
-              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
-                <div className='relative w-fit h-fit'>
-                  <UserLevel_1 size={42} />
+        {role === 'SUPER_ADMIN' || (
+          <Box noDivider>
+            <div className='!h-full xl:!h-profile_body_box flex flex-col justify-between gap-20 xl:gap-0'>
+              <ul>
+                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                  <div className='relative w-fit h-fit'>
+                    <UserLevel_1 size={42} />
 
-                  <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-                    1
-                  </b>
-                </div>
+                    <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                      1
+                    </b>
+                  </div>
 
-                <div>
-                  <b className='text-sm xl:text-base'>Утасны дугаар</b>
-                  <p className='text-sm'>Баталгаажуулах код хүлээн авах</p>
-                </div>
-              </li>
+                  <div>
+                    <b className='text-sm xl:text-base'>Утасны дугаар</b>
+                    <p className='text-sm'>Баталгаажуулах код хүлээн авах</p>
+                  </div>
+                </li>
 
-              <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
+                <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
-                <div className='relative w-fit h-fit'>
-                  <UserLevel_2 size={42} />
+                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                  <div className='relative w-fit h-fit'>
+                    <UserLevel_2 size={42} />
 
-                  <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-                    2
-                  </b>
-                </div>
+                    <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                      2
+                    </b>
+                  </div>
 
-                <div>
-                  <b className='text-sm xl:text-base'>Байгууллагын тохиргоо</b>
-                  <p className='text-sm'>Мэдээллээ бүрэн оруулах</p>
-                </div>
-              </li>
+                  <div>
+                    <b className='text-sm xl:text-base'>
+                      Байгууллагын тохиргоо
+                    </b>
+                    <p className='text-sm'>Мэдээллээ бүрэн оруулах</p>
+                  </div>
+                </li>
 
-              <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
+                <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
-                <div className='relative w-fit h-fit'>
-                  <UserLevel_3 size={42} />
+                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                  <div className='relative w-fit h-fit'>
+                    <UserLevel_3 size={42} />
 
-                  <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
-                    3
-                  </b>
-                </div>
+                    <b className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>
+                      3
+                    </b>
+                  </div>
 
-                <div>
-                  <b className='text-sm xl:text-base'>Бичиг баримт</b>
-                  <p className='text-sm'>Бичиг баримт баталгаажуулах</p>
-                </div>
-              </li>
+                  <div>
+                    <b className='text-sm xl:text-base'>Бичиг баримт</b>
+                    <p className='text-sm'>Бичиг баримт баталгаажуулах</p>
+                  </div>
+                </li>
 
-              <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
+                <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-              <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
-                <div className='w-fit h-fit'>
-                  <VerifyFill size={42} />
-                </div>
+                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                  <div className='w-fit h-fit'>
+                    <VerifyFill size={42} />
+                  </div>
 
-                <div>
-                  <b className='text-sm xl:text-base'>Баталгаажсан</b>
-                  <p className='text-sm'>Бүрэн баталгаажсан байна</p>
-                </div>
-              </li>
-            </ul>
+                  <div>
+                    <b className='text-sm xl:text-base'>Баталгаажсан</b>
+                    <p className='text-sm'>Бүрэн баталгаажсан байна</p>
+                  </div>
+                </li>
+              </ul>
 
-            <div>
-              <AskCircleIcon />
+              <div>
+                <AskCircleIcon />
 
-              <b className='block my-2'>Танд асуудал тулгарсан уу? 🤔</b>
-              <p className='text-gray-500'>
-                Бидэнтэй холбоо бариарай, бид танд туслах болно.
-              </p>
+                <b className='block my-2'>Танд асуудал тулгарсан уу? 🤔</b>
+                <p className='text-gray-500'>
+                  Бидэнтэй холбоо бариарай, бид танд туслах болно.
+                </p>
 
-              <a
-                className='block w-fit border-2 rounded-2xl px-2 py-1 mt-3'
-                href={`tel:${CONTACT_PHONE}`}
-              >
-                {CONTACT_PHONE}
-              </a>
+                <a
+                  className='block w-fit border-2 rounded-2xl px-2 py-1 mt-3'
+                  href={`tel:${CONTACT_PHONE}`}
+                >
+                  {CONTACT_PHONE}
+                </a>
+              </div>
             </div>
-          </div>
-        </Box>
+          </Box>
+        )}
       </div>
     </AdminLayout>
   );

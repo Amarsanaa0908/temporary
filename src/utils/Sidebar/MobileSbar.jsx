@@ -66,14 +66,20 @@ const MobileSbar = ({
                       avatar
                     />
 
-                    <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
-                      {userLevel(18)}
-                    </div>
+                    {role === 'SUPER_ADMIN' || (
+                      <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
+                        {userLevel(18)}
+                      </div>
+                    )}
                   </div>
 
-                  <span className='font-semibold leading-tight'>
-                    {firstName ? firstName : lastName}
-                  </span>
+                  {role === 'SUPER_ADMIN' ? (
+                    'SUPER ADMIN'
+                  ) : (
+                    <span className='font-semibold leading-tight'>
+                      {firstName ? firstName : lastName}
+                    </span>
+                  )}
                 </Link>
 
                 <button

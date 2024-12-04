@@ -6,23 +6,27 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { LuMenu, LuPower } from 'react-icons/lu';
 import { useBaseContext } from '@/context/BaseContext';
+import { useAlert } from '@/context/AlertContext';
 import Popover from '@/ui/Tooltip';
-import { destroyTokens, getRole, getToken } from '@/lib/auth';
+import { destroyTokens, getRole, getToken, getUserStatus } from '@/lib/auth';
 import { PersonIcon } from './icons';
 
 const Header = () => {
   const { isUser, setIsUser } = useBaseContext();
+  const { showAlert } = useAlert();
 
   const router = useRouter();
   const pathname = usePathname();
 
-  const [token, setToken] = useState();
-  const [role, setRole] = useState();
+  const [token, setToken] = useState('');
+  const [role, setRole] = useState('');
+  const [userStatus, setUserStatus] = useState('');
   const [shownToggle, setShownToggle] = useState(false);
 
   useEffect(() => {
     setToken(getToken());
     setRole(getRole());
+    setUserStatus(getUserStatus());
   }, []);
 
   const modeHandler = (mode) => {
@@ -32,6 +36,14 @@ const Header = () => {
     } else {
       setIsUser(false);
     }
+  };
+
+  const logoutHandler = () => {
+    showAlert({
+      width: 400,
+      content: 'Та гарахдаа итгэлтэй байна уу?',
+      onYes: () => destroyTokens(),
+    });
   };
 
   return (
@@ -51,28 +63,31 @@ const Header = () => {
       </Link>
 
       {token ? (
-        // <Popover
-        //   content={
-        //     <button
-        //       className='first_btn h-auto rounded-full p-[10px] hover:bg-primary hover:text-gray-300'
-        //       onClick={() => destroyTokens()}
-        //     >
-        //       <LuPower />
-        //     </button>
-        //   }
-        // >
-        //   <p className='text-nowrap'>Системээс гарах</p>
-        // </Popover>
-
-        <Link
-          className='first_btn click_effect h-auto rounded-full p-1 hover:bg-primary hover:text-gray-300'
-          href={`${role === 'SUPER_ADMIN' ? '/admin' : ''}/dashboard`}
-        >
-          <PersonIcon
-            size={26}
-            color='white'
-          />
-        </Link>
+        <>
+          {userStatus === 'STATUS_FILE' ? (
+            <Popover
+              content='Системээс гарах'
+              placement='right'
+            >
+              <button
+                className='first_btn h-auto rounded-full p-[10px] hover:bg-primary hover:text-gray-300'
+                onClick={logoutHandler}
+              >
+                <LuPower />
+              </button>
+            </Popover>
+          ) : (
+            <Link
+              className='first_btn click_effect h-auto rounded-full p-1 hover:bg-primary hover:text-gray-300'
+              href={`${role === 'SUPER_ADMIN' ? '/admin' : ''}/dashboard`}
+            >
+              <PersonIcon
+                size={26}
+                color='white'
+              />
+            </Link>
+          )}
+        </>
       ) : (
         <div className='relative'>
           <button

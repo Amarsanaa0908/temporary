@@ -29,10 +29,12 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const { showAlert } = useAlert();
 
   const [role, setRole] = useState('');
+  const [userStatus, setUserStatus] = useState('');
   const [menu, setMenu] = useState([]);
 
   useEffect(() => {
     setRole(getRole());
+    setUserStatus(getUserStatus());
 
     fecthUserInfo();
     fetchMenu(setMenu);
@@ -41,20 +43,20 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const checkEnabledLink = (_link) => {
     if (
       _link &&
-      ((_link === '/settings' && getUserStatus() !== 'STATUS_UNPAID') ||
-        (_link === '/package-info' && getUserStatus() !== 'STATUS_UNPAID') ||
+      ((_link === '/settings' && userStatus !== 'STATUS_UNPAID') ||
+        (_link === '/package-info' && userStatus !== 'STATUS_UNPAID') ||
         _link === '/logout')
     ) {
       return true;
     }
 
     if (
-      getUserStatus() === 'STATUS_INFO' ||
-      getUserStatus() === 'STATUS_SERVICE' ||
-      getUserStatus() === 'STATUS_EMPLOYEE' ||
-      getUserStatus() === 'STATUS_TIMETABLE' ||
-      getUserStatus() === 'STATUS_ORDER' ||
-      getUserStatus() === 'STATUS_UNPAID'
+      userStatus === 'STATUS_INFO' ||
+      userStatus === 'STATUS_SERVICE' ||
+      userStatus === 'STATUS_EMPLOYEE' ||
+      userStatus === 'STATUS_TIMETABLE' ||
+      userStatus === 'STATUS_ORDER' ||
+      userStatus === 'STATUS_UNPAID'
     ) {
       return false;
     } else {
@@ -335,7 +337,11 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 </span>
               </div>
 
-              <div className={smallMenu ? 'ml-4' : ''}>{renderUserLevel()}</div>
+              {role === 'SUPER_ADMIN' || (
+                <div className={smallMenu ? 'ml-4' : ''}>
+                  {renderUserLevel()}
+                </div>
+              )}
             </Link>
           </div>
         </nav>

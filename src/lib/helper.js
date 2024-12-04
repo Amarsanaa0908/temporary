@@ -179,7 +179,7 @@ export const getParamsTable = ({
 
   query += customQuery && `&${customQuery}`;
 
-  return query;
+  return query + filters;
 };
 
 /* ============ CALENDAR API ============================================================ */

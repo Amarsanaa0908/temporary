@@ -38,7 +38,10 @@ const Popover = ({
   };
 
   return (
-    <div ref={popoverRef}>
+    <div
+      ref={popoverRef}
+      className='relative z-[11]'
+    >
       <div className='cursor-pointer active:scale-75 active:duration-500'>
         {content}
       </div>

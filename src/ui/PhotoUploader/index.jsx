@@ -1,24 +1,26 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { v4 as uuid } from 'uuid';
 import { useAlert } from '@/context/AlertContext';
 import { Photo } from '..';
 import CropperModal from './CropperModal';
 
-const INPUT_ID = uuid();
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
 
 const PhotoUploader = ({
+  id,
   initial,
   width,
+  aspect,
   noIMG_URL = false,
   avatar = false,
   rounded = false,
   center = false,
   getUploadedIMG,
 }) => {
+  const INPUT_ID = 'PHOTO_INPUT' + `${id ? `__${id}` : ''}`;
+
   const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(true);
@@ -104,6 +106,7 @@ const PhotoUploader = ({
 
   return (
     <div
+      id={id}
       className={[
         'w-fit flex flex-col items-center',
         center ? 'mx-auto' : '',
@@ -112,6 +115,7 @@ const PhotoUploader = ({
       <CropperModal
         open={openCropper}
         file={file}
+        aspect={aspect}
         circle={avatar || rounded}
         setOpen={setOpenCropper}
         setCropped={setImage}
@@ -123,7 +127,6 @@ const PhotoUploader = ({
       ) : (
         <Photo
           width={width}
-          height={rounded && width}
           image={image}
           avatar={avatar}
           rounded={rounded}
@@ -138,7 +141,7 @@ const PhotoUploader = ({
         onChange={onChange}
       />
       <label
-        className='first_btn click_effect rounded-lg py-[2px] px-2 mt-3'
+        className='first_btn click_effect rounded-lg py-[2px] px-2 mt-2'
         htmlFor={INPUT_ID}
       >
         Зураг сонгох

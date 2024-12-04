@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import {
   TbRotate2,
   TbRotateClockwise2,
@@ -15,6 +17,7 @@ import { Checkbox, Modal, Select } from '..';
 const CropperModal = ({
   open,
   file,
+  aspect,
   circle = false,
   setOpen,
   setCropped,
@@ -110,17 +113,22 @@ const CropperModal = ({
         ref={cropperRef}
         src={fileURL}
         stencilComponent={isCircle ? CircleStencil : RectangleStencil}
-        stencilProps={{ aspectRatio: parseInt(aspectSize), shape: 'circle' }}
+        stencilProps={{
+          aspectRatio: aspect ? aspect : parseInt(aspectSize),
+          shape: 'circle',
+        }}
       />
 
       {file && (
         <div className='flex justify-center gap-2 mt-2'>
-          <Checkbox
-            checked={isCircle}
-            onChange={(e) => setIsCircle(e.target.checked)}
-          >
-            Бөөрөнхий
-          </Checkbox>
+          {aspect ? null : (
+            <Checkbox
+              checked={isCircle}
+              onChange={(e) => setIsCircle(e.target.checked)}
+            >
+              Бөөрөнхий
+            </Checkbox>
+          )}
 
           <button
             className='normal_btn text-dark'
@@ -150,25 +158,27 @@ const CropperModal = ({
             <TbFlipHorizontal />
           </button>
 
-          {isCircle || (
-            <span className='w-32'>
-              <Select
-                options={[
-                  { value: '0', label: 'Чөлөөтэй' },
-                  { value: '1', label: 'Дөрвөлжин' },
-                  { value: '2 / 3', label: '2:3' },
-                  { value: '3 / 4', label: '3:4' },
-                  { value: '3 / 5', label: '3:5' },
-                  { value: '4 / 5', label: '4:5' },
-                  { value: '5 / 7', label: '5:7' },
-                  { value: '9 / 16', label: '9:16' },
-                ]}
-                value={aspectSize}
-                hiddenClear
-                onChange={(sel) => setAspectSize(sel.value)}
-              />
-            </span>
-          )}
+          {aspect
+            ? null
+            : isCircle || (
+                <span className='w-32'>
+                  <Select
+                    options={[
+                      { value: '0', label: 'Чөлөөтэй' },
+                      { value: '1', label: 'Дөрвөлжин' },
+                      { value: '2 / 3', label: '2:3' },
+                      { value: '3 / 4', label: '3:4' },
+                      { value: '3 / 5', label: '3:5' },
+                      { value: '4 / 5', label: '4:5' },
+                      { value: '5 / 7', label: '5:7' },
+                      { value: '9 / 16', label: '9:16' },
+                    ]}
+                    value={aspectSize}
+                    hiddenClear
+                    onChange={(sel) => setAspectSize(sel.value)}
+                  />
+                </span>
+              )}
         </div>
       )}
     </Modal>
