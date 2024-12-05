@@ -96,7 +96,7 @@ const GridCell = (props) => {
       {isDayMode &&
         (item.channel.id === 'empty' ? (
           <button
-            className='text_btn w-full h-full !bg-grey !rounded-none'
+            className='text_btn w-full h-full !bg-light_grey !rounded-none'
             onClick={navigationHandler}
           />
         ) : (
@@ -107,11 +107,15 @@ const GridCell = (props) => {
               key={index}
               className={checkWorkingTime(index) ? 'hover:!border-sky-500' : ''}
               style={{
-                borderRightColor: 'var(--grey-color)',
-                borderBottomColor: 'var(--grey-color)',
+                borderRightColor: checkWorkingTime(index)
+                  ? 'var(--light-grey-color)'
+                  : 'white',
+                borderBottomColor: checkWorkingTime(index)
+                  ? 'var(--light-grey-color)'
+                  : 'white',
                 backgroundColor: checkWorkingTime(index)
                   ? 'white'
-                  : 'var(--grey-color)',
+                  : 'var(--light-grey-color)',
               }}
               left={left(index)}
               onClick={

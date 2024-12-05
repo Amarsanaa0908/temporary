@@ -13,20 +13,22 @@ import FeaturesOfferedUser from '@/components/Home/FeaturesOfferedUser';
 import FeaturesOfferedBusiness from '@/components/Home/FeaturesOfferedBusiness';
 
 const SLIDE_IMGs = [
-  'https://images.pexels.com/photos/28402807/pexels-photo-28402807/free-photo-of-surah-fateha-quran-first-page.jpeg',
-  'https://images.pexels.com/photos/15354555/pexels-photo-15354555/free-photo-of-top-view-of-colorful-flower-bouquets.jpeg',
-  'https://images.pexels.com/photos/28403277/pexels-photo-28403277/free-photo-of-almere-central-station.jpeg',
-  'https://images.pexels.com/photos/269077/pexels-photo-269077.jpeg',
-  'https://images.pexels.com/photos/2102416/pexels-photo-2102416.jpeg',
-  'https://images.pexels.com/photos/28486840/pexels-photo-28486840/free-photo-of-turkish-coffee-and-tea-on-traditional-tray.jpeg',
-  'https://images.pexels.com/photos/20143999/pexels-photo-20143999/free-photo-of-glass-multi-colored-ornate-lamps.jpeg',
-  'https://images.pexels.com/photos/25070493/pexels-photo-25070493/free-photo-of-stained-glass-on-the-ceiling.jpeg',
-  'https://images.pexels.com/photos/17097308/pexels-photo-17097308/free-photo-of-a-vase-filled-with-red-and-yellow-flowers.jpeg',
-  'https://images.pexels.com/photos/28472063/pexels-photo-28472063/free-photo-of-royal-gorge-aerial-tramway-over-rocky-cliffs.jpeg',
-  'https://images.pexels.com/photos/18996311/pexels-photo-18996311/free-photo-of-close-up-of-a-multi-colored-bouquet.jpeg',
-  'https://images.pexels.com/photos/28381510/pexels-photo-28381510/free-photo-of-shells-and-pebbles-on-the-beach.jpeg',
-  'https://images.pexels.com/photos/19434321/pexels-photo-19434321/free-photo-of-aerial-view-of-a-shipwreck-near-the-shore.jpeg',
-  'https://images.pexels.com/photos/27562631/pexels-photo-27562631/free-photo-of-seagull-flying-in-cloudy-blue-sky.jpeg',
+  '/logos/logo_1.png',
+  '/logos/logo_2.png',
+  '/logos/logo_3.png',
+  '/logos/logo_4.png',
+  '/logos/logo_5.png',
+  '/logos/logo_6.png',
+  '/logos/logo_7.png',
+  '/logos/logo_8.png',
+  '/logos/logo_1.png',
+  '/logos/logo_2.png',
+  '/logos/logo_3.png',
+  '/logos/logo_4.png',
+  '/logos/logo_5.png',
+  '/logos/logo_6.png',
+  '/logos/logo_7.png',
+  '/logos/logo_8.png',
 ];
 
 export default function Home() {

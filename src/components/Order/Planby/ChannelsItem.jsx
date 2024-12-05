@@ -25,7 +25,7 @@ const ChannelsItem = ({ channel, ...rest }) => {
         className={[
           'text_btn w-full h-full flex-col gap-1',
           id === 'empty'
-            ? 'pointer-events-auto bg-grey rounded-none'
+            ? 'pointer-events-auto bg-light_grey rounded-none'
             : 'pointer-events-none',
         ].join(' ')}
         onClick={navigationHandler}
