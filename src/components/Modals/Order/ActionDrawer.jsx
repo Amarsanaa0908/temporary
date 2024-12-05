@@ -172,7 +172,7 @@ const ActionDrawer = ({
     } else if (name === 'services') {
       setSelectedSerIDs(value);
     } else if (name === 'startDate') {
-      setSelectedDate(value);
+      setSelectedDate(new Date(value));
     }
   };
 
