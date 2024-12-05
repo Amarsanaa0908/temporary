@@ -5,7 +5,7 @@ import { v4 as uuid } from 'uuid';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
-const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
+const EditTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
   const [weekdays, setWeekdays] = useState([]);
   const [allSame, setAllSame] = useState(false);
   const [times, setTimes] = useState({});
@@ -67,20 +67,20 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
         callGet(`${apiList.timetable}?id=${employeeID}`).then((res) => {
           if (res?.items?.length > 0) {
             setTimes(timesConvertor(_weekdays, res.items));
-            // setIsLoading(false);
+            setIsLoading(false);
           } else {
             setTimes(timesConvertor(_weekdays));
-            // setIsLoading(false);
+            setIsLoading(false);
           }
         });
       } else {
         callGet(`${apiList.timetable}`).then((res) => {
           if (res?.items?.length > 0) {
             setTimes(timesConvertor(_weekdays, res.items));
-            // setIsLoading(false);
+            setIsLoading(false);
           } else {
             setTimes(timesConvertor(_weekdays));
-            // setIsLoading(false);
+            setIsLoading(false);
           }
         });
       }
@@ -224,6 +224,8 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
   };
 
   const saveOnClick = () => {
+    setIsLoading(true);
+
     Object.keys(times).map((day, idx) => {
       const { is_rest, startTime, endTime, lunchStartTime, lunchEndTime } =
         times[day];
@@ -242,8 +244,7 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
           idx !== 0
         ).then((res) => {
           if (res.status) {
-            // setIsLoading((prev) => !prev);
-            idx !== 0 && setTimeDone(true);
+            setIsLoading(false);
 
             onClose();
           }
@@ -276,15 +277,15 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
               <div className='w-full sm:w-[260px] flex'>
                 <SelectTimes
                   placeholder='Эхлэх'
-                  value={sameTimes.startTime ? sameTimes.startTime : null}
-                  onChange={(val) => sameTimeOnChange('startTime', val)}
+                  value={sameTimes.startTime ? sameTimes.startTime : ''}
+                  onChange={(sel) => sameTimeOnChange('startTime', sel.value)}
                 />
 
                 <SelectTimes
                   placeholder='Дуусах'
-                  value={sameTimes.endTime ? sameTimes.endTime : null}
+                  value={sameTimes.endTime ? sameTimes.endTime : ''}
                   start={sameTimes.startTime}
-                  onChange={(val) => sameTimeOnChange('endTime', val)}
+                  onChange={(sel) => sameTimeOnChange('endTime', sel.val)}
                 />
               </div>
             </div>
@@ -300,7 +301,9 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
                   }
                   start={sameTimes.startTime}
                   end={sameTimes.endTime}
-                  onChange={(val) => sameTimeOnChange('lunchStartTime', val)}
+                  onChange={(sel) =>
+                    sameTimeOnChange('lunchStartTime', sel.val)
+                  }
                 />
 
                 <SelectTimes
@@ -312,7 +315,7 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
                       : sameTimes.startTime
                   }
                   end={sameTimes.endTime}
-                  onChange={(val) => sameTimeOnChange('lunchEndTime', val)}
+                  onChange={(sel) => sameTimeOnChange('lunchEndTime', sel.val)}
                 />
               </div>
             </div>
@@ -414,8 +417,8 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
                           value={
                             times[day]?.startTime ? times[day].startTime : null
                           }
-                          onChange={(val) =>
-                            timeOnChange(day, 'startTime', val)
+                          onChange={(sel) =>
+                            timeOnChange(day, 'startTime', sel.value)
                           }
                         />
                       )}
@@ -429,7 +432,9 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
                             times[day]?.endTime ? times[day].endTime : null
                           }
                           start={times[day].startTime}
-                          onChange={(val) => timeOnChange(day, 'endTime', val)}
+                          onChange={(sel) =>
+                            timeOnChange(day, 'endTime', sel.value)
+                          }
                         />
                       )}
                     </td>
@@ -445,8 +450,8 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
                           }
                           start={times[day].startTime}
                           end={times[day].endTime}
-                          onChange={(val) =>
-                            timeOnChange(day, 'lunchStartTime', val)
+                          onChange={(sel) =>
+                            timeOnChange(day, 'lunchStartTime', sel.value)
                           }
                         />
                       )}
@@ -467,8 +472,8 @@ const EditTimes = ({ employeeID, open, setOpen, setTimeDone }) => {
                               : times[day].startTime
                           }
                           end={times[day].endTime}
-                          onChange={(val) =>
-                            timeOnChange(day, 'lunchEndTime', val)
+                          onChange={(sel) =>
+                            timeOnChange(day, 'lunchEndTime', sel.value)
                           }
                         />
                       )}

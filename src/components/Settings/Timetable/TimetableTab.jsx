@@ -10,6 +10,7 @@ import EditTimes from '@/components/Modals/Settings/Timetable/EditTimes';
 const TimetableTab = () => {
   const { userInfo } = useMainContext();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [openEdit, setEditOpen] = useState(false);
   const [employees, setEmployees] = useState([]);
   const [choseEmployee, setChoseEmployee] = useState('');
@@ -70,6 +71,7 @@ const TimetableTab = () => {
     <div className='flex flex-col gap-4.5'>
       <EditTimes
         open={openEdit}
+        setIsLoading={setIsLoading}
         setOpen={setEditOpen}
       />
 
@@ -89,6 +91,7 @@ const TimetableTab = () => {
         api='/timetable'
         customQuery={`&id=${choseEmployee}`}
         columns={timetableC}
+        loading={isLoading}
         noFilter
         noPagination
       />
