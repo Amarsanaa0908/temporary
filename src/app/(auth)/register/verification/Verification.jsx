@@ -32,7 +32,7 @@ const Verification = () => {
     });
   }, []);
 
-  const renderContent = () => {
+  useEffect(() => {
     switch (status) {
       case 'STATUS_FIRST_LOGIN':
       case 'STATUS_ORG_CONFIRM':
@@ -55,7 +55,11 @@ const Verification = () => {
       case 'STATUS_ORDER':
         router.push('/settings');
         break;
+    }
+  }, [status, router]);
 
+  const renderContent = () => {
+    switch (status) {
       case 'STATUS_FILE_CHECK':
         return <FileCheck />;
 

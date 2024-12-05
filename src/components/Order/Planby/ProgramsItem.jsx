@@ -60,17 +60,20 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
       />
 
       <ProgramBox
-        style={{ ...styles.position, padding: 0 }}
+        style={{ ...styles.position, padding: employeeID ? 2 : 0 }}
         width={styles.width}
       >
         <ProgramContent
           className={
-            employeeID ? '' : '!cursor-default !bg-light_grey !rounded-lg'
+            employeeID
+              ? 'border-2 border-primary/20 hover:border-none'
+              : '!cursor-default !bg-light_grey !rounded-lg'
           }
           style={{
             background: employeeID && '#f3eefd',
             backgroundImage: employeeID || "url('/images/free_time_bck.svg')",
             padding: 8,
+            transition: 'none',
           }}
           width={styles.width}
         >

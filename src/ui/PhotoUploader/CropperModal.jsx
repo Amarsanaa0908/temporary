@@ -111,6 +111,7 @@ const CropperModal = ({
     >
       <Cropper
         ref={cropperRef}
+        className='max-h-[400px] bg-white'
         src={fileURL}
         stencilComponent={isCircle ? CircleStencil : RectangleStencil}
         stencilProps={{

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { GoChevronDown, GoDotFill } from 'react-icons/go';
-import { getRole } from '@/lib/auth';
+import { getRole, getUserStatus } from '@/lib/auth';
 import { GetMenuIcon } from '../icons';
 
 const MenuItem = ({
@@ -13,7 +13,6 @@ const MenuItem = ({
   link,
   subMenu = [],
   fromSub = false,
-  enabledLink,
   MIN_ICON_WIDTH,
   SMALL_MIN_ICON_WIDTH,
 }) => {
@@ -21,14 +20,39 @@ const MenuItem = ({
   const pathname = usePathname();
 
   const [role, setRole] = useState('');
+  const [userStatus, setUserStatus] = useState('');
   const [isOpenMenu, setIsOpenMenu] = useState(false);
 
   useEffect(() => {
     setRole(getRole());
+    setUserStatus(getUserStatus());
   }, []);
 
+  const checkEnabledLink = () => {
+    if (
+      link &&
+      ((link === '/settings' && userStatus !== 'STATUS_UNPAID') ||
+        (link === '/package-info' && userStatus !== 'STATUS_UNPAID'))
+    ) {
+      return true;
+    }
+
+    if (
+      userStatus === 'STATUS_INFO' ||
+      userStatus === 'STATUS_SERVICE' ||
+      userStatus === 'STATUS_EMPLOYEE' ||
+      userStatus === 'STATUS_TIMETABLE' ||
+      userStatus === 'STATUS_ORDER' ||
+      userStatus === 'STATUS_UNPAID'
+    ) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+
   const menuIsActive = () => {
-    if (enabledLink) {
+    if (checkEnabledLink()) {
       let LINK = link;
 
       if (subMenu?.length > 0) {
@@ -55,10 +79,11 @@ const MenuItem = ({
         className={[
           'text_btn w-full hover:bg-[#F6F0FF] disabled:bg-transparent',
           menuIsActive() ? 'text-primary' : '',
+          checkEnabledLink() ? '' : '!text-zinc-400',
           subMenu.length > 0 ? 'pr-2' : '',
           fromSub ? 'py-[6px]' : 'py-2',
         ].join(' ')}
-        disabled={!enabledLink}
+        disabled={!checkEnabledLink()}
         onClick={onClickHandler}
       >
         <div className='w-full flex items-center text-sm font-light'>
@@ -73,7 +98,10 @@ const MenuItem = ({
                 smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
               ].join(' ')}
             >
-              <GetMenuIcon name={icon} active={menuIsActive()} />
+              <GetMenuIcon
+                name={icon}
+                active={menuIsActive()}
+              />
             </span>
           )}
 
@@ -103,7 +131,6 @@ const MenuItem = ({
             <MenuItem
               key={item.id}
               fromSub
-              enabledLink={enabledLink}
               {...item}
             />
           ))}

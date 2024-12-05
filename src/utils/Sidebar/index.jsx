@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
-import { destroyTokens, getRole, getUserStatus } from '@/lib/auth';
+import { destroyTokens, getRole } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
 import { Photo } from '@/ui';
 import {
@@ -29,46 +29,20 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const { showAlert } = useAlert();
 
   const [role, setRole] = useState('');
-  const [userStatus, setUserStatus] = useState('');
   const [menu, setMenu] = useState([]);
 
   useEffect(() => {
     setRole(getRole());
-    setUserStatus(getUserStatus());
 
     fecthUserInfo();
     fetchMenu(setMenu);
   }, [fecthUserInfo]);
-
-  const checkEnabledLink = (_link) => {
-    if (
-      _link &&
-      ((_link === '/settings' && userStatus !== 'STATUS_UNPAID') ||
-        (_link === '/package-info' && userStatus !== 'STATUS_UNPAID'))
-    ) {
-      return true;
-    }
-
-    if (
-      userStatus === 'STATUS_INFO' ||
-      userStatus === 'STATUS_SERVICE' ||
-      userStatus === 'STATUS_EMPLOYEE' ||
-      userStatus === 'STATUS_TIMETABLE' ||
-      userStatus === 'STATUS_ORDER' ||
-      userStatus === 'STATUS_UNPAID'
-    ) {
-      return false;
-    } else {
-      return true;
-    }
-  };
 
   const getItem = (_item) => {
     return (
       <MenuItem
         key={_item.id}
         smallMenu={smallMenu}
-        enabledLink={checkEnabledLink()}
         MIN_ICON_WIDTH={MIN_ICON_WIDTH}
         SMALL_MIN_ICON_WIDTH={SMALL_MIN_ICON_WIDTH}
         {..._item}
@@ -82,7 +56,6 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
         key={_item.id}
         smallMenu={smallMenu}
         subMenu={subMenu}
-        enabledLink={checkEnabledLink()}
         MIN_ICON_WIDTH={MIN_ICON_WIDTH}
         SMALL_MIN_ICON_WIDTH={SMALL_MIN_ICON_WIDTH}
         {..._item}
