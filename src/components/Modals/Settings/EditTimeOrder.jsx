@@ -38,6 +38,8 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
 
   useEffect(() => {
     if (open) {
+      console.log('DATA', data);
+
       reset(data);
     }
   }, [open, data, reset]);
@@ -65,47 +67,51 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
     setIsLoading(true);
 
     if (watch('isPrePayment')) {
-      const DATA = {
-        isPrePayment: true,
-        prePayment: parseFloat(getValues('prePayment')),
-        orderOpenDay: parseFloat(getValues('orderOpenDay')),
-        orderCloseDay: parseFloat(getValues('orderCloseDay')),
-        orderCloseHour: parseFloat(getValues('orderCloseHour')),
-        orderCloseMin: parseFloat(getValues('orderCloseMin')),
-        orderEditDay: parseFloat(getValues('orderEditDay')),
-        orderEditHour: parseFloat(getValues('orderEditHour')),
-        orderEditMin: parseFloat(getValues('orderEditMin')),
-      };
+      if (watch('prePayment') > 0) {
+        const DATA = {
+          isPrePayment: true,
+          prePayment: parseFloat(getValues('prePayment')),
+          orderOpenDay: parseFloat(getValues('orderOpenDay')),
+          orderCloseDay: parseFloat(getValues('orderCloseDay')),
+          orderCloseHour: parseFloat(getValues('orderCloseHour')),
+          orderCloseMin: parseFloat(getValues('orderCloseMin')),
+          orderEditDay: parseFloat(getValues('orderEditDay')),
+          orderEditHour: parseFloat(getValues('orderEditHour')),
+          orderEditMin: parseFloat(getValues('orderEditMin')),
+        };
 
-      callPost(`${apiList.order}/conf/`, DATA, true).then((res) => {
-        if (res?.status) {
-          onClose();
-        } else if (res.msg[0] === 'CONTRACT_ERROR') {
-          showAlert({
-            content: (
-              <span>
-                <p>
-                  Уучлаарай, та TIMEX цаг захиалгын системийн төлбөрийн
-                  хэрэгслийг ашиглахын тулд манай дээр биечлэн ирж цаасан гэрээ
-                  байгуулсан байх шаарлагатай.
-                </p>
+        callPost(`${apiList.order}/conf/`, DATA, true).then((res) => {
+          if (res?.status) {
+            onClose();
+          } else if (res.msg[0] === 'CONTRACT_ERROR') {
+            showAlert({
+              content: (
+                <span>
+                  <p>
+                    Уучлаарай, та TIMEX цаг захиалгын системийн төлбөрийн
+                    хэрэгслийг ашиглахын тулд манай дээр биечлэн ирж цаасан
+                    гэрээ байгуулсан байх шаарлагатай.
+                  </p>
 
-                <p className='font-medium sm:text-end mt-2'>{CONTACT_PHONE}</p>
-              </span>
-            ),
-            yesText: 'Ойлголоо',
-            hiddenNoButton: true,
-            onYes: () => hideAlert(),
-          });
-        } else {
-          Notification.error({ desc: res.msg[0] });
-        }
+                  <p className='font-medium sm:text-end mt-2'>
+                    {CONTACT_PHONE}
+                  </p>
+                </span>
+              ),
+              yesText: 'Ойлголоо',
+              hiddenNoButton: true,
+              onYes: () => hideAlert(),
+            });
+          } else {
+            Notification.error({ desc: res.msg[0] });
+          }
 
-        setIsLoading(false);
-      });
+          setIsLoading(false);
+        });
+      }
     } else {
       const DATA = {
-        isPrePayment: true,
+        isPrePayment: false,
         orderOpenDay: parseFloat(getValues('orderOpenDay')),
         orderCloseDay: parseFloat(getValues('orderCloseDay')),
         orderCloseHour: parseFloat(getValues('orderCloseHour')),
@@ -168,10 +174,9 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
             <Controller
               name='isPrePayment'
               control={control}
-              defaultValue={watch('isPrePayment')}
-              render={({ field: { value } }) => (
+              render={() => (
                 <Checkbox
-                  checked={value}
+                  checked={watch('isPrePayment')}
                   onChange={(e) => setValue('isPrePayment', e.target.checked)}
                 >
                   <p className='text-primary'>Урьдчилгаа төлбөр авна</p>
@@ -182,7 +187,13 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
 
           {watch('isPrePayment') && (
             <>
-              <FormElement label='Цаг баталгаажуулах дүн'>
+              <FormElement
+                label='Цаг баталгаажуулах дүн'
+                message={
+                  watch('prePayment') > 0 ||
+                  'Урьдчилгаа төлбөр авах хувиа оруулна уу'
+                }
+              >
                 <Controller
                   name='prePayment'
                   control={control}
@@ -193,7 +204,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                       after='%'
                       placeholder='Урьдчилгаа төлбөр авах хувь'
                       type='number'
-                      value={value}
+                      value={value ?? ''}
                       onChange={onChange}
                     />
                   )}
@@ -280,7 +291,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     <p className='whitespace-nowrap pr-1'>хоногийн өмнө</p>
                   }
                   type='number'
-                  value={value}
+                  value={value ?? ''}
                   rounded
                   onChange={onChange}
                 />
@@ -305,7 +316,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                       placeholder='---'
                       after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                       type='number'
-                      value={value}
+                      value={value ?? ''}
                       rounded
                       onChange={onChange}
                     />
@@ -325,7 +336,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>цаг</p>}
                     type='number'
-                    value={value}
+                    value={value ?? ''}
                     rounded
                     onChange={onChange}
                   />
@@ -345,7 +356,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     id='orderCloseMin'
                     after={<p className='whitespace-nowrap pr-1'>минут</p>}
                     type='number'
-                    value={value}
+                    value={value ?? ''}
                     rounded
                     onChange={onChange}
                   />
@@ -371,7 +382,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                       placeholder='---'
                       after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                       type='number'
-                      value={value}
+                      value={value ?? ''}
                       rounded
                       onChange={onChange}
                     />
@@ -393,7 +404,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>цаг</p>}
                     type='number'
-                    value={value}
+                    value={value ?? ''}
                     rounded
                     onChange={onChange}
                   />
@@ -412,7 +423,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>минут</p>}
                     type='number'
-                    value={value}
+                    value={value ?? ''}
                     rounded
                     onChange={onChange}
                   />
