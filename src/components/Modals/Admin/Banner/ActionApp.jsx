@@ -119,10 +119,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
     }
   };
 
-  const linkTypeOnChange = (e) => {
-    setLinkType(e.target.value);
-  };
-
   const onClose = () => {
     reset({});
     setOpen(false);
@@ -229,12 +225,10 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='startDate'
           control={control}
-          defaultValue={
-            watch('startDate') ? new Date(watch('startDate')) : null
-          }
+          defaultValue={watch('startDate')}
           render={({ field: { onChange, value } }) => (
             <DatePicker
-              value={value}
+              value={value ? new Date(value) : null}
               alert={errors.startDate}
               onChange={onChange}
               shownCleaner
@@ -250,10 +244,10 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='endDate'
           control={control}
-          defaultValue={watch('endDate') ? new Date(watch('endDate')) : null}
+          defaultValue={watch('endDate')}
           render={({ field: { onChange, value } }) => (
             <DatePicker
-              value={value}
+              value={value ? new Date(value) : null}
               alert={errors.endDate}
               onChange={onChange}
               shownCleaner
@@ -272,8 +266,8 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             name='link_type'
             label='Линк'
             value='url'
-            defaultChecked={linkType === 'url'}
-            onChange={linkTypeOnChange}
+            checked={linkType === 'url'}
+            onChange={(e) => setLinkType(e.target.value)}
           />
 
           <RadioButton
@@ -281,8 +275,8 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             name='link_type'
             label='Харилцагч'
             value='user'
-            defaultChecked={linkType === 'user'}
-            onChange={linkTypeOnChange}
+            checked={linkType === 'user'}
+            onChange={(e) => setLinkType(e.target.value)}
           />
         </div>
       </FormElement>

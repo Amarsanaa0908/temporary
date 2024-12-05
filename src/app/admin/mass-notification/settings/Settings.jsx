@@ -19,6 +19,7 @@ const Settings = ({ title }) => {
   const [openModal, setOpenModal] = useState(false);
 
   const shownModalHandler = () => {
+    setData();
     setModalType('нэмэх');
     setOpenModal(true);
   };

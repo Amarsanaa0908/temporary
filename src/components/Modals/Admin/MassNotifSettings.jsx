@@ -9,51 +9,39 @@ import { DatePicker, FormElement, Modal, RadioButton, Select } from '@/ui';
 import { dateFormats } from '@/lib/constants';
 import { apiList, callGet, callPost } from '@/axios/api';
 
-const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
-  const [isMounted, setIsMounted] = useState(false);
-  const [info, setInfo] = useState();
-  const [userOptions, setUserOptions] = useState([]);
-  const [isTime, setIsTime] = useState('');
-
-  const schema = Yup.object({
+const schema = (isTime) =>
+  Yup.object({
     user: Yup.string().required('Харилцагчаа оруулна уу'),
     number: Yup.string().required('Илгээх эрхийн тоогоо оруулна уу'),
     is_time: Yup.string().required('Хоосон байна'),
-
     start_date:
       isTime === 'yes'
         ? Yup.string().required('Эхлэх хугацаагаа оруулна уу')
-        : '',
+        : null,
     end_date:
       isTime === 'yes'
         ? Yup.string().required('Дуусах хугацаагаа оруулна уу')
-        : '',
+        : null,
   });
+
+const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
+  const [userOptions, setUserOptions] = useState([]);
+  const [isTime, setIsTime] = useState('');
 
   const {
     formState: { errors },
     control,
-    setValue,
-    getValues,
     reset,
+    watch,
+    getValues,
+    setValue,
     handleSubmit,
   } = useForm({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(schema(isTime)),
   });
 
   useEffect(() => {
     if (open) {
-      const _info = {
-        user: data.userId + ', ' + data.firstName + ', ' + data.username,
-        number: data.limitCnt,
-        isTime: data.startDate && data.endDate ? 'yes' : 'no',
-        startDate: data?.startDate || null,
-        endDate: data?.endDate || null,
-      };
-
-      setInfo(_info);
-      setIsTime(_info.isTime);
-
       callGet(`${apiList.admin}/user`).then((res) => {
         if (res?.items?.length > 0) {
           const { items } = res;
@@ -66,24 +54,43 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
           setUserOptions(_options);
         }
       });
+    }
+  }, [open]);
 
-      setIsMounted(true);
+  useEffect(() => {
+    if (open && data) {
+      const _data = {
+        user: data.userId + ', ' + data.firstName + ', ' + data.username,
+        number: data.limitCnt,
+        is_time: data.startDate && data.endDate ? 'yes' : 'no',
+        start_date: data.startDate,
+        end_date: data.endDate,
+      };
+
+      reset(_data);
+      setIsTime(_data.is_time);
+    } else {
+      reset({});
     }
   }, [open, data]);
 
   const isTimeOnChange = (e, onChange) => {
-    onChange(e.target.value);
-    setIsTime(e.target.value);
+    const { value } = e.target;
 
-    if (e.target.value !== 'yes') {
+    onChange(value);
+    setIsTime(value);
+
+    if (value !== 'yes') {
       setValue('start_date', '');
       setValue('end_date', '');
     }
   };
 
   const onClose = () => {
+    setIsTime('');
+    reset({});
+
     setOpen(false);
-    reset();
   };
 
   const saveOnSubmit = () => {
@@ -118,131 +125,129 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
   };
 
   return (
-    isMounted && (
-      <Modal
-        title={`Эрх ${type}`}
-        open={open}
-        enableForm
-        onOK={handleSubmit(saveOnSubmit)}
-        onClose={onClose}
+    <Modal
+      title={`Эрх ${type}`}
+      open={open}
+      enableForm
+      onOK={handleSubmit(saveOnSubmit)}
+      onClose={onClose}
+    >
+      <FormElement
+        label='Харилцагч'
+        message={errors.user?.message}
       >
-        <FormElement
-          label='Харилцагч'
-          message={errors.user?.message}
-        >
-          <Controller
-            name='user'
-            control={control}
-            defaultValue={info && info.user}
-            render={({ field: { onChange, value } }) => (
-              <span className='w-full'>
-                <Select
-                  options={userOptions}
-                  value={value}
-                  alert={errors.user}
-                  hiddenClear
-                  onChange={(opt) => onChange(opt && opt.value)}
-                />
-              </span>
-            )}
-          />
-        </FormElement>
-
-        <FormElement
-          label='Илгээх эрхийн тоо'
-          message={errors.number?.message}
-        >
-          <Controller
-            name='number'
-            control={control}
-            defaultValue={info && info.number}
-            render={({ field }) => (
-              <input
-                className={['w-full', errors.number ? 'alert_input' : ''].join(
-                  ' '
-                )}
-                type='number'
-                {...field}
+        <Controller
+          name='user'
+          control={control}
+          defaultValue={watch('user')}
+          render={({ field: { onChange, value } }) => (
+            <span className='w-full'>
+              <Select
+                options={userOptions}
+                value={value}
+                alert={errors.user}
+                hiddenClear
+                onChange={(opt) => onChange(opt && opt.value)}
               />
-            )}
-          />
-        </FormElement>
+            </span>
+          )}
+        />
+      </FormElement>
 
-        <FormElement
-          label='Хугацаатай эсэх'
-          message={errors.is_time?.message}
-        >
-          <Controller
-            name='is_time'
-            control={control}
-            defaultValue={info && info.isTime}
-            render={({ field: { onChange, value } }) => (
-              <div className='flex gap-4'>
-                <RadioButton
-                  id='yes'
-                  name='is_time'
-                  label='Тийм'
-                  value='yes'
-                  defaultChecked={value === 'yes'}
-                  onChange={(e) => isTimeOnChange(e, onChange)}
-                />
+      <FormElement
+        label='Илгээх эрхийн тоо'
+        message={errors.number?.message}
+      >
+        <Controller
+          name='number'
+          control={control}
+          defaultValue={watch('number') ?? ''}
+          render={({ field }) => (
+            <input
+              className={['w-full', errors.number ? 'alert_input' : ''].join(
+                ' '
+              )}
+              type='number'
+              {...field}
+            />
+          )}
+        />
+      </FormElement>
 
-                <RadioButton
-                  id='no'
-                  name='is_time'
-                  label='Үгүй'
-                  value='no'
-                  defaultChecked={value === 'no'}
-                  onChange={(e) => isTimeOnChange(e, onChange)}
-                />
-              </div>
-            )}
-          />
-        </FormElement>
-
-        {getValues('is_time') === 'yes' && (
-          <>
-            <FormElement
-              label='Илгээх боломжит хугацаа (эхлэх)'
-              message={errors.start_date?.message}
-            >
-              <Controller
-                name='start_date'
-                control={control}
-                defaultValue={info?.startDate ? new Date(info.startDate) : null}
-                render={({ field: { onChange, value } }) => (
-                  <DatePicker
-                    value={value}
-                    alert={errors.start_date}
-                    onChange={onChange}
-                    shownCleaner
-                  />
-                )}
+      <FormElement
+        label='Хугацаатай эсэх'
+        message={errors.is_time?.message}
+      >
+        <Controller
+          name='is_time'
+          control={control}
+          defaultValue={watch('is_time')}
+          render={({ field: { onChange, value } }) => (
+            <div className='flex gap-4'>
+              <RadioButton
+                id='yes'
+                name='is_time'
+                label='Тийм'
+                value='yes'
+                checked={value === 'yes'}
+                onChange={(e) => isTimeOnChange(e, onChange)}
               />
-            </FormElement>
 
-            <FormElement
-              label='Илгээх боломжит хугацаа (дуусах)'
-              message={errors.end_date?.message}
-            >
-              <Controller
-                name='end_date'
-                control={control}
-                defaultValue={info?.endDate ? new Date(info.endDate) : null}
-                render={({ field: { onChange, value } }) => (
-                  <DatePicker
-                    value={value}
-                    alert={errors.end_date}
-                    onChange={onChange}
-                    shownCleaner
-                  />
-                )}
+              <RadioButton
+                id='no'
+                name='is_time'
+                label='Үгүй'
+                value='no'
+                checked={value === 'no'}
+                onChange={(e) => isTimeOnChange(e, onChange)}
               />
-            </FormElement>
-          </>
-        )}
-      </Modal>
-    )
+            </div>
+          )}
+        />
+      </FormElement>
+
+      {watch('is_time') === 'yes' && (
+        <>
+          <FormElement
+            label='Илгээх боломжит хугацаа (эхлэх)'
+            message={errors.start_date?.message}
+          >
+            <Controller
+              name='start_date'
+              control={control}
+              defaultValue={watch('start_date')}
+              render={({ field: { onChange, value } }) => (
+                <DatePicker
+                  value={value ? new Date(value) : null}
+                  alert={errors.start_date}
+                  onChange={onChange}
+                  shownCleaner
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Илгээх боломжит хугацаа (дуусах)'
+            message={errors.end_date?.message}
+          >
+            <Controller
+              name='end_date'
+              control={control}
+              defaultValue={watch('end_date')}
+              render={({ field: { onChange, value } }) => (
+                <DatePicker
+                  value={value ? new Date(value) : null}
+                  alert={errors.end_date}
+                  onChange={onChange}
+                  shownCleaner
+                />
+              )}
+            />
+          </FormElement>
+        </>
+      )}
+    </Modal>
   );
 };
 
