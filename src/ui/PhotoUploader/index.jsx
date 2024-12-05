@@ -12,6 +12,7 @@ const PhotoUploader = ({
   id,
   initial,
   width,
+  height,
   aspect,
   noIMG_URL = false,
   avatar = false,
@@ -27,14 +28,17 @@ const PhotoUploader = ({
   const [openCropper, setOpenCropper] = useState(false);
   const [file, setFile] = useState();
   const [image, setImage] = useState(NO_IMAGE);
+  const [noneIMG, setNoneIMG] = useState(true);
 
   useEffect(() => {
     if (initial) {
       const _default = noIMG_URL ? initial : IMG_URL + initial;
 
       setImage(_default);
+      setNoneIMG(false);
     } else {
       setImage(NO_IMAGE);
+      setNoneIMG(true);
     }
 
     setIsLoading(false);
@@ -95,6 +99,11 @@ const PhotoUploader = ({
     return true;
   };
 
+  const getCropped = (img) => {
+    setImage(img);
+    setNoneIMG(false);
+  };
+
   const onChange = (e) => {
     const file = e.target.files[0];
 
@@ -118,7 +127,7 @@ const PhotoUploader = ({
         aspect={aspect}
         circle={avatar || rounded}
         setOpen={setOpenCropper}
-        setCropped={setImage}
+        setCropped={getCropped}
         getUploadedIMG={getUploadedIMG}
       />
 
@@ -126,7 +135,8 @@ const PhotoUploader = ({
         <span className='load_spinner w-4' />
       ) : (
         <Photo
-          width={width}
+          width={noneIMG ? 82 : width}
+          height={noneIMG ? 82 : height}
           image={image}
           avatar={avatar}
           rounded={rounded}

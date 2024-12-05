@@ -5,7 +5,7 @@ import { Table } from '@/ui';
 import { mobileC } from '@/lib/TableColumns/Admin/Banner/mobileC';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
-import EditMobile from '@/components/Modals/Admin/Banner/EditMobile';
+import ActionApp from '@/components/Modals/Admin/Banner/ActionApp';
 
 const Mobile = () => {
   const { showAlert } = useAlert();
@@ -16,6 +16,7 @@ const Mobile = () => {
   const [openEdit, setOpenEdit] = useState(false);
 
   const createHandler = () => {
+    setData();
     setType('нэмэх');
     setOpenEdit(true);
   };
@@ -45,7 +46,7 @@ const Mobile = () => {
 
   return (
     <>
-      <EditMobile
+      <ActionApp
         type={type}
         data={data}
         open={openEdit}
