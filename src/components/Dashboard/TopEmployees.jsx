@@ -38,7 +38,7 @@ const TopEmployees = ({ branchID, lastMonth }) => {
     <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
       <div className='h-fit bg-white border-2 border-dark_grey rounded-3xl'>
         <Table
-          data={byRate ?? []}
+          data={byOrder ?? []}
           columns={dashboardTopEmpC('rate')}
           noFilter
           noPagination
@@ -47,7 +47,7 @@ const TopEmployees = ({ branchID, lastMonth }) => {
 
       <div className='h-fit bg-white border-2 border-dark_grey rounded-3xl'>
         <Table
-          data={byOrder ?? []}
+          data={byRate ?? []}
           columns={dashboardTopEmpC('order')}
           noFilter
           noPagination

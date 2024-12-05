@@ -33,27 +33,27 @@ const MiddlewareStatus = ({ children }) => {
       router.push('/register/info');
     }
 
-    if (
-      getToken() &&
-      ![
-        'STATUS_NORMAL',
-        'STATUS_CONTRACT',
-        'STATUS_UNPAID',
-        /* ======== SETTINGS [start] ======== */
-        'STATUS_INFO',
-        'STATUS_SERVICE',
-        'STATUS_EMPLOYEE',
-        'STATUS_TIMETABLE',
-        'STATUS_ORDER',
-        'STATUS_REGISTER',
-        'STATUS_INACTIVE',
-        /* ======== SETTINGS [end] ========== */
-      ].includes(getUserStatus())
-    ) {
-      router.push('/register/verification');
-    }
-
     if (!unauthPages.includes(pathname)) {
+      if (
+        getToken() &&
+        ![
+          'STATUS_NORMAL',
+          'STATUS_CONTRACT',
+          'STATUS_UNPAID',
+          /* ======== SETTINGS [start] ======== */
+          'STATUS_INFO',
+          'STATUS_SERVICE',
+          'STATUS_EMPLOYEE',
+          'STATUS_TIMETABLE',
+          'STATUS_ORDER',
+          'STATUS_REGISTER',
+          'STATUS_INACTIVE',
+          /* ======== SETTINGS [end] ========== */
+        ].includes(getUserStatus())
+      ) {
+        router.push('/register/verification');
+      }
+
       if (getUserStatus() === 'STATUS_FIRST_LOGIN') {
         showAlert({
           title: 'Timex.mn-д тавтай морилно уу',

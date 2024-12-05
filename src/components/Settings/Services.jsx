@@ -5,7 +5,7 @@ import { Table } from '@/ui';
 import { servicesC } from '@/lib/TableColumns/Admin/User/servicesC';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
-import EditService from '../Modals/Settings/EditService';
+import ActionService from '../Modals/Settings/ActionService';
 
 const Services = () => {
   const { showAlert, hideAlert } = useAlert();
@@ -50,7 +50,7 @@ const Services = () => {
 
   return (
     <>
-      <EditService
+      <ActionService
         type={type}
         data={data}
         open={openEdit}

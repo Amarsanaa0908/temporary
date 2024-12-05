@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { getRole, setUserStatus } from '@/lib/auth';
+import { getRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
 import FileCheck from '@/components/Auth/Verification/FileCheck';
@@ -28,10 +28,9 @@ const Verification = () => {
       }
 
       setStatus(statusData);
-      setUserStatus(statusData);
       setIsOrga(newOrga);
     });
-  }, [status]);
+  }, []);
 
   const renderContent = () => {
     switch (status) {

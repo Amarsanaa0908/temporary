@@ -6,17 +6,15 @@ import { v4 as uuid } from 'uuid';
 import { useAlert } from '@/context/AlertContext';
 import { PhotoUploader, Switch } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
-import { useMainContext } from '@/context/MainContext';
 
 const Documents = ({ isOrga, setStatus }) => {
-  const { setReload } = useMainContext();
-
   const router = useRouter();
   const searchParams = useSearchParams();
   const fromAnotherPage = searchParams.get('from');
 
   const { showAlert, hideAlert } = useAlert();
 
+  const [isLoading, setIsLoading] = useState(false);
   const [file1, setFile1] = useState('');
   const [file2, setFile2] = useState('');
   const [file3, setFile3] = useState('');
@@ -48,7 +46,7 @@ const Documents = ({ isOrga, setStatus }) => {
   };
 
   const sendOnClick = () => {
-    setReload(true);
+    setIsLoading(true);
 
     const formData = new FormData();
 
@@ -64,7 +62,7 @@ const Documents = ({ isOrga, setStatus }) => {
         setStatus('STATUS_FILE_CHECK');
       }
 
-      setReload(false);
+      setIsLoading(false);
     });
   };
 
@@ -151,14 +149,16 @@ const Documents = ({ isOrga, setStatus }) => {
       <div className='flex gap-4.5'>
         <button
           className='w-full rounded-full'
+          disabled={isLoading}
           onClick={sendOnClick}
         >
-          Илгээх
+          {isLoading ? <span className='load_spinner w-4' /> : 'Илгээх'}
         </button>
 
         {isOrga || fromAnotherPage ? null : (
           <button
             className='normal_btn w-full rounded-full'
+            disabled={isLoading}
             onClick={skipHandler}
           >
             Алгасах

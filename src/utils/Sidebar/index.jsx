@@ -44,8 +44,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     if (
       _link &&
       ((_link === '/settings' && userStatus !== 'STATUS_UNPAID') ||
-        (_link === '/package-info' && userStatus !== 'STATUS_UNPAID') ||
-        _link === '/logout')
+        (_link === '/package-info' && userStatus !== 'STATUS_UNPAID'))
     ) {
       return true;
     }
