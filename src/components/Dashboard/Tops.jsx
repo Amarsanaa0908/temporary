@@ -80,7 +80,7 @@ const Tops = ({ branchID }) => {
           onChange={handleChange}
         />
 
-        <b className='font-semibold'>
+        <b className='font-medium'>
           {subtractDate} ~ {moment().format(dateFormats.WITHOUT_TIME)}
         </b>
       </span>
@@ -121,6 +121,7 @@ const Tops = ({ branchID }) => {
             {curIncome?.length > 0 &&
               curIncome.map((income, idx) => (
                 <li
+                  key={uuid()}
                   className={[
                     'flex justify-between',
                     curIncome.length !== idx + 1
@@ -147,6 +148,7 @@ const Tops = ({ branchID }) => {
             {serFrequency?.length > 0 &&
               serFrequency.map((frequency, idx) => (
                 <li
+                  key={uuid()}
                   className={[
                     'flex justify-between',
                     serFrequency.length !== idx + 1
@@ -171,6 +173,7 @@ const Tops = ({ branchID }) => {
             {serIncome?.length > 0 &&
               serIncome.map((income, idx) => (
                 <li
+                  key={uuid()}
                   className={[
                     'flex justify-between',
                     serIncome.length !== idx + 1

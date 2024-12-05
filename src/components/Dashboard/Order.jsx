@@ -97,14 +97,14 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
             onChange={handleChange}
           />
 
-          <b className='font-semibold'>
+          <b className='font-medium'>
             {subtractDate} ~ {moment().format(dateFormats.WITHOUT_TIME)}
           </b>
         </span>
 
         <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between mb-4'>
-            <b>Захиалга</b>
+            <b className='font-semibold'>Захиалга</b>
             (7 хоногоор)
           </span>
 
@@ -119,7 +119,7 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
       <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
         <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between mb-4'>
-            <b>Захиалгын дундаж</b>
+            <b className='font-semibold'>Захиалгын дундаж</b>
             (Гарагаар)
           </span>
 
@@ -131,7 +131,7 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
 
         <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between mb-4'>
-            <b>Захиалгын дундаж</b>
+            <b className='font-semibold'>Захиалгын дундаж</b>
             (Цагаар)
           </span>
 

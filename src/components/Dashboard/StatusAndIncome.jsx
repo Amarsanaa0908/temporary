@@ -100,7 +100,7 @@ const StatusAndIncome = ({ branchID }) => {
     <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
       <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
         <span className='flex justify-between mb-4'>
-          <b>Захиалгын байдал (Төлөвөөр)</b>
+          <b className='font-semibold'>Захиалгын байдал (Төлөвөөр)</b>
           (7 хоногоор)
         </span>
 
@@ -109,7 +109,7 @@ const StatusAndIncome = ({ branchID }) => {
 
       <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
         <span className='flex justify-between mb-4'>
-          <b>Орлого</b>
+          <b className='font-semibold'>Орлого</b>
           (7 хоногоор)
         </span>
 

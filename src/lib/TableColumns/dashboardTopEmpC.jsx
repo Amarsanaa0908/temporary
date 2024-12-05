@@ -14,10 +14,10 @@ export const dashboardTopEmpC = (type) => [
           avatar
         />
 
-        <div>
+        <span className='flex flex-col gap-0'>
           <b className='font-semibold'>{data?.name}</b>
-          <p className='text-sm'>{data?.categories}</p>
-        </div>
+          <p className='text-sm leading-none'>{data?.categories}</p>
+        </span>
       </div>
     ),
   },
