@@ -79,13 +79,13 @@ const Documents = ({ isOrga, setStatus }) => {
           </div>
 
           {isLicense && (
-            <div className='w-full grid sm:grid-cols-2 gap-6'>
+            <div className='w-full grid sm:grid-cols-2 sm:gap-8 lg:gap-0'>
               <div>
                 <b className='font-semibold'>1. Тусгай зөвшөөрөл (Нүүр)</b>
 
                 <PhotoUploader
                   id={uuid()}
-                  height={200}
+                  height={280}
                   aspect={IMG_ASPECT}
                   noIMG_URL
                   getUploadedIMG={setFile3}
@@ -97,7 +97,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
                 <PhotoUploader
                   id={uuid()}
-                  height={200}
+                  height={280}
                   aspect={IMG_ASPECT}
                   noIMG_URL
                   getUploadedIMG={setFile4}
@@ -114,7 +114,7 @@ const Documents = ({ isOrga, setStatus }) => {
     <div className='lg:w-[800px] flex flex-col gap-6 bg-white border-2 rounded-4.5 p-4.5 m-4.5'>
       <b className='text-lg'>Бичиг баримт баталгаажуулах</b>
 
-      <div className='w-full grid sm:grid-cols-2 gap-6 -mt-3'>
+      <div className='w-full grid sm:grid-cols-2 sm:gap-8 lg:gap-0 -mt-3'>
         <div>
           <b className='font-semibold'>
             1. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Нүүр)
@@ -122,7 +122,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
           <PhotoUploader
             id={uuid()}
-            height={200}
+            height={isOrga ? 280 : 160}
             aspect={IMG_ASPECT}
             noIMG_URL
             getUploadedIMG={setFile1}
@@ -136,7 +136,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
           <PhotoUploader
             id={uuid()}
-            height={200}
+            height={isOrga ? 280 : 160}
             aspect={IMG_ASPECT}
             noIMG_URL
             getUploadedIMG={setFile2}
