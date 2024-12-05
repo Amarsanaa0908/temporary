@@ -61,7 +61,7 @@ const Services = () => {
 
       <Table
         api='/service/list'
-        columns={servicesC()}
+        columns={servicesC(setIsLoading)}
         loading={isLoading}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
         createHandler={createHandler}
