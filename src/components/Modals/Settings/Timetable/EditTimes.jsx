@@ -285,7 +285,7 @@ const EditTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
                   placeholder='Дуусах'
                   value={sameTimes.endTime ? sameTimes.endTime : ''}
                   start={sameTimes.startTime}
-                  onChange={(sel) => sameTimeOnChange('endTime', sel.val)}
+                  onChange={(sel) => sameTimeOnChange('endTime', sel.value)}
                 />
               </div>
             </div>
@@ -302,7 +302,7 @@ const EditTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
                   start={sameTimes.startTime}
                   end={sameTimes.endTime}
                   onChange={(sel) =>
-                    sameTimeOnChange('lunchStartTime', sel.val)
+                    sameTimeOnChange('lunchStartTime', sel.value)
                   }
                 />
 
@@ -315,7 +315,9 @@ const EditTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
                       : sameTimes.startTime
                   }
                   end={sameTimes.endTime}
-                  onChange={(sel) => sameTimeOnChange('lunchEndTime', sel.val)}
+                  onChange={(sel) =>
+                    sameTimeOnChange('lunchEndTime', sel.value)
+                  }
                 />
               </div>
             </div>
