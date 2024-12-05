@@ -16,6 +16,7 @@ const Registration = () => {
   const [openEdit, setOpenEdit] = useState(false);
 
   const createHandler = () => {
+    setData();
     setType('нэмэх');
     setOpenEdit(true);
   };
@@ -23,8 +24,8 @@ const Registration = () => {
   const actionsHandler = (key, data) => {
     switch (key) {
       case 'EDIT':
-        setType('засах');
         setData(data);
+        setType('засах');
 
         setOpenEdit(true);
         break;

@@ -10,6 +10,11 @@ const Activation = () => {
   const [data, setData] = useState();
   const [openActive, setOpenActive] = useState(false);
 
+  const createHandler = () => {
+    setData();
+    setOpenActive(true);
+  };
+
   const actionsHandler = (_, data) => {
     setData(data);
     setOpenActive(true);
@@ -31,7 +36,7 @@ const Activation = () => {
         loading={isLoading}
         createButtonText='Идэвхжүүлэх'
         actions={[{ key: 'EDIT', label: 'Идэвхжүүлэх' }]}
-        createHandler={() => setOpenActive(true)}
+        createHandler={createHandler}
         actionsHandler={actionsHandler}
       />
     </>

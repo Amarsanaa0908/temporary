@@ -11,31 +11,31 @@ const schema = Yup.object({
   firstname: Yup.string().required('Овогоо оруулна уу'),
   lastname: Yup.string().required('Нэрээ оруулна уу'),
   phone: Yup.string().required('Утасны дугаараа оруулна уу'),
-  code: Yup.string().required('Промо кодоо оруулна уу'),
+  promoCode: Yup.string().required('Промо кодоо оруулна уу'),
 });
 
 const EditRegistration = ({ type, data, open, setIsLoading, setOpen }) => {
   const {
     formState: { errors },
     register,
-    getValues,
-    setValue,
     reset,
+    getValues,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema),
   });
 
   useEffect(() => {
-    setValue('firstname', data?.firstname);
-    setValue('lastname', data?.lastname);
-    setValue('phone', data?.phone);
-    setValue('code', data?.promoCode);
-  }, [data]);
+    if (open) {
+      reset(data);
+    } else {
+      reset({});
+    }
+  }, [open, data]);
 
   const onClose = () => {
+    reset({});
     setOpen(false);
-    reset();
   };
 
   const saveHandler = () => {
@@ -104,9 +104,11 @@ const EditRegistration = ({ type, data, open, setIsLoading, setOpen }) => {
         message={errors.code?.message}
       >
         <input
-          id='code'
-          className={['w-full', errors.code ? 'alert_input' : ''].join(' ')}
-          {...register('code')}
+          id='promoCode'
+          className={['w-full', errors.promoCode ? 'alert_input' : ''].join(
+            ' '
+          )}
+          {...register('promoCode')}
         />
       </FormElement>
     </Modal>
