@@ -69,12 +69,12 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
   };
 
   const onSwitch = (service) => {
-    let tmpObj = servicesObj;
+    let tmpObj = { ...servicesObj };
 
-    if (tmpObj[service.id]) {
+    if (Object.keys(tmpObj).includes(service.id)) {
       delete tmpObj[service.id];
     } else {
-      tmpObj[service.id] = service.duration_code;
+      tmpObj = { ...tmpObj, [service.id]: service.duration_code };
     }
 
     setServicesObj(tmpObj);

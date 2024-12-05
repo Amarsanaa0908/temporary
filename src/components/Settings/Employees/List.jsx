@@ -5,7 +5,7 @@ import { AiOutlineEye } from 'react-icons/ai';
 import { Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
 import { useAlert } from '@/context/AlertContext';
-import { callDelete } from '@/axios/api';
+import { apiList, callDelete } from '@/axios/api';
 import Info from '@/components/Modals/Settings/EmployeeList/Info';
 import Action from '@/components/Modals/Settings/EmployeeList/Action';
 
