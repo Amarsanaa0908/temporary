@@ -7,6 +7,7 @@ import { FiArrowLeft } from 'react-icons/fi';
 import * as ReactSwiper from 'swiper/react';
 import * as SwiperModules from 'swiper/modules';
 import { v4 as uuid } from 'uuid';
+import { Photo } from '@/ui';
 
 const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
   const router = useRouter();
@@ -52,30 +53,32 @@ const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
             ))}
           </ReactSwiper.Swiper>
         ) : (
-          <Image
-            className='w-[200px] h-[48px] object-contain mx-auto sm:mx-0'
-            src='/images/logo_name.png'
-            alt='Logo'
-            width={300}
-            height={300}
-            priority
-          />
+          <span className='flex items-center gap-[6px]'>
+            <Photo
+              width={48}
+              height={48}
+              image='/images/logo.svg'
+              noIMG_URL
+            />
+
+            <b className='text-2xl'>timex</b>
+          </span>
         )}
       </div>
 
       <div className='relative flex flex-col justify-center bg-white px-8 md:px-48 lg:px-8'>
         <Link
-          className='absolute top-8 lef-8'
+          className='absolute top-8 lef-8 flex items-center gap-[6px] hover:text-dark'
           href='/'
         >
-          <Image
-            className='w-[100px] h-[32px] object-contain'
-            src='/images/logo_name.png'
-            alt='Logo'
-            width={300}
-            height={300}
-            priority
+          <Photo
+            width={32}
+            height={32}
+            image='/images/logo.svg'
+            noIMG_URL
           />
+
+          <b className='text-xl'>timex</b>
         </Link>
 
         <h3 className='relative h-8 flex justify-center items-center text-center font-semibold pl-2 mb-8'>

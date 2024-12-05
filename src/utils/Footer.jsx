@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { CallingPhoneIcon, LocationIcon, MailIcon } from './icons';
+import { Photo } from '@/ui';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -21,17 +22,19 @@ const Footer = () => {
           desktop_stl,
         ].join(' ')}
       >
-        <li className='flex flex-col gap-1 md:gap-4 lg:gap-6 text-primary text-sm'>
-          <Image
-            className='w-[100px] h-[40px] object-contain'
-            src='/images/logo_name.png'
-            alt='Logo'
-            width={300}
-            height={300}
-            priority
-          />
+        <li className='flex flex-col gap-1 md:gap-4 lg:gap-6 text-sm'>
+          <span className='flex items-center gap-[6px]'>
+            <Photo
+              width={42}
+              height={42}
+              image='/images/logo.svg'
+              noIMG_URL
+            />
 
-          <p className='text-nowrap'>Цаг хугацаа бол Garnet</p>
+            <b className='text-2xl'>timex</b>
+          </span>
+
+          <p className='text-primary text-nowrap'>Цаг захиалгын платформ</p>
         </li>
 
         <li>

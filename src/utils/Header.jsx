@@ -10,6 +10,7 @@ import { useAlert } from '@/context/AlertContext';
 import Popover from '@/ui/Tooltip';
 import { destroyTokens, getRole, getToken, getUserStatus } from '@/lib/auth';
 import { PersonIcon } from './icons';
+import { Photo } from '@/ui';
 
 const Header = () => {
   const { isUser, setIsUser } = useBaseContext();
@@ -51,15 +52,18 @@ const Header = () => {
       style={{ gridArea: 'header' }}
       className='background_img_1 fixed top-0 z-header w-full h-header flex justify-between items-center bg-white border-b border-white px-4 md:px-10'
     >
-      <Link href='/'>
-        <Image
-          className='w-[100px] h-[32px] object-contain'
-          src='/images/logo_name.png'
-          alt='Logo'
-          width={300}
-          height={300}
-          priority
+      <Link
+        className='flex items-center gap-[6px] hover:text-dark'
+        href='/'
+      >
+        <Photo
+          width={32}
+          height={32}
+          image='/images/logo.svg'
+          noIMG_URL
         />
+
+        <b className='text-xl'>timex</b>
       </Link>
 
       {token ? (
