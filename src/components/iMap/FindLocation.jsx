@@ -88,11 +88,7 @@ const FindLocation = () => {
       ref={mapContainerRef}
       className='w-[80vw] lg:w-[800px] h-[68vh] grid place-content-center border rounded-lg'
     >
-      {/* {loading && (
-        <div className='absolute w-full h-full flex justify-center items-center rounded-4.5 bg-gray-400/20 backdrop-blur-[1px]'>
-          <span className='load_spinner w-6' />
-        </div>
-      )} */}
+      <span className='load_spinner w-6' />
     </div>
   );
 };
