@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { FiPlusCircle } from 'react-icons/fi';
 import { v4 as uuid } from 'uuid';
 import { Photo } from '@/ui';
@@ -15,7 +16,8 @@ import {
 import { getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import EditOrgaInfo from '../Modals/Settings/EditOrgaInfo';
-import SavedLocation from '../iMap/SavedLocation';
+
+const SavedLocation = dynamic(() => import('../iMap/SavedLocation'));
 
 const OrgaInfo = () => {
   const [isLoading, setIsLoading] = useState(true);

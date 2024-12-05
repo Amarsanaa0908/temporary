@@ -16,6 +16,7 @@ const Services = () => {
   const [openEdit, setOpenEdit] = useState(false);
 
   const createHandler = () => {
+    setData();
     setType('нэмэх');
     setOpenEdit(true);
   };

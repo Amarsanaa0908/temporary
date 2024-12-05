@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -16,7 +17,8 @@ import {
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { getIfEmpty } from '@/lib/helper';
 import { LinkIcon } from '@/utils/icons';
-import FindLocation from '@/components/iMap/FindLocation';
+
+const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
   profile: Yup.string().required('Логогоо оруулна уу'),

@@ -13,10 +13,8 @@ const schema = Yup.object({
   sub_category_code: Yup.string().required('Дэд ангиллаа сонгоно уу'),
   typeCode: Yup.string().required('Төрөлөө сонгоно уу'),
   typeName: Yup.string().required('Бусад үйлчилгээгээ оруулна уу'),
-  description: Yup.string().required('Тайлбараа оруулна уу'),
   price: Yup.string().required('Төлбөрөө оруулна уу'),
   duration_code: Yup.string().required('Хугацаагаа оруулна уу'),
-  memo: Yup.object().required('Үйлчилгээний санамжаа оруулна уу'),
 });
 
 const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
@@ -38,22 +36,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     resolver: yupResolver(schema),
   });
 
-  const setSubOptions = useCallback((setOptions, code) => {
-    callGet(`${apiList.ref}filters=["parent_code", "${code}"]`).then((res) => {
-      if (res?.items?.length > 0) {
-        const { items } = res;
-
-        const _options = items.map((item) => ({
-          value: item.code,
-          label: item.name,
-        }));
-
-        setOptions(_options);
-      }
-    });
-  });
-
-  const getDataHandler = useCallback(async () => {
+  const fetchDataHandler = useCallback(async () => {
     callGet(`${apiList.ref}filters=["parent_code", "SERVICE_DURATION"]`).then(
       (res) => {
         if (res?.items?.length > 0) {
@@ -88,19 +71,61 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     setSubCateList(_subCateList);
   }, [data]);
 
+  const fetchSubOptions = useCallback((code) => {
+    callGet(`${apiList.ref}filters=["parent_code", "${code}"]`).then((res) => {
+      if (res?.items?.length > 0) {
+        const { items } = res;
+
+        const _options = items.map((item) => ({
+          value: item.code,
+          label: item.name,
+        }));
+
+        setSubCateList(_options);
+      }
+    });
+  });
+
+  const fetchTypeOptions = useCallback((code) => {
+    callGet(`${apiList.ref}filters=["parent_code", "${code}"]`).then((res) => {
+      if (res?.items?.length > 0) {
+        let _options = res.items;
+        _options.push({ value: 'TYPE_OTHER', label: 'Бусад' });
+
+        setTypes(_options);
+      }
+    });
+  }, []);
+
   useEffect(() => {
     if (open) {
-      getDataHandler();
+      fetchDataHandler();
+    } else {
+      reset({});
     }
-  }, [open, getDataHandler]);
+  }, [open, fetchDataHandler]);
 
-  const categoryOnChange = (option, onChange) => {
+  const categoryOnChange = (value) => {
     setSubCateList([]);
 
-    onChange(option.value);
+    setValue('category_code', value);
     setValue('sub_category_code', '');
 
-    setSubOptions(setSubCateList, option.value);
+    fetchSubOptions(value);
+  };
+
+  const subCategoryOnChange = (value) => {
+    setTypeList([]);
+
+    setValue('sub_category_code', value);
+    setValue('typeCode', '');
+
+    fetchTypeOptions(value);
+  };
+
+  const onClose = () => {
+    setOpen(false);
+    reset({});
   };
 
   const saveOnSubmit = () => {};
@@ -112,7 +137,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
       enableForm
       scrolling
       onOK={handleSubmit(saveOnSubmit)}
-      onClose={() => setOpen(false)}
+      onClose={onClose}
     >
       <FormElement
         label='Үйлчилгээний нэр'
@@ -138,13 +163,14 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='category_code'
           control={control}
-          render={({ field: { onChange } }) => (
+          defaultValue={watch('category_code')}
+          render={({ field: { value } }) => (
             <Select
               options={categoryList}
-              value={watch('category_code')}
+              value={value}
               alert={errors.category_code}
               hiddenClear
-              onChange={(opt) => categoryOnChange(opt, onChange)}
+              onChange={(sel) => categoryOnChange(sel && sel.value)}
             />
           )}
         />
@@ -157,13 +183,15 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='sub_category_code'
           control={control}
-          render={({ field: { onChange } }) => (
+          value={watch('sub_category_code')}
+          render={({ field: { value } }) => (
             <Select
               options={subCateList}
-              value={watch('sub_category_code')}
+              value={value}
               alert={errors.sub_category_code}
               hiddenClear
-              onChange={(opt) => onChange(opt && opt.value)}
+              disabled={!watch('category_code')}
+              onChange={(sel) => subCategoryOnChange(sel && sel.value)}
             />
           )}
         />
@@ -176,40 +204,44 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='typeCode'
           control={control}
-          render={({ field: { onChange } }) => (
+          defaultValue={watch('typeCode')}
+          render={({ field: { onChange, value } }) => (
             <Select
               options={typeList}
-              value={watch('typeCode')}
+              value={value}
               alert={errors.typeCode}
               hiddenClear
-              onChange={(opt) => onChange(opt && opt.value)}
+              disabled={!watch('sub_category_code')}
+              onChange={(sel) => onChange(sel && sel.value)}
             />
           )}
         />
       </FormElement>
 
-      <FormElement
-        label='Бусад үйлчилгээ'
-        message={errors.typeName?.message}
-      >
-        <Controller
-          name='typeName'
-          control={control}
-          render={({ field: { onChange } }) => (
-            <Select
-              options={subTypeList}
-              value={watch('typeName')}
-              alert={errors.typeName}
-              hiddenClear
-              onChange={(opt) => onChange(opt && opt.value)}
-            />
-          )}
-        />
-      </FormElement>
+      {watch('typeCode') && (
+        <FormElement
+          label='Бусад үйлчилгээ'
+          message={errors.typeName?.message}
+        >
+          <Controller
+            name='typeName'
+            control={control}
+            render={({ field: { onChange } }) => (
+              <Select
+                options={subTypeList}
+                value={watch('typeName')}
+                alert={errors.typeName}
+                hiddenClear
+                onChange={(sel) => onChange(sel && sel.value)}
+              />
+            )}
+          />
+        </FormElement>
+      )}
 
       <FormElement
         label='Тайлбар'
-        message={errors.description?.message}
+        hideAsterisk
       >
         <Controller
           name='description'
@@ -260,7 +292,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
               value={watch('duration_code')}
               alert={errors.duration_code}
               hiddenClear
-              onChange={(opt) => onChange(opt && opt.value)}
+              onChange={(sel) => onChange(sel && sel.value)}
             />
           )}
         />
@@ -268,7 +300,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
 
       <FormElement
         label='Үйлчилгээний санамж'
-        message={errors.memo?.message}
+        hideAsterisk
       >
         <Controller
           name='memo'
