@@ -202,7 +202,7 @@ const EditProfile = ({ which, data, open, setOpen }) => {
                 options={bankList}
                 value={value}
                 hiddenClear
-                onChange={(opt) => onChange(opt && opt.value)}
+                onChange={(sel) => onChange(sel && sel.value)}
               />
             )}
           />

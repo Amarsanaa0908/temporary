@@ -147,7 +147,7 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
                 value={value}
                 alert={errors.user}
                 hiddenClear
-                onChange={(opt) => onChange(opt && opt.value)}
+                onChange={(sel) => onChange(sel && sel.value)}
               />
             </span>
           )}

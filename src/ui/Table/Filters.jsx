@@ -184,8 +184,8 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
           rounded
           hiddenClear
           value={filterMap.get(KEY)?.filtering ?? ''}
-          onChange={(opt) =>
-            onChangeHandler(KEY, opt && opt.value, column.filterType)
+          onChange={(sel) =>
+            onChangeHandler(KEY, sel && sel.value, column.filterType)
           }
         />
       );
@@ -198,8 +198,8 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
           rounded
           hiddenClear
           value={filterMap.get(KEY)?.filtering ?? ''}
-          onChange={(opt) =>
-            onChangeHandler(KEY, opt && opt.value, column.filterType)
+          onChange={(sel) =>
+            onChangeHandler(KEY, sel && sel.value, column.filterType)
           }
         />
       );

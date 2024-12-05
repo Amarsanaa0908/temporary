@@ -70,9 +70,9 @@ const ActionVacation = ({ data, type, open, setIsLoading, setOpen }) => {
     }
   }, [open]);
 
-  const typeOnChange = (option, onChange) => {
-    onChange(option && option.value);
-    setChoseType(option && option.value);
+  const typeOnChange = (selected, onChange) => {
+    onChange(selected && selected.value);
+    setChoseType(selected && selected.value);
   };
 
   const onClose = () => {
@@ -150,7 +150,7 @@ const ActionVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                 value={value}
                 alert={errors.typeCode}
                 hiddenClear
-                onChange={(opt) => typeOnChange(opt, onChange)}
+                onChange={(sel) => typeOnChange(sel, onChange)}
               />
             </span>
           )}
@@ -173,7 +173,7 @@ const ActionVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                     value={value}
                     alert={errors.startTime}
                     hiddenClear
-                    onChange={(opt) => onChange(opt && opt.value)}
+                    onChange={(sel) => onChange(sel && sel.value)}
                   />
                 </span>
               )}
@@ -194,7 +194,7 @@ const ActionVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                     value={value}
                     alert={errors.endTime}
                     hiddenClear
-                    onChange={(opt) => onChange(opt && opt.value)}
+                    onChange={(sel) => onChange(sel && sel.value)}
                   />
                 </span>
               )}

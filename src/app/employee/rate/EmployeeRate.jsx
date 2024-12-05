@@ -135,7 +135,7 @@ const EmployeeRate = ({ title }) => {
                 placeholder='Ажилтан'
                 value={employeeID}
                 hiddenClear
-                onChange={(opt) => setEmployeeID(opt?.value ?? '')}
+                onChange={(sel) => setEmployeeID(sel && sel.value)}
               />
             </span>
 
@@ -145,7 +145,7 @@ const EmployeeRate = ({ title }) => {
                 placeholder='Үнэлгээ'
                 value={rate}
                 hiddenClear
-                onChange={(opt) => setRate(opt?.value ?? '')}
+                onChange={(sel) => setRate(sel && sel.value)}
               />
             </span>
           </div>

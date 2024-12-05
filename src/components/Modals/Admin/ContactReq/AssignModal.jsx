@@ -64,7 +64,7 @@ const AssignModal = ({ userID, open, setIsLoading, setOpen }) => {
         <Select
           options={data}
           value={selected}
-          onChange={(opt) => setSelected(opt.value)}
+          onChange={(sel) => setSelected(sel && sel.value)}
         />
 
         {shownAlert && (

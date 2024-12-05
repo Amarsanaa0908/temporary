@@ -194,26 +194,26 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
     });
   };
 
-  const aimagOnChange = (option, onChange) => {
+  const aimagOnChange = (selected, onChange) => {
     setChangedAimag(true);
 
     setDuuregList([]);
     setHorooList([]);
 
-    onChange(option.value);
+    onChange(selected.value);
     setValue('soumDuureg', '');
     setValue('bagKhoroo', '');
 
-    setSubOptions(setDuuregList, setHorooList, option.value);
+    setSubOptions(setDuuregList, setHorooList, selected.value);
   };
 
-  const duuregOnChange = (option, onChange) => {
+  const duuregOnChange = (selected, onChange) => {
     setHorooList([]);
 
-    onChange(option.value);
+    onChange(selected.value);
     setValue('bagKhoroo', '');
 
-    setSubOptions(setHorooList, null, option.value);
+    setSubOptions(setHorooList, null, selected.value);
   };
 
   const onClose = () => {
@@ -366,7 +366,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                   value={watch('categoryName')}
                   alert={errors.categoryName}
                   hiddenClear
-                  onChange={(opt) => onChange(opt && opt.value)}
+                  onChange={(sel) => onChange(sel && sel.value)}
                 />
               )}
             />
@@ -508,7 +508,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                   value={watch('aimag')}
                   alert={errors.aimag}
                   hiddenClear
-                  onChange={(opt) => aimagOnChange(opt, onChange)}
+                  onChange={(sel) => aimagOnChange(sel, onChange)}
                 />
               )}
             />
@@ -527,7 +527,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                   value={watch('soumDuureg')}
                   alert={errors.soumDuureg}
                   hiddenClear
-                  onChange={(opt) => duuregOnChange(opt, onChange)}
+                  onChange={(sel) => duuregOnChange(sel, onChange)}
                 />
               )}
             />
@@ -551,7 +551,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                     value={watch('bagKhoroo')}
                     alert={errors.bagKhoroo}
                     hiddenClear
-                    onChange={(opt) => onChange(opt && opt.value)}
+                    onChange={(sel) => onChange(sel && sel.value)}
                   />
                 )
               }

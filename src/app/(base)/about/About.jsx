@@ -25,10 +25,10 @@ const About = () => {
     { value: `${which + ' [vanilla]'}`, label: `${which + ' [Vanilla]'}` },
   ];
 
-  const selectOnChange = (which, option) => {
-    console.log(`${which}--->`, option);
+  const selectOnChange = (which, selected) => {
+    console.log(`${which}--->`, selected);
 
-    setSelectedOption(option && option.value);
+    setSelectedOption(selected && selected.value);
   };
 
   return (
@@ -369,7 +369,7 @@ const About = () => {
             <Select
               options={options()}
               value={selectedOption}
-              onChange={(opt) => selectOnChange('Default', opt)}
+              onChange={(sel) => selectOnChange('Default', sel)}
             />
 
             <Select
@@ -377,7 +377,7 @@ const About = () => {
               value={selectedOption}
               placeholder='Searchable'
               searchable
-              onChange={(opt) => selectOnChange('Searchable', opt)}
+              onChange={(sel) => selectOnChange('Searchable', sel)}
             />
 
             <Select
@@ -385,7 +385,7 @@ const About = () => {
               value={selectedOption}
               placeholder='Multiple'
               multiple
-              onChange={(opt) => selectOnChange('Multiple', opt)}
+              onChange={(sel) => selectOnChange('Multiple', sel)}
             />
 
             <Select
@@ -393,7 +393,7 @@ const About = () => {
               value={selectedOption}
               placeholder='Disabled'
               disabled
-              onChange={(opt) => selectOnChange('Disabled', opt)}
+              onChange={(sel) => selectOnChange('Disabled', sel)}
             />
 
             <Select
@@ -401,7 +401,7 @@ const About = () => {
               value={selectedOption}
               placeholder='Rounded'
               rounded
-              onChange={(opt) => selectOnChange('Rounded', opt)}
+              onChange={(sel) => selectOnChange('Rounded', sel)}
             />
 
             <Select
@@ -410,7 +410,7 @@ const About = () => {
               placeholder='Rounded multiple'
               rounded
               multiple
-              onChange={(opt) => selectOnChange('Rounded multiple', opt)}
+              onChange={(sel) => selectOnChange('Rounded multiple', sel)}
             />
           </div>
 

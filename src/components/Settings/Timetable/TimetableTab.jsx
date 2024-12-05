@@ -81,7 +81,7 @@ const TimetableTab = () => {
           value={choseEmployee}
           hiddenClear
           widthFit
-          onChange={(opt) => setChoseEmployee(opt && opt.value)}
+          onChange={(sel) => setChoseEmployee(sel && sel.value)}
         />
 
         <button onClick={() => setEditOpen(true)}>Засах</button>
