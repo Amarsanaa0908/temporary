@@ -54,7 +54,7 @@ const Mobile = () => {
       />
 
       <Table
-        api='/banner/'
+        api='/admin/banner/app'
         customQuery='&sort=-startDate,sortOrder'
         columns={mobileC}
         loading={isLoading}
