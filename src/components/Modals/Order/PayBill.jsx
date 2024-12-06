@@ -24,7 +24,7 @@ const PayBill = ({ open, qrCode, onClose, totalAmount }) => {
       <div className='flex flex-col gap-3'>
         <center>
           <Photo
-            width={180}
+            className='w-44'
             image={`data:image/jpeg;charset=utf-8;base64, ${qrCode}`}
             noIMG_URL
           />

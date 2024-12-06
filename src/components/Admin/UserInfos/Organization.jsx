@@ -24,8 +24,7 @@ const Organization = ({ userID }) => {
         <label>Лого:</label>
 
         <Photo
-          width={96}
-          height={96}
+          className='w-24 h-24'
           image={data?.profile}
         />
       </div>

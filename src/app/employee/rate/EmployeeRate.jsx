@@ -81,8 +81,7 @@ const EmployeeRate = ({ title }) => {
             <div className='flex justify-between items-center gap-6'>
               <span className='flex items-center gap-2'>
                 <Photo
-                  width={24}
-                  height={24}
+                  className='w-6 h-6'
                   image={item?.profileImg}
                   avatar
                 />
@@ -188,14 +187,11 @@ const EmployeeRate = ({ title }) => {
                 <p className='mt-3 mb-2'>{item.comment}</p>
 
                 <div className='flex items-center gap-2'>
-                  <div className='relative w-[32px] h-[32px]'>
-                    <Photo
-                      width={32}
-                      height={32}
-                      image={item?.profileImg}
-                      avatar
-                    />
-                  </div>
+                  <Photo
+                    className='w-8 h-8'
+                    image={item?.profileImg}
+                    avatar
+                  />
 
                   <div className=''>
                     <span>{item.nickname}</span>

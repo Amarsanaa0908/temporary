@@ -17,8 +17,8 @@ export const webC = [
     cell: ({ getValue }) => (
       <center>
         <Photo
+          className='w-28'
           image={getValue()}
-          width={120}
         />
       </center>
     ),

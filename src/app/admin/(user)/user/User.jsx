@@ -59,21 +59,22 @@ const User = ({ title }) => {
       <Modal
         title='Бичиг баримт'
         open={openDoc}
+        widthFit
         onClose={() => setOpenDoc(false)}
       >
-        {docs?.length > 0
-          ? docs?.map((doc) => (
-              <div
+        {docs?.length > 0 ? (
+          <div className='grid lg:grid-cols-2 gap-4 pb-6'>
+            {docs.map((doc) => (
+              <Photo
                 key={doc.id}
-                className='grid grid-cols-2 gap-4 pb-6'
-              >
-                <Photo
-                  image={doc}
-                  avatar
-                />
-              </div>
-            ))
-          : getIfEmpty()}
+                className='w-full sm:w-[400px]'
+                image={doc}
+              />
+            ))}
+          </div>
+        ) : (
+          getIfEmpty()
+        )}
       </Modal>
 
       <Box

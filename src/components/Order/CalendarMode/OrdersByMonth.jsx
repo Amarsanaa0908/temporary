@@ -4,7 +4,12 @@ import { weekToMGL } from '@/lib/helper';
 import { Photo, Table } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 
-const TempTable = ({ isLoading, selectMonth, timeFilter, filterEmployees }) => {
+const OrdersByMonth = ({
+  isLoading,
+  selectMonth,
+  timeFilter,
+  filterEmployees,
+}) => {
   const [dataByMonth, setDataByMonth] = useState([]);
 
   useEffect(() => {
@@ -86,8 +91,7 @@ const TempTable = ({ isLoading, selectMonth, timeFilter, filterEmployees }) => {
         cell: ({ row: { original: rowData } }) => (
           <div className='flex items-center gap-3'>
             <Photo
-              width={32}
-              height={32}
+              className='w-8 h-8'
               image={rowData?.profileImg}
               avatar
             />
@@ -137,4 +141,4 @@ const TempTable = ({ isLoading, selectMonth, timeFilter, filterEmployees }) => {
   );
 };
 
-export default TempTable;
+export default OrdersByMonth;

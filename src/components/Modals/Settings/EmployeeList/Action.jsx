@@ -171,8 +171,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
                       className='flex items-center gap-2'
                     >
                       <Photo
-                        width={38}
-                        height={38}
+                        className='w-10 h-10'
                         image={user?.profileImg}
                         avatar
                       />

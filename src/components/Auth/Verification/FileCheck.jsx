@@ -5,7 +5,7 @@ const FileCheck = () => {
   return (
     <div className='w-96 flex flex-col justify-center items-center bg-white border-2 rounded-4.5 p-4.5'>
       <Photo
-        width={52}
+        className='w-14'
         image='/images/clapping_hands.svg'
         noIMG_URL
       />

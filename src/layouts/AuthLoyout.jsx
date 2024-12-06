@@ -55,8 +55,7 @@ const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
         ) : (
           <span className='flex items-center gap-[6px]'>
             <Photo
-              width={48}
-              height={48}
+              className='w-12 h-12'
               image='/images/logo.svg'
               noIMG_URL
             />
@@ -72,8 +71,7 @@ const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
           href='/'
         >
           <Photo
-            width={32}
-            height={32}
+            className='w-8 h-8'
             image='/images/logo.svg'
             noIMG_URL
           />

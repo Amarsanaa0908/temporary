@@ -263,7 +263,7 @@ const DetailDrawer = ({
                 <div className='flex justify-between items-center -mt-2'>
                   <div className='flex items-center gap-2'>
                     <Photo
-                      width={48}
+                      className='w-12'
                       image={data?.customerImg}
                       avatar
                     />
@@ -497,8 +497,7 @@ const DetailDrawer = ({
                       >
                         {item.logo && (
                           <Photo
-                            width={30}
-                            height={30}
+                            className='w-8 h-8'
                             image={item.logo}
                             noIMG_URL
                           />

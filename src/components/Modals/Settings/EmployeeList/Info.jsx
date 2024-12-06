@@ -33,8 +33,7 @@ const Info = ({ data, open, setOpen }) => {
     >
       <Infos>
         <Photo
-          width={62}
-          height={62}
+          className='w-14 h-14'
           image={info?.image}
           avatar
         />

@@ -57,8 +57,7 @@ const Header = () => {
         href='/'
       >
         <Photo
-          width={32}
-          height={32}
+          className='w-8 h-8'
           image='/images/logo.svg'
           noIMG_URL
         />

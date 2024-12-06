@@ -98,8 +98,7 @@ const FilterPopover = ({
                 >
                   <div className='flex items-center gap-2 ml-1'>
                     <Photo
-                      width={36}
-                      height={36}
+                      className='w-8 h-8'
                       image={employee?.profileImg}
                       avatar
                     />

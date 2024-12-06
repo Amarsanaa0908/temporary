@@ -10,9 +10,8 @@ const NO_IMAGE = '/images/no_image.png';
 
 const PhotoUploader = ({
   id,
+  className = '',
   initial,
-  width,
-  height,
   aspect,
   noIMG_URL = false,
   avatar = false,
@@ -135,8 +134,7 @@ const PhotoUploader = ({
         <span className='load_spinner w-4' />
       ) : (
         <Photo
-          width={noneIMG ? 82 : width}
-          height={noneIMG ? 82 : height}
+          className={noneIMG ? 'w-20 h-20' : className}
           image={image}
           avatar={avatar}
           rounded={rounded}

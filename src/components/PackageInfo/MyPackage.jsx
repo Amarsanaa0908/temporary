@@ -126,7 +126,7 @@ const MyPackage = () => {
         {String(data?.packageName).includes('Free') ? (
           <div className='w-10 h-10 flex justify-center items-center border rounded-full pr-[2px]'>
             <Photo
-              width={20}
+              className='w-5'
               image={DATA.icon}
               noIMG_URL
             />

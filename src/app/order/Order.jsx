@@ -297,7 +297,7 @@ const Order = ({ title }) => {
                   onClick={() => switchModeOnClick('calendar')}
                 >
                   <Photo
-                    width={22}
+                    className='w-5'
                     image='/images/grid_outline.svg'
                     noIMG_URL
                   />
@@ -311,7 +311,7 @@ const Order = ({ title }) => {
                   onClick={() => switchModeOnClick('table')}
                 >
                   <Photo
-                    width={22}
+                    className='w-5'
                     image='/images/list_outline.svg'
                     noIMG_URL
                   />

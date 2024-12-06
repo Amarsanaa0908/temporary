@@ -60,8 +60,7 @@ const MobileSbar = ({
                 >
                   <div className='relative'>
                     <Photo
-                      width={36}
-                      height={36}
+                      className='w-8 h-8'
                       image={profile}
                       avatar
                     />

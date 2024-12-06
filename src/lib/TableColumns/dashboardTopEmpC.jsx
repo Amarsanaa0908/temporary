@@ -8,8 +8,7 @@ export const dashboardTopEmpC = (type) => [
     cell: ({ row: { original: data } }) => (
       <div className='flex items-center gap-3'>
         <Photo
-          width={36}
-          height={36}
+          className='w-10 h-10'
           image={data?.img}
           avatar
         />

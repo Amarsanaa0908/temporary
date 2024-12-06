@@ -157,8 +157,8 @@ const EditProfile = ({ which, data, open, setOpen }) => {
       case 'profile':
         return (
           <PhotoUploader
+            className='w-20'
             initial={data?.profileImage}
-            width={80}
             center
             rounded
             getUploadedIMG={(val) => setValue('profile', val)}

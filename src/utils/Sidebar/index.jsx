@@ -183,7 +183,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             ].join(' ')}
           >
             <Link
-              className='flex items-center gap-1 text-nowrap overflow-hidden hover:text-dark'
+              className='flex items-center text-nowrap overflow-hidden hover:text-dark'
               href='/'
             >
               <span
@@ -193,8 +193,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 ].join(' ')}
               >
                 <Photo
-                  width={34}
-                  height={34}
+                  className='w-8 h-8'
                   image='/images/logo.svg'
                   noIMG_URL
                 />
@@ -283,8 +282,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 >
                   <div className='relative m-1'>
                     <Photo
-                      width={34}
-                      height={34}
+                      className='w-8 h-8'
                       image={userInfo?.profileImage}
                       avatar
                     />

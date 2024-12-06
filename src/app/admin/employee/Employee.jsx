@@ -54,7 +54,7 @@ const Employee = ({ title }) => {
                 {info.images.map((image) => (
                   <Photo
                     key={uuid()}
-                    height={240}
+                    className='h-[240px]'
                     image={image}
                   />
                 ))}
@@ -64,8 +64,7 @@ const Employee = ({ title }) => {
 
           <Infos>
             <Photo
-              width={48}
-              height={48}
+              className='w-14'
               image={info?.image}
               avatar
             />

@@ -301,8 +301,8 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
       </Modal>
 
       <PhotoUploader
+        className='w-20'
         initial={logo}
-        width={80}
         rounded
         getUploadedIMG={(val) => setValue('profile', val)}
       />

@@ -6,8 +6,7 @@ import Image from 'next/image';
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const Photo = ({
-  width,
-  height,
+  className = '',
   image,
   avatar = false,
   defaultImage = avatar ? '/images/default_avatar.svg' : '/images/no_image.png',
@@ -29,14 +28,7 @@ const Photo = ({
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
-    <figure
-      style={{
-        minWidth: width,
-        width: width,
-        minHeight: height,
-        height: height,
-      }}
-    >
+    <figure className={className}>
       <Image
         className={[
           'w-full h-full object-cover',

@@ -111,8 +111,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
           label: (
             <div className='flex items-center gap-2'>
               <Photo
-                width={20}
-                height={20}
+                className='w-5 h-5'
                 image={item?.profileImg}
                 avatar
               />

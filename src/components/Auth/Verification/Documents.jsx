@@ -85,7 +85,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
                 <PhotoUploader
                   id={uuid()}
-                  height={280}
+                  className='h-72'
                   aspect={IMG_ASPECT}
                   noIMG_URL
                   getUploadedIMG={setFile3}
@@ -97,7 +97,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
                 <PhotoUploader
                   id={uuid()}
-                  height={280}
+                  className='h-72'
                   aspect={IMG_ASPECT}
                   noIMG_URL
                   getUploadedIMG={setFile4}
@@ -122,7 +122,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
           <PhotoUploader
             id={uuid()}
-            height={isOrga ? 280 : 160}
+            className={isOrga ? 'h-72' : 'h-40'}
             aspect={IMG_ASPECT}
             noIMG_URL
             getUploadedIMG={setFile1}
@@ -136,7 +136,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
           <PhotoUploader
             id={uuid()}
-            height={isOrga ? 280 : 160}
+            className={isOrga ? 'h-72' : 'h-40'}
             aspect={IMG_ASPECT}
             noIMG_URL
             getUploadedIMG={setFile2}

@@ -45,7 +45,7 @@ const Dashboard = ({ title }) => {
   return (
     <AdminLayout title={title}>
       <div className='flex flex-col gap-4.5'>
-        <header className='w-full min-h-[40px] flex items-center rounded-3xl bg-white text-xl font-semibold px-3'>
+        <header className='w-full min-h-[40px] flex items-center rounded-2xl sm:rounded-3xl bg-white text-xl font-semibold px-3'>
           {title}, {userInfo?.firstName}
         </header>
 

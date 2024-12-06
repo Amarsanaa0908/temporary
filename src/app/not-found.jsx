@@ -11,8 +11,7 @@ const NotFound = () => {
         href='/'
       >
         <Photo
-          width={38}
-          height={38}
+          className='w-10 h-10'
           image='/images/logo.svg'
           noIMG_URL
         />

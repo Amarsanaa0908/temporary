@@ -9,8 +9,8 @@ export const mobileC = [
     cell: ({ getValue }) => (
       <center>
         <Photo
+          className='w-28'
           image={getValue()}
-          width={120}
         />
       </center>
     ),
@@ -34,8 +34,8 @@ export const mobileC = [
     cell: ({ getValue }) => (
       <center>
         <Photo
+          className='w-28'
           image={getValue()}
-          width={120}
         />
       </center>
     ),

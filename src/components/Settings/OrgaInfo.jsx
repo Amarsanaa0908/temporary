@@ -56,8 +56,7 @@ const OrgaInfo = () => {
           <li className='flex justify-between'>
             <div className='flex items-center gap-3'>
               <Photo
-                width={68}
-                height={68}
+                className='w-16 h-16'
                 image={data?.profile}
                 avatar
               />
@@ -138,8 +137,7 @@ const OrgaInfo = () => {
                 {data.images.map((image) => (
                   <Photo
                     key={uuid()}
-                    width={98}
-                    height={98}
+                    className='w-24 h-24'
                     image={image}
                   />
                 ))}

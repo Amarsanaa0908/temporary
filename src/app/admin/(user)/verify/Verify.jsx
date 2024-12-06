@@ -103,6 +103,7 @@ const Verify = ({ title }) => {
             {docs?.files?.map((file) => (
               <Photo
                 key={uuid()}
+                className='w-full sm:w-[400px]'
                 image={file}
               />
             ))}
