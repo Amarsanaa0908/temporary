@@ -46,7 +46,6 @@ const Top = ({ title }) => {
       {
         required: true,
         key: 'limit',
-        childKeys: ['amtMin', 'amtMax'],
         label: 'Байр',
         type: 'select',
       },

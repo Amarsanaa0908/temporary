@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { saveAs } from 'file-saver';
+import { v4 as uuid } from 'uuid';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import {
@@ -65,10 +66,6 @@ const Filters = ({
       }
     });
   }, [searchFilters]);
-
-  const getFilterValue = (key) => {
-    return searchFilters.get(key);
-  };
 
   const getFilterDurations = () => {
     const times = [];
@@ -239,7 +236,7 @@ const Filters = ({
 
           query = `&${key}=${String(values)}`;
         } else {
-          query = `&${key}=${getObjValue(key) || ''}`;
+          query = key === 'topType' ? '' : `&${key}=${getObjValue(key) || ''}`;
         }
       }
 
@@ -271,9 +268,9 @@ const Filters = ({
     const _PARAMS = generateParams();
 
     if (urlType === 'top') {
-      _URL_TYPE = getFilterValue('topType');
+      _URL_TYPE = searchFilters.get('topType');
 
-      setTopType(getFilterValue('topType'));
+      setTopType(searchFilters.get('topType'));
     }
 
     if (_TOTAL_REQUIRED === _VALIDATED_NUMBER) {
@@ -443,6 +440,7 @@ const Filters = ({
     if (filters?.length > 0) {
       return filters.map((filter) => (
         <div
+          key={uuid()}
           className={[
             filter.type === 'rangeTime' ? 'lg:col-span-2 xl:col-span-1' : '',
             filter.type === 'multiSelect' ? 'md:col-span-2 xl:col-span-1' : '',
