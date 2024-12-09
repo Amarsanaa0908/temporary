@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { RadioButton } from '@/ui';
 import { useAlert } from '@/context/AlertContext';
+import { getRole } from '@/lib/auth';
 import { apiList, callGet, callPost } from '@/axios/api';
 import Box from '@/utils/Box';
 import Items from './Items';
 
-const Packages = ({ role, title = '', subtitle }) => {
+const Packages = ({ title = '', subtitle }) => {
   const router = useRouter();
 
   const { showAlert, hideAlert } = useAlert();
@@ -35,19 +36,19 @@ const Packages = ({ role, title = '', subtitle }) => {
   }, []);
 
   useEffect(() => {
-    if (role !== 'super_admin') {
+    if (getRole() !== 'SUPER_ADMIN') {
       callGet(`${apiList.payment}/user`).then((res) => {
         if (res?.status) {
           setActivatedPack(res.data);
         }
       });
     }
-  }, [role]);
+  }, []);
 
   useEffect(() => {
     let API = `${apiList.payment}/conf`;
 
-    if (role === 'super_admin') {
+    if (getRole() === 'SUPER_ADMIN') {
       API = `${apiList.admin}/package`;
     }
 
@@ -72,7 +73,7 @@ const Packages = ({ role, title = '', subtitle }) => {
         }
       }
     );
-  }, [role, checkedIntervalCode]);
+  }, [checkedIntervalCode]);
 
   const activeFreePack = () => {
     showAlert({
@@ -94,7 +95,7 @@ const Packages = ({ role, title = '', subtitle }) => {
       title={title}
       subtitle={subtitle}
       right={
-        role === 'super_admin' || activatedPack ? null : (
+        getRole() === 'SUPER_ADMIN' || activatedPack ? null : (
           <button onClick={activeFreePack}>Үнэгүй турших</button>
         )
       }
@@ -124,7 +125,6 @@ const Packages = ({ role, title = '', subtitle }) => {
       </div>
 
       <Items
-        role={role}
         interval={checkedIntervalName}
         activatedPack={activatedPack}
         packPro={packPro}

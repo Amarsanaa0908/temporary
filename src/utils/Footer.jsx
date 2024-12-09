@@ -160,15 +160,15 @@ const Footer = () => {
 
           <div className='flex flex-col md:flex-row gap-4 md:gap-2'>
             <Link
-              className='flex gap-[6px] items-center bg-[#1877F2] text-white rounded-full px-[12px] py-2 hover:text-white hover:bg-primary'
+              className='h-auto flex items-center bg-[#1877F2] text-white rounded-full p-2 hover:text-white hover:bg-primary'
               href='https://www.facebook.com/timex.mn'
               target='_blank'
             >
-              <SiFacebook size={20} /> fb.com/timexmn
+              <SiFacebook size={20} />
             </Link>
 
             <Link
-              className='insta_gradient_bg flex gap-[6px] items-center text-white rounded-full px-[12px] py-2'
+              className='insta_gradient_bg h-auto flex items-center text-white rounded-full p-2'
               href='https://www.instagram.com/timex.mn'
               target='_blank'
             >
@@ -176,7 +176,6 @@ const Footer = () => {
                 className='mt-[2px]'
                 size={20}
               />
-              @timex.mn
             </Link>
           </div>
         </div>

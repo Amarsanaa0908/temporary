@@ -6,7 +6,7 @@ import { BackedIcon } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { LockIcon } from '@/utils/icons';
-import { getToken, getUserStatus } from './auth';
+import { getRole, getToken, getUserStatus } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
@@ -65,7 +65,10 @@ const MiddlewareStatus = ({ children }) => {
         });
       }
 
-      if (getUserStatus() === 'STATUS_UNPAID') {
+      if (
+        getUserStatus() === 'STATUS_UNPAID' &&
+        getRole() !== 'COMPANY_ADMIN'
+      ) {
         if (pathname !== '/payment') {
           showAlert({
             icon: (

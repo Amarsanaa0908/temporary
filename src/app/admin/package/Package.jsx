@@ -5,7 +5,6 @@ const Package = ({ title }) => {
   return (
     <AdminLayout>
       <Packages
-        role='super_admin'
         title={title}
         subtitle='Багцын үнэ болон хямдралыг удирдах хэсэг'
       />

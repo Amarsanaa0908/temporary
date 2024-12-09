@@ -43,7 +43,7 @@ const MenuItem = ({
       userStatus === 'STATUS_EMPLOYEE' ||
       userStatus === 'STATUS_TIMETABLE' ||
       userStatus === 'STATUS_ORDER' ||
-      userStatus === 'STATUS_UNPAID'
+      (userStatus === 'STATUS_UNPAID' && getRole() !== 'COMPANY_ADMIN')
     ) {
       return false;
     } else {
