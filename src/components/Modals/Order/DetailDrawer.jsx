@@ -233,7 +233,7 @@ const DetailDrawer = ({
             <AiOutlineStop />
           </span>
         }
-        backText='Цуцлах'
+        backText='Захиалга цуцлах'
         saveText='Өөрчлөх'
         spaced
         showSaveButton={canEdit}

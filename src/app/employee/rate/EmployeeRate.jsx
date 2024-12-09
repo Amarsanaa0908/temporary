@@ -133,7 +133,6 @@ const EmployeeRate = ({ title }) => {
                 options={getEmployeeOptions()}
                 placeholder='Ажилтан'
                 value={employeeID}
-                hiddenClear
                 onChange={(sel) => setEmployeeID(sel && sel.value)}
               />
             </span>
@@ -143,7 +142,6 @@ const EmployeeRate = ({ title }) => {
                 options={getRateOptions()}
                 placeholder='Үнэлгээ'
                 value={rate}
-                hiddenClear
                 onChange={(sel) => setRate(sel && sel.value)}
               />
             </span>

@@ -55,7 +55,6 @@ const Dashboard = ({ title }) => {
               options={getOptions()}
               value={branchID}
               widthFit
-              hiddenClear
               onChange={(selected) => setBranchID(selected.value)}
             />
           </span>

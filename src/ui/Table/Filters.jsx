@@ -1,12 +1,20 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { DatePicker, InputDouble, Select } from '@/ui';
+import { DatePicker, FormElement, InputDouble, Select } from '@/ui';
 import { dataType, filterActions } from '@/lib/constants';
 import { CleanIcon } from '@/utils/icons';
 import { callGet } from '@/axios/api';
 
-const Filters = ({ TABLE, filterMap, setFilterMap }) => {
+const Filters = ({
+  TABLE,
+  filterMap,
+  noFilter,
+  createButtonText,
+  enableDownload,
+  setFilterMap,
+  createHandler,
+}) => {
   const [searchCols, setSearchCols] = useState();
   const [subSecOptions, setSubSecOptions] = useState([]);
 
@@ -168,7 +176,7 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
 
     let INPUT = (
       <input
-        className='rounded_input'
+        className='rounded_input w-full'
         placeholder='Хайх...'
         // value={header.column.getFilterValue() ?? ''}
         // onChange={(e) => header.column.setFilterValue(e.target.value)}
@@ -245,36 +253,62 @@ const Filters = ({ TABLE, filterMap, setFilterMap }) => {
   };
 
   return (
-    <div className='flex flex-col xl:flex-row items-end xl:items-start gap-4 xl:gap-6 mb-4'>
+    <div className='flex flex-col gap-3 border-b pb-2 mb-4'>
+      {/*<div className='flex flex-col xl:flex-row items-end xl:items-start gap-4 xl:gap-6 mb-4'> */}
       {/* <div className='grid grid-cols-2 lg:flex gap-x-4 gap-y-3 flex-wrap text-sm'> */}
-      <div className='w-full grid grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-3 text-sm'>
-        {searchCols &&
-          searchCols.map((col) => (
-            <span
-              key={col.accessorKey}
-              className={[
-                'flex flex-col gap-1',
-                col?.filterType === dataType.AMOUNT ||
-                String(col?.filterType).includes('date')
-                  ? 'col-span-2'
-                  : '',
-              ].join(' ')}
-            >
-              <p className='text-gray-500 leading-none ml-1'>
-                {col?.filterLabel ? col.filterLabel : col.header}
-              </p>
+      {noFilter || (
+        <div className='w-full grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-3 text-sm'>
+          {searchCols &&
+            searchCols.map((col) => (
+              <span
+                key={col.accessorKey}
+                className={[
+                  'h-full flex flex-col justify-end gap-1',
+                  col?.filterType === dataType.AMOUNT ||
+                  String(col?.filterType).includes('date')
+                    ? 'col-span-2'
+                    : '',
+                ].join(' ')}
+              >
+                <FormElement
+                  label={col?.filterLabel ? col.filterLabel : col.header}
+                  rounded
+                  hideAsterisk
+                >
+                  {renderFilterInput(col)}
+                </FormElement>
+              </span>
+            ))}
+        </div>
+      )}
 
-              {renderFilterInput(col)}
-            </span>
-          ))}
-      </div>
-
-      <button
-        className='normal_btn p-2'
-        onClick={() => setFilterMap(new Map())}
+      <div
+        className={[
+          'flex gap-4',
+          // excelAPI ? 'justify-between' : 'justify-end',
+          'justify-between',
+        ].join(' ')}
       >
-        <CleanIcon />
-      </button>
+        <span className='flex gap-4'>
+          {createHandler && (
+            <button
+              className='gap-1'
+              onClick={createHandler}
+            >
+              {createButtonText}
+            </button>
+          )}
+
+          {enableDownload && <button>Татах</button>}
+        </span>
+
+        <button
+          className='normal_btn gap-1'
+          onClick={() => setFilterMap(new Map())}
+        >
+          <CleanIcon /> Цэвэрлэх
+        </button>
+      </div>
     </div>
   );
 };

@@ -365,7 +365,6 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                   options={categoryList}
                   value={watch('categoryName')}
                   alert={errors.categoryName}
-                  hiddenClear
                   onChange={(sel) => onChange(sel && sel.value)}
                 />
               )}
@@ -507,7 +506,6 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                   options={aimagList}
                   value={watch('aimag')}
                   alert={errors.aimag}
-                  hiddenClear
                   onChange={(sel) => aimagOnChange(sel, onChange)}
                 />
               )}
@@ -526,7 +524,6 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                   options={duuregList}
                   value={watch('soumDuureg')}
                   alert={errors.soumDuureg}
-                  hiddenClear
                   onChange={(sel) => duuregOnChange(sel, onChange)}
                 />
               )}
@@ -550,7 +547,6 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
                     options={horooList}
                     value={watch('bagKhoroo')}
                     alert={errors.bagKhoroo}
-                    hiddenClear
                     onChange={(sel) => onChange(sel && sel.value)}
                   />
                 )

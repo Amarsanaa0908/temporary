@@ -3,6 +3,21 @@
 import Tooltip from 'rc-tooltip';
 
 const TimexTooltip = ({ children, content, placement = '' }) => {
+  /* ======== PLACEMENT ========
+      - top
+      - left
+      - right
+      - bottom
+      - topLeft
+      - topRight
+      - bottomLeft
+      - bottomRight
+      - leftTop
+      - leftBottom
+      - rightTop
+      - rightBottom
+  ================================ */
+
   return (
     <div className='red_tooltip'>
       <Tooltip

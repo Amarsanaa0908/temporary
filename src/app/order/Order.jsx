@@ -255,7 +255,6 @@ const Order = ({ title }) => {
                     },
                   ]}
                   value={timeFilter}
-                  hiddenClear
                   onChange={(selected) => timeFilterOnChange(selected.value)}
                 />
               )}
@@ -281,7 +280,6 @@ const Order = ({ title }) => {
                     },
                   ]}
                   value={calendarSize}
-                  hiddenClear
                   onChange={(selected) => setCalendarSize(selected.value)}
                 />
               )}

@@ -201,7 +201,6 @@ const EditProfile = ({ which, data, open, setOpen }) => {
               <Select
                 options={bankList}
                 value={value}
-                hiddenClear
                 onChange={(sel) => onChange(sel && sel.value)}
               />
             )}

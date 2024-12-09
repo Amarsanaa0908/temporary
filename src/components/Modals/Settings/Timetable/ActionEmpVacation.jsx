@@ -181,7 +181,6 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                 options={getEmployeeOptions()}
                 value={value}
                 alert={errors.employeeId}
-                hiddenClear
                 onChange={(sel) => onChange(sel && sel.value)}
               />
             </span>
@@ -228,7 +227,6 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                 options={dayList}
                 value={value}
                 alert={errors.dayCode}
-                hiddenClear
                 onChange={(sel) => onChange(sel && sel.value)}
               />
             </span>
@@ -250,7 +248,6 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                 options={vacationTypes}
                 value={value}
                 alert={errors.typeCode}
-                hiddenClear
                 onChange={(sel) => typeOnChange(sel, onChange)}
               />
             </span>
@@ -273,7 +270,6 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                   <SelectTimes
                     value={value}
                     alert={errors.startTime}
-                    hiddenClear
                     onChange={(sel) => onChange(sel && sel.value)}
                   />
                 </span>
@@ -294,7 +290,6 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                   <SelectTimes
                     value={value}
                     alert={errors.endTime}
-                    hiddenClear
                     onChange={(sel) => onChange(sel && sel.value)}
                   />
                 </span>

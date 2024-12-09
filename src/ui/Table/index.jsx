@@ -33,6 +33,7 @@ const Table = ({
   =================================== */
   loading,
   actionHeader = 'Үйлдэл',
+  enableDownload = false,
   createButtonText = (
     <>
       <FiPlusCircle /> Нэмэх
@@ -165,22 +166,15 @@ const Table = ({
 
   return (
     <div>
-      {noFilter || (
-        <Filters
-          TABLE={FOR_FILTER}
-          filterMap={filterMap}
-          setFilterMap={setFilterMap}
-        />
-      )}
-
-      {createHandler && (
-        <button
-          className='gap-1 ml-auto mb-3'
-          onClick={createHandler}
-        >
-          {createButtonText}
-        </button>
-      )}
+      <Filters
+        TABLE={FOR_FILTER}
+        filterMap={filterMap}
+        noFilter={noFilter}
+        createButtonText={createButtonText}
+        enableDownload={enableDownload}
+        setFilterMap={setFilterMap}
+        createHandler={createHandler}
+      />
 
       <div className='relative rounded-4.5'>
         {loading && (

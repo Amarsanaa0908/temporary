@@ -175,7 +175,6 @@ const CropperModal = ({
                       { value: '9 / 16', label: '9:16' },
                     ]}
                     value={aspectSize}
-                    hiddenClear
                     onChange={(sel) => setAspectSize(sel.value)}
                   />
                 </span>

@@ -77,7 +77,6 @@ const TimetableTab = () => {
         <Select
           options={getEmployeeOptions()}
           value={choseEmployee}
-          hiddenClear
           widthFit
           onChange={(sel) => setChoseEmployee(sel && sel.value)}
         />

@@ -87,8 +87,6 @@ const Activation = ({ payType, id, open, setOpen }) => {
     setEnablePromo(false);
     setPromoAfter();
     setPromoCode('');
-
-    fetchData();
   };
 
   const checkPromoHandler = () => {

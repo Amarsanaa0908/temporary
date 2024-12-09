@@ -76,7 +76,6 @@ const Tops = ({ branchID }) => {
             { value: 12, label: 'Сүүлийн 1 жил' },
           ]}
           widthFit
-          hiddenClear
           onChange={handleChange}
         />
 

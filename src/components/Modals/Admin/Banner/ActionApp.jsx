@@ -185,7 +185,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
                 options={mainCatetories}
                 value={value}
                 alert={errors.parentCategory}
-                hiddenClear
                 onChange={(sel) =>
                   mainCategoryHandler(sel && sel.value, onChange)
                 }
@@ -210,7 +209,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
                 value={value}
                 alert={errors.category}
                 disabled={watch('parentCategory') === 'HOME'}
-                hiddenClear
                 onChange={(sel) => onChange(sel && sel.value)}
               />
             </span>
@@ -321,7 +319,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
                   options={users}
                   value={value}
                   alert={errors.link_user}
-                  hiddenClear
                   onChange={(sel) => onChange(sel && sel.value)}
                 />
               </span>

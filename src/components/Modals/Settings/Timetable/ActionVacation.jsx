@@ -149,7 +149,6 @@ const ActionVacation = ({ data, type, open, setIsLoading, setOpen }) => {
                 options={vacationTypes}
                 value={value}
                 alert={errors.typeCode}
-                hiddenClear
                 onChange={(sel) => typeOnChange(sel, onChange)}
               />
             </span>

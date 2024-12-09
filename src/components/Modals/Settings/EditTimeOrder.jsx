@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -12,14 +12,19 @@ import {
   InputPrefix,
   Modal,
   Notification,
+  Select,
 } from '@/ui';
 import { numberWithCommas } from '@/lib/helper';
 import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
-import { apiList, callPost } from '@/axios/api';
+import { apiList, callGet, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   isPrePayment: Yup.boolean(),
   prePayment: Yup.number(),
+  bankCode: Yup.string().required('Банкны нэрээ оруулна уу'),
+  accountNumber: Yup.string().required('Дансны дугаараа оруулна уу'),
+  accountName: Yup.string().required('Данс эзэмшигчийн нэрээ оруулна уу'),
   orderOpenDay: Yup.number(),
   orderCloseDay: Yup.number(),
   orderCloseHour: Yup.number(),
@@ -30,19 +35,42 @@ const schema = Yup.object({
 });
 
 const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
+  const { userInfo } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
-  const { control, watch, setValue, reset, getValues, handleSubmit } = useForm({
+  const [bankList, setBankList] = useState([]);
+
+  const {
+    formState: { errors },
+    control,
+    watch,
+    setValue,
+    reset,
+    getValues,
+    handleSubmit,
+  } = useForm({
     resolver: yupResolver(schema),
   });
 
   useEffect(() => {
     if (open) {
-      console.log('DATA', data);
+      callGet(`${apiList.ref}filters=["parent_code","BANK"]`).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+          const _options = items.map((item) => ({
+            value: item.code,
+            label: item.name,
+          }));
 
-      reset(data);
+          setBankList(_options);
+        }
+      });
+
+      reset({ ...data, ...userInfo });
+    } else {
+      reset({});
     }
-  }, [open, data, reset]);
+  }, [open, data, userInfo, reset]);
 
   const calculateQpAmount = () => {
     if (watch('prePayment')) {
@@ -176,7 +204,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               control={control}
               render={() => (
                 <Checkbox
-                  checked={watch('isPrePayment')}
+                  checked={watch('isPrePayment') || false}
                   onChange={(e) => setValue('isPrePayment', e.target.checked)}
                 >
                   <p className='text-primary'>Урьдчилгаа төлбөр авна</p>
@@ -274,6 +302,64 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         </div>
 
         <div>
+          <p className='font-medium mb-1'>Банкны мэдээлэл</p>
+
+          <div className='flex flex-col gap-3'>
+            <FormElement
+              label='Банкны нэр'
+              message={errors.bankCode?.message}
+            >
+              <Controller
+                name='bankCode'
+                control={control}
+                defaultValue={watch('bankCode') ?? ''}
+                render={({ field: { onChange, value } }) => (
+                  <Select
+                    options={bankList}
+                    value={value}
+                    onChange={(sel) => onChange(sel && sel.value)}
+                  />
+                )}
+              />
+            </FormElement>
+
+            <FormElement
+              label='Дансны дугаар'
+              message={errors.accountNumber?.message}
+            >
+              <Controller
+                name='accountNumber'
+                control={control}
+                defaultValue={watch('accountNumber') ?? ''}
+                render={({ field }) => (
+                  <input
+                    className='w-full'
+                    {...field}
+                  />
+                )}
+              />
+            </FormElement>
+
+            <FormElement
+              label='Данс эзэмшигчийн нэр'
+              message={errors.accountName?.message}
+            >
+              <Controller
+                name='accountName'
+                control={control}
+                defaultValue={watch('accountName') ?? ''}
+                render={({ field }) => (
+                  <input
+                    className='w-full'
+                    {...field}
+                  />
+                )}
+              />
+            </FormElement>
+          </div>
+        </div>
+
+        <div>
           <p className='font-medium mb-1'>Захиалга нээх хугацаа</p>
 
           <FormElement hideAsterisk>
@@ -291,7 +377,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     <p className='whitespace-nowrap pr-1'>хоногийн өмнө</p>
                   }
                   type='number'
-                  value={value ?? ''}
+                  value={value}
                   rounded
                   onChange={onChange}
                 />
@@ -309,14 +395,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 <Controller
                   name='orderCloseDay'
                   control={control}
-                  defaultValue={watch('orderCloseDay')}
+                  defaultValue={watch('orderCloseDay') ?? ''}
                   render={({ field: { onChange, value } }) => (
                     <InputPrefix
                       id='orderCloseDay'
                       placeholder='---'
                       after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                       type='number'
-                      value={value ?? ''}
+                      value={value}
                       rounded
                       onChange={onChange}
                     />
@@ -329,14 +415,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='orderCloseHour'
                 control={control}
-                defaultValue={watch('orderCloseHour')}
+                defaultValue={watch('orderCloseHour') ?? ''}
                 render={({ field: { onChange, value } }) => (
                   <InputPrefix
                     id='orderCloseHour'
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>цаг</p>}
                     type='number'
-                    value={value ?? ''}
+                    value={value}
                     rounded
                     onChange={onChange}
                   />
@@ -356,7 +442,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     id='orderCloseMin'
                     after={<p className='whitespace-nowrap pr-1'>минут</p>}
                     type='number'
-                    value={value ?? ''}
+                    value={value}
                     rounded
                     onChange={onChange}
                   />
@@ -375,14 +461,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 <Controller
                   name='orderEditDay'
                   control={control}
-                  defaultValue={watch('orderEditDay')}
+                  defaultValue={watch('orderEditDay') ?? ''}
                   render={({ field: { onChange, value } }) => (
                     <InputPrefix
                       id='orderEditDay'
                       placeholder='---'
                       after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                       type='number'
-                      value={value ?? ''}
+                      value={value}
                       rounded
                       onChange={onChange}
                     />
@@ -404,7 +490,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>цаг</p>}
                     type='number'
-                    value={value ?? ''}
+                    value={value}
                     rounded
                     onChange={onChange}
                   />
@@ -416,14 +502,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='orderEditMin'
                 control={control}
-                defaultValue={watch('orderEditMin')}
+                defaultValue={watch('orderEditMin') ?? ''}
                 render={({ field: { onChange, value } }) => (
                   <InputPrefix
                     id='orderEditMin'
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>минут</p>}
                     type='number'
-                    value={value ?? ''}
+                    value={value}
                     rounded
                     onChange={onChange}
                   />

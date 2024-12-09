@@ -52,7 +52,7 @@ const Customers = ({ title }) => {
           value={note}
           shownCount
           maxLength={200}
-          onChange={setNote}
+          onChange={(e) => setNote(e.target.value)}
         />
       </Modal>
 

@@ -101,7 +101,6 @@ const ActivatePromo = ({ data, open, setIsLoading, setOpen }) => {
                 options={codes}
                 value={value}
                 alert={errors.code}
-                hiddenClear
                 onChange={(sel) => onChange(sel && sel.value)}
               />
             </span>

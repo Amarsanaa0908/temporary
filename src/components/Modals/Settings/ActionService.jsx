@@ -216,13 +216,12 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='category_code'
           control={control}
-          defaultValue={watch('category_code')}
+          defaultValue={watch('category_code') ?? ''}
           render={({ field: { onChange, value } }) => (
             <Select
               options={categoryList}
               value={value}
               alert={errors.category_code?.message}
-              hiddenClear
               onChange={(sel) => categoryOnChange(sel && sel.value, onChange)}
             />
           )}
@@ -236,13 +235,12 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='sub_category_code'
           control={control}
-          value={watch('sub_category_code')}
+          defaultValue={watch('sub_category_code') ?? ''}
           render={({ field: { onChange, value } }) => (
             <Select
               options={subCateList}
               value={value}
               alert={errors.sub_category_code?.message}
-              hiddenClear
               disabled={!watch('category_code')}
               onChange={(sel) =>
                 subCategoryOnChange(sel && sel.value, onChange)
@@ -259,13 +257,12 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         <Controller
           name='type_code'
           control={control}
-          defaultValue={watch('type_code')}
+          defaultValue={watch('type_code') ?? ''}
           render={({ field: { onChange, value } }) => (
             <Select
               options={typeList}
               value={value}
               alert={errors.type_code?.message}
-              hiddenClear
               disabled={!watch('sub_category_code')}
               onChange={(sel) => onChange(sel && sel.value)}
             />
@@ -281,7 +278,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
           <Controller
             name='sub_category_name'
             control={control}
-            defaultValue={watch('sub_category_name')}
+            defaultValue={watch('sub_category_name') ?? ''}
             render={({ field }) => (
               <input
                 className={['w-full', errors.name ? 'alert_input' : ''].join(
@@ -348,7 +345,6 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
               options={durationList}
               value={watch('duration_code')}
               alert={errors.duration_code?.message}
-              hiddenClear
               onChange={(sel) => onChange(sel && sel.value)}
             />
           )}

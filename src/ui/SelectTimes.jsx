@@ -65,7 +65,6 @@ const SelectTimes = ({ placeholder, value, rounded, onChange }) => {
       placeholder={placeholder}
       value={value}
       rounded={rounded}
-      hiddenClear
       onChange={onChange}
     />
   );

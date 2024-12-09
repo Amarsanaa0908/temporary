@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ImCamera } from 'react-icons/im';
 import { useMainContext } from '@/context/MainContext';
 import { getRole } from '@/lib/auth';
@@ -125,15 +126,18 @@ const Profile = ({ title }) => {
                 <p className={['text-gray-400']}>Шинэчлэх</p>
               </button>
 
-              <button className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'>
+              <Link
+                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                href='/register/verification'
+              >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />
                   <PencilIcon />
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
-                <p className={['text-main_orange']}>Баталгаажуулах</p>
-              </button>
+                <p className='text-main_orange'>Баталгаажуулах</p>
+              </Link>
             </div>
           </div>
         </Box>

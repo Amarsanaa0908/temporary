@@ -32,7 +32,6 @@ const Items = ({
   const { showAlert, hideAlert } = useAlert();
 
   const [selectedPack, setSelectedPack] = useState({});
-  const [amount, setAmount] = useState('');
   const [openActivation, setOpenActivation] = useState(false);
   const [openSetting, setOpenSetting] = useState(false);
 

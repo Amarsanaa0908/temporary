@@ -291,7 +291,6 @@ const ActionDrawer = ({
                     options={getEmployeeOptions()}
                     value={value}
                     alert={errors.employeeId}
-                    hiddenClear
                     disabled={type === 'canceling'}
                     onChange={(sel) =>
                       onChangeHandler('employeeId', sel && sel.value)
@@ -328,7 +327,6 @@ const ActionDrawer = ({
                       value={getValue(value)}
                       alert={errors.services}
                       disabled={type === 'canceling' || !selectedEmpID}
-                      hiddenClear
                       multiple
                       onChange={(selected) =>
                         onChangeHandler('services', getObjValue(selected))
@@ -391,7 +389,6 @@ const ActionDrawer = ({
                       options={reasons}
                       value={value}
                       alert={errors.reason}
-                      hiddenClear
                       onChange={(sel) =>
                         onChangeHandler('reason', sel && sel.value)
                       }

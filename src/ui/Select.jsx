@@ -13,7 +13,7 @@ const Select = ({
   widthFit = false,
   rounded = false,
   searchable = false,
-  hiddenClear = false,
+  shownClear = false,
   multiple = false,
   disabled = false,
   onChange,
@@ -92,7 +92,7 @@ const Select = ({
       options={options}
       value={getObjValue()}
       defaultValue={defaultValue}
-      isClearable={!hiddenClear}
+      isClearable={shownClear}
       isSearchable={searchable}
       isMulti={multiple}
       isDisabled={disabled}
