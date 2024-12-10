@@ -131,7 +131,10 @@ const Profile = ({ title }) => {
               </button>
 
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className={[
+                  'normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md',
+                  userStatus === 'STATUS_FILE' ? '' : 'pointer-events-none',
+                ].join(' ')}
                 onClick={() =>
                   userStatus === 'STATUS_FILE' &&
                   router.push('/register/verification')
