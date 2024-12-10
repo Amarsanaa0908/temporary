@@ -253,9 +253,12 @@ const Filters = ({
   };
 
   return (
-    <div className='flex flex-col gap-3 border-b pb-2 mb-4'>
-      {/*<div className='flex flex-col xl:flex-row items-end xl:items-start gap-4 xl:gap-6 mb-4'> */}
-      {/* <div className='grid grid-cols-2 lg:flex gap-x-4 gap-y-3 flex-wrap text-sm'> */}
+    <div
+      className={[
+        'flex flex-col gap-3',
+        noFilter ? '' : 'border-b pb-2 mb-4.5',
+      ].join(' ')}
+    >
       {noFilter || (
         <div className='w-full grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-3 text-sm'>
           {searchCols &&
@@ -302,12 +305,14 @@ const Filters = ({
           {enableDownload && <button>Татах</button>}
         </span>
 
-        <button
-          className='normal_btn gap-1'
-          onClick={() => setFilterMap(new Map())}
-        >
-          <CleanIcon /> Цэвэрлэх
-        </button>
+        {noFilter || (
+          <button
+            className='normal_btn gap-1'
+            onClick={() => setFilterMap(new Map())}
+          >
+            <CleanIcon /> Цэвэрлэх
+          </button>
+        )}
       </div>
     </div>
   );
