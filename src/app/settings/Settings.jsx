@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   CalendarIcon,
   DollIcon,
@@ -21,6 +22,9 @@ import Timetable from '@/components/Settings/Timetable';
 import TimeOrder from '@/components/Settings/TimeOrder';
 
 const Settings = ({ title }) => {
+  const searchParams = useSearchParams();
+  const fromAnotherPage = searchParams.get('from');
+
   const { fetchUserStatus } = useMainContext();
 
   const [orgaDone, setOrgaDone] = useState(false);
@@ -102,11 +106,10 @@ const Settings = ({ title }) => {
         break;
     }
 
-    // if (from === 'order') {
-    //   setCurrent(2);
-    //   setDoneIdx(2);
-    // }
-  }, []);
+    if (fromAnotherPage === 'order') {
+      setCurrentStep(2);
+    }
+  }, [fromAnotherPage]);
 
   const fetchDatas = useCallback(async () => {
     const orga = await callGet(`${apiList.info}/`);
