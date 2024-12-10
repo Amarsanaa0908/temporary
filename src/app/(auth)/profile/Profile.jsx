@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
 import { useMainContext } from '@/context/MainContext';
-import { getRole } from '@/lib/auth';
+import { getRole, getUserStatus } from '@/lib/auth';
 import {
   AskCircleIcon,
   IdCardIcon,
@@ -25,14 +25,18 @@ import EditProfile from '@/components/Modals/EditProfile';
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Profile = ({ title }) => {
+  const router = useRouter();
+
   const { userInfo } = useMainContext();
 
   const [role, setRole] = useState('');
+  const [userStatus, setUserStatus] = useState('');
   const [which, setWhich] = useState('');
   const [openModal, setOpenModal] = useState(false);
 
   useEffect(() => {
     setRole(getRole());
+    setUserStatus(getUserStatus());
   }, []);
 
   const openModalHandler = (_which) => {
@@ -92,7 +96,7 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Утасны дугаар</p>
-                <p className={['text-primary']}>Баталгаажсан</p>
+                <p className='text-primary'>Баталгаажсан</p>
               </button>
 
               <button
@@ -105,7 +109,7 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Имэйл</p>
-                <p className={['text-primary']}>Баталгаажсан</p>
+                <p className='text-primary'>Баталгаажсан</p>
               </button>
 
               <button
@@ -123,12 +127,15 @@ const Profile = ({ title }) => {
                 >
                   Нууц үг
                 </p>
-                <p className={['text-gray-400']}>Шинэчлэх</p>
+                <p className='text-gray-400'>Шинэчлэх</p>
               </button>
 
-              <Link
+              <button
                 className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
-                href='/register/verification'
+                onClick={() =>
+                  userStatus === 'STATUS_FILE' &&
+                  router.push('/register/verification')
+                }
               >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />
@@ -136,8 +143,18 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
-                <p className='text-main_orange'>Баталгаажуулах</p>
-              </Link>
+                <p
+                  className={
+                    userStatus === 'STATUS_FILE'
+                      ? 'text-main_orange'
+                      : 'text-primary'
+                  }
+                >
+                  {userStatus === 'STATUS_FILE'
+                    ? 'Баталгаажуулах'
+                    : 'Баталгаажсан'}
+                </p>
+              </button>
             </div>
           </div>
         </Box>

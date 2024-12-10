@@ -5,7 +5,13 @@ import { v4 as uuid } from 'uuid';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
-const EditTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
+const EditTimes = ({
+  employeeID,
+  open,
+  setIsLoading,
+  setOpen,
+  setStepDone,
+}) => {
   const [weekdays, setWeekdays] = useState([]);
   const [allSame, setAllSame] = useState(false);
   const [times, setTimes] = useState({});
@@ -243,11 +249,12 @@ const EditTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
           },
           idx !== 0
         ).then((res) => {
-          if (res.status) {
-            setIsLoading(false);
-
+          if (res?.status) {
+            setStepDone(true);
             onClose();
           }
+
+          setIsLoading(false);
         });
       }
     });

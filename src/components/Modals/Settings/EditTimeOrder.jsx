@@ -232,7 +232,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                       after='%'
                       placeholder='Урьдчилгаа төлбөр авах хувь'
                       type='number'
-                      value={value ?? ''}
+                      value={value > 0 ? value : ''}
                       onChange={onChange}
                     />
                   )}
@@ -312,11 +312,11 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='bankCode'
                 control={control}
-                defaultValue={watch('bankCode') ?? ''}
+                defaultValue={watch('bankCode')}
                 render={({ field: { onChange, value } }) => (
                   <Select
                     options={bankList}
-                    value={value}
+                    value={value > 0 ? value : ''}
                     onChange={(sel) => onChange(sel && sel.value)}
                   />
                 )}
@@ -366,18 +366,16 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
             <Controller
               name='orderOpenDay'
               control={control}
-              defaultValue={
-                watch('orderOpenDay') ? watch('orderOpenDay') : '90'
-              }
+              defaultValue={watch('orderOpenDay')}
               render={({ field: { onChange, value } }) => (
                 <InputPrefix
                   id='orderOpenDay'
-                  placeholder='---'
+                  placeholder='90'
                   after={
                     <p className='whitespace-nowrap pr-1'>хоногийн өмнө</p>
                   }
                   type='number'
-                  value={value}
+                  value={value > 0 ? value : ''}
                   rounded
                   onChange={onChange}
                 />
@@ -395,14 +393,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 <Controller
                   name='orderCloseDay'
                   control={control}
-                  defaultValue={watch('orderCloseDay') ?? ''}
+                  defaultValue={watch('orderCloseDay')}
                   render={({ field: { onChange, value } }) => (
                     <InputPrefix
                       id='orderCloseDay'
                       placeholder='---'
                       after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                       type='number'
-                      value={value}
+                      value={value > 0 ? value : ''}
                       rounded
                       onChange={onChange}
                     />
@@ -415,14 +413,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='orderCloseHour'
                 control={control}
-                defaultValue={watch('orderCloseHour') ?? ''}
+                defaultValue={watch('orderCloseHour')}
                 render={({ field: { onChange, value } }) => (
                   <InputPrefix
                     id='orderCloseHour'
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>цаг</p>}
                     type='number'
-                    value={value}
+                    value={value > 0 ? value : ''}
                     rounded
                     onChange={onChange}
                   />
@@ -434,15 +432,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='orderCloseMin'
                 control={control}
-                defaultValue={
-                  watch('orderCloseMin') ? watch('orderCloseMin') : '30'
-                }
+                defaultValue={watch('orderCloseMin')}
                 render={({ field: { onChange, value } }) => (
                   <InputPrefix
                     id='orderCloseMin'
+                    placeholder='30'
                     after={<p className='whitespace-nowrap pr-1'>минут</p>}
                     type='number'
-                    value={value}
+                    value={value > 0 ? value : ''}
                     rounded
                     onChange={onChange}
                   />
@@ -461,14 +458,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 <Controller
                   name='orderEditDay'
                   control={control}
-                  defaultValue={watch('orderEditDay') ?? ''}
+                  defaultValue={watch('orderEditDay')}
                   render={({ field: { onChange, value } }) => (
                     <InputPrefix
                       id='orderEditDay'
                       placeholder='---'
                       after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                       type='number'
-                      value={value}
+                      value={value > 0 ? value : ''}
                       rounded
                       onChange={onChange}
                     />
@@ -481,16 +478,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='orderEditHour'
                 control={control}
-                defaultValue={
-                  watch('orderEditHour') ? watch('orderEditHour') : '3'
-                }
+                defaultValue={watch('orderEditHour')}
                 render={({ field: { onChange, value } }) => (
                   <InputPrefix
                     id='orderEditHour'
-                    placeholder='---'
+                    placeholder='3'
                     after={<p className='whitespace-nowrap pr-1'>цаг</p>}
                     type='number'
-                    value={value}
+                    value={value > 0 ? value : ''}
                     rounded
                     onChange={onChange}
                   />
@@ -502,14 +497,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               <Controller
                 name='orderEditMin'
                 control={control}
-                defaultValue={watch('orderEditMin') ?? ''}
+                defaultValue={watch('orderEditMin')}
                 render={({ field: { onChange, value } }) => (
                   <InputPrefix
                     id='orderEditMin'
                     placeholder='---'
                     after={<p className='whitespace-nowrap pr-1'>минут</p>}
                     type='number'
-                    value={value}
+                    value={value > 0 ? value : ''}
                     rounded
                     onChange={onChange}
                   />

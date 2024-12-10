@@ -9,7 +9,7 @@ import { apiList, callDelete } from '@/axios/api';
 import Info from '@/components/Modals/Settings/EmployeeList/Info';
 import Action from '@/components/Modals/Settings/EmployeeList/Action';
 
-const List = () => {
+const List = ({ setStepDone }) => {
   const { showAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -81,6 +81,7 @@ const List = () => {
         open={openAction}
         setIsLoading={setIsLoading}
         setOpen={setOpenAction}
+        setStepDone={setStepDone}
       />
 
       <Table

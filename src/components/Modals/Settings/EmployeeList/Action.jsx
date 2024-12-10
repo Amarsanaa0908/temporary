@@ -19,7 +19,7 @@ const schema = (id) =>
           .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
   });
 
-const Action = ({ data, type, open, setIsLoading, setOpen }) => {
+const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
   const [phone, setPhone] = useState('');
   const [employees, setEmployees] = useState([]);
   const [services, setServices] = useState([]);
@@ -116,6 +116,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
     } else {
       callPost(`${apiList.employee}/`, DATA).then((res) => {
         if (res?.status) {
+          setStepDone(true);
           onClose();
         }
 

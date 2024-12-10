@@ -40,9 +40,9 @@ const FindLocation = () => {
       showAlert({
         content:
           'Газрын зураг дээр таны одоогийн байршлыг харуулж байгаа бөгөөд ажлын газрын байршлаа зөв сонгож хадгална уу!',
-        yesText: 'Хаах',
-        onYes: () => hideAlert(),
+        yesText: 'Ойлголоо',
         hiddenNoButton: true,
+        onYes: () => hideAlert(),
       });
     });
 

@@ -92,13 +92,15 @@ const Steps = ({
               </button>
             )}
 
-            <button
-              className='first_btn rounded-full'
-              disabled={current + 1 > opened}
-              onClick={nextOnClick}
-            >
-              {current === LAST_IDX ? 'Болсон' : 'Дараах'}
-            </button>
+            {current === LAST_IDX || (
+              <button
+                className='first_btn rounded-full'
+                disabled={current + 1 > opened}
+                onClick={nextOnClick}
+              >
+                Дараах
+              </button>
+            )}
           </div>
         </div>
       </div>

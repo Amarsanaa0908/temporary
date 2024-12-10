@@ -7,7 +7,7 @@ import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import ActionService from '../Modals/Settings/ActionService';
 
-const Services = () => {
+const Services = ({ setStepDone }) => {
   const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -57,6 +57,7 @@ const Services = () => {
         open={openEdit}
         setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
+        setStepDone={setStepDone}
       />
 
       <Table

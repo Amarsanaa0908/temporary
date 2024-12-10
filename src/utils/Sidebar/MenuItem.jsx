@@ -26,7 +26,7 @@ const MenuItem = ({
   useEffect(() => {
     setRole(getRole());
     setUserStatus(getUserStatus());
-  }, []);
+  }, [userStatus]);
 
   const checkEnabledLink = () => {
     if (

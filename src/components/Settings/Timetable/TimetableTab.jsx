@@ -7,7 +7,7 @@ import { timetableC } from '@/lib/TableColumns/Admin/User/timetableC';
 import { apiList, callGet } from '@/axios/api';
 import EditTimes from '@/components/Modals/Settings/Timetable/EditTimes';
 
-const TimetableTab = () => {
+const TimetableTab = ({ setStepDone }) => {
   const { userInfo } = useMainContext();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -71,6 +71,7 @@ const TimetableTab = () => {
         open={openEdit}
         setIsLoading={setIsLoading}
         setOpen={setEditOpen}
+        setStepDone={setStepDone}
       />
 
       <div className='flex justify-between'>

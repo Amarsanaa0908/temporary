@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useMainContext } from '@/context/MainContext';
+import { getUserStatus } from '@/lib/auth';
 import { Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -14,11 +15,14 @@ import TopEmployees from '@/components/Dashboard/TopEmployees';
 const Dashboard = ({ title }) => {
   const { userInfo } = useMainContext();
 
+  const [userStatus, setUserStatus] = useState('');
   const [branchID, setBranchID] = useState('');
   const [branches, setBranches] = useState([]);
   const [orderMonth, setOrderMonth] = useState(1);
 
   useEffect(() => {
+    setUserStatus(getUserStatus());
+
     callGet(`${apiList.branch}/list`).then((res) => {
       res?.items && setBranches(res.items);
     });
@@ -44,35 +48,37 @@ const Dashboard = ({ title }) => {
 
   return (
     <AdminLayout title={title}>
-      <div className='flex flex-col gap-4.5'>
-        <header className='w-full min-h-[40px] flex items-center rounded-2xl sm:rounded-3xl bg-white text-xl font-semibold px-3'>
-          {title}, {userInfo?.firstName}
-        </header>
+      {userStatus === 'STATUS_UNPAID' || (
+        <div className='flex flex-col gap-4.5'>
+          <header className='w-full min-h-[40px] flex items-center rounded-2xl sm:rounded-3xl bg-white text-xl font-semibold px-3'>
+            {title}, {userInfo?.firstName}
+          </header>
 
-        {branches?.length > 0 && (
-          <span className='w-fit'>
-            <Select
-              options={getOptions()}
-              value={branchID}
-              widthFit
-              onChange={(selected) => setBranchID(selected.value)}
-            />
-          </span>
-        )}
+          {branches?.length > 0 && (
+            <span className='w-fit'>
+              <Select
+                options={getOptions()}
+                value={branchID}
+                widthFit
+                onChange={(selected) => setBranchID(selected.value)}
+              />
+            </span>
+          )}
 
-        <Count branchID={branchID} />
-        <StatusAndIncome branchID={branchID} />
-        <Tops branchID={branchID} />
-        <Order
-          branchID={branchID}
-          lastMonth={orderMonth}
-          setLastMonth={setOrderMonth}
-        />
-        <TopEmployees
-          branchID={branchID}
-          lastMonth={orderMonth}
-        />
-      </div>
+          <Count branchID={branchID} />
+          <StatusAndIncome branchID={branchID} />
+          <Tops branchID={branchID} />
+          <Order
+            branchID={branchID}
+            lastMonth={orderMonth}
+            setLastMonth={setOrderMonth}
+          />
+          <TopEmployees
+            branchID={branchID}
+            lastMonth={orderMonth}
+          />
+        </div>
+      )}
     </AdminLayout>
   );
 };

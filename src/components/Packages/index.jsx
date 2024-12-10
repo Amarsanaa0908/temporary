@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { RadioButton } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { getRole } from '@/lib/auth';
 import { apiList, callGet, callPost } from '@/axios/api';
@@ -12,6 +13,7 @@ import Items from './Items';
 const Packages = ({ title = '', subtitle }) => {
   const router = useRouter();
 
+  const { setReload } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
   const [activatedPack, setActivatedPack] = useState();
@@ -80,10 +82,13 @@ const Packages = ({ title = '', subtitle }) => {
       width: 400,
       content: 'Та үнэгүй хувилбарыг авах гэж байна',
       onYes: () => {
+        setReload(true);
+
         callPost(`${apiList.payment}/free`).then((res) => {
           if (res?.status) {
             router.push('/package-info');
-            hideAlert();
+            setReload(false);
+            // hideAlert();
           }
         });
       },

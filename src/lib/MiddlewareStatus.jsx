@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { BackedIcon } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
@@ -18,6 +18,8 @@ const MiddlewareStatus = ({ children }) => {
   const { reload, setReload } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
+  const [userStatus, setUserStatus] = useState('');
+
   useEffect(() => {
     setReload(true);
 
@@ -25,36 +27,38 @@ const MiddlewareStatus = ({ children }) => {
       window.location.replace('/login');
     }
 
+    setUserStatus(getUserStatus());
+
     checkAuthPage() && setReload(false);
-  }, [setReload]);
+  }, []);
 
   useEffect(() => {
-    if (getUserStatus() === 'STATUS_REGISTER' && pathname === '/dashboard') {
+    if (userStatus === 'STATUS_REGISTER' && pathname === '/dashboard') {
       router.push('/register/info');
     }
 
     if (!unauthPages.includes(pathname)) {
-      if (
-        getToken() &&
-        ![
-          'STATUS_NORMAL',
-          'STATUS_CONTRACT',
-          'STATUS_UNPAID',
-          /* ======== SETTINGS [start] ======== */
-          'STATUS_INFO',
-          'STATUS_SERVICE',
-          'STATUS_EMPLOYEE',
-          'STATUS_TIMETABLE',
-          'STATUS_ORDER',
-          'STATUS_REGISTER',
-          'STATUS_INACTIVE',
-          /* ======== SETTINGS [end] ========== */
-        ].includes(getUserStatus())
-      ) {
-        router.push('/register/verification');
-      }
+      // if (
+      //   getToken() &&
+      //   ![
+      //     'STATUS_NORMAL',
+      //     'STATUS_CONTRACT',
+      //     'STATUS_UNPAID',
+      //     /* ======== SETTINGS [start] ======== */
+      //     'STATUS_INFO',
+      //     'STATUS_SERVICE',
+      //     'STATUS_EMPLOYEE',
+      //     'STATUS_TIMETABLE',
+      //     'STATUS_ORDER',
+      //     'STATUS_REGISTER',
+      //     'STATUS_INACTIVE',
+      //     /* ======== SETTINGS [end] ========== */
+      //   ].includes(userStatus)
+      // ) {
+      //   router.push('/register/verification');
+      // }
 
-      if (getUserStatus() === 'STATUS_FIRST_LOGIN') {
+      if (userStatus === 'STATUS_FIRST_LOGIN') {
         showAlert({
           title: 'Timex.mn-д тавтай морилно уу',
           content:
@@ -65,11 +69,8 @@ const MiddlewareStatus = ({ children }) => {
         });
       }
 
-      if (
-        getUserStatus() === 'STATUS_UNPAID' &&
-        getRole() !== 'COMPANY_ADMIN'
-      ) {
-        if (pathname !== '/payment') {
+      if (userStatus === 'STATUS_UNPAID' && getRole() !== 'COMPANY_ADMIN') {
+        if (pathname !== '/payment' && pathname !== '/profile') {
           showAlert({
             icon: (
               <BackedIcon>
@@ -79,7 +80,7 @@ const MiddlewareStatus = ({ children }) => {
             title: 'Төлөлт хийгдээгүй байна',
             content:
               'Салбартай байгууллагын эрхээр нэгдсэн мэдээлэл хүлээн авахын тулд бүртгэсэн салбар тус бүр Timex Business багц идэвхжүүлэх шаардлагатайг анхаарна уу!',
-            yesText: 'За',
+            yesText: 'Ойлголоо',
             borderColor: 'red',
             hiddenNoButton: true,
             onYes: () => {
@@ -90,7 +91,7 @@ const MiddlewareStatus = ({ children }) => {
         }
       }
 
-      if (getUserStatus() === 'STATUS_CONTRACT') {
+      if (userStatus === 'STATUS_CONTRACT') {
         showAlert({
           icon: (
             <BackedIcon>

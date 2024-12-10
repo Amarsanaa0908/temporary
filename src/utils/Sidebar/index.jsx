@@ -25,7 +25,7 @@ const MIN_ICON_WIDTH = 'min-w-[42px]';
 const SMALL_MIN_ICON_WIDTH = 'min-w-[80px]';
 
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
-  const { userInfo, fecthUserInfo } = useMainContext();
+  const { userInfo, fetchUserStatus, fecthUserInfo } = useMainContext();
   const { showAlert } = useAlert();
 
   const [role, setRole] = useState('');
@@ -34,9 +34,10 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   useEffect(() => {
     setRole(getRole());
 
+    fetchUserStatus();
     fecthUserInfo();
     fetchMenu(setMenu);
-  }, [fecthUserInfo]);
+  }, [fetchUserStatus, fecthUserInfo, fetchMenu]);
 
   const getItem = (_item) => {
     return (

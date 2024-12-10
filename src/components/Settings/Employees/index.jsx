@@ -2,11 +2,11 @@ import { Tabs } from '@/ui';
 import List from './List';
 import Invited from './Invited';
 
-const Employees = () => {
+const Employees = ({ setStepDone }) => {
   const TAB_DATAS = [
     {
       title: 'Ажилтны жагсаалт',
-      content: <List />,
+      content: <List setStepDone={setStepDone} />,
     },
     {
       title: 'Ажилтан нэмэх хүсэлтүүд',

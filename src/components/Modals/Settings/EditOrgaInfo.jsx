@@ -14,6 +14,7 @@ import {
   Select,
   Textarea,
 } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { getIfEmpty } from '@/lib/helper';
 import { LinkIcon } from '@/utils/icons';
@@ -23,7 +24,9 @@ const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 const schema = Yup.object({
   profile: Yup.string().required('Логогоо оруулна уу'),
   name: Yup.string().required('Салбарын нэрээ оруулна уу'),
-  phoneNumber: null,
+  phoneNumber: Yup.string()
+    .required('Утасны дугаараа оруулна уу')
+    .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
   categoryName: Yup.string().required('Үйл ажиллагааны төрлөө оруулна уу'),
   operatingYears: Yup.string().required('Ажилласан жилээ оруулна уу'),
   fbLink: null,
@@ -38,7 +41,9 @@ const schema = Yup.object({
   imap_location: Yup.object().required('Байршилаа оруулна уу'),
 });
 
-const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
+const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
+  const { setReload } = useMainContext();
+
   const [logo, setLogo] = useState('');
   const [categoryList, setCategoryList] = useState([]);
   const [aimagList, setAimagList] = useState([]);
@@ -263,18 +268,19 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
     if (data) {
       callPatch(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setIsLoading(false);
+          onClose();
         }
-
-        onClose();
       });
     } else {
+      setReload(true);
+
       callPost(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setIsLoading(false);
-        }
+          setStepDone(true);
+          setReload(false);
 
-        onClose();
+          onClose();
+        }
       });
     }
   };
@@ -333,7 +339,6 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen }) => {
           <FormElement
             label='Утасны дугаар'
             message={errors.phoneNumber?.message}
-            hideAsterisk
           >
             <Controller
               name='phoneNumber'

@@ -9,6 +9,8 @@ import {
   TimeSettingsIcon,
 } from '@/utils/icons';
 import Box from '@/utils/Box';
+import { useMainContext } from '@/context/MainContext';
+import { getUserStatus } from '@/lib/auth';
 import { Steps } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -19,34 +21,42 @@ import Timetable from '@/components/Settings/Timetable';
 import TimeOrder from '@/components/Settings/TimeOrder';
 
 const Settings = ({ title }) => {
+  const { fetchUserStatus } = useMainContext();
+
+  const [orgaDone, setOrgaDone] = useState(false);
+  const [serviceDone, setServiceDone] = useState(false);
+  const [employeeDone, setEmpoyeeDone] = useState(false);
+  const [timeDone, setTimeDone] = useState(false);
+  const [orderDone, setOrderDone] = useState(false);
+
   const activeIconColor = 'var(--primary-color)';
   const initialSteps = [
     {
       icon: <DollIcon />,
       activeIcon: <DollIcon color={activeIconColor} />,
       title: 'Ажлын газар',
-      content: <OrgaInfo />,
+      content: <OrgaInfo setStepDone={setOrgaDone} />,
       isDone: false,
     },
     {
       icon: <SearchingIcon />,
       activeIcon: <SearchingIcon color={activeIconColor} />,
       title: 'Үйлчилгээнүүд',
-      content: <Services />,
+      content: <Services setStepDone={setServiceDone} />,
       isDone: false,
     },
     {
       icon: <UsersIcon />,
       activeIcon: <UsersIcon color={activeIconColor} />,
       title: 'Ажилтнууд',
-      content: <Employees />,
+      content: <Employees setStepDone={setEmpoyeeDone} />,
       isDone: false,
     },
     {
       icon: <CalendarIcon />,
       activeIcon: <CalendarIcon color={activeIconColor} />,
       title: 'Цагийн хуваарь',
-      content: <Timetable />,
+      content: <Timetable setStepDone={setTimeDone} />,
       isDone: false,
     },
     {
@@ -62,43 +72,111 @@ const Settings = ({ title }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [openedStep, setOpenedStep] = useState(0);
 
+  useEffect(() => {
+    const userStatus = getUserStatus();
+
+    switch (userStatus) {
+      case 'STATUS_INFO':
+        setCurrentStep(0);
+        setOpenedStep(1);
+        break;
+
+      case 'STATUS_SERVICE':
+        setOrgaDone(true);
+        setCurrentStep(1);
+        break;
+
+      case 'STATUS_EMPLOYEE':
+        setServiceDone(true);
+        setCurrentStep(2);
+        break;
+
+      case 'STATUS_TIMETABLE':
+        setEmpoyeeDone(true);
+        setCurrentStep(3);
+        break;
+
+      case 'STATUS_ORDER':
+        setTimeDone(true);
+        setCurrentStep(4);
+        break;
+    }
+
+    // if (from === 'order') {
+    //   setCurrent(2);
+    //   setDoneIdx(2);
+    // }
+  }, []);
+
+  const fetchDatas = useCallback(async () => {
+    const orga = await callGet(`${apiList.info}/`);
+    const services = await callGet(`${apiList.service}/list`);
+    const empList = await callGet(`${apiList.employee}/list`);
+    const empInvi = await callGet(`${apiList.employee}/invited`);
+    const times = await callGet(apiList.timetable);
+
+    if (orga?.data?.id) {
+      setOrgaDone(true);
+    }
+
+    if (services?.total > 0) {
+      setServiceDone(true);
+    }
+
+    if (empList?.total > 0 || empInvi?.total > 0) {
+      setEmpoyeeDone(true);
+    }
+
+    if (times?.total > 0) {
+      setTimeDone(true);
+    }
+
+    if (
+      orga?.data?.id &&
+      services?.total > 0 &&
+      (empList?.total > 0 || empInvi?.total > 0) &&
+      times?.total > 0
+    ) {
+      setOrderDone(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchDatas();
+  }, [fetchDatas]);
+
   const getOrgaIsDone = useCallback(() => {
-    callGet(`${apiList.info}/`).then((res) => {
-      if (res?.status) {
-        if (res?.data) {
-          const done = { ...steps[0], isDone: true };
-          steps.splice(0, 1, done);
+    if (orgaDone) {
+      const done = { ...steps[0], isDone: true };
+      steps.splice(0, 1, done);
 
-          setSteps(steps);
+      setSteps(steps);
 
-          if (openedStep < 1) {
-            setOpenedStep(1);
-          }
-        }
+      if (openedStep < 1) {
+        setOpenedStep(1);
       }
-    });
-  }, [openedStep]);
+
+      fetchUserStatus();
+    }
+  }, [orgaDone, openedStep, fetchUserStatus]);
 
   const getServicesIsDone = useCallback(() => {
-    callGet(`${apiList.service}/list`).then((res) => {
-      if (res?.items?.length > 0) {
-        const done = { ...steps[1], isDone: true };
-        steps.splice(1, 1, done);
+    if (serviceDone) {
+      const done = { ...steps[1], isDone: true };
+      steps.splice(1, 1, done);
 
-        setSteps(steps);
+      setSteps(steps);
 
-        if (openedStep < 2) {
-          setOpenedStep(2);
-        }
+      if (openedStep < 2) {
+        setOpenedStep(2);
       }
-    });
-  }, [openedStep]);
+
+      fetchUserStatus();
+    }
+  }, [serviceDone, openedStep, fetchUserStatus]);
 
   const getEmployeesIsDone = useCallback(async () => {
-    const listRes = await callGet(`${apiList.employee}/list`);
-    const invitedRes = await callGet(`${apiList.employee}/invited`);
-
-    if (listRes?.items?.length > 0 && invitedRes?.items?.length > 0) {
+    if (employeeDone) {
       const done = { ...steps[2], isDone: true };
       steps.splice(2, 1, done);
 
@@ -107,66 +185,58 @@ const Settings = ({ title }) => {
       if (openedStep < 3) {
         setOpenedStep(3);
       }
+
+      fetchUserStatus();
     }
-  }, [openedStep]);
+  }, [employeeDone, openedStep, fetchUserStatus]);
 
-  const getTimetableIsDone = useCallback(() => {
-    callGet(`${apiList.timetable}`).then((res) => {
-      if (res?.items?.length > 0) {
-        const done = { ...steps[3], isDone: true };
-        steps.splice(3, 1, done);
+  const getTimeIsDone = useCallback(() => {
+    if (timeDone) {
+      const done = { ...steps[3], isDone: true };
+      steps.splice(3, 1, done);
 
-        setSteps(steps);
+      setSteps(steps);
 
-        if (openedStep < 4) {
-          setOpenedStep(4);
-        }
+      if (openedStep < 4) {
+        setOpenedStep(4);
       }
-    });
-  }, [openedStep]);
+
+      fetchUserStatus();
+    }
+  }, [timeDone, openedStep, fetchUserStatus]);
 
   const getOrderIsDone = useCallback(() => {
-    callGet(`${apiList.order}/conf/`).then((res) => {
-      if (res?.status) {
-        const done = { ...steps[4], isDone: true };
-        steps.splice(4, 1, done);
+    if (orderDone) {
+      const done = { ...steps[4], isDone: true };
+      steps.splice(4, 1, done);
 
-        setSteps(steps);
+      setSteps(steps);
 
-        if (openedStep < 5) {
-          setOpenedStep(5);
-        }
+      if (openedStep < 5) {
+        setOpenedStep(5);
       }
-    });
-  }, [openedStep]);
+
+      fetchUserStatus();
+    }
+  }, [orderDone, openedStep, fetchUserStatus]);
 
   useEffect(() => {
     getOrgaIsDone();
     getServicesIsDone();
     getEmployeesIsDone();
-    getTimetableIsDone();
+    getTimeIsDone();
     getOrderIsDone();
   }, [
     getOrgaIsDone,
     getServicesIsDone,
     getEmployeesIsDone,
-    getTimetableIsDone,
+    getTimeIsDone,
     getOrderIsDone,
   ]);
 
   const handleNextClick = () => {
     const last_idx = steps.length - 1;
     const nextStep = currentStep + 1;
-
-    // setSteps((prev) =>
-    //   prev.map((step, idx) => {
-    //     if (idx === currentStep || idx < currentStep) {
-    //       return { ...step, isDone: true };
-    //     } else {
-    //       return step;
-    //     }
-    //   })
-    // );
 
     const done = { ...steps[currentStep], isDone: true };
     steps.splice(currentStep, 1, done);
