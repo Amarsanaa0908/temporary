@@ -87,8 +87,9 @@ const Packages = ({ title = '', subtitle }) => {
         callPost(`${apiList.payment}/free`).then((res) => {
           if (res?.status) {
             router.push('/package-info');
+
             setReload(false);
-            // hideAlert();
+            hideAlert();
           }
         });
       },

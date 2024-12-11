@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { BackedIcon } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { LockIcon } from '@/utils/icons';
-import { getRole, getToken, getUserStatus } from './auth';
+import { getRole, getUserStatus } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
@@ -18,8 +18,6 @@ const MiddlewareStatus = ({ children }) => {
   const { reload, setReload } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
-  const [userStatus, setUserStatus] = useState('');
-
   useEffect(() => {
     setReload(true);
 
@@ -27,13 +25,11 @@ const MiddlewareStatus = ({ children }) => {
       window.location.replace('/login');
     }
 
-    setUserStatus(getUserStatus());
-
     checkAuthPage() && setReload(false);
   }, []);
 
   useEffect(() => {
-    if (userStatus === 'STATUS_REGISTER' && pathname === '/dashboard') {
+    if (getUserStatus() === 'STATUS_REGISTER' && pathname === '/dashboard') {
       router.push('/register/info');
     }
 
@@ -53,12 +49,12 @@ const MiddlewareStatus = ({ children }) => {
       //     'STATUS_REGISTER',
       //     'STATUS_INACTIVE',
       //     /* ======== SETTINGS [end] ========== */
-      //   ].includes(userStatus)
+      //   ].includes(getUserStatus())
       // ) {
       //   router.push('/register/verification');
       // }
 
-      if (userStatus === 'STATUS_FIRST_LOGIN') {
+      if (getUserStatus() === 'STATUS_FIRST_LOGIN') {
         showAlert({
           title: 'Timex.mn-д тавтай морилно уу',
           content:
@@ -69,7 +65,10 @@ const MiddlewareStatus = ({ children }) => {
         });
       }
 
-      if (userStatus === 'STATUS_UNPAID' && getRole() !== 'COMPANY_ADMIN') {
+      if (
+        getUserStatus() === 'STATUS_UNPAID' &&
+        getRole() !== 'COMPANY_ADMIN'
+      ) {
         if (pathname !== '/payment' && pathname !== '/profile') {
           showAlert({
             icon: (
@@ -91,7 +90,7 @@ const MiddlewareStatus = ({ children }) => {
         }
       }
 
-      if (userStatus === 'STATUS_CONTRACT') {
+      if (getUserStatus() === 'STATUS_CONTRACT') {
         showAlert({
           icon: (
             <BackedIcon>

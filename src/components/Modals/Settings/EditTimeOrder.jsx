@@ -34,7 +34,14 @@ const schema = Yup.object({
   orderEditMin: Yup.number(),
 });
 
-const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
+const EditTimeOrder = ({
+  data,
+  open,
+  setIsLoading,
+  setOpen,
+  setStepDone,
+  setCurrentStep,
+}) => {
   const { userInfo } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
@@ -156,6 +163,13 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
 
         setIsLoading(false);
       });
+    }
+
+    if (setStepDone && setCurrentStep) {
+      setStepDone(true);
+      setCurrentStep(4);
+
+      window.location.replace('/settings?from=finish');
     }
   };
 

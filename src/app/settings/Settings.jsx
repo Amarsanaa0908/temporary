@@ -32,6 +32,7 @@ const Settings = ({ title }) => {
   const [employeeDone, setEmpoyeeDone] = useState(false);
   const [timeDone, setTimeDone] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
 
   const activeIconColor = 'var(--primary-color)';
   const initialSteps = [
@@ -67,13 +68,17 @@ const Settings = ({ title }) => {
       icon: <TimeSettingsIcon />,
       activeIcon: <TimeSettingsIcon color='var(--primary-color)' />,
       title: 'Цаг захиалга',
-      content: <TimeOrder />,
+      content: (
+        <TimeOrder
+          setStepDone={setOrderDone}
+          setCurrentStep={setCurrentStep}
+        />
+      ),
       isDone: false,
     },
   ];
 
   const [steps, setSteps] = useState(initialSteps);
-  const [currentStep, setCurrentStep] = useState(0);
   const [openedStep, setOpenedStep] = useState(0);
 
   useEffect(() => {
@@ -108,6 +113,10 @@ const Settings = ({ title }) => {
 
     if (fromAnotherPage === 'order') {
       setCurrentStep(2);
+    }
+
+    if (fromAnotherPage === 'finish') {
+      setCurrentStep(4);
     }
   }, [fromAnotherPage]);
 

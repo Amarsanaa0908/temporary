@@ -5,14 +5,15 @@ import { numberWithCommas } from '@/lib/helper';
 import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
 import { apiList, callGet } from '@/axios/api';
 import EditTimeOrder from '../Modals/Settings/EditTimeOrder';
+import { getRole } from '@/lib/auth';
 
-const TimeOrder = ({ role = '', id }) => {
+const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
-    if (role === 'super_admin' && id) {
+    if (getRole() === 'SUPER_ADMIN' && id) {
       callGet(`${apiList.order}/conf/?id=${id}`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -21,10 +22,10 @@ const TimeOrder = ({ role = '', id }) => {
         setIsLoading(false);
       });
     }
-  }, [role, id]);
+  }, [id]);
 
   useEffect(() => {
-    if (role !== 'super_admin') {
+    if (getRole() !== 'SUPER_ADMIN') {
       callGet(`${apiList.order}/conf/`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -33,7 +34,7 @@ const TimeOrder = ({ role = '', id }) => {
         setIsLoading(false);
       });
     }
-  }, [role, isLoading]);
+  }, [isLoading]);
 
   const calculateQpAmount = () => {
     if (data?.prePayment) {
@@ -57,6 +58,8 @@ const TimeOrder = ({ role = '', id }) => {
         qpAmount={calculateQpAmount()}
         open={openEdit}
         setOpen={setOpenEdit}
+        setStepDone={setStepDone}
+        setCurrentStep={setCurrentStep}
       />
 
       <div className='flex justify-between items-center gap-4.5'>
@@ -64,7 +67,7 @@ const TimeOrder = ({ role = '', id }) => {
           Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'}
         </p>
 
-        {role === 'super_admin' || (
+        {getRole() === 'SUPER_ADMIN' || (
           <button
             className='normal_btn gap-2'
             onClick={() => setOpenEdit(true)}
