@@ -17,12 +17,18 @@ const Photo = ({
 
   useLayoutEffect(() => {
     if (image) {
+      console.log('first');
+
       if (noIMG_URL) {
+        console.log('second 1');
         setPhoto(image);
       } else {
+        console.log('second 2');
         setPhoto(IMG_URL + image);
       }
     } else {
+      console.log('third');
+
       setPhoto(defaultImage);
     }
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
@@ -39,7 +45,11 @@ const Photo = ({
         width={480}
         height={480}
         priority
-        onError={() => setPhoto(defaultImage)}
+        // onError={() => setPhoto(defaultImage)}
+        onError={(e) => {
+          e.target.onerror = null;
+          e.target.src = defaultImage;
+        }}
       />
     </figure>
   );

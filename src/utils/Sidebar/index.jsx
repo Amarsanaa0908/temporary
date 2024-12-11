@@ -283,7 +283,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   <div className='relative m-1'>
                     <Photo
                       className='w-8 h-8'
-                      image={userInfo?.profileImage}
+                      // image={userInfo?.profileImage}
+                      image='/uploads/id/PTgcmuifRcodRoEhWpPR.png'
                       avatar
                     />
 
