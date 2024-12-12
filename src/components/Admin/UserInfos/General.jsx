@@ -162,6 +162,7 @@ const General = ({ userID, setUserType }) => {
               {data.images.map((image) => (
                 <Photo
                   key={uuid()}
+                  className='w-[260px]'
                   image={image}
                   defaultImage='/images/identity_card_front.svg'
                 />

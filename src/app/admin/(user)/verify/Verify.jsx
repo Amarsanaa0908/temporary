@@ -62,6 +62,7 @@ const Verify = ({ title }) => {
         cancelText={isReject || 'Татгалзах'}
         open={openDoc}
         widthFit
+        scrolling
         onOK={() => checkFilesOnClick(isReject ? 'reject' : 'approve')}
         onCancel={() => setIsReject(!isReject)}
         onClose={onCloseHandler}

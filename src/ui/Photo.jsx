@@ -1,7 +1,6 @@
 'use client';
 
 import { useLayoutEffect, useState } from 'react';
-import Image from 'next/image';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
@@ -28,19 +27,17 @@ const Photo = ({
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
-    <div className={['relative', className].join(' ')}>
-      <Image
+    <figure className={className}>
+      <img
         className={[
           'w-full h-full object-cover',
-          avatar || rounded ? 'rounded-full' : 'rounded',
+          avatar || rounded ? 'rounded-full' : 'rounded-md',
         ].join(' ')}
         src={photo}
         alt='photo'
-        fill
-        sizes='100wv'
         onError={() => setPhoto(defaultImage)}
       />
-    </div>
+    </figure>
   );
 };
 

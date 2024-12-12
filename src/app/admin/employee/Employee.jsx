@@ -43,6 +43,7 @@ const Employee = ({ title }) => {
         title='Ажилтаны мэдээлэл'
         open={openInfo}
         widthFit
+        scrolling
         onClose={closeInfoHandler}
       >
         <div className='flex flex-col gap-4 pb-4 sm:pb-0'>
@@ -64,7 +65,7 @@ const Employee = ({ title }) => {
 
           <Infos>
             <Photo
-              className='w-14'
+              className='w-14 h-14'
               image={info?.image}
               avatar
             />
