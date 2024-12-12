@@ -37,6 +37,7 @@ const Photo = ({
         src={photo}
         alt='photo'
         fill
+        sizes='100wv'
         onError={() => setPhoto(defaultImage)}
       />
     </div>
