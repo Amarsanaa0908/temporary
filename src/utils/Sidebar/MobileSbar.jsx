@@ -27,7 +27,7 @@ const MobileSbar = ({
   return (
     <div className='h-header block sm:hidden'>
       <div className='background_img_1 fixed z-modal w-screen h-header bg-white border-b border-white'>
-        <div className='h-full flex justify-between items-center px-3'>
+        <div className='h-full flex justify-between items-center px-4.5'>
           <button
             className='normal_btn p-2'
             onClick={() => setShownDrawer((prev) => !prev)}

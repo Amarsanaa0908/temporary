@@ -5,7 +5,7 @@ import { Photo, Select, Table } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { timetableC } from '@/lib/TableColumns/Admin/User/timetableC';
 import { apiList, callGet } from '@/axios/api';
-import EditTimes from '@/components/Modals/Settings/Timetable/EditTimes';
+import ActionTimes from '@/components/Modals/Settings/Timetable/ActionTimes';
 
 const TimetableTab = ({ setStepDone }) => {
   const { userInfo } = useMainContext();
@@ -67,7 +67,8 @@ const TimetableTab = ({ setStepDone }) => {
 
   return (
     <div className='flex flex-col gap-4.5'>
-      <EditTimes
+      <ActionTimes
+        employeeID={choseEmployee}
         open={openEdit}
         setIsLoading={setIsLoading}
         setOpen={setEditOpen}

@@ -5,7 +5,7 @@ import { v4 as uuid } from 'uuid';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
-const EditTimes = ({
+const ActionTimes = ({
   employeeID,
   open,
   setIsLoading,
@@ -515,4 +515,4 @@ const EditTimes = ({
   );
 };
 
-export default EditTimes;
+export default ActionTimes;

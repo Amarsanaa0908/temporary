@@ -17,8 +17,6 @@ import {
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
 
-let badge = 1;
-
 const MENU_WIDTH = 'w-[260px]';
 const SMALL_MENU_WIDTH = 'w-[80px]';
 const MIN_ICON_WIDTH = 'min-w-[42px]';
@@ -72,10 +70,18 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   };
 
   const renderBadgeNumber = () => {
+    let badge;
+
+    if (userInfo?.cnt > 0) {
+      const { cnt } = userInfo;
+
+      badge = cnt > 9 ? '9+' : cnt;
+    }
+
     if (badge) {
       return (
         <p className='absolute -top-[6px] -right-[10px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
-          9+
+          {badge}
         </p>
       );
     }
