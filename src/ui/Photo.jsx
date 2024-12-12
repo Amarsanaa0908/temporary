@@ -31,6 +31,8 @@ const Photo = ({
 
       setPhoto(defaultImage);
     }
+
+    console.log('BOOM');
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
@@ -40,16 +42,17 @@ const Photo = ({
           'w-full h-full object-cover',
           avatar || rounded ? 'rounded-full' : 'rounded',
         ].join(' ')}
-        src={photo}
+        // src={photo}
+        src='https://testapi.timex.mn/uploads/id/PTgcmuifRcodRoEhWpPR.png'
         alt='photo'
         width={480}
         height={480}
         priority
-        // onError={() => setPhoto(defaultImage)}
-        onError={(e) => {
-          e.target.onerror = null;
-          e.target.src = defaultImage;
-        }}
+        onError={() => setPhoto(defaultImage)}
+        // onError={(e) => {
+        //   e.target.onerror = null;
+        //   e.target.src = defaultImage;
+        // }}
       />
     </figure>
   );

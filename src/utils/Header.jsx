@@ -25,6 +25,8 @@ const Header = () => {
   const [shownToggle, setShownToggle] = useState(false);
 
   useEffect(() => {
+    console.log('Hello World!');
+
     setToken(getToken());
     setRole(getRole());
     setUserStatus(getUserStatus());
