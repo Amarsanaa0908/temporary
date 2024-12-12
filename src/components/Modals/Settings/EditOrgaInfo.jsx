@@ -300,6 +300,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
         open={openMap}
         widthFit
         okText='Сонгох'
+        noCloseIcon
         onOK={saveMapOnClick}
         onCancel={() => setOpenMap(false)}
       >

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import moment from 'moment';
 import { v4 as uuid } from 'uuid';
-import { numberWithCommas } from '@/lib/helper';
+import { formatAmount } from '@/lib/helper';
 import { dateFormats } from '@/lib/constants';
 import { Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
@@ -97,7 +97,7 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between',
+                    'flex justify-between items-center gap-2',
                     curFrequency.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
@@ -122,15 +122,16 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between',
+                    'flex justify-between items-center gap-2',
                     curIncome.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
                   ].join(' ')}
                 >
-                  {income.name}
+                  <p className='w-24 truncate'>{income.name}</p>
+
                   <b className='text-sm font-semibold'>
-                    {numberWithCommas(income.value)}₮
+                    {formatAmount(income.value).formatted}
                   </b>
                 </li>
               ))}
@@ -149,13 +150,14 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between',
+                    'flex justify-between items-center gap-2',
                     serFrequency.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
                   ].join(' ')}
                 >
-                  {frequency.name}
+                  <p className='w-28 truncate'>{frequency.name}</p>
+
                   <b className='text-sm font-semibold'>{frequency.value}</b>
                 </li>
               ))}
@@ -174,15 +176,16 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between',
+                    'flex justify-between items-center gap-2',
                     serIncome.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
                   ].join(' ')}
                 >
-                  {income.name}
+                  <p className='w-28 truncate'>{income.name}</p>
+
                   <b className='text-sm font-semibold'>
-                    {numberWithCommas(income.value)}₮
+                    {formatAmount(income.value).formatted}
                   </b>
                 </li>
               ))}

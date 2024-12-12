@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { formatAmount } from '@/lib/helper';
 import { FormElement, InputAddon, Modal, Select, Textarea } from '@/ui';
 import { apiList, callGet, callPost, callPut } from '@/axios/api';
 
@@ -157,6 +158,8 @@ const ActionService = ({
   const saveOnSubmit = () => {
     setIsLoading(true);
 
+    const _price = formatAmount(getValues('price')).parse;
+
     let DATA = {
       name: getValues('name'),
       category: getValues('category_code'),
@@ -164,7 +167,7 @@ const ActionService = ({
       subCategoryName: getValues('sub_category_name'),
       typeCode: getValues('type_code'),
       description: getValues('description'),
-      price: parseFloat(getValues('price')),
+      price: parseFloat(_price),
       duration: getValues('duration_code'),
       memo: getValues('memo'),
     };
@@ -330,12 +333,13 @@ const ActionService = ({
           defaultValue={watch('price') ?? ''}
           render={({ field: { onChange, value } }) => (
             <InputAddon
-              type='number'
               after='₮'
-              value={value}
+              value={formatAmount(value, 1).formatted}
               alert={errors.price}
               noArrow
-              onChange={onChange}
+              onChange={(e) =>
+                onChange(formatAmount(e.target.value, 1).formatted)
+              }
             />
           )}
         />

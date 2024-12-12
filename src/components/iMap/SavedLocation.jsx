@@ -53,6 +53,14 @@ const SavedLocation = ({ initialLat, initialLng }) => {
           // Save the map instance to the ref
           mapInstanceRef.current = map;
 
+          // Disable map interactions
+          map.dragging.disable();
+          map.touchZoom.disable();
+          map.doubleClickZoom.disable();
+          map.scrollWheelZoom.disable();
+          map.boxZoom.disable();
+          map.keyboard.disable();
+
           // Add marker
           const marker = Leaflet.marker([initialLat, initialLng]).addTo(map);
           marker.bindPopup('Таны хадгалсан байршил').openPopup();

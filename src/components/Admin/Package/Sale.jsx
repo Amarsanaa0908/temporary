@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { formatAmount } from '@/lib/helper';
 import { Checkbox, DatePicker, FormElement, InputAddon } from '@/ui';
-import { numberWithCommas } from '@/lib/helper';
 
 const schema = (hasDuration) =>
   Yup.object().shape({
@@ -50,7 +50,7 @@ const Sale = ({ amount, setOpen }) => {
         <span>
           <p className='text-sm mb-[2px]'>Багцын үнэ:</p>
           <p className='h-[34px] flex items-center bg-grey rounded-lg px-2'>
-            {numberWithCommas(amount)}₮
+            {formatAmount(amount).formatted}
           </p>
         </span>
 
@@ -74,10 +74,12 @@ const Sale = ({ amount, setOpen }) => {
         </FormElement>
       </div>
 
-      <div className='flex items-center gap-1 text-sm'>
-        <b className='text-gray-700 font-medium'>Хямдралтай үнэ:</b>
-        <p>{numberWithCommas(saledAmount)}₮</p>
-      </div>
+      {saledAmount && (
+        <div className='flex items-center gap-1 text-sm'>
+          <b className='text-gray-700 font-medium'>Хямдралтай үнэ:</b>
+          <p>{formatAmount(saledAmount).formatted}</p>
+        </div>
+      )}
 
       <Checkbox
         checked={hasDuration}

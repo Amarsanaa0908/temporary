@@ -56,16 +56,25 @@ export const getIfEmpty = (value, enableNull = false) => {
   }
 };
 
-export function numberWithCommas(number) {
-  try {
-    let parts = number?.toString().split('.');
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+export const formatAmount = (value, noCurrency) => {
+  let res = {
+    formatted: '',
+    parse: '',
+  };
 
-    return parts.join('.');
-  } catch (e) {
-    return number;
+  if (value) {
+    const strValue = String(value);
+    const digits = strValue.replace(/\D/g, ''); // Remove non-digit characters
+
+    res = {
+      formatted:
+        digits.replace(/\B(?=(\d{3})+(?!\d))/g, '’') + (noCurrency ? '' : '₮'), // Add commas
+      parse: strValue.replace(/’/g, ''), // Remove commas
+    };
   }
-}
+
+  return res;
+};
 
 export const formatNumberSpace = (number) => {
   return number.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');

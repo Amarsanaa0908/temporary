@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { numberWithCommas } from '@/lib/helper';
+import { formatAmount } from '@/lib/helper';
 import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
 import { apiList, callGet } from '@/axios/api';
 import EditTimeOrder from '../Modals/Settings/EditTimeOrder';
@@ -44,8 +44,8 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
       const acc = prePayment - qp;
 
       return {
-        qp: numberWithCommas(qp),
-        acc: numberWithCommas(acc),
+        qp: formatAmount(qp).formatted,
+        acc: formatAmount(acc).formatted,
       };
     }
   };
@@ -84,18 +84,14 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
               <CardMinusIcon />
 
               <p className='text-gray-500 my-1'>Qpay шимтгэл 1.0%</p>
-              <b>
-                {calculateQpAmount() ? `${calculateQpAmount().qp}₮` : '---'}
-              </b>
+              <b>{calculateQpAmount() ? calculateQpAmount().qp : '---'}</b>
             </li>
 
             <li>
               <CardPlusIcon />
 
               <p className='text-gray-500 my-1'>Дансанд орох дүн</p>
-              <b>
-                {calculateQpAmount() ? `${calculateQpAmount().acc}₮` : '---'}
-              </b>
+              <b>{calculateQpAmount() ? calculateQpAmount().acc : '---'}</b>
             </li>
           </ul>
 

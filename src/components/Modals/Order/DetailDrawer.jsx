@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
 import { v4 as uuid } from 'uuid';
 import moment from 'moment';
-import { getIfEmpty, numberWithCommas } from '@/lib/helper';
+import { formatAmount, getIfEmpty } from '@/lib/helper';
 import { Drawer, InputAddon, Photo } from '@/ui';
 import { MailDotIcon } from '@/utils/icons';
 import Box from '@/utils/Box';
@@ -119,7 +119,7 @@ const DetailDrawer = ({
     }
 
     return {
-      string: numberWithCommas(total_pay) + '₮',
+      string: formatAmount(total_pay).formatted,
       int: total_pay,
     };
   };
@@ -134,7 +134,7 @@ const DetailDrawer = ({
       pay = total;
     }
 
-    return numberWithCommas(pay) + '₮';
+    return formatAmount(pay).formatted;
   };
 
   const priceOnChange = (id, e) => {
@@ -333,7 +333,7 @@ const DetailDrawer = ({
                         {service.name}
 
                         <b className='text-primary'>
-                          {numberWithCommas(service.price)}₮
+                          {formatAmount(service.price).formatted}
                         </b>
                       </li>
                     ))}
@@ -442,14 +442,13 @@ const DetailDrawer = ({
                             <span className='w-32'>
                               <InputAddon
                                 after='₮'
-                                type='number'
                                 defaultValue={service.price}
                                 noArrow
                                 onBlur={(e) => priceOnChange(service.id, e)}
                               />
                             </span>
                           ) : (
-                            <b>{numberWithCommas(service.price)}₮</b>
+                            <b>{formatAmount(service.price).formatted}</b>
                           )}
                         </li>
                       ))}
@@ -464,7 +463,7 @@ const DetailDrawer = ({
                           <b>Урьдчилгаа</b>
 
                           <b className='text-red-500'>
-                            -{numberWithCommas(data.prePayment)}₮
+                            -{formatAmount(data.prePayment).formatted}
                           </b>
                         </li>
                       ) : null}

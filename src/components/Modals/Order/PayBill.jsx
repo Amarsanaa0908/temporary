@@ -1,4 +1,4 @@
-import { numberWithCommas } from '@/lib/helper';
+import { formatAmount } from '@/lib/helper';
 import { Modal, Photo } from '@/ui';
 import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
 
@@ -42,14 +42,14 @@ const PayBill = ({ open, qrCode, onClose, totalAmount }) => {
             <CardMinusIcon />
 
             <p className='text-gray-500 my-1'>Qpay шимтгэл 1.0%</p>
-            <b>{numberWithCommas(calculateAmount().commission)}₮</b>
+            <b>{formatAmount(calculateAmount().commission).formatted}</b>
           </li>
 
           <li>
             <CardPlusIcon />
 
             <p className='text-gray-500 my-1'>Дансанд орох дүн</p>
-            <b>{numberWithCommas(calculateAmount().amount)}₮</b>
+            <b>{formatAmount(calculateAmount().amount).formatted}</b>
           </li>
         </ul>
       </div>

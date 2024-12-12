@@ -1,10 +1,6 @@
 import { LuCopy } from 'react-icons/lu';
 import { Modal, Tooltip } from '@/ui';
-import {
-  copyClipboard,
-  formatNumberSpace,
-  numberWithCommas,
-} from '@/lib/helper';
+import { copyClipboard, formatAmount, formatNumberSpace } from '@/lib/helper';
 
 const Payment = ({ data, open, setOpen }) => {
   return (
@@ -92,7 +88,7 @@ const Payment = ({ data, open, setOpen }) => {
           <p className='ml-2 sm:ml-0'>Гүйлгээний дүн</p>
 
           <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2'>
-            <p>{numberWithCommas(parseInt(data?.amt))}₮</p>
+            <p>{formatAmount(data?.amt).formatted}</p>
             <input
               id='amt'
               className='hidden'

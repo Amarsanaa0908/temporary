@@ -1,7 +1,9 @@
 'use client';
 
-import { apiList, callGet } from '@/axios/api';
+import { useEffect, useState } from 'react';
+import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
+import { formatAmount } from '@/lib/helper';
 import { Photo } from '@/ui';
 import {
   CorporateIcon,
@@ -14,8 +16,7 @@ import {
   ThunderIcon,
   TransactionIcon,
 } from '@/utils/icons';
-import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { apiList, callGet } from '@/axios/api';
 
 const MyPackage = () => {
   const [data, setData] = useState();
@@ -141,7 +142,9 @@ const MyPackage = () => {
         </span>
 
         <span className='flex items-end'>
-          <b className='text-2xl'>{data?.packagePrice}₮</b>
+          <b className='text-2xl'>
+            {formatAmount(data?.packagePrice).formatted}
+          </b>
           <p className='text-sm text-gray-500 pb-1'>/{data?.interval}</p>
         </span>
       </div>

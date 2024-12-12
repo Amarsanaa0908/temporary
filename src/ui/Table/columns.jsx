@@ -5,7 +5,7 @@ import moment from 'moment';
 import { v4 as uuid } from 'uuid';
 import { Tooltip } from '@/ui';
 import { dataType, dateFormats } from '@/lib/constants';
-import { getIfEmpty, numberWithCommas } from '@/lib/helper';
+import { formatAmount, getIfEmpty } from '@/lib/helper';
 import { BinIcon, SettingsIcon } from '@/utils/icons';
 
 const getStatus = (value) => {
@@ -135,8 +135,7 @@ export const GetColumns = ({
           ...col,
           shownSort: true,
           cell: ({ getValue }) =>
-            getIfEmpty(getValue(), true) &&
-            `${numberWithCommas(parseInt(getValue()))}₮`,
+            getIfEmpty(getValue(), true) && formatAmount(getValue()).formatted,
         };
       } else if (String(col.accessorKey).includes('status')) {
         return {

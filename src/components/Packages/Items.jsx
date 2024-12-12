@@ -14,7 +14,7 @@ import {
   TransactionIcon,
 } from '@/utils/icons';
 import { getRole } from '@/lib/auth';
-import { numberWithCommas } from '@/lib/helper';
+import { formatAmount } from '@/lib/helper';
 import { useAlert } from '@/context/AlertContext';
 import Setting from '../Modals/Packages/Setting';
 import Activation from '../Modals/Packages/Activation';
@@ -201,9 +201,7 @@ const Items = ({
           <p className='text-sm text-gray-500'>{PACK_PRO.desc}</p>
 
           <span className='flex items-end'>
-            <b className='text-xl'>
-              {numberWithCommas(parseInt(packPro?.amt))}₮
-            </b>
+            <b className='text-xl'>{formatAmount(packPro?.amt).formatted}</b>
             <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
           </span>
 
@@ -261,9 +259,7 @@ const Items = ({
           <p className='text-sm text-gray-500'>{PACK_TEAM.desc}</p>
 
           <span className='flex items-end'>
-            <b className='text-xl'>
-              {numberWithCommas(parseInt(packTeam?.amt))}₮
-            </b>
+            <b className='text-xl'>{formatAmount(packTeam?.amt).formatted}</b>
             <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
           </span>
 
@@ -308,7 +304,7 @@ const Items = ({
 
           <span className='flex items-end'>
             <b className='text-xl'>
-              {numberWithCommas(parseInt(packBusiness?.amt))}₮
+              {formatAmount(packBusiness?.amt).formatted}
             </b>
             <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
           </span>
