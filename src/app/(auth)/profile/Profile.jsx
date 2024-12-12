@@ -64,8 +64,9 @@ const Profile = ({ title }) => {
         >
           <div className='flex flex-col gap-4'>
             <div className='flex flex-col items-center gap-4 border-2 rounded-xl p-16'>
-              <div className='relative w-[68px] h-[68px]'>
+              <div className='relative w-16 h-16'>
                 <Photo
+                  className='w-16 h-16'
                   image={userInfo?.profileImage}
                   avatar
                 />

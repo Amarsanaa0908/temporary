@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { LuMenu, LuPower } from 'react-icons/lu';
 import { useBaseContext } from '@/context/BaseContext';
 import { useAlert } from '@/context/AlertContext';
@@ -25,8 +24,6 @@ const Header = () => {
   const [shownToggle, setShownToggle] = useState(false);
 
   useEffect(() => {
-    console.log('Hello World!');
-
     setToken(getToken());
     setRole(getRole());
     setUserStatus(getUserStatus());

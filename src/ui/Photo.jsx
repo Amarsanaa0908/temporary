@@ -17,44 +17,29 @@ const Photo = ({
 
   useLayoutEffect(() => {
     if (image) {
-      console.log('first');
-
       if (noIMG_URL) {
-        console.log('second 1');
         setPhoto(image);
       } else {
-        console.log('second 2');
         setPhoto(IMG_URL + image);
       }
     } else {
-      console.log('third');
-
       setPhoto(defaultImage);
     }
-
-    console.log('BOOM');
   }, [image, noIMG_URL, IMG_URL, defaultImage]);
 
   return (
-    <figure className={className}>
+    <div className={['relative', className].join(' ')}>
       <Image
         className={[
           'w-full h-full object-cover',
           avatar || rounded ? 'rounded-full' : 'rounded',
         ].join(' ')}
-        // src={photo}
-        src='https://testapi.timex.mn/uploads/id/PTgcmuifRcodRoEhWpPR.png'
+        src={photo}
         alt='photo'
-        width={480}
-        height={480}
-        priority
+        fill
         onError={() => setPhoto(defaultImage)}
-        // onError={(e) => {
-        //   e.target.onerror = null;
-        //   e.target.src = defaultImage;
-        // }}
       />
-    </figure>
+    </div>
   );
 };
 

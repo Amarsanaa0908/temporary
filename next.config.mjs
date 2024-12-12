@@ -2,13 +2,12 @@
 
 const nextConfig = {
   images: {
-    // remotePatterns: [
-    //   {
-    //     protocol: 'https',
-    //     hostname: '**',
-    //   },
-    // ],
-    domains: ['testapi.timex.mn'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
   },
   output: 'standalone',
 };

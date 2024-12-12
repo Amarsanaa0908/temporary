@@ -283,10 +283,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   <div className='relative m-1'>
                     <Photo
                       className='w-8 h-8'
-                      // image={userInfo?.profileImage}
-                      image='https://testapi.timex.mn/uploads/id/PTgcmuifRcodRoEhWpPR.png'
+                      image={userInfo?.profileImage}
                       avatar
-                      noIMG_URL
                     />
 
                     {smallMenu && (
