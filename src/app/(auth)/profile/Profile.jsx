@@ -21,6 +21,7 @@ import { Photo } from '@/ui';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
 import EditProfile from '@/components/Modals/EditProfile';
+import ConfirmNewPhone from '@/components/Modals/ConfirmNewPhone';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -32,7 +33,9 @@ const Profile = ({ title }) => {
   const [role, setRole] = useState('');
   const [userStatus, setUserStatus] = useState('');
   const [which, setWhich] = useState('');
-  const [openModal, setOpenModal] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const [newPhoneNumber, setNewPhoneNumber] = useState('');
+  const [openCofirmNew, setOpenCofirmNew] = useState(false);
 
   useEffect(() => {
     setRole(getRole());
@@ -41,7 +44,7 @@ const Profile = ({ title }) => {
 
   const openModalHandler = (_which) => {
     setWhich(_which);
-    setOpenModal(true);
+    setOpenEdit(true);
   };
 
   return (
@@ -49,8 +52,16 @@ const Profile = ({ title }) => {
       <EditProfile
         which={which}
         data={userInfo}
-        open={openModal}
-        setOpen={setOpenModal}
+        open={openEdit}
+        showCofirmNew={() => setOpenCofirmNew(true)}
+        setNewPhoneNumber={setNewPhoneNumber}
+        setOpen={setOpenEdit}
+      />
+
+      <ConfirmNewPhone
+        newPhoneNumber={newPhoneNumber}
+        open={openCofirmNew}
+        setOpen={setOpenCofirmNew}
       />
 
       <div
