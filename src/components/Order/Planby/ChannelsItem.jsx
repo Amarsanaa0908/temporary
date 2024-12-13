@@ -1,6 +1,6 @@
-import { ChannelBox, ChannelLogo } from '@nessprim/planby-pro';
-import { GoPlusCircle } from 'react-icons/go';
 import { useRouter } from 'next/navigation';
+import { GoPlusCircle } from 'react-icons/go';
+import { ChannelBox, ChannelLogo } from '@nessprim/planby-pro';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
@@ -34,7 +34,7 @@ const ChannelsItem = ({ channel, ...rest }) => {
           <GoPlusCircle size={38} />
         ) : (
           <ChannelLogo
-            className='min-w-12 min-h-12 rounded-full'
+            className='min-w-12 min-h-12 object-cover rounded-full'
             src={id === 'empty' || IMG_URL + profileImg}
             width={42}
             height={42}

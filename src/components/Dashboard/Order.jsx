@@ -96,15 +96,16 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
             onChange={handleChange}
           />
 
-          <b className='font-medium'>
+          <b className='text-sm font-medium'>
             {subtractDate} ~ {moment().format(dateFormats.WITHOUT_TIME)}
           </b>
         </span>
 
         <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-4'>
+          <span className='flex justify-between text-sm mb-4'>
             <b className='font-semibold'>Захиалга</b>
-            (7 хоногоор)
+
+            <p className='font-light'>(7 хоногоор)</p>
           </span>
 
           <BarChart
@@ -117,9 +118,10 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
 
       <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
         <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-4'>
+          <span className='flex justify-between text-sm mb-4'>
             <b className='font-semibold'>Захиалгын дундаж</b>
-            (Гарагаар)
+
+            <p className='font-light'>(Гарагаар)</p>
           </span>
 
           <BarChart
@@ -129,9 +131,10 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
         </div>
 
         <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-4'>
+          <span className='flex justify-between text-sm mb-4'>
             <b className='font-semibold'>Захиалгын дундаж</b>
-            (Цагаар)
+
+            <p className='font-light'>(Цагаар)</p>
           </span>
 
           <BarChart

@@ -79,16 +79,17 @@ const Tops = ({ branchID }) => {
           onChange={handleChange}
         />
 
-        <b className='font-medium'>
+        <b className='text-sm font-medium'>
           {subtractDate} ~ {moment().format(dateFormats.WITHOUT_TIME)}
         </b>
       </span>
 
       <ul className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4.5'>
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-3'>
+          <span className='flex justify-between text-sm mb-3'>
             <b className='font-semibold'>Топ 10 үйлчлүүлэгч</b>
-            (Давтамжаар)
+
+            <p className='font-light'>(Давтамжаар)</p>
           </span>
 
           <ul className='flex flex-col gap-2'>
@@ -97,23 +98,24 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between items-center gap-2',
+                    'flex justify-between items-center gap-2 text-sm',
                     curFrequency.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
                   ].join(' ')}
                 >
                   {frequency.name}
-                  <b className='text-sm font-semibold'>{frequency.value}</b>
+                  <b className='font-semibold'>{frequency.value}</b>
                 </li>
               ))}
           </ul>
         </li>
 
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-3'>
+          <span className='flex justify-between text-sm mb-3'>
             <b className='font-semibold'>Топ 10 үйлчлүүлэгч</b>
-            (Орлогоор)
+
+            <p className='font-light'>(Орлогоор)</p>
           </span>
 
           <ul className='flex flex-col gap-2'>
@@ -122,7 +124,7 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between items-center gap-2',
+                    'flex justify-between items-center gap-2 text-sm',
                     curIncome.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
@@ -130,7 +132,7 @@ const Tops = ({ branchID }) => {
                 >
                   <p className='w-24 truncate'>{income.name}</p>
 
-                  <b className='text-sm font-semibold'>
+                  <b className='font-semibold'>
                     {formatAmount(income.value).formatted}
                   </b>
                 </li>
@@ -139,9 +141,10 @@ const Tops = ({ branchID }) => {
         </li>
 
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-3'>
+          <span className='flex justify-between text-sm mb-3'>
             <b className='font-semibold'>Топ 5 үйлчилгээ</b>
-            (Давтамжаар)
+
+            <p className='font-light'>(Давтамжаар)</p>
           </span>
 
           <ul className='flex flex-col gap-2'>
@@ -150,7 +153,7 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between items-center gap-2',
+                    'flex justify-between items-center gap-2 text-sm',
                     serFrequency.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
@@ -158,16 +161,17 @@ const Tops = ({ branchID }) => {
                 >
                   <p className='w-28 truncate'>{frequency.name}</p>
 
-                  <b className='text-sm font-semibold'>{frequency.value}</b>
+                  <b className='font-semibold'>{frequency.value}</b>
                 </li>
               ))}
           </ul>
         </li>
 
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
-          <span className='flex justify-between mb-3'>
+          <span className='flex justify-between text-sm mb-3'>
             <b className='font-semibold'>Топ 5 үйлчилгээ</b>
-            (Орлогоор)
+
+            <p className='font-light'>(Орлогоор)</p>
           </span>
 
           <ul className='flex flex-col gap-2'>
@@ -176,7 +180,7 @@ const Tops = ({ branchID }) => {
                 <li
                   key={uuid()}
                   className={[
-                    'flex justify-between items-center gap-2',
+                    'flex justify-between items-center gap-2 text-sm',
                     serIncome.length !== idx + 1
                       ? 'border-b border-b-primary pb-2'
                       : '',
@@ -184,7 +188,7 @@ const Tops = ({ branchID }) => {
                 >
                   <p className='w-28 truncate'>{income.name}</p>
 
-                  <b className='text-sm font-semibold'>
+                  <b className='font-semibold'>
                     {formatAmount(income.value).formatted}
                   </b>
                 </li>

@@ -15,12 +15,11 @@ import AdminLayout from '@/layouts/AdminLayout';
 const User = ({ title }) => {
   const router = useRouter();
 
-  const { showAlert } = useAlert();
+  const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
   const [openDoc, setOpenDoc] = useState(false);
   const [docs, setDocs] = useState([]);
-  const [id, setID] = useState('');
 
   const actionsHandler = (key, data) => {
     switch (key) {
@@ -30,8 +29,6 @@ const User = ({ title }) => {
         break;
 
       case 'DELETE':
-        setID(data.id);
-
         showAlert({
           content: (
             <p>
@@ -45,8 +42,8 @@ const User = ({ title }) => {
           onYes: async () => {
             setIsLoading(true);
 
-            await callDelete(`${apiList.admin}/?id=${id}`);
-
+            await callDelete(`${apiList.admin}/?id=${data.id}`);
+            hideAlert();
             setIsLoading(false);
           },
         });

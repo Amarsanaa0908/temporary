@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useMainContext } from '@/context/MainContext';
-import { getRole, getUserStatus, setRole } from '@/lib/auth';
+import { getRole, getUserStatus } from '@/lib/auth';
 import { Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -15,7 +15,7 @@ import TopEmployees from '@/components/Dashboard/TopEmployees';
 const Dashboard = ({ title }) => {
   const { userInfo } = useMainContext();
 
-  const [role, setUserRole] = useState('');
+  const [role, setRole] = useState('');
   const [userStatus, setUserStatus] = useState('');
   const [branchID, setBranchID] = useState('');
   const [branches, setBranches] = useState([]);
