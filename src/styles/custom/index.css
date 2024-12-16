@@ -1,6 +1,7 @@
 @import './planby.css';
 @import './pagination.css';
 @import './rc_tooltip.css';
+@import './minimal_modal.css';
 @import './date_picker.css';
 @import './imap.css';
 
@@ -12,18 +13,6 @@
 }
 .Toastify__close-button:hover {
   color: red;
-}
-
-.modal__body {
-  overflow-y: unset;
-}
-.modal__close-button {
-  background: unset;
-  box-shadow: unset;
-  padding: unset;
-
-  min-width: 28px;
-  min-height: 28px;
 }
 
 .vi__container input:hover,

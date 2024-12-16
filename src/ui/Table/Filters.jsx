@@ -11,8 +11,9 @@ const Filters = ({
   filterMap,
   noFilter,
   createButtonText,
-  enableDownload,
+  downloadTitle,
   setFilterMap,
+  downloadHandler,
   createHandler,
 }) => {
   const [searchCols, setSearchCols] = useState();
@@ -179,8 +180,8 @@ const Filters = ({
         className='rounded_input w-full'
         placeholder='Хайх...'
         // value={header.column.getFilterValue() ?? ''}
-        // onChange={(e) => header.column.setFilterValue(e.target.value)}
         value={filterMap.get(KEY)?.filtering ?? ''}
+        // onChange={(e) => header.column.setFilterValue(e.target.value)}
         onChange={(e) => onChangeHandler(KEY, e.target.value, dataType.TEXT)}
       />
     );
@@ -285,32 +286,33 @@ const Filters = ({
         </div>
       )}
 
-      <div
-        className={[
-          'flex gap-4',
-          // excelAPI ? 'justify-between' : 'justify-end',
-          'justify-between',
-        ].join(' ')}
-      >
+      <div className='flex justify-between'>
         <span className='flex gap-4'>
           {createHandler && (
             <button
-              className='gap-1'
+              className='h-auto gap-1 text-sm py-1 px-[6px]'
               onClick={createHandler}
             >
               {createButtonText}
             </button>
           )}
 
-          {enableDownload && <button>Татах</button>}
+          {downloadTitle && (
+            <button
+              className='h-auto gap-1 text-sm py-1 px-[6px]'
+              onClick={downloadHandler}
+            >
+              Татах
+            </button>
+          )}
         </span>
 
         {noFilter || (
           <button
-            className='normal_btn gap-1'
+            className='normal_btn h-auto gap-1 text-sm py-1 px-[6px]'
             onClick={() => setFilterMap(new Map())}
           >
-            <CleanIcon /> Цэвэрлэх
+            <CleanIcon size={18} /> Цэвэрлэх
           </button>
         )}
       </div>

@@ -338,7 +338,7 @@ const Filters = ({
               )}).xlsx`
             );
           } else {
-            Notification.error({ desc: 'Түр хүлээгээд ахин оролдоно уу' });
+            Notification.error({ desc: 'Түр хүлээгээд дахин оролдоно уу' });
           }
         })
         .catch(() => Notification.error({ desc: 'Дахин оролдоно уу' }));

@@ -8,8 +8,15 @@ import AdminLayout from '@/layouts/AdminLayout';
 const Transaction = ({ title }) => {
   return (
     <AdminLayout>
-      <Box title={title} noDivider>
-        <Table api='/report/admin/transaction' columns={transactionC} />
+      <Box
+        title={title}
+        noDivider
+      >
+        <Table
+          api='/report/admin/transaction'
+          columns={transactionC}
+          downloadTitle={title}
+        />
       </Box>
     </AdminLayout>
   );

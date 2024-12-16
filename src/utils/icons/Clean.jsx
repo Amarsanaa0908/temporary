@@ -1,9 +1,9 @@
-const Clean = ({ color = '#1C1C1C' }) => {
+const Clean = ({ size = 20, color = '#1C1C1C' }) => {
   return (
     <svg
       xmlns='http://www.w3.org/2000/svg'
-      width='20'
-      height='20'
+      width={size}
+      height={size}
       viewBox='0 0 20 20'
       fill='none'
     >

@@ -17,10 +17,10 @@
 
 :root {
   --load_box-z-index: 99999;
-  --notif-z-index: calc(var(--load_box-z-index) - 1);
-  --modal-z-index: calc(var(--notif-z-index) - 1);
-  --tooltip-z-index: calc(var(--modal-z-index) - 1);
-  --header-z-index: calc(var(--tooltip-z-index) - 1);
+  --notif-z-index: calc(var(--load_box-z-index) - 1000);
+  --modal-z-index: calc(var(--notif-z-index) - 1000);
+  --tooltip-z-index: calc(var(--modal-z-index) - 1000);
+  --header-z-index: calc(var(--tooltip-z-index) - 1000);
 
   --primary-color: #6c30ed;
   --dark-color: #1c1c1c;

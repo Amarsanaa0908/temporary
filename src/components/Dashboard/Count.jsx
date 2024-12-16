@@ -49,7 +49,9 @@ const Count = ({ branchID }) => {
             <p
               className={[
                 'w-fit h-fit text-dark rounded-full px-2',
-                data?.week?.diffPercent < 0 ? 'bg-red-500/10' : 'bg-primary/10',
+                data?.week?.diffPercent < 0
+                  ? 'bg-red-500/10 text-red-500'
+                  : 'bg-primary/10 text-primary',
               ].join(' ')}
             >
               {getIfEmpty(data?.week?.diffPercent)}%
@@ -75,8 +77,8 @@ const Count = ({ branchID }) => {
               className={[
                 'w-fit h-fit text-dark rounded-full px-2',
                 data?.month?.diffPercent < 0
-                  ? 'bg-red-500/10'
-                  : 'bg-primary/10',
+                  ? 'bg-red-500/10 text-red-500'
+                  : 'bg-primary/10 text-primary',
               ].join(' ')}
             >
               {getIfEmpty(data?.month?.diffPercent)}%

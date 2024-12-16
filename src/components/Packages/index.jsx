@@ -23,6 +23,7 @@ const Packages = ({ title = '', subtitle }) => {
     'PAYMENT_INTERVAL_MONTH'
   );
 
+  const [settingLoading, setSettingLoading] = useState(false);
   const [packPro, setPackPro] = useState({});
   const [packTeam, setPackTeam] = useState({});
   const [packBusiness, setPackBusiness] = useState({});
@@ -48,6 +49,8 @@ const Packages = ({ title = '', subtitle }) => {
   }, []);
 
   useEffect(() => {
+    setSettingLoading(true);
+
     let API = `${apiList.payment}/conf`;
 
     if (getRole() === 'SUPER_ADMIN') {
@@ -72,10 +75,12 @@ const Packages = ({ title = '', subtitle }) => {
           setPackPro(pack_pro);
           setPackTeam(pack_team);
           setPackBusiness(pack_business);
+
+          setSettingLoading(false);
         }
       }
     );
-  }, [checkedIntervalCode]);
+  }, [settingLoading, checkedIntervalCode]);
 
   const activeFreePack = () => {
     showAlert({
@@ -133,9 +138,11 @@ const Packages = ({ title = '', subtitle }) => {
       <Items
         interval={checkedIntervalName}
         activatedPack={activatedPack}
+        settingLoading={settingLoading}
         packPro={packPro}
         packTeam={packTeam}
         packBusiness={packBusiness}
+        setSettingLoading={setSettingLoading}
       />
     </Box>
   );

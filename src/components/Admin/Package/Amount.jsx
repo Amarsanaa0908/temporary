@@ -1,16 +1,18 @@
 'use client';
 
+import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { FormElement, InputAddon } from '@/ui';
-import { useEffect } from 'react';
+import { formatAmount } from '@/lib/helper';
+import { apiList, callPatch } from '@/axios/api';
 
 const schema = Yup.object({
   amt: Yup.string().required('Үнээ оруулна уу'),
 });
 
-const Amount = ({ amount, setOpen }) => {
+const Amount = ({ info, setIsLoading, setOpen }) => {
   const {
     formState: { errors },
     control,
@@ -23,10 +25,25 @@ const Amount = ({ amount, setOpen }) => {
   });
 
   useEffect(() => {
-    reset({ amt: amount });
-  }, [amount]);
+    reset({ amt: info.amt });
+  }, [info]);
 
-  const saveOnSumbit = () => {};
+  const saveOnSumbit = () => {
+    setIsLoading(true);
+
+    const DATA = {
+      id: info.id,
+      amt: parseInt(formatAmount(getValues('amt')).parse),
+    };
+
+    callPatch(`${apiList.admin}/package`, DATA).then((res) => {
+      if (res?.status) {
+        setOpen(false);
+      }
+
+      setIsLoading(false);
+    });
+  };
 
   return (
     <form
@@ -45,9 +62,11 @@ const Amount = ({ amount, setOpen }) => {
           render={({ field: { onChange, value } }) => (
             <InputAddon
               after='₮'
+              value={formatAmount(value, 1).formatted}
               alert={errors.amt}
-              value={value}
-              onChange={onChange}
+              onChange={(e) =>
+                onChange(formatAmount(e.target.value, 1).formatted)
+              }
             />
           )}
         />
@@ -59,7 +78,7 @@ const Amount = ({ amount, setOpen }) => {
           type='button'
           onClick={() => setOpen(false)}
         >
-          Буцах
+          Болих
         </button>
 
         <button

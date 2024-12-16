@@ -18,6 +18,7 @@ const Employee = ({ title }) => {
         <Table
           api='/report/admin/employee'
           columns={topC(pathname)}
+          downloadTitle={title}
         />
       </Box>
     </AdminLayout>

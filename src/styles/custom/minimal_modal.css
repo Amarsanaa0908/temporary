@@ -1,0 +1,18 @@
+.modal__backdrop {
+  z-index: calc(var(--modal-z-index) - 1);
+}
+.modal__popup {
+  z-index: var(--modal-z-index);
+}
+
+.modal__body {
+  overflow-y: unset;
+}
+.modal__close-button {
+  background: unset;
+  box-shadow: unset;
+  padding: unset;
+
+  min-width: 28px;
+  min-height: 28px;
+}

@@ -8,12 +8,16 @@ import {
 } from '@tanstack/react-table';
 import { FaCaretUp, FaCaretDown } from 'react-icons/fa6';
 import { FiPlusCircle } from 'react-icons/fi';
+import { saveAs } from 'file-saver';
 import Pagination from 'react-responsive-pagination';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
 import { getIfEmpty, getParamsTable } from '@/lib/helper';
 import { ChevronArrow } from '@/utils/icons';
-import { callGetList } from '@/axios/api';
+import { callGetExcelInstance, callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
 import Filters from './Filters';
+import { Notification } from '..';
 
 const Table = ({
   api = '',
@@ -33,10 +37,10 @@ const Table = ({
   =================================== */
   loading,
   actionHeader = 'Үйлдэл',
-  enableDownload = false,
+  downloadTitle = null,
   createButtonText = (
     <>
-      <FiPlusCircle /> Нэмэх
+      <FiPlusCircle size={16} /> Нэмэх
     </>
   ),
   actions = [],
@@ -147,6 +151,38 @@ const Table = ({
     setSortingCol({ [key]: type });
   };
 
+  const downloadHandler = () => {
+    const params = getParamsTable({
+      customQuery,
+      filterMap,
+      sortingCol,
+      currentPage,
+      pageSize,
+      noParams,
+      noPagination: true,
+    });
+
+    if (downloadTitle) {
+      callGetExcelInstance(`${api}${params}`)
+        .then((res) => {
+          if (res) {
+            const blob = new Blob([res.data], {
+              type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            });
+            saveAs(
+              blob,
+              `${downloadTitle} (${moment().format(
+                dateFormats.WITH_TIME
+              )}).xlsx`
+            );
+          } else {
+            Notification.error({ desc: 'Түр хүлээгээд дахин оролдоно уу' });
+          }
+        })
+        .catch(() => Notification.error({ desc: 'Дахин оролдоно уу' }));
+    }
+  };
+
   const rowOnClickHandler = (data, key) => {
     if (rowOnClick && key !== 'action') {
       rowOnClick(data);
@@ -171,8 +207,9 @@ const Table = ({
         filterMap={filterMap}
         noFilter={noFilter}
         createButtonText={createButtonText}
-        enableDownload={enableDownload}
+        downloadTitle={downloadTitle}
         setFilterMap={setFilterMap}
+        downloadHandler={downloadHandler}
         createHandler={createHandler}
       />
 

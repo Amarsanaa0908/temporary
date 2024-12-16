@@ -23,8 +23,8 @@ const MIN_ICON_WIDTH = 'min-w-[42px]';
 const SMALL_MIN_ICON_WIDTH = 'min-w-[80px]';
 
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
-  const { userInfo, fecthUserInfo } = useMainContext();
-  const { showAlert } = useAlert();
+  const { userInfo, setReload, fecthUserInfo } = useMainContext();
+  const { showAlert, hideAlert } = useAlert();
 
   const [role, setRole] = useState('');
   const [menu, setMenu] = useState([]);
@@ -65,7 +65,12 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     showAlert({
       width: 400,
       content: 'Та гарахдаа итгэлтэй байна уу?',
-      onYes: () => destroyTokens(),
+      onYes: async () => {
+        await hideAlert();
+        setReload(true);
+
+        destroyTokens();
+      },
     });
   };
 

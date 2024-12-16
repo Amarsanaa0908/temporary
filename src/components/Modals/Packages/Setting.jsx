@@ -1,17 +1,15 @@
-'use client';
-
-import { useState } from 'react';
 import { Modal, Tabs } from '@/ui';
 import Amount from '@/components/Admin/Package/Amount';
 import Sale from '@/components/Admin/Package/Sale';
 
-const Setting = ({ selectedPack, open, setOpen }) => {
+const Setting = ({ selectedPack, open, setSettingLoading, setOpen }) => {
   const TAB_DATAS = [
     {
       title: 'Үнэ',
       content: (
         <Amount
-          amount={selectedPack.amt}
+          info={selectedPack}
+          setIsLoading={setSettingLoading}
           setOpen={setOpen}
         />
       ),
@@ -20,7 +18,8 @@ const Setting = ({ selectedPack, open, setOpen }) => {
       title: 'Хямдрал',
       content: (
         <Sale
-          amount={selectedPack.amt}
+          info={selectedPack}
+          setIsLoading={setSettingLoading}
           setOpen={setOpen}
         />
       ),

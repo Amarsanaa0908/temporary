@@ -22,9 +22,11 @@ import Activation from '../Modals/Packages/Activation';
 const Items = ({
   interval,
   activatedPack,
+  settingLoading,
   packPro,
   packTeam,
   packBusiness,
+  setSettingLoading,
 }) => {
   const searchParams = useSearchParams();
   const payType = searchParams.get('type');
@@ -111,6 +113,16 @@ const Items = ({
     };
   }
 
+  const getAmount = (main, saled) => {
+    let amount = main;
+
+    if (saled && saled > 0) {
+      amount = saled;
+    }
+
+    return formatAmount(amount).formatted;
+  };
+
   const getButtonDisabled = (_package) => {
     if (payType === 'upgrade') {
       const credit = parseFloat(activatedPack?.credit);
@@ -177,168 +189,214 @@ const Items = ({
   };
 
   return (
-    <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
-      <Activation
-        payType={payType}
-        id={selectedPack.id}
-        open={openActivation}
-        setOpen={setOpenActivation}
-      />
+    packPro &&
+    packTeam &&
+    packBusiness && (
+      <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
+        <Activation
+          payType={payType}
+          id={selectedPack.id}
+          open={openActivation}
+          setOpen={setOpenActivation}
+        />
 
-      <Setting
-        selectedPack={selectedPack}
-        open={openSetting}
-        setOpen={setOpenSetting}
-      />
+        <Setting
+          loading={settingLoading}
+          selectedPack={selectedPack}
+          open={openSetting}
+          setSettingLoading={setSettingLoading}
+          setOpen={setOpenSetting}
+        />
 
-      <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
-        <div className='flex flex-col gap-2'>
-          <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
-            {PACK_PRO.icon}
-          </div>
-
-          <b>{packPro.name}</b>
-          <p className='text-sm text-gray-500'>{PACK_PRO.desc}</p>
-
-          <span className='flex items-end'>
-            <b className='text-xl'>{formatAmount(packPro?.amt).formatted}</b>
-            <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
-          </span>
-
-          <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
-            {PACK_PRO.texts.map((item) => (
-              <li
-                key={uuid()}
-                className='flex items-center gap-2 text-sm'
-              >
-                <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
-                  {item.icon}
-                </div>
-
-                <span>
-                  <b className='font-medium'>{item.title}</b>
-                  <p className='text-gray-500'>{item.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className='border-t pt-2'>
-          <button
-            className='normal_btn w-full bg-grey text-dark mt-2'
-            disabled={getButtonDisabled(packPro, 'Pro')}
-            onClick={() => onClickHandler(1)}
-          >
-            {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
-          </button>
-        </div>
-      </div>
-
-      <div
-        className='flex flex-col justify-between border rounded-3xl p-4.5'
-        style={{
-          background:
-            'radial-gradient(88.95% 88.95% at 50% 11.05%,rgba(236, 0, 255, 0.11) 7.19%,rgba(239, 204, 94, 0.12) 50.73%,rgba(64, 255, 61, 0.05) 77.62%,rgba(255, 255, 255, 0.15) 100%),#fff',
-        }}
-      >
-        <div className='flex flex-col gap-2'>
-          <div className='flex justify-between'>
-            <div className='w-10 h-10 flex justify-center items-center bg-white border rounded-full'>
-              {PACK_TEAM.icon}
+        <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
+          <div className='flex flex-col gap-2'>
+            <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+              {PACK_PRO.icon}
             </div>
 
-            {getRole() === 'SUPER_ADMIN' || (
-              <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
-                Санал болгох
-              </p>
-            )}
+            <b>{packPro.name}</b>
+            <p className='text-sm text-gray-500'>{PACK_PRO.desc}</p>
+
+            <div className='h-14 flex flex-col justify-end'>
+              {packPro?.total > 0 && (
+                <div className='flex items-end gap-3'>
+                  <p className='line-through'>
+                    {formatAmount(packPro?.amt).formatted}
+                  </p>
+
+                  <p className='text-sm'>-{packPro?.discount}%</p>
+                </div>
+              )}
+
+              <div className='flex items-end'>
+                <b className='text-xl'>
+                  {getAmount(packPro?.amt, packPro?.total)}
+                </b>
+                <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
+              </div>
+            </div>
+
+            <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
+              {PACK_PRO.texts.map((item) => (
+                <li
+                  key={uuid()}
+                  className='flex items-center gap-2 text-sm'
+                >
+                  <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+                    {item.icon}
+                  </div>
+
+                  <span>
+                    <b className='font-medium'>{item.title}</b>
+                    <p className='text-gray-500'>{item.text}</p>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <b>{packTeam.name}</b>
-          <p className='text-sm text-gray-500'>{PACK_TEAM.desc}</p>
+          <div className='border-t pt-2'>
+            <button
+              className='normal_btn w-full bg-grey text-dark mt-2'
+              disabled={getButtonDisabled(packPro, 'Pro')}
+              onClick={() => onClickHandler(1)}
+            >
+              {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+            </button>
+          </div>
+        </div>
 
-          <span className='flex items-end'>
-            <b className='text-xl'>{formatAmount(packTeam?.amt).formatted}</b>
-            <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
-          </span>
+        <div
+          className='flex flex-col justify-between border rounded-3xl p-4.5'
+          style={{
+            background:
+              'radial-gradient(88.95% 88.95% at 50% 11.05%,rgba(236, 0, 255, 0.11) 7.19%,rgba(239, 204, 94, 0.12) 50.73%,rgba(64, 255, 61, 0.05) 77.62%,rgba(255, 255, 255, 0.15) 100%),#fff',
+          }}
+        >
+          <div className='flex flex-col gap-2'>
+            <div className='flex justify-between'>
+              <div className='w-10 h-10 flex justify-center items-center bg-white border rounded-full'>
+                {PACK_TEAM.icon}
+              </div>
 
-          <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
-            {PACK_TEAM.texts.map((item) => (
-              <li
-                key={uuid()}
-                className='flex items-center gap-2 text-sm'
-              >
-                <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
-                  {item.icon}
+              {getRole() === 'SUPER_ADMIN' || (
+                <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
+                  Санал болгох
+                </p>
+              )}
+            </div>
+
+            <b>{packTeam.name}</b>
+            <p className='text-sm text-gray-500'>{PACK_TEAM.desc}</p>
+
+            <div className='h-14 flex flex-col justify-end'>
+              {packTeam?.total > 0 && (
+                <div className='flex items-end gap-3'>
+                  <p className='line-through'>
+                    {formatAmount(packTeam?.amt).formatted}
+                  </p>
+
+                  <p className='text-sm'>-{packTeam?.discount}%</p>
                 </div>
+              )}
 
-                <span>
-                  <b className='font-medium'>{item.title}</b>
-                  <p className='text-gray-500'>{item.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+              <div className='flex items-end '>
+                <b className='text-xl'>
+                  {getAmount(packTeam?.amt, packTeam?.total)}
+                </b>
+                <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
+              </div>
+            </div>
 
-        <div className='border-t pt-2'>
-          <button
-            className='normal_btn w-full bg-dark text-grey mt-2'
-            disabled={getButtonDisabled(packPro, 'Pro')}
-            onClick={() => onClickHandler(2)}
-          >
-            {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
-          </button>
-        </div>
-      </div>
+            <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
+              {PACK_TEAM.texts.map((item) => (
+                <li
+                  key={uuid()}
+                  className='flex items-center gap-2 text-sm'
+                >
+                  <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+                    {item.icon}
+                  </div>
 
-      <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
-        <div className='flex flex-col gap-2'>
-          <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
-            {PACK_BUSINESS.icon}
+                  <span>
+                    <b className='font-medium'>{item.title}</b>
+                    <p className='text-gray-500'>{item.text}</p>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <b>{packBusiness.name}</b>
-          <p className='text-sm text-gray-500'>{PACK_BUSINESS.desc}</p>
-
-          <span className='flex items-end'>
-            <b className='text-xl'>
-              {formatAmount(packBusiness?.amt).formatted}
-            </b>
-            <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
-          </span>
-
-          <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
-            {PACK_BUSINESS.texts.map((item) => (
-              <li
-                key={uuid()}
-                className='flex items-center gap-2 text-sm'
-              >
-                <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
-                  {item.icon}
-                </div>
-
-                <span>
-                  <b className='font-medium'>{item.title}</b>
-                  <p className='text-gray-500'>{item.text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className='border-t pt-2'>
+            <button
+              className='normal_btn w-full bg-dark text-grey mt-2'
+              disabled={getButtonDisabled(packPro, 'Pro')}
+              onClick={() => onClickHandler(2)}
+            >
+              {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+            </button>
+          </div>
         </div>
 
-        <div className='border-t pt-2'>
-          <button
-            className='normal_btn w-full bg-grey text-dark mt-2'
-            disabled={getButtonDisabled(packPro, 'Pro')}
-            onClick={() => onClickHandler(3)}
-          >
-            {getRole() === 'SUPER_MAN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
-          </button>
+        <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
+          <div className='flex flex-col gap-2'>
+            <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+              {PACK_BUSINESS.icon}
+            </div>
+
+            <b>{packBusiness.name}</b>
+            <p className='text-sm text-gray-500'>{PACK_BUSINESS.desc}</p>
+
+            <div className='h-14 flex flex-col justify-end'>
+              {packBusiness?.total > 0 && (
+                <div className='flex items-end gap-3'>
+                  <p className='line-through'>
+                    {formatAmount(packBusiness?.amt).formatted}
+                  </p>
+
+                  <p className='text-sm'>-{packBusiness?.discount}%</p>
+                </div>
+              )}
+
+              <div className='flex items-end'>
+                <b className='text-xl'>
+                  {getAmount(packBusiness?.amt, packBusiness?.total)}
+                </b>
+                <p className='text-sm text-gray-500 pb-[2px]'>/{interval}</p>
+              </div>
+            </div>
+
+            <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
+              {PACK_BUSINESS.texts.map((item) => (
+                <li
+                  key={uuid()}
+                  className='flex items-center gap-2 text-sm'
+                >
+                  <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+                    {item.icon}
+                  </div>
+
+                  <span>
+                    <b className='font-medium'>{item.title}</b>
+                    <p className='text-gray-500'>{item.text}</p>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className='border-t pt-2'>
+            <button
+              className='normal_btn w-full bg-grey text-dark mt-2'
+              disabled={getButtonDisabled(packPro, 'Pro')}
+              onClick={() => onClickHandler(3)}
+            >
+              {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    )
   );
 };
 

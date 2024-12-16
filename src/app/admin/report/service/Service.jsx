@@ -18,6 +18,7 @@ const Service = ({ title }) => {
         <Table
           api='/report/admin/service'
           columns={topC(pathname)}
+          downloadTitle={title}
         />
       </Box>
     </AdminLayout>

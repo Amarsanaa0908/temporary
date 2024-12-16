@@ -240,16 +240,29 @@ const EditTimeOrder = ({
                   name='prePayment'
                   control={control}
                   defaultValue={watch('prePayment')}
-                  render={({ field: { onChange, value } }) => (
-                    <InputAddon
-                      id='prePayment'
-                      after='%'
-                      placeholder='Урьдчилгаа төлбөр авах хувь'
-                      type='number'
-                      value={value > 0 ? value : ''}
-                      onChange={onChange}
-                    />
-                  )}
+                  render={({ field: { onChange, value } }) => {
+                    const handleChange = (e) => {
+                      const { value } = e.target;
+
+                      if (
+                        value === '' ||
+                        (Number(value) <= 50 && /^\d*$/.test(value))
+                      ) {
+                        onChange(value);
+                      }
+                    };
+
+                    return (
+                      <InputAddon
+                        id='prePayment'
+                        after='%'
+                        placeholder='Урьдчилгаа төлбөр авах хувь'
+                        value={value > 0 ? value : ''}
+                        noArrow
+                        onChange={handleChange}
+                      />
+                    );
+                  }}
                 />
               </FormElement>
 
