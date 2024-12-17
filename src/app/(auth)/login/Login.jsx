@@ -90,14 +90,6 @@ const Login = ({ title }) => {
             message={errors.phone_number?.message}
             rounded
           >
-            {/* <input
-              className={[
-                'rounded_input',
-                errors.phone_number ? 'alert_input' : '',
-              ].join(' ')}
-              {...register('phone_number')}
-            /> */}
-
             <InputPrefix
               id='phone_number'
               before={<RiSmartphoneLine color='gray' />}
@@ -134,7 +126,7 @@ const Login = ({ title }) => {
         </div>
 
         <button
-          className='w-full rounded-full mt-8'
+          className='w-full rounded-full mt-4.5'
           type='submit'
           disabled={isLoading}
         >

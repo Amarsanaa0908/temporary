@@ -153,7 +153,7 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
         </Checkbox>
 
         <button
-          className='w-full rounded-full mt-6'
+          className='w-full rounded-full mt-4.5'
           type='submit'
           disabled={isLoading}
         >

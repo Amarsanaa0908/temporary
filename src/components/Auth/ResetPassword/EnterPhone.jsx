@@ -30,7 +30,7 @@ const EnterPhone = ({ setPhone, changeStep }) => {
     callPost(`${apiList.auth}/reset/password`, {
       phoneNumber: getValues('phone_number'),
     }).then((res) => {
-      if (res.status) {
+      if (res?.status) {
         setPhone(getValues('phone_number'));
         changeStep(2);
       }
@@ -59,7 +59,7 @@ const EnterPhone = ({ setPhone, changeStep }) => {
       </FormElement>
 
       <button
-        className='w-full rounded-full mt-6'
+        className='w-full rounded-full mt-4.5'
         type='submit'
         disabled={isLoading}
       >

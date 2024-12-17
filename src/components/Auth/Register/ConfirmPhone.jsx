@@ -104,14 +104,6 @@ const ConfirmPhone = ({ userID, phone }) => {
         label='Баталгаажуулах код'
         message={errors.code?.message}
       >
-        {/* <InputPrefix
-          id='code'
-          before={<RiKeyboardLine color='gray' />}
-          alert={errors.code}
-          rounded
-          register={register}
-        /> */}
-
         <center>
           <VerificationInput
             classNames={{
@@ -149,7 +141,7 @@ const ConfirmPhone = ({ userID, phone }) => {
       </FormElement>
 
       <button
-        className='w-full rounded-full mt-6'
+        className='w-full rounded-full mt-4.5'
         type='submit'
         disabled={isLoading}
       >

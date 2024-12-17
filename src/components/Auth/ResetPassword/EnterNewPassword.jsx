@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { RiKeyboardLine, RiLockPasswordLine } from 'react-icons/ri';
+import { CgUndo } from 'react-icons/cg';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -27,6 +28,7 @@ const EnterNewPassword = ({ phone }) => {
   const router = useRouter();
 
   const [isLoading, setIsLoading] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(120);
 
   const {
     formState: { errors },
@@ -37,6 +39,36 @@ const EnterNewPassword = ({ phone }) => {
   } = useForm({
     resolver: yupResolver(schema),
   });
+
+  useEffect(() => {
+    if (timeLeft === 0) return;
+
+    const _interval = setInterval(() => {
+      setTimeLeft(timeLeft - 1);
+    }, 1000);
+
+    return () => clearInterval(_interval);
+  }, [timeLeft]);
+
+  const formatTime = () => {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    const formattedMinutes = String(minutes).padStart(2, '0');
+    const formattedSeconds = String(seconds).padStart(2, '0');
+
+    return `${formattedMinutes}:${formattedSeconds}`;
+  };
+
+  const getCodeAgain = () => {
+    callPost(`${apiList.auth}/reset/password`, {
+      phoneNumber: phone,
+    }).then((res) => {
+      if (res?.status) {
+        setTimeLeft(120);
+      }
+    });
+  };
 
   const sendHandler = () => {
     setIsLoading(true);
@@ -71,13 +103,30 @@ const EnterNewPassword = ({ phone }) => {
         message={errors.code?.message}
         rounded
       >
-        <InputPrefix
-          id='code'
-          before={<RiKeyboardLine color='gray' />}
-          alert={errors.code}
-          rounded
-          register={register}
-        />
+        <div className='w-full flex flex-col gap-[2px]'>
+          <InputPrefix
+            id='code'
+            before={<RiKeyboardLine color='gray' />}
+            alert={errors.code}
+            rounded
+            register={register}
+          />
+
+          <div className='text-sm ml-auto mr-2'>
+            {timeLeft > 0 ? (
+              <p className='text-xs'>{formatTime()}</p>
+            ) : (
+              <button
+                className='text_btn text-primary text-sm disabled:bg-white'
+                type='button'
+                onClick={getCodeAgain}
+              >
+                <CgUndo size={18} />
+                Дахин код авах
+              </button>
+            )}
+          </div>
+        </div>
       </FormElement>
 
       <FormElement
@@ -109,9 +158,9 @@ const EnterNewPassword = ({ phone }) => {
       </FormElement>
 
       <button
-        className='w-full rounded-full mt-6'
+        className='w-full rounded-full mt-4.5'
         type='submit'
-        disabled={isLoading}
+        disabled={timeLeft === 0 || isLoading}
       >
         {isLoading ? <span className='load_spinner w-4' /> : 'Илгээх'}
       </button>

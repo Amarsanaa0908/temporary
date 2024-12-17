@@ -471,10 +471,17 @@ const Filters = ({
           excelAPI ? 'justify-between' : 'justify-end',
         ].join(' ')}
       >
-        {excelAPI && <button onClick={downloadToExcel}>Татах</button>}
+        {excelAPI && (
+          <button
+            className='h-auto gap-1 text-sm py-1 px-[6px]'
+            onClick={downloadToExcel}
+          >
+            Татах
+          </button>
+        )}
 
         <button
-          className='normal_btn gap-1'
+          className='normal_btn h-auto gap-1 text-sm py-1 px-[6px]'
           onClick={onClear}
         >
           <CleanIcon /> Цэвэрлэх
