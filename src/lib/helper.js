@@ -76,10 +76,6 @@ export const formatAmount = (value, noCurrency) => {
   return res;
 };
 
-export const formatNumberSpace = (number) => {
-  return number.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
-};
-
 export const getSmallMenu = () => {
   return localStorage.getItem(SMALL_MENU_KEY);
 };

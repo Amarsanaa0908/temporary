@@ -41,8 +41,6 @@ const EnterNewPassword = ({ phone }) => {
   const sendHandler = () => {
     setIsLoading(true);
 
-    setIsLoading(true);
-
     callPost(`${apiList.auth}/reset/password/confirm`, {
       code: getValues('code'),
       password: btoa(getValues('password')),

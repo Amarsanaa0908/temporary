@@ -49,8 +49,6 @@ const Packages = ({ title = '', subtitle }) => {
   }, []);
 
   useEffect(() => {
-    setSettingLoading(true);
-
     let API = `${apiList.payment}/conf`;
 
     if (getRole() === 'SUPER_ADMIN') {
@@ -75,8 +73,6 @@ const Packages = ({ title = '', subtitle }) => {
           setPackPro(pack_pro);
           setPackTeam(pack_team);
           setPackBusiness(pack_business);
-
-          setSettingLoading(false);
         }
       }
     );

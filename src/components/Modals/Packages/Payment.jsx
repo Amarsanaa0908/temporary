@@ -1,6 +1,6 @@
 import { LuCopy } from 'react-icons/lu';
 import { Modal, Tooltip } from '@/ui';
-import { copyClipboard, formatAmount, formatNumberSpace } from '@/lib/helper';
+import { copyClipboard, formatAmount } from '@/lib/helper';
 
 const Payment = ({ data, open, setOpen }) => {
   return (
@@ -32,7 +32,7 @@ const Payment = ({ data, open, setOpen }) => {
           <p className='ml-2 sm:ml-0'>Дансны дугаар</p>
 
           <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2'>
-            <p>{formatNumberSpace('5069518766')}</p>
+            <p>5069518766</p>
             <input
               id='accountNumber'
               className='hidden'

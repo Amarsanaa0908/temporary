@@ -123,16 +123,15 @@ const Items = ({
     return formatAmount(amount).formatted;
   };
 
-  const getButtonDisabled = (_package) => {
-    if (payType === 'upgrade') {
-      const credit = parseFloat(activatedPack?.credit);
-      const amt = parseFloat(_package?.amt);
-
-      return credit > amt;
+  const buttonDisabledChecker = (pack) => {
+    if (payType === 'extend') {
+      return activatedPack?.id !== pack.id;
     }
 
-    if (payType === 'extend') {
-      return getRole() !== 'SUPER_ADMIN' && activatedPack?.id !== _package.id;
+    if (payType === 'upgrade') {
+      const activatedPrice = parseInt(activatedPack?.packagePrice);
+
+      return activatedPrice >= parseInt(pack.amt);
     }
   };
 
@@ -194,9 +193,10 @@ const Items = ({
     packBusiness && (
       <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
         <Activation
-          payType={payType}
-          id={selectedPack.id}
           open={openActivation}
+          payType={payType}
+          activatedID={activatedPack?.id}
+          id={selectedPack.id}
           setOpen={setOpenActivation}
         />
 
@@ -258,7 +258,7 @@ const Items = ({
           <div className='border-t pt-2'>
             <button
               className='normal_btn w-full bg-grey text-dark mt-2'
-              disabled={getButtonDisabled(packPro, 'Pro')}
+              disabled={buttonDisabledChecker(packPro)}
               onClick={() => onClickHandler(1)}
             >
               {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
@@ -330,7 +330,7 @@ const Items = ({
           <div className='border-t pt-2'>
             <button
               className='normal_btn w-full bg-dark text-grey mt-2'
-              disabled={getButtonDisabled(packPro, 'Pro')}
+              disabled={buttonDisabledChecker(packTeam)}
               onClick={() => onClickHandler(2)}
             >
               {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
@@ -388,7 +388,7 @@ const Items = ({
           <div className='border-t pt-2'>
             <button
               className='normal_btn w-full bg-grey text-dark mt-2'
-              disabled={getButtonDisabled(packPro, 'Pro')}
+              disabled={buttonDisabledChecker(packBusiness)}
               onClick={() => onClickHandler(3)}
             >
               {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}

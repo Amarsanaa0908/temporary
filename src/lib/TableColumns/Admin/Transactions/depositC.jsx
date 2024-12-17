@@ -1,4 +1,4 @@
-import { formatNumberSpace, getIfEmpty } from '@/lib/helper';
+import { getIfEmpty } from '@/lib/helper';
 import { dataType } from '@/lib/constants';
 
 export const depositC = [
@@ -26,7 +26,7 @@ export const depositC = [
   {
     accessorKey: 'accountNumber',
     header: 'Хүлээн авсан данс',
-    cell: ({ getValue }) => formatNumberSpace(getIfEmpty(getValue())),
+    cell: ({ getValue }) => getIfEmpty(getValue()),
   },
   {
     accessorKey: 'createdAt',
