@@ -28,6 +28,7 @@ export { default as LockIcon } from './Lock';
 export { default as CloseIcon } from './Close';
 export { default as IdCardIcon } from './IdCard';
 export { default as WalletIcon } from './Wallet';
+export { default as WalletPackageIcon } from './WalletPackage';
 export { default as KeyIcon } from './Key';
 export { default as PhoneIcon } from './Phone';
 export { default as CallingPhoneIcon } from './CallingPhone';

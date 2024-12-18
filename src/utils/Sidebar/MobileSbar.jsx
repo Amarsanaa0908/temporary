@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { LuMenu } from 'react-icons/lu';
 import { Photo } from '@/ui';
-import { DollIcon, LogoutIcon } from '../icons';
+import { DollIcon, LogoutIcon, WalletPackageIcon } from '../icons';
 
 const MobileSbar = ({
   role,
@@ -14,6 +15,7 @@ const MobileSbar = ({
   logoutHandler,
   userLevel,
 }) => {
+  const pathname = usePathname();
   const drawerRef = useRef();
 
   const [shownDrawer, setShownDrawer] = useState(false);
@@ -89,7 +91,27 @@ const MobileSbar = ({
                 </button>
               </div>
 
-              <ul className='flex flex-col gap-2 py-2 mx-2'>{menu}</ul>
+              <div className='flex flex-col py-2 mx-2'>
+                <Link
+                  className={[
+                    'flex items-center gap-3 text-sm rounded-lg px-3 py-2 mx-2 my-1 hover:bg-[#F6F0FF]',
+                    pathname === '/package-info' ? 'text-primary' : '',
+                  ].join(' ')}
+                  href='/package-info'
+                >
+                  <WalletPackageIcon
+                    color={
+                      pathname === '/package-info'
+                        ? 'var(--primary-color)'
+                        : '#354558'
+                    }
+                  />
+
+                  <span className='font-light'>Багцын мэдээлэл</span>
+                </Link>
+
+                <ul className='flex flex-col gap-2'>{menu}</ul>
+              </div>
             </aside>
           </div>
         )}

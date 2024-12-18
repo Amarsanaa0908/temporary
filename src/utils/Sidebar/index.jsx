@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
@@ -13,6 +14,7 @@ import {
   UserLevel_2,
   UserLevel_3,
   VerifyFill,
+  WalletPackageIcon,
 } from '../icons';
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
@@ -23,6 +25,8 @@ const MIN_ICON_WIDTH = 'min-w-[42px]';
 const SMALL_MIN_ICON_WIDTH = 'min-w-[80px]';
 
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
+  const pathname = usePathname();
+
   const { userInfo, setReload, fecthUserInfo } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
@@ -256,14 +260,39 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'my_effect absolute bottom-0 h-[120px] flex flex-col justify-center bg-white rounded-b-2xl border-t border-gray-100 px-2',
+              'my_effect absolute bottom-0 h-[160px] flex flex-col justify-center bg-white rounded-b-2xl px-2',
               smallMenu
                 ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:shadow hover:rounded-2xl`
                 : `${MENU_WIDTH}`,
             ].join(' ')}
           >
+            <Link
+              className={[
+                'flex items-center text-sm rounded-lg text-nowrap overflow-hidden py-2 hover:bg-[#F6F0FF]',
+                pathname === '/package-info' ? 'text-primary' : '',
+              ].join(' ')}
+              href='/package-info'
+            >
+              <span
+                className={[
+                  'my_effect flex justify-center',
+                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                ].join(' ')}
+              >
+                <WalletPackageIcon
+                  color={
+                    pathname === '/package-info'
+                      ? 'var(--primary-color)'
+                      : '#354558'
+                  }
+                />
+              </span>
+
+              <span className='font-light'>Багцын мэдээлэл</span>
+            </Link>
+
             <button
-              className='text_btn group w-full justify-start overflow-hidden text-sm py-2 hover:bg-orange-400'
+              className='text_btn group w-full justify-start overflow-hidden text-sm py-2 mt-2 hover:bg-orange-400'
               onClick={logoutHandler}
             >
               <span
