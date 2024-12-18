@@ -50,7 +50,7 @@ const Dashboard = ({ title }) => {
 
   return (
     <AdminLayout title={title}>
-      {(userStatus === 'STATUS_UNPAID' && role === 'COMPANY_ADMIN') || (
+      {(userStatus === 'STATUS_UNPAID' && role !== 'COMPANY_ADMIN') || (
         <div className='flex flex-col gap-4.5'>
           <header className='w-full min-h-[40px] flex items-center rounded-2xl sm:rounded-3xl bg-white text-xl font-semibold px-3'>
             {title}, {userInfo?.firstName}

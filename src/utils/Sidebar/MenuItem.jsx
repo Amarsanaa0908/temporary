@@ -53,15 +53,16 @@ const MenuItem = ({
 
   const menuIsActive = () => {
     if (checkEnabledLink()) {
-      let LINK = link;
-
       if (subMenu?.length > 0) {
-        LINK = String(subMenu[0].link).split(
-          role === 'SUPER_ADMIN' ? '/admin' : '/'
-        )[1];
+        const parentIdx = role === 'SUPER_ADMIN' ? 2 : 1;
+        const parentName = String(subMenu[0].link).split('/')[parentIdx];
+
+        const parentPath = String(pathname).split('/')[parentIdx];
+
+        return parentPath === parentName;
       }
 
-      return String(pathname).includes(LINK);
+      return pathname === link;
     }
   };
 

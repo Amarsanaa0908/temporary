@@ -1,10 +1,10 @@
-import AdnDashboard from './AdnDashboard';
+import Dashboard from './Dashboard';
 
 const title = 'Тавтай морилно уу';
 export const metadata = { title };
 
 const DashboardPage = () => {
-  return <AdnDashboard title={title} />;
+  return <Dashboard title={title} />;
 };
 
 export default DashboardPage;

@@ -5,7 +5,7 @@ import AdminLayout from '@/layouts/AdminLayout';
 import { apiList, callGet } from '@/axios/api';
 import Box from '@/utils/Box';
 
-const AdnDashboard = ({ title }) => {
+const Dashboard = ({ title }) => {
   const [data, setData] = useState();
 
   useEffect(() => {
@@ -139,4 +139,4 @@ const AdnDashboard = ({ title }) => {
   );
 };
 
-export default AdnDashboard;
+export default Dashboard;

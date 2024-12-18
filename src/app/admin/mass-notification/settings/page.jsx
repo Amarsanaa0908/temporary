@@ -1,6 +1,6 @@
 import Settings from './Settings';
 
-const title = 'Эрхийн жагсаалт';
+const title = 'Эрхийн тохиргоо';
 export const metadata = { title };
 
 const SettingsPage = () => {

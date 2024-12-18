@@ -6,13 +6,12 @@ import { SlDocs } from 'react-icons/sl';
 import { Modal, Photo, Table } from '@/ui';
 import { userC } from '@/lib/TableColumns/Admin/User/userC';
 import { getIfEmpty } from '@/lib/helper';
-import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
 
-const User = ({ title }) => {
+const UserList = ({ title }) => {
   const router = useRouter();
 
   const { showAlert, hideAlert } = useAlert();
@@ -91,11 +90,11 @@ const User = ({ title }) => {
             { key: 'DELETE' },
           ]}
           actionsHandler={actionsHandler}
-          rowOnClick={(data) => router.push(`/admin/user/${data.id}`)}
+          rowOnClick={(data) => router.push(`/admin/user/list/${data.id}`)}
         />
       </Box>
     </AdminLayout>
   );
 };
 
-export default User;
+export default UserList;
