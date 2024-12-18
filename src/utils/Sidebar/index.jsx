@@ -65,6 +65,18 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     );
   };
 
+  const showPackageChecker = () => {
+    if (
+      role === 'INDIVIDUAL_ADMIN' ||
+      role === 'BRANCH_ADMIN' ||
+      role === 'ORGANIZATION_ADMIN'
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
   const logoutHandler = () => {
     showAlert({
       width: 400,
@@ -178,8 +190,9 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
         profile={userInfo?.profileImage}
         firstName={userInfo?.firstName}
         lastName={userInfo?.lastName}
-        menu={renderMenu()}
         badgeNumber={renderBadgeNumber()}
+        menu={renderMenu()}
+        showPackage={showPackageChecker()}
         userLevel={renderUserLevel}
         logoutHandler={logoutHandler}
       />
@@ -260,15 +273,14 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'my_effect absolute bottom-0 h-[160px] flex flex-col justify-center bg-white rounded-b-2xl px-2',
+              'my_effect absolute bottom-0 flex flex-col justify-center bg-white rounded-b-2xl px-2',
+              showPackageChecker() ? 'h-[160px]' : 'h-[120px]',
               smallMenu
                 ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:shadow hover:rounded-2xl`
                 : `${MENU_WIDTH}`,
             ].join(' ')}
           >
-            {(role === 'INDIVIDUAL_ADMIN' ||
-              role === 'BRANCH_ADMIN' ||
-              role === 'ORGANIZATION_ADMIN') && (
+            {showPackageChecker() && (
               <Link
                 className={[
                   'flex items-center text-sm rounded-lg text-nowrap overflow-hidden py-2 hover:bg-[#F6F0FF]',
