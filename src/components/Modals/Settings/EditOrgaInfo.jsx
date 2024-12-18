@@ -58,6 +58,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
     watch,
     getValues,
     setValue,
+    setError,
     reset,
     handleSubmit,
   } = useForm({
@@ -236,6 +237,8 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
       lt: latlng?.lat,
       lng: latlng?.lng,
     });
+
+    setError('imap_location');
   };
 
   const saveOnSubmit = () => {
@@ -307,12 +310,25 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
         {openMap && <FindLocation />}
       </Modal>
 
-      <PhotoUploader
-        className='w-16 h-16'
-        initial={logo}
-        rounded
-        getUploadedIMG={(val) => setValue('profile', val)}
-      />
+      <FormElement
+        message={errors.profile?.message}
+        hideAsterisk
+        shownInputAsterrisk
+      >
+        <Controller
+          name='profile'
+          control={control}
+          defaultValue={watch('profile') ?? ''}
+          render={({ field: { onChange } }) => (
+            <PhotoUploader
+              className='w-16 h-16'
+              initial={logo}
+              rounded
+              getUploadedIMG={(val) => onChange(val)}
+            />
+          )}
+        />
+      </FormElement>
 
       <div className='flex flex-col gap-3'>
         <b className='text-primary -mb-2'>Үндсэн мэдээлэл</b>

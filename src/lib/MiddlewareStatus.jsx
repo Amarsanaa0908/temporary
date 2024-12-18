@@ -83,8 +83,10 @@ const MiddlewareStatus = ({ children }) => {
             borderColor: 'red',
             hiddenNoButton: true,
             onYes: () => {
-              router.push('/payment?type=buy');
               hideAlert();
+              setReload(true);
+
+              window.location.replace('/payment?type=buy');
             },
           });
         }

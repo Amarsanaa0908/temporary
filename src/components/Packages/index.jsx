@@ -13,7 +13,7 @@ import Items from './Items';
 const Packages = ({ title = '', subtitle }) => {
   const router = useRouter();
 
-  const { setReload } = useMainContext();
+  const { setReload, fetchUserStatus } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
   const [activatedPack, setActivatedPack] = useState();
@@ -82,17 +82,15 @@ const Packages = ({ title = '', subtitle }) => {
     showAlert({
       width: 400,
       content: 'Та үнэгүй хувилбарыг авах гэж байна',
-      onYes: () => {
+      onYes: async () => {
+        hideAlert();
         setReload(true);
 
-        callPost(`${apiList.payment}/free`).then((res) => {
-          if (res?.status) {
-            router.push('/package-info');
+        await callPost(`${apiList.payment}/free`);
+        router.push('/package-info');
+        fetchUserStatus();
 
-            setReload(false);
-            hideAlert();
-          }
-        });
+        setReload(false);
       },
     });
   };

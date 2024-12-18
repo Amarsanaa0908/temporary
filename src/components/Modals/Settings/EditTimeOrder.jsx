@@ -42,7 +42,7 @@ const EditTimeOrder = ({
   setStepDone,
   setCurrentStep,
 }) => {
-  const { userInfo } = useMainContext();
+  const { userInfo, setReload, fecthUserInfo } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
   const [bankList, setBankList] = useState([]);
@@ -106,6 +106,9 @@ const EditTimeOrder = ({
         const DATA = {
           isPrePayment: true,
           prePayment: parseFloat(getValues('prePayment')),
+          bankCode: getValues('bankCode'),
+          accountNumber: getValues('accountNumber'),
+          accountName: getValues('accountName'),
           orderOpenDay: parseFloat(getValues('orderOpenDay')),
           orderCloseDay: parseFloat(getValues('orderCloseDay')),
           orderCloseHour: parseFloat(getValues('orderCloseHour')),
@@ -141,12 +144,16 @@ const EditTimeOrder = ({
             Notification.error({ desc: res.msg[0] });
           }
 
+          fecthUserInfo();
           setIsLoading(false);
         });
       }
     } else {
       const DATA = {
         isPrePayment: false,
+        bankCode: getValues('bankCode'),
+        accountNumber: getValues('accountNumber'),
+        accountName: getValues('accountName'),
         orderOpenDay: parseFloat(getValues('orderOpenDay')),
         orderCloseDay: parseFloat(getValues('orderCloseDay')),
         orderCloseHour: parseFloat(getValues('orderCloseHour')),
@@ -161,11 +168,19 @@ const EditTimeOrder = ({
           onClose();
         }
 
+        fecthUserInfo();
         setIsLoading(false);
       });
     }
 
-    if (setStepDone && setCurrentStep) {
+    if (
+      setStepDone &&
+      setCurrentStep &&
+      !userInfo?.bankCode &&
+      !userInfo?.accountNumber &&
+      !userInfo?.accountName
+    ) {
+      setReload(true);
       setStepDone(true);
       setCurrentStep(4);
 

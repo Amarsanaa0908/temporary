@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import moment from 'moment';
-import { BackedIcon } from '@/ui';
 import { dateFormats } from '@/lib/constants';
 import { DollIcon, DoubleMailIcon } from '@/utils/icons';
+import { useMainContext } from '@/context/MainContext';
+import { BackedIcon } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
 
 const Notification = ({ title }) => {
+  const { setReload } = useMainContext();
+
   const [data, setData] = useState([]);
 
   const fetchData = useCallback(() => {
@@ -24,9 +27,12 @@ const Notification = ({ title }) => {
   }, [fetchData]);
 
   const readAllHandler = () => {
+    setReload(true);
+
     callPatch(`${apiList.notification}/`).then((res) => {
       if (res?.status) {
         fetchData();
+        setReload(false);
       }
     });
   };
@@ -63,17 +69,16 @@ const Notification = ({ title }) => {
       </button>
 
       <ul className='flex flex-col gap-4 mt-4.5'>
-        {data.map((item, idx) => (
+        {data.map((item) => (
           <li
             key={item.id}
             className={[
-              idx === data.length - 1 ? '' : 'border-b',
-              idx === 0 ? 'border-t sm:border-t-0' : '',
-              'relative flex items-center gap-4.5 bg-white shadow rounded-xl px-4.5 py-3',
+              'relative flex items-center gap-4.5 shadow rounded-lg px-4.5 py-3',
+              item.isRead === 0 ? 'bg-[#f7f4ff]' : 'bg-white',
             ].join(' ')}
           >
             {item.isRead === 0 && (
-              <div className='absolute left-0 w-1 h-full bg-primary' />
+              <div className='absolute left-0 w-1 h-full rounded-l-xl bg-primary' />
             )}
 
             <div className='hidden sm:block'>

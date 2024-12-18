@@ -14,6 +14,7 @@ const TimetableTab = ({ setStepDone }) => {
   const [openEdit, setEditOpen] = useState(false);
   const [employees, setEmployees] = useState([]);
   const [choseEmployee, setChoseEmployee] = useState('');
+  const [hasTimetable, setHasTimetable] = useState(false);
 
   useEffect(() => {
     callGet(
@@ -23,6 +24,20 @@ const TimetableTab = ({ setStepDone }) => {
         setEmployees(res.items);
       }
     });
+  }, []);
+
+  useEffect(() => {
+    setIsLoading(true);
+
+    callGet(`/timetable?no_paginate=1&is_excel=1&id=${choseEmployee}`).then(
+      (res) => {
+        if (res?.items?.length > 0) {
+          setHasTimetable(true);
+        }
+
+        setIsLoading(false);
+      }
+    );
   }, []);
 
   const getEmployeeOptions = () => {
@@ -83,7 +98,11 @@ const TimetableTab = ({ setStepDone }) => {
           onChange={(sel) => setChoseEmployee(sel && sel.value)}
         />
 
-        <button onClick={() => setEditOpen(true)}>Засах</button>
+        {isLoading || (
+          <button onClick={() => setEditOpen(true)}>
+            {hasTimetable ? 'Засах' : 'Нэмэх'}
+          </button>
+        )}
       </div>
 
       <Table
