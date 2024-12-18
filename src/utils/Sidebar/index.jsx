@@ -266,30 +266,34 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 : `${MENU_WIDTH}`,
             ].join(' ')}
           >
-            <Link
-              className={[
-                'flex items-center text-sm rounded-lg text-nowrap overflow-hidden py-2 hover:bg-[#F6F0FF]',
-                pathname === '/package-info' ? 'text-primary' : '',
-              ].join(' ')}
-              href='/package-info'
-            >
-              <span
+            {(role === 'INDIVIDUAL_ADMIN' ||
+              role === 'BRANCH_ADMIN' ||
+              role === 'ORGANIZATION_ADMIN') && (
+              <Link
                 className={[
-                  'my_effect flex justify-center',
-                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  'flex items-center text-sm rounded-lg text-nowrap overflow-hidden py-2 hover:bg-[#F6F0FF]',
+                  pathname === '/package-info' ? 'text-primary' : '',
                 ].join(' ')}
+                href='/package-info'
               >
-                <WalletPackageIcon
-                  color={
-                    pathname === '/package-info'
-                      ? 'var(--primary-color)'
-                      : '#354558'
-                  }
-                />
-              </span>
+                <span
+                  className={[
+                    'my_effect flex justify-center',
+                    smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  ].join(' ')}
+                >
+                  <WalletPackageIcon
+                    color={
+                      pathname === '/package-info'
+                        ? 'var(--primary-color)'
+                        : '#354558'
+                    }
+                  />
+                </span>
 
-              <span className='font-light'>Багцын мэдээлэл</span>
-            </Link>
+                <span className='font-light'>Багцын мэдээлэл</span>
+              </Link>
+            )}
 
             <button
               className='text_btn group w-full justify-start overflow-hidden text-sm py-2 mt-2 hover:bg-orange-400'
