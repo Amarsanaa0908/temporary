@@ -35,9 +35,21 @@ const OrdersByDay = ({
     isVerticalMode: true,
     itemHeight: 200,
     dayWidth: calendarSize,
-    grid: {
+    grid: { enabled: true },
+    dnd: {
       enabled: true,
-      onGridItemClick: (props) => alert(JSON.stringify(props, null, 2)),
+      mode: 'multi-rows',
+      onDnDMouseUp: async (event) => {
+        // Event object contains new since and till values of the dragged program
+        // event = { id, since, till, targetChannelUuid, data }
+        console.log('onDnDMouseUp', event);
+
+        return true; // true or false
+      },
+      onDnDSuccess: (event) => {
+        // event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition }
+        console.log('onDnDSuccess', event);
+      },
     },
     theme: {
       primary: {
@@ -81,7 +93,6 @@ const OrdersByDay = ({
       >
         <Layout
           {...getLayoutProps()}
-          // dragMouseUp={async () => console.log('BOOOM')}
           renderCurrentTime={(props) => <CurrentTime {...props} />}
           renderChannel={({ channel, ...rest }) => (
             <ChannelsItem

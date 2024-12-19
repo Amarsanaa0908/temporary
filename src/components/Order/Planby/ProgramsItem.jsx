@@ -9,7 +9,7 @@ import {
   ProgramTitle,
   ProgramText,
   useProgram,
-} from 'planby';
+} from '@nessprim/planby-pro';
 import { MailDotIcon } from '@/utils/icons';
 import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 
@@ -17,16 +17,20 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
   const [openDetail, setOpenDetail] = useState(false);
 
   const {
+    isMouseEvent,
     styles,
     formatTime,
     set12HoursTimeFormat,
     getRTLSinceTime,
     getRTLTillTime,
+    getMouseEvents,
+    getMouseEventTempTime,
   } = useProgram({
     ...rest,
     program,
   });
 
+  const dragTime = getMouseEventTempTime();
   const employeeID = program.data?.employeeId;
 
   const { id, customerName, customerPhoneNumber, services, since, till, note } =
@@ -62,34 +66,32 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
       <ProgramBox
         style={{ ...styles.position, padding: employeeID ? 2 : 0 }}
         width={styles.width}
+        {...getMouseEvents()}
       >
         <ProgramContent
-          className={
-            employeeID
-              ? 'border-2 border-primary/20 hover:border-none'
-              : '!cursor-default !bg-light_grey !rounded-lg'
-          }
+          className={[
+            '!border-2 !border-primary/20 !transition-none !p-2 hover:!border-none',
+            employeeID ? '' : '!cursor-default !bg-light_grey !rounded-lg',
+          ].join(' ')}
           style={{
             background: employeeID && '#f3eefd',
             backgroundImage: employeeID || "url('/images/free_time_bck.svg')",
-            padding: 8,
-            transition: 'none',
           }}
           width={styles.width}
         >
           <ProgramFlex
             className='flex items-center p-1'
-            // draggable={true}
-            // onDragEnd={async (e) => console.log('On Drag', e)}
             onClick={() => employeeID && setOpenDetail(true)}
           >
             <ProgramStack>
-              <ProgramTitle>
+              <ProgramTitle className='!text-dark'>
                 {customerName ? customerName : customerPhoneNumber}
               </ProgramTitle>
 
               <ProgramText>
-                {sinceTime} - {tillTime}
+                {isMouseEvent
+                  ? `${dragTime.since} - ${dragTime.till}`
+                  : `${sinceTime} - ${tillTime}`}
               </ProgramText>
 
               {employeeID && (

@@ -2,18 +2,16 @@ import { useRouter } from 'next/navigation';
 import { GridItem, GridDivider } from '@nessprim/planby-pro';
 import moment from 'moment';
 
-const GridCell = (props) => {
+const GridCell = ({
+  index: gridIdx,
+  startDate,
+  isDayMode,
+  item,
+  timelineDividerArray,
+  gridDividerProps,
+  gridItemClickProps,
+}) => {
   const router = useRouter();
-
-  const {
-    startDate,
-    isDayMode,
-    isHoverHighlight,
-    item,
-    timelineDividerArray,
-    gridDividerProps,
-    gridItemClickProps,
-  } = props;
 
   const { onItemClick, ...dividerProps } = gridDividerProps.props;
   const { left, ...styles } = gridDividerProps.styles;
@@ -25,7 +23,7 @@ const GridCell = (props) => {
   };
 
   const convertToTime = () => {
-    const hour_idx = props.index;
+    const hour_idx = gridIdx;
     const channel_idx = item.channel.index;
 
     let hour = String(hour_idx).padStart(2, 0);
@@ -91,7 +89,6 @@ const GridCell = (props) => {
       {...gridItemClickProps}
       style={{ border: 'none' }}
       isDayMode={isDayMode}
-      isHoverHighlight={isHoverHighlight}
     >
       {isDayMode &&
         (item.channel.id === 'empty' ? (
@@ -107,7 +104,7 @@ const GridCell = (props) => {
               key={index}
               className={
                 checkWorkingTime(index)
-                  ? 'border-r border-r-zinc-100 border-b border-b-zinc-100 hover:!border-primary/60 hover:rounded'
+                  ? 'border-r border-r-zinc-100 border-b border-b-zinc-100'
                   : 'bg-zinc-100 !border-r-white !border-b-white'
               }
               left={left(index)}
