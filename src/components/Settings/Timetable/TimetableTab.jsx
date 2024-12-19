@@ -29,7 +29,7 @@ const TimetableTab = ({ setStepDone }) => {
   useEffect(() => {
     setIsLoading(true);
 
-    callGet(`/timetable?no_paginate=1&is_excel=1&id=${choseEmployee}`).then(
+    callGet('/timetable' + (choseEmployee && `?id=${choseEmployee}`)).then(
       (res) => {
         if (res?.items?.length > 0) {
           setHasTimetable(true);
@@ -38,7 +38,7 @@ const TimetableTab = ({ setStepDone }) => {
         setIsLoading(false);
       }
     );
-  }, []);
+  }, [choseEmployee]);
 
   const getEmployeeOptions = () => {
     const options = [];
@@ -107,7 +107,7 @@ const TimetableTab = ({ setStepDone }) => {
 
       <Table
         api='/timetable'
-        customQuery={`&id=${choseEmployee}`}
+        customQuery={choseEmployee && `id=${choseEmployee}`}
         columns={timetableC}
         loading={isLoading}
         noFilter

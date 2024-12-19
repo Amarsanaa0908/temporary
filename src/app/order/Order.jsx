@@ -176,8 +176,9 @@ const Order = ({ title }) => {
         subtitle='Бүх ажилтны захиалгууд'
       >
         <ActionDrawer
-          employees={employees}
           open={openAction}
+          isLoading={isLoading}
+          employees={employees}
           setIsLoading={setIsLoading}
           onClose={() => setOpenAction(false)}
         />

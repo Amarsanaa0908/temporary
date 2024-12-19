@@ -27,10 +27,11 @@ const schema = (type) =>
   });
 
 const ActionDrawer = ({
+  open,
+  isLoading,
   orderID,
   employees = [],
   type,
-  open,
   setIsLoading,
   onClose,
 }) => {
@@ -212,8 +213,6 @@ const ActionDrawer = ({
       if (res?.status) {
         onCloseHandler();
       }
-
-      setIsLoading(false);
     });
   };
 
@@ -430,9 +429,16 @@ const ActionDrawer = ({
         ) : (
           <button
             className='w-full'
+            disabled={isLoading}
             type='submit'
           >
-            {orderID ? 'Хадгалах' : 'Захиалга нэмэх'}
+            {(() => {
+              if (isLoading) {
+                return <span className='load_spinner w-4' />;
+              }
+
+              return orderID ? 'Хадгалах' : 'Захиалга нэмэх';
+            })()}
           </button>
         )}
       </form>

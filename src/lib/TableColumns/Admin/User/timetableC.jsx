@@ -9,13 +9,17 @@ export const timetableC = [
     accessorKey: 'startTime',
     header: 'Ажлын цаг (Эхлэх)',
     shownSort: false,
-    cell: ({ getValue }) => <center>{getValue()}</center>,
+    cell: ({ row: { original: data }, getValue }) => (
+      <center>{data.active ? getValue() : '-'}</center>
+    ),
   },
   {
     accessorKey: 'endTime',
     header: 'Ажлын цаг (Дуусах)',
     shownSort: false,
-    cell: ({ getValue }) => <center>{getValue()}</center>,
+    cell: ({ row: { original: data }, getValue }) => (
+      <center>{data.active ? getValue() : '-'}</center>
+    ),
   },
   {
     accessorKey: 'lunchStartTime',
