@@ -40,6 +40,7 @@ export { default as LocationIcon } from './Location';
 export { default as OfficeIcon } from './Office';
 export { default as CardMinusIcon } from './CardMinus';
 export { default as CardPlusIcon } from './CardPlus';
+export { default as InfoCircleIcon } from './InfoCircle';
 
 export { default as PersonIcon } from './Person';
 export { default as InfinityIcon } from './Infinity';

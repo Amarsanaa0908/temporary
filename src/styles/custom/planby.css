@@ -1,5 +1,5 @@
 #planby-wrapper {
-  border-radius: 16px;
+  @apply rounded-none rounded-b-2xl;
 }
 
 .planby-layout::-webkit-scrollbar {

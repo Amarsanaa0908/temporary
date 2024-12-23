@@ -14,12 +14,14 @@ const CalendarMode = ({
   showMemoModal,
 }) => {
   return timeFilter === '1month' ? (
-    <OrdersByMonth
-      isLoading={isLoading}
-      selectMonth={selectMonth}
-      timeFilter={timeFilter}
-      filterEmployees={filterEmployees}
-    />
+    <div className='px-4.5 pb-4.5'>
+      <OrdersByMonth
+        isLoading={isLoading}
+        selectMonth={selectMonth}
+        timeFilter={timeFilter}
+        filterEmployees={filterEmployees}
+      />
+    </div>
   ) : (
     <OrdersByDay
       isLoading={isLoading}

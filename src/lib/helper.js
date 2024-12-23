@@ -39,17 +39,11 @@ export const copyClipboard = (id) => {
 };
 
 export const getIfEmpty = (value, enableNull = false) => {
-  // if (value && (value !== 'undefined' || value !== 'null')) {
-  //   return value;
-  // } else {
-  //   return enableNull ? null : 'Хоосон';
-  // }
-
   if (!value || value === 'undefined' || value === 'null') {
-    if (enableNull) {
+    if (enableNull === true) {
       return null;
     } else {
-      return value == 0 ? 0 : 'Хоосон';
+      return value === 0 || value === '0' ? 0 : 'Хоосон';
     }
   } else {
     return value;

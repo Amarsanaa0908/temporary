@@ -10,7 +10,7 @@ const TimesRow = ({
   employeeID,
   services,
   startDate,
-  selectTime,
+  selectedTime,
   control,
   watch,
   errors,
@@ -54,7 +54,7 @@ const TimesRow = ({
                 key={item}
                 className={[
                   'normal_btn w-full text-dark',
-                  selectTime === item ? 'border-primary' : '',
+                  selectedTime === item ? 'border-primary' : '',
                 ].join(' ')}
                 type='button'
                 onClick={() => chooseTimeHandler(item)}

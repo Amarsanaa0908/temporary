@@ -174,6 +174,7 @@ const Order = ({ title }) => {
       <Box
         title={title}
         subtitle='Бүх ажилтны захиалгууд'
+        noBodyPadding
       >
         <ActionDrawer
           open={openAction}
@@ -191,7 +192,7 @@ const Order = ({ title }) => {
           onClose={closeMemoModal}
         />
 
-        <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5'>
+        <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5 px-4.5 mb-4.5'>
           <div className='flex gap-3 mx-auto lg:mx-0'>
             <button
               className='normal_btn group rounded-xl px-1'
@@ -338,21 +339,21 @@ const Order = ({ title }) => {
           </div>
         </div>
 
-        <div className='mt-4'>
-          {onCalendar ? (
-            <CalendarMode
-              isLoading={isLoading}
-              employees={employees}
-              orders={orders}
-              startDate={startDate}
-              selectMonth={selectMonth}
-              calendarSize={calendarSize}
-              timeFilter={timeFilter}
-              filterEmployees={filterEmployees}
-              setIsLoading={setIsLoading}
-              showMemoModal={showMemoModal}
-            />
-          ) : (
+        {onCalendar ? (
+          <CalendarMode
+            isLoading={isLoading}
+            employees={employees}
+            orders={orders}
+            startDate={startDate}
+            selectMonth={selectMonth}
+            calendarSize={calendarSize}
+            timeFilter={timeFilter}
+            filterEmployees={filterEmployees}
+            setIsLoading={setIsLoading}
+            showMemoModal={showMemoModal}
+          />
+        ) : (
+          <div className='px-4.5 pb-4.5'>
             <TableMode
               isLoading={isLoading}
               startDate={startDate}
@@ -360,8 +361,8 @@ const Order = ({ title }) => {
               filterService={filterService}
               showMemoModal={showMemoModal}
             />
-          )}
-        </div>
+          </div>
+        )}
       </Box>
     </AdminLayout>
   );

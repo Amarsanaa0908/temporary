@@ -85,10 +85,10 @@ const GridCell = ({
 
   return (
     <GridItem
-      {...item.position}
-      {...gridItemClickProps}
       style={{ border: 'none' }}
       isDayMode={isDayMode}
+      {...item.position}
+      {...gridItemClickProps}
     >
       {isDayMode &&
         (item.channel.id === 'empty' ? (
@@ -99,12 +99,12 @@ const GridCell = ({
         ) : (
           timelineDividerArray.map((_, index) => (
             <GridDivider
+              key={index}
               {...styles}
               {...dividerProps}
-              key={index}
               className={
                 checkWorkingTime(index)
-                  ? 'border-r border-r-zinc-100 border-b border-b-zinc-100'
+                  ? 'border-r border-r-zinc-100 border-b border-b-zinc-100 hover:!border-primary/60 hover:rounded'
                   : 'bg-zinc-100 !border-r-white !border-b-white'
               }
               left={left(index)}

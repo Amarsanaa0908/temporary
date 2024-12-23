@@ -326,7 +326,7 @@ const Table = ({
       </div>
 
       {noPagination || (
-        <div className='flex justify-between items-center gap-2 sm:gap-4 mt-3'>
+        <div className='flex justify-end items-center gap-2 sm:gap-4 mt-3'>
           <p className='text-sm text-nowrap'>Нийт: {totalCount}</p>
 
           <div className='flex gap-4'>

@@ -30,6 +30,7 @@ const ActionDrawer = ({
   open,
   isLoading,
   orderID,
+  gridData,
   employees = [],
   type,
   setIsLoading,
@@ -37,10 +38,7 @@ const ActionDrawer = ({
 }) => {
   const [reasons, setReasons] = useState([]);
   const [services, setServices] = useState([]);
-  const [selectedEmpID, setSelectedEmpID] = useState('');
-  const [selectedSerIDs, setSelectedSerIDs] = useState([]);
-  const [selectedDate, setSelectedDate] = useState('');
-  const [selectTime, setSelectTime] = useState('');
+  const [selectedEmployee, setSelectedEmployee] = useState('');
 
   const {
     formState: { errors },
@@ -49,41 +47,41 @@ const ActionDrawer = ({
     getValues,
     reset,
     setValue,
+    setError,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema(type)),
   });
 
   const getDatas = useCallback(() => {
-    if (orderID && open) {
-      callGet(`${apiList.order}/list?filters=[["id","${orderID}"]]`).then(
-        (res) => {
-          if (res?.items) {
-            const _data = res.items[0];
+    if (open) {
+      if (orderID) {
+        callGet(`${apiList.order}/list?filters=[["id","${orderID}"]]`).then(
+          (res) => {
+            if (res?.items) {
+              const _data = res.items[0];
 
-            reset({
-              ..._data,
-              services: _data.services.map((item) => item.id),
-              startDate: moment(_data.since),
-              orderTime: moment(_data.since),
-            });
+              setSelectedEmployee(_data.employeeId);
 
-            setSelectedEmpID(_data.employeeId);
-            setSelectedSerIDs(_data.services.map((item) => item.id));
-            setSelectedDate(moment(_data.since));
-            setSelectTime(moment(_data.since).format('HH:mm'));
+              reset({
+                ..._data,
+                services: _data.services.map((item) => item.id),
+                startDate: moment(_data.since),
+                orderTime: moment(_data.since),
+              });
+            }
           }
-        }
-      );
+        );
+      }
+
+      if (gridData) {
+        setSelectedEmployee(gridData.employeeId);
+        reset(gridData);
+      }
     } else {
       reset({});
-
-      setSelectedEmpID('');
-      setSelectedSerIDs([]);
-      setSelectedDate('');
-      setSelectTime('');
     }
-  }, [orderID, open]);
+  }, [orderID, gridData, open]);
 
   useEffect(() => {
     getDatas();
@@ -106,9 +104,9 @@ const ActionDrawer = ({
   }, [getDatas, open, type]);
 
   useEffect(() => {
-    if (open && selectedEmpID) {
+    if (open && selectedEmployee) {
       callGet(
-        `${apiList.service}/employee?filters=[["employeeId","${selectedEmpID}"]]`
+        `${apiList.service}/employee?filters=[["employeeId","${selectedEmployee}"]]`
       ).then((res) => {
         if (res?.items?.length > 0) {
           const { items } = res;
@@ -121,7 +119,7 @@ const ActionDrawer = ({
         }
       });
     }
-  }, [open, selectedEmpID]);
+  }, [open, selectedEmployee]);
 
   const getTitle = () => {
     let title = 'Захиалга ';
@@ -161,34 +159,26 @@ const ActionDrawer = ({
     }
   };
 
-  const onChangeHandler = (name, value) => {
-    setValue(name, value);
+  const onChangeHandler = (name, value, onChange) => {
+    onChange(value);
 
     if (name === 'employeeId') {
-      setSelectedEmpID(value);
+      setSelectedEmployee(value);
 
       setValue('services', []);
-      setSelectedSerIDs([]);
-    } else if (name === 'services') {
-      setSelectedSerIDs(value);
+      setValue('startDate', null);
     } else if (name === 'startDate') {
-      setSelectedDate(new Date(value));
+      onChange(new Date(value));
     }
   };
 
   const chooseTimeHandler = (value) => {
     setValue('orderTime', value);
-    setSelectTime(value);
+    setError('orderTime');
   };
 
   const onCloseHandler = () => {
     reset({});
-
-    setSelectedEmpID('');
-    setSelectedSerIDs([]);
-    setSelectedDate('');
-    setSelectTime('');
-
     onClose();
   };
 
@@ -196,13 +186,15 @@ const ActionDrawer = ({
     setIsLoading(true);
 
     const savingDate =
-      moment(selectedDate).format(dateFormats.WITHOUT_TIME) + ' ' + selectTime;
+      moment(getValues('startDate')).format(dateFormats.WITHOUT_TIME) +
+      ' ' +
+      getValues('orderTime');
 
     const DATA = {
       employeeId: getValues('employeeId'),
       phoneNumber: getValues('customerPhoneNumber'),
       serviceIds: getValues('services'),
-      startDate: selectedDate
+      startDate: getValues('startDate')
         ? savingDate
         : moment(getValues('startDate')).format(dateFormats.WITH_TIME),
     };
@@ -231,6 +223,47 @@ const ActionDrawer = ({
 
       setIsLoading(false);
     });
+  };
+
+  const renderTimes = () => {
+    if (gridData) {
+      return (
+        <div>
+          <span className='flex gap-[2px]'>
+            <p className='text-sm'>Эхлэх цаг</p>
+            <span className='text-red-500 leading-snug mr-[2px]'>*</span>
+          </span>
+
+          <div className='w-full grid grid-cols-3'>
+            <p className='h-[34px] grid place-content-center border-2 border-primary rounded-lg'>
+              {gridData.orderTime}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    if (
+      type !== 'canceling' &&
+      watch('employeeId') &&
+      watch('services') &&
+      watch('startDate')
+    ) {
+      return (
+        <TimesRow
+          orderID={orderID}
+          employeeID={getValues('employeeId')}
+          services={getValues('services')}
+          startDate={getValues('startDate')}
+          selectedTime={getValues('orderTime')}
+          control={control}
+          watch={watch}
+          errors={errors}
+          setError={setError}
+          chooseTimeHandler={chooseTimeHandler}
+        />
+      );
+    }
   };
 
   return (
@@ -266,7 +299,10 @@ const ActionDrawer = ({
               defaultValue={watch('customerPhoneNumber')}
               render={({ field }) => (
                 <input
-                  className='no_arrow w-full'
+                  className={[
+                    'no_arrow w-full',
+                    errors.customerPhoneNumber ? 'alert_input' : '',
+                  ].join(' ')}
                   {...field}
                   value={field.value ?? ''}
                   type='number'
@@ -284,7 +320,7 @@ const ActionDrawer = ({
               name='employeeId'
               control={control}
               defaultValue={watch('employeeId')}
-              render={({ field: { value } }) => (
+              render={({ field: { onChange, value } }) => (
                 <span className='w-full'>
                   <Select
                     options={getEmployeeOptions()}
@@ -292,7 +328,7 @@ const ActionDrawer = ({
                     alert={errors.employeeId}
                     disabled={type === 'canceling'}
                     onChange={(sel) =>
-                      onChangeHandler('employeeId', sel && sel.value)
+                      onChangeHandler('employeeId', sel && sel.value, onChange)
                     }
                   />
                 </span>
@@ -308,7 +344,7 @@ const ActionDrawer = ({
               name='services'
               control={control}
               defaultValue={watch('services')}
-              render={({ field: { value } }) => {
+              render={({ field: { onChange, value } }) => {
                 const getValue = (values) =>
                   values?.length > 0
                     ? services.filter((service) =>
@@ -325,10 +361,14 @@ const ActionDrawer = ({
                       options={services}
                       value={getValue(value)}
                       alert={errors.services}
-                      disabled={type === 'canceling' || !selectedEmpID}
+                      disabled={type === 'canceling' || !watch('employeeId')}
                       multiple
                       onChange={(selected) =>
-                        onChangeHandler('services', getObjValue(selected))
+                        onChangeHandler(
+                          'services',
+                          getObjValue(selected),
+                          onChange
+                        )
                       }
                     />
                   </span>
@@ -345,33 +385,20 @@ const ActionDrawer = ({
               name='startDate'
               control={control}
               defaultValue={watch('startDate')}
-              render={({ field: { value } }) => (
+              render={({ field: { onChange, value } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
                   alert={errors.startDate}
                   disabled={type === 'canceling'}
-                  onChange={(date) => onChangeHandler('startDate', date)}
+                  onChange={(date) =>
+                    onChangeHandler('startDate', date, onChange)
+                  }
                 />
               )}
             />
           </FormElement>
 
-          {type !== 'canceling' &&
-            selectedEmpID &&
-            selectedSerIDs &&
-            selectedDate && (
-              <TimesRow
-                orderID={orderID}
-                employeeID={selectedEmpID}
-                services={selectedSerIDs}
-                startDate={selectedDate}
-                selectTime={selectTime}
-                control={control}
-                watch={watch}
-                errors={errors}
-                chooseTimeHandler={chooseTimeHandler}
-              />
-            )}
+          {renderTimes()}
 
           {type === 'canceling' && (
             <FormElement
@@ -382,14 +409,14 @@ const ActionDrawer = ({
                 name='reason'
                 control={control}
                 defaultValue={watch('reason')}
-                render={({ field: { value } }) => (
+                render={({ field: { onChange, value } }) => (
                   <span className='w-full'>
                     <Select
                       options={reasons}
                       value={value}
                       alert={errors.reason}
                       onChange={(sel) =>
-                        onChangeHandler('reason', sel && sel.value)
+                        onChangeHandler('reason', sel && sel.value, onChange)
                       }
                     />
                   </span>

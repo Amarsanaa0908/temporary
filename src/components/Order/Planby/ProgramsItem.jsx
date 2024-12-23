@@ -10,16 +10,16 @@ import {
   ProgramText,
   useProgram,
 } from '@nessprim/planby-pro';
-import { MailDotIcon } from '@/utils/icons';
+import { InfoCircleIcon, MailDotIcon } from '@/utils/icons';
 import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 
 const ProgramsItem = ({ employees, program, ...rest }) => {
   const [openDetail, setOpenDetail] = useState(false);
 
   const {
-    isMouseEvent,
     styles,
     formatTime,
+    isMouseEvent,
     set12HoursTimeFormat,
     getRTLSinceTime,
     getRTLTillTime,
@@ -52,6 +52,12 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
     }
   };
 
+  const showDetailHandler = () => {
+    if (employeeID && dragTime.since === sinceTime) {
+      setOpenDetail(true);
+    }
+  };
+
   return (
     <>
       <DetailDrawer
@@ -64,13 +70,17 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
       />
 
       <ProgramBox
-        style={{ ...styles.position, padding: employeeID ? 2 : 0 }}
-        width={styles.width}
         {...getMouseEvents()}
+        width={styles.width}
+        style={{
+          ...styles.position,
+          backgroundColor: 'transparent',
+          padding: employeeID ? 2 : 0,
+        }}
       >
         <ProgramContent
           className={[
-            '!border-2 !border-primary/20 !transition-none !p-2 hover:!border-none',
+            '!border-2 !border-primary/20 !transition-none !p-2',
             employeeID ? '' : '!cursor-default !bg-light_grey !rounded-lg',
           ].join(' ')}
           style={{
@@ -79,10 +89,7 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
           }}
           width={styles.width}
         >
-          <ProgramFlex
-            className='flex items-center p-1'
-            onClick={() => employeeID && setOpenDetail(true)}
-          >
+          <ProgramFlex className='flex items-center p-1'>
             <ProgramStack>
               <ProgramTitle className='!text-dark'>
                 {customerName ? customerName : customerPhoneNumber}
@@ -109,14 +116,23 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
             </ProgramStack>
           </ProgramFlex>
 
-          {note && (
+          <div className='w-20 h-fit flex justify-between items-center'>
+            {note && (
+              <button
+                className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1'
+                onClick={() => showMemoModal('order')}
+              >
+                <MailDotIcon />
+              </button>
+            )}
+
             <button
-              className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1'
-              onClick={() => showMemoModal('order')}
+              className='normal_btn h-auto rounded-full p-[6px] ml-auto'
+              onClick={showDetailHandler}
             >
-              <MailDotIcon />
+              <InfoCircleIcon color='var(--primary-color)' />
             </button>
-          )}
+          </div>
         </ProgramContent>
       </ProgramBox>
     </>
