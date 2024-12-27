@@ -7,6 +7,7 @@ const InputPrefix = ({
   value,
   alert = false,
   disabled = false,
+  noArrow = false,
   rounded = false,
   register,
   ...props
@@ -23,7 +24,7 @@ const InputPrefix = ({
   return (
     <div
       className={[
-        'w-full flex justify-between items-center border-2 border-grey rounded-lg',
+        'w-full h flex justify-between items-center border-2 border-grey rounded-lg',
         rounded === true ? '!rounded_input' : '',
         alert && !disabled ? 'alert_input' : '',
         HOVER_INPUT,
@@ -38,6 +39,7 @@ const InputPrefix = ({
         {...props}
         className={[
           'no_input w-full',
+          noArrow ? 'no_arrow' : '',
           rounded === true ? 'rounded_input' : '',
         ].join(' ')}
         placeholder={placeholder}

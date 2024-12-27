@@ -11,7 +11,7 @@ const schema = {
   }),
   phoneNumber: Yup.object({
     confirm_code: Yup.string()
-      .required('Шинэ утасны дугаараа оруулна уу')
+      .required('Баталгаажуулах кодоо оруулна уу')
       .matches(/^\d{6}$/, '6 ширхэг тоо байх ёстой'),
     new_phone_number: Yup.string()
       .required('Шинэ утасны дугаараа оруулна уу')

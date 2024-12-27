@@ -27,14 +27,8 @@ export const checkAuthPage = () => {
   }
 };
 
-export const copyClipboard = (id) => {
-  let copyText = document.getElementById(id);
-
-  copyText.select();
-  copyText.setSelectionRange(0, 99999);
-
-  navigator.clipboard.writeText(copyText.value);
-
+export const copyClipboard = (value) => {
+  navigator.clipboard.writeText(value);
   Notification.success({ title: 'Амжилттай хуулагдлаа' });
 };
 

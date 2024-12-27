@@ -1,6 +1,6 @@
-import { LuCopy } from 'react-icons/lu';
 import { Modal, Tooltip } from '@/ui';
 import { copyClipboard, formatAmount } from '@/lib/helper';
+import { CopyIcon } from '@/utils/icons';
 
 const Payment = ({ data, open, setOpen }) => {
   return (
@@ -31,13 +31,8 @@ const Payment = ({ data, open, setOpen }) => {
         <li className='grid sm:grid-cols-[140px_1fr]'>
           <p className='ml-2 sm:ml-0'>Дансны дугаар</p>
 
-          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2'>
+          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2 py-1'>
             <p>5069518766</p>
-            <input
-              id='accountNumber'
-              className='hidden'
-              value='5069518766'
-            />
 
             <Tooltip
               placement='top'
@@ -45,12 +40,9 @@ const Payment = ({ data, open, setOpen }) => {
             >
               <button
                 className='text_btn'
-                onClick={() => copyClipboard('accountNumber')}
+                onClick={() => copyClipboard('5069518766')}
               >
-                <LuCopy
-                  color='var(--primary-color)'
-                  size={18}
-                />
+                <CopyIcon color='var(--primary-color)' />
               </button>
             </Tooltip>
           </span>
@@ -59,13 +51,8 @@ const Payment = ({ data, open, setOpen }) => {
         <li className='grid sm:grid-cols-[140px_1fr]'>
           <p className='ml-2 sm:ml-0'>Дансны нэр</p>
 
-          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2'>
+          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2 py-1'>
             <p>Дижитал Финекс</p>
-            <input
-              id='accountName'
-              className='hidden'
-              value='Дижитал Финекс'
-            />
 
             <Tooltip
               placement='top'
@@ -73,12 +60,9 @@ const Payment = ({ data, open, setOpen }) => {
             >
               <button
                 className='text_btn'
-                onClick={() => copyClipboard('accountName')}
+                onClick={() => copyClipboard('Дижитал Финекс')}
               >
-                <LuCopy
-                  color='var(--primary-color)'
-                  size={18}
-                />
+                <CopyIcon color='var(--primary-color)' />
               </button>
             </Tooltip>
           </span>
@@ -87,13 +71,8 @@ const Payment = ({ data, open, setOpen }) => {
         <li className='grid sm:grid-cols-[140px_1fr]'>
           <p className='ml-2 sm:ml-0'>Гүйлгээний дүн</p>
 
-          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2'>
+          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2 py-1'>
             <p>{formatAmount(data?.amt).formatted}</p>
-            <input
-              id='amt'
-              className='hidden'
-              value={data?.amt}
-            />
 
             <Tooltip
               placement='top'
@@ -101,12 +80,9 @@ const Payment = ({ data, open, setOpen }) => {
             >
               <button
                 className='text_btn'
-                onClick={() => copyClipboard('amt')}
+                onClick={() => copyClipboard(data?.amt)}
               >
-                <LuCopy
-                  color='var(--primary-color)'
-                  size={18}
-                />
+                <CopyIcon color='var(--primary-color)' />
               </button>
             </Tooltip>
           </span>
@@ -115,13 +91,8 @@ const Payment = ({ data, open, setOpen }) => {
         <li className='grid sm:grid-cols-[140px_1fr]'>
           <p className='ml-2 sm:ml-0'>Гүйлгээний утга</p>
 
-          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2'>
+          <span className='flex justify-between items-center bg-light_grey rounded-full pl-3 pr-2 py-1'>
             <p>{data?.description}</p>
-            <input
-              id='description'
-              className='hidden'
-              value={data?.description}
-            />
 
             <Tooltip
               placement='top'
@@ -129,12 +100,9 @@ const Payment = ({ data, open, setOpen }) => {
             >
               <button
                 className='text_btn'
-                onClick={() => copyClipboard('description')}
+                onClick={() => copyClipboard(data?.description)}
               >
-                <LuCopy
-                  color='var(--primary-color)'
-                  size={18}
-                />
+                <CopyIcon color='var(--primary-color)' />
               </button>
             </Tooltip>
           </span>

@@ -116,7 +116,7 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
             </ProgramStack>
           </ProgramFlex>
 
-          <div className='w-20 h-fit flex justify-between items-center'>
+          <div className='w-[72px] h-fit flex justify-between items-center'>
             {note && (
               <button
                 className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1'

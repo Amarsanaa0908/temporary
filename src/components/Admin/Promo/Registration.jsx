@@ -5,7 +5,7 @@ import { Table } from '@/ui';
 import { registrationC } from '@/lib/TableColumns/Admin/Promo/registrationC';
 import { apiList, callDelete } from '@/axios/api';
 import { useAlert } from '@/context/AlertContext';
-import EditRegistration from '@/components/Modals/Admin/Promo/EditRegistration';
+import ActionPromo from '@/components/Modals/Admin/Promo/ActionPromo';
 
 const Registration = () => {
   const { showAlert } = useAlert();
@@ -52,7 +52,7 @@ const Registration = () => {
 
   return (
     <>
-      <EditRegistration
+      <ActionPromo
         type={type}
         data={data}
         open={openEdit}
