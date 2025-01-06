@@ -2,7 +2,6 @@ import AdminLayout from '@/layouts/AdminLayout';
 import { Tabs } from '@/ui';
 import Box from '@/utils/Box';
 import Registration from '@/components/Admin/Promo/Registration';
-import Activation from '@/components/Admin/Promo/Activation';
 import Report from '@/components/Admin/Promo/Report';
 
 const Promo = ({ title }) => {
@@ -10,10 +9,6 @@ const Promo = ({ title }) => {
     {
       title: 'Бүртгэл',
       content: <Registration />,
-    },
-    {
-      title: 'Код идэвхжүүлэх',
-      content: <Activation />,
     },
     {
       title: 'Тайлан',

@@ -86,11 +86,14 @@ const Packages = ({ title = '', subtitle }) => {
         hideAlert();
         setReload(true);
 
-        await callPost(`${apiList.payment}/free`);
-        router.push('/package-info');
-        fetchUserStatus();
+        await callPost(`${apiList.payment}/free`).then((res) => {
+          if (res?.status) {
+            router.push('/package-info');
+            fetchUserStatus();
+          }
 
-        setReload(false);
+          setReload(false);
+        });
       },
     });
   };

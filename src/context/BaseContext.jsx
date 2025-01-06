@@ -24,10 +24,7 @@ export const BaseProvider = ({ children }) => {
         return children;
       } else {
         return (
-          // <div className='background_img_2 h-screen grid place-content-center text-2xl'>
-          //   Уншиж байна...
-          // </div>
-          <div className='fixed z-load_box w-full h-full grid place-content-center'>
+          <div className='fixed z-load_box w-full h-full grid place-content-center bg-white'>
             <img
               src='/images/logo_loader.gif'
               style={{ width: 152 }}
@@ -38,8 +35,6 @@ export const BaseProvider = ({ children }) => {
     } else {
       return children;
     }
-
-    // return children;
   };
 
   return (

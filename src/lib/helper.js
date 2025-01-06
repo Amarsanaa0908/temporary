@@ -7,6 +7,7 @@ const SMALL_MENU_KEY = 'SMALL_MENU';
 
 export const unauthPages = [
   '/',
+  '/dan',
   '/login',
   '/register',
   '/reset_password',

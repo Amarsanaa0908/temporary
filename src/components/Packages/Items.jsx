@@ -157,11 +157,7 @@ const Items = ({
   };
 
   const onClickHandler = (num) => {
-    if (
-      getRole() !== 'SUPER_ADMIN' &&
-      getRole() === 'BRANCH_ADMIN' &&
-      (num === 1 || num === 2)
-    ) {
+    if (getRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
       showAlert({
         content: (
           <div className='flex flex-col gap-4'>
