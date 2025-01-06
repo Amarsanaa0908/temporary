@@ -81,7 +81,7 @@ const TimetableTab = ({ setStepDone }) => {
   };
 
   return (
-    <div className='flex flex-col gap-4.5'>
+    <div>
       <ActionTimes
         employeeID={choseEmployee}
         open={openEdit}

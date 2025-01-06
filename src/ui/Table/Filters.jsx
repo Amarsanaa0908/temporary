@@ -256,8 +256,8 @@ const Filters = ({
   return (
     <div
       className={[
-        'flex flex-col gap-3',
-        noFilter ? '' : 'border-b pb-2 mb-4.5',
+        'flex flex-col gap-3 mb-4.5',
+        noFilter ? '' : 'border-b pb-2',
       ].join(' ')}
     >
       {noFilter || (

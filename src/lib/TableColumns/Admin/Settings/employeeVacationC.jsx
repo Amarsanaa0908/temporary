@@ -22,22 +22,27 @@ export const employeeVacationC = [
     accessorKey: '',
     header: 'Хамрах хугацаа',
     shownSort: false,
-    cell: ({ row: { original: data } }) =>
-      moment(data.startDate).format(dateFormats.WITHOUT_TIME) +
-      ' ~ ' +
-      moment(data.endDate).format(dateFormats.WITHOUT_TIME),
+    cell: ({ row: { original: data } }) => (
+      <center>
+        {moment(data.startDate).format(dateFormats.WITHOUT_TIME) +
+          ' ~ ' +
+          moment(data.endDate).format(dateFormats.WITHOUT_TIME)}
+      </center>
+    ),
   },
   {
     accessorKey: 'dayName',
     header: 'Өдөр',
     shownSort: false,
-    cell: ({ row: { original: data } }) =>
-      `${data.dayName} ${data.startTime} ~ ${data.endTime}`,
+    cell: ({ row: { original: data } }) => (
+      <center>{`${data.dayName} ${data.startTime} ~ ${data.endTime}`}</center>
+    ),
   },
   {
     accessorKey: 'typeName',
     header: 'Амралтын төрөл',
     shownSort: false,
+    cell: ({ getValue }) => <center>{getValue()}</center>,
   },
   {
     accessorKey: 'statusName',

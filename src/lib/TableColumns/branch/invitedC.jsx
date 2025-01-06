@@ -24,7 +24,7 @@ export const invitedC = [
         label: 'Татгалзсан',
       },
       {
-        value: 'ACTIVE',
+        value: 'PENDING',
         label: 'Хүлээгдэж буй',
       },
     ],

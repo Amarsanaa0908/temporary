@@ -20,6 +20,7 @@ const getStatus = (value) => {
       _status = `${'Зөвшөөрсөн'.toUpperCase()}`;
       break;
     case 'SOON':
+    case 'PENDING':
       _status = `${'Хүлээгдэж буй'.toUpperCase()}`;
       break;
     case 'CANCELLED':
