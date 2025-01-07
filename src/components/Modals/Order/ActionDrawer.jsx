@@ -205,9 +205,9 @@ const ActionDrawer = ({
       if (res?.status) {
         onCloseHandler();
       }
-    });
 
-    setIsLoading(false);
+      setIsLoading(false);
+    });
   };
 
   const cancelingHandler = () => {

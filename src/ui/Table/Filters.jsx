@@ -253,71 +253,73 @@ const Filters = ({
     return INPUT;
   };
 
-  return (
-    <div
-      className={[
-        'flex flex-col gap-3 mb-4.5',
-        noFilter ? '' : 'border-b pb-2',
-      ].join(' ')}
-    >
-      {noFilter || (
-        <div className='w-full grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-3 text-sm'>
-          {searchCols &&
-            searchCols.map((col) => (
-              <span
-                key={col.accessorKey}
-                className={[
-                  'h-full flex flex-col justify-end gap-1',
-                  col?.filterType === dataType.AMOUNT ||
-                  String(col?.filterType).includes('date')
-                    ? 'col-span-2'
-                    : '',
-                ].join(' ')}
-              >
-                <FormElement
-                  label={col?.filterLabel ? col.filterLabel : col.header}
-                  rounded
-                  hideAsterisk
-                >
-                  {renderFilterInput(col)}
-                </FormElement>
-              </span>
-            ))}
-        </div>
-      )}
-
-      <div className='flex justify-between'>
-        <span className='flex gap-4'>
-          {createHandler && (
-            <button
-              className='h-auto gap-1 text-sm py-1 px-[6px]'
-              onClick={createHandler}
-            >
-              {createButtonText}
-            </button>
-          )}
-
-          {downloadTitle && (
-            <button
-              className='h-auto gap-1 text-sm py-1 px-[6px]'
-              onClick={downloadHandler}
-            >
-              Татах
-            </button>
-          )}
-        </span>
-
+  if (!noFilter || createHandler || downloadTitle) {
+    return (
+      <div
+        className={[
+          'flex flex-col gap-3 mb-4.5',
+          noFilter ? '' : 'border-b pb-2',
+        ].join(' ')}
+      >
         {noFilter || (
-          <button
-            className='normal_btn h-auto gap-1 text-sm py-1 px-[6px]'
-            onClick={() => setFilterMap(new Map())}
-          >
-            <CleanIcon size={18} /> Цэвэрлэх
-          </button>
+          <div className='w-full grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-3 text-sm'>
+            {searchCols &&
+              searchCols.map((col) => (
+                <span
+                  key={col.accessorKey}
+                  className={[
+                    'h-full flex flex-col justify-end gap-1',
+                    col?.filterType === dataType.AMOUNT ||
+                    String(col?.filterType).includes('date')
+                      ? 'col-span-2'
+                      : '',
+                  ].join(' ')}
+                >
+                  <FormElement
+                    label={col?.filterLabel ? col.filterLabel : col.header}
+                    rounded
+                    hideAsterisk
+                  >
+                    {renderFilterInput(col)}
+                  </FormElement>
+                </span>
+              ))}
+          </div>
         )}
+
+        <div className='flex justify-between'>
+          <span className='flex gap-4'>
+            {createHandler && (
+              <button
+                className='h-auto gap-1 text-sm py-1 px-[6px]'
+                onClick={createHandler}
+              >
+                {createButtonText}
+              </button>
+            )}
+
+            {downloadTitle && (
+              <button
+                className='h-auto gap-1 text-sm py-1 px-[6px]'
+                onClick={downloadHandler}
+              >
+                Татах
+              </button>
+            )}
+          </span>
+
+          {noFilter || (
+            <button
+              className='normal_btn h-auto gap-1 text-sm py-1 px-[6px]'
+              onClick={() => setFilterMap(new Map())}
+            >
+              <CleanIcon size={18} /> Цэвэрлэх
+            </button>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
 };
 
 export default Filters;

@@ -83,7 +83,7 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
   };
 
   const checkPromoHandler = () => {
-    callPost(`${apiList.promo}/check`, {
+    callPost(`${apiList.payment}/promo/check`, {
       packageId: id,
       code: promoCode,
     }).then((res) => {

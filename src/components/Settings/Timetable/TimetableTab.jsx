@@ -90,7 +90,7 @@ const TimetableTab = ({ setStepDone }) => {
         setStepDone={setStepDone}
       />
 
-      <div className='flex justify-between'>
+      <div className='flex justify-between mb-4.5'>
         <Select
           options={getEmployeeOptions()}
           value={choseEmployee}
