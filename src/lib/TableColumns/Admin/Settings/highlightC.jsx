@@ -27,12 +27,12 @@ export const highlightC = [
   {
     accessorKey: 'startDate',
     header: 'Эхлэх хугацаа',
-    filterType: dataType.DATETIME,
+    filterType: dataType.DATE,
   },
   {
     accessorKey: 'endDate',
     header: 'Дуусах хугацаа',
-    filterType: dataType.DATETIME,
+    filterType: dataType.DATE,
   },
   {
     accessorKey: 'status',

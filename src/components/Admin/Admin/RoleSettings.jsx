@@ -13,7 +13,7 @@ const RoleSettings = () => {
 
   const actionsHandler = (key, data) => {
     switch (key) {
-      case 'EIDT':
+      case 'EDIT':
         break;
       case 'DELETE':
         showAlert({

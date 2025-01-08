@@ -169,6 +169,7 @@ const apiList = {
   service: '/service',
   contact: '/contact',
   banner: '/banner',
+  highlight: '/highlight',
   promo: '/promo',
   timetable: '/timetable',
   vacation: '/vacation',
