@@ -76,6 +76,13 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
     }
   }
 
+  const promoOnChange = (e) => {
+    const { value } = e.target;
+    const uppercase = String(value).toUpperCase();
+
+    setPromoCode(uppercase);
+  };
+
   const disablePromo = () => {
     setEnablePromo(false);
     setPromoAfter();
@@ -215,7 +222,8 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
               <input
                 className='w-full'
                 placeholder='Промо кодоо оруулна уу'
-                onChange={(e) => setPromoCode(e.target.value)}
+                value={promoCode}
+                onChange={promoOnChange}
               />
 
               <button
