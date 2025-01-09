@@ -160,7 +160,7 @@ const Footer = () => {
 
           <div className='flex flex-col md:flex-row gap-4 md:gap-2'>
             <Link
-              className='h-auto flex items-center bg-[#1877F2] text-white rounded-full p-2 hover:text-white hover:bg-primary'
+              className='w-[34px] h-[34px] grid place-content-center bg-[#1877F2] text-white rounded-full hover:text-white hover:opacity-80'
               href='https://www.facebook.com/timex.mn'
               target='_blank'
             >
@@ -168,7 +168,11 @@ const Footer = () => {
             </Link>
 
             <Link
-              className='insta_gradient_bg h-auto flex items-center text-white rounded-full p-2'
+              className='w-[34px] h-[34px] grid place-content-center text-white rounded-full hover:text-white hover:opacity-80'
+              style={{
+                background:
+                  'radial-gradient(92.18% 99.11% at 26.56% 107.7%,#fd5 0%,#fd5 10%,#ff543e 50%,#c837ab 100%),#fff',
+              }}
               href='https://www.instagram.com/timex.mn'
               target='_blank'
             >

@@ -6,7 +6,6 @@ import { ImCamera } from 'react-icons/im';
 import { useMainContext } from '@/context/MainContext';
 import { getRole, getUserStatus } from '@/lib/auth';
 import {
-  AskCircleIcon,
   IdCardIcon,
   KeyIcon,
   MailIcon,
@@ -244,8 +243,6 @@ const Profile = ({ title }) => {
               </ul>
 
               <div>
-                <AskCircleIcon />
-
                 <b className='block my-2'>Танд асуудал тулгарсан уу? 🤔</b>
                 <p className='text-gray-500'>
                   Бидэнтэй холбоо бариарай, бид танд туслах болно.

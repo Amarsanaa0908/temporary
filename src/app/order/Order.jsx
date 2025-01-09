@@ -192,7 +192,7 @@ const Order = ({ title }) => {
           onClose={closeMemoModal}
         />
 
-        <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5 px-4.5 mb-4.5'>
+        <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5 px-4.5 my-4.5'>
           <div className='flex gap-3 mx-auto lg:mx-0'>
             <button
               className='normal_btn group rounded-xl px-1'
