@@ -145,7 +145,7 @@ const GenerateStep = ({
       return (
         <>
           <FormElement
-            label='Купоны тоо'
+            label='Купоны ширхэг'
             message={errors.quantity?.message}
           >
             <Controller
@@ -166,7 +166,7 @@ const GenerateStep = ({
           </FormElement>
 
           <FormElement
-            label='Нэг кодны нийт орон'
+            label='Нэг кодын нийт орон'
             message={errors.length?.message}
           >
             <Controller

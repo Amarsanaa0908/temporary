@@ -193,61 +193,59 @@ const TimexDatePicker = ({
   };
 
   return (
-    <>
-      <DatePicker
-        ref={ref}
-        headerOrder={['LEFT_BUTTON', 'YEAR_MONTH', 'RIGHT_BUTTON']}
-        highlightToday={false}
-        onOpenPickNewDate={false}
-        months={MONTHS}
-        weekDays={WEEK_DAYS}
-        format={getFormat()}
-        value={tempValue}
-        range={getRange()}
-        rangeHover={getRange()}
-        fixRelativePosition={0}
-        numberOfMonths={getRange() && 2}
-        disabled={disabled}
-        plugins={getPlugins()}
-        onChange={onChangeHandler}
-        onOpen={() => setShouldCloseCalendar(false)}
-        onClose={() => (withTime ? shouldCloseCalendar : true)}
-        render={(renValue, openCalendar) => renderInput(renValue, openCalendar)}
-        renderButton={(direction, handleClick) => (
+    <DatePicker
+      ref={ref}
+      headerOrder={['LEFT_BUTTON', 'YEAR_MONTH', 'RIGHT_BUTTON']}
+      highlightToday={false}
+      onOpenPickNewDate={false}
+      months={MONTHS}
+      weekDays={WEEK_DAYS}
+      format={getFormat()}
+      value={tempValue}
+      range={getRange()}
+      rangeHover={getRange()}
+      fixRelativePosition={0}
+      numberOfMonths={getRange() && 2}
+      disabled={disabled}
+      plugins={getPlugins()}
+      onChange={onChangeHandler}
+      onOpen={() => setShouldCloseCalendar(false)}
+      onClose={() => (withTime ? shouldCloseCalendar : true)}
+      render={(renValue, openCalendar) => renderInput(renValue, openCalendar)}
+      renderButton={(direction, handleClick) => (
+        <button
+          className='normal_btn h-auto p-1 mx-2'
+          onClick={handleClick}
+        >
+          <ChevronArrow
+            rotate={direction}
+            color='var(--primary-color)'
+          />
+        </button>
+      )}
+    >
+      <div className='flex justify-center gap-4 p-[0_16px_16px]'>
+        {shownCleaner && (
           <button
-            className='normal_btn h-auto p-1 mx-2'
-            onClick={handleClick}
+            className='normal_btn h-[28px] px-2'
+            type='button'
+            onClick={cleanerHandler}
           >
-            <ChevronArrow
-              rotate={direction}
-              color='var(--primary-color)'
-            />
+            Цэвэрлэх
           </button>
         )}
-      >
-        <div className='flex justify-center gap-4 p-[0_16px_16px]'>
-          {shownCleaner && (
-            <button
-              className='normal_btn h-[28px] px-2'
-              type='button'
-              onClick={cleanerHandler}
-            >
-              Цэвэрлэх
-            </button>
-          )}
 
-          {(withTime || range) && (
-            <button
-              className='first_btn h-[28px] px-2'
-              type='button'
-              onClick={doneHandler}
-            >
-              Сонгох
-            </button>
-          )}
-        </div>
-      </DatePicker>
-    </>
+        {(withTime || range) && (
+          <button
+            className='first_btn h-[28px] px-2'
+            type='button'
+            onClick={doneHandler}
+          >
+            Сонгох
+          </button>
+        )}
+      </div>
+    </DatePicker>
   );
 };
 
