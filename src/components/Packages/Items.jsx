@@ -13,7 +13,7 @@ import {
   ThunderIcon,
   TransactionIcon,
 } from '@/utils/icons';
-import { getRole } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { formatAmount } from '@/lib/helper';
 import { useAlert } from '@/context/AlertContext';
 import Setting from '../Modals/Packages/Setting';
@@ -136,7 +136,7 @@ const Items = ({
   };
 
   const activeHandler = (num) => {
-    if (getRole() === 'SUPER_ADMIN') {
+    if (getUserRole() === 'SUPER_ADMIN') {
       setOpenSetting(true);
     } else {
       setOpenActivation(true);
@@ -157,7 +157,7 @@ const Items = ({
   };
 
   const onClickHandler = (num) => {
-    if (getRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
+    if (getUserRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
       showAlert({
         content: (
           <div className='flex flex-col gap-4'>
@@ -257,7 +257,7 @@ const Items = ({
               disabled={buttonDisabledChecker(packPro)}
               onClick={() => onClickHandler(1)}
             >
-              {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>
@@ -275,7 +275,7 @@ const Items = ({
                 {PACK_TEAM.icon}
               </div>
 
-              {getRole() === 'SUPER_ADMIN' || (
+              {getUserRole() === 'SUPER_ADMIN' || (
                 <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
                   Санал болгох
                 </p>
@@ -329,7 +329,7 @@ const Items = ({
               disabled={buttonDisabledChecker(packTeam)}
               onClick={() => onClickHandler(2)}
             >
-              {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>
@@ -387,7 +387,7 @@ const Items = ({
               disabled={buttonDisabledChecker(packBusiness)}
               onClick={() => onClickHandler(3)}
             >
-              {getRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getRole } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { ADMIN_TYPES } from '@/lib/constants';
 import { incomeC } from '@/lib/TableColumns/Report/incomeC';
 import Box from '@/utils/Box';
@@ -12,7 +12,7 @@ const Income = ({ title }) => {
   const [role, setRole] = useState('');
 
   useEffect(() => {
-    setRole(getRole());
+    setRole(getUserRole());
   }, []);
 
   const getFilters = () => {

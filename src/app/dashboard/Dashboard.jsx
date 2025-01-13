@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useMainContext } from '@/context/MainContext';
-import { getRole, getUserStatus } from '@/lib/auth';
+import { getUserRole, getUserStatus } from '@/lib/auth';
 import { Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -22,7 +22,7 @@ const Dashboard = ({ title }) => {
   const [orderMonth, setOrderMonth] = useState(1);
 
   useEffect(() => {
-    setRole(getRole());
+    setRole(getUserRole());
     setUserStatus(getUserStatus());
 
     callGet(`${apiList.branch}/list`).then((res) => {

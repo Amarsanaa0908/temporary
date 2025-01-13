@@ -10,7 +10,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { FormElement, InputPassword, InputPrefix } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
-import { setRole, setToken, setUserStatus } from '@/lib/auth';
+import { sendUserRole, setToken, setUserStatus } from '@/lib/auth';
 import AuthLoyout from '@/layouts/AuthLoyout';
 
 const schema = Yup.object({
@@ -57,7 +57,7 @@ const Login = ({ title }) => {
           ];
 
           setToken(res.data.token, res.data.exp);
-          setRole(res.data.roleCode);
+          sendUserRole(res.data.roleCode);
           setUserStatus(res.data.status);
 
           if (AUTH_STATUS.includes(res.data.status)) {

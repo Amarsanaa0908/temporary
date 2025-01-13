@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { getRole } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
 import FileCheck from '@/components/Auth/Verification/FileCheck';
@@ -17,17 +17,17 @@ const Verification = () => {
   const [isOrga, setIsOrga] = useState([]);
 
   useEffect(() => {
-    setRole(getRole());
+    setRole(getUserRole());
 
     callGet(`${apiList.user}/status`).then((res) => {
-      const statusData = res.data.status;
+      const userStatus = res.data.status;
       let newOrga = res.data.isOrg;
 
       if (newOrga === undefined) {
         newOrga = false;
       }
 
-      setStatus(statusData);
+      setStatus(userStatus);
       setIsOrga(newOrga);
     });
   }, []);

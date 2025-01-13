@@ -7,7 +7,12 @@ import { LuMenu, LuPower } from 'react-icons/lu';
 import { useBaseContext } from '@/context/BaseContext';
 import { useAlert } from '@/context/AlertContext';
 import Popover from '@/ui/Tooltip';
-import { destroyTokens, getRole, getToken, getUserStatus } from '@/lib/auth';
+import {
+  destroyTokens,
+  getUserRole,
+  getToken,
+  getUserStatus,
+} from '@/lib/auth';
 import { PersonIcon } from './icons';
 import { Photo } from '@/ui';
 
@@ -25,7 +30,7 @@ const Header = () => {
 
   useEffect(() => {
     setToken(getToken());
-    setRole(getRole());
+    setRole(getUserRole());
     setUserStatus(getUserStatus());
   }, []);
 
@@ -66,7 +71,7 @@ const Header = () => {
 
       {token ? (
         <>
-          {userStatus === 'STATUS_FILE' ? (
+          {userStatus === 'STATUS_FILE' || userStatus === 'STATUS_REGISTER' ? (
             <Popover
               content='Системээс гарах'
               placement='right'

@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useAlert } from '@/context/AlertContext';
-import { destroyTokens } from '@/lib/auth';
+import { destroyTokens, sendUserRole } from '@/lib/auth';
 import AuthLoyout from '@/layouts/AuthLoyout';
+import { apiList, callPatch } from '@/axios/api';
 
-const ChooseType = ({ userType, setUserType, changeStep }) => {
+const ChooseType = ({ role, setRole, changeStep }) => {
   const { showAlert } = useAlert();
 
   const [visibleAlert, setVisibleAlert] = useState(false);
@@ -20,9 +21,25 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
   };
 
   const continueOnClick = () => {
-    if (userType === 'user' || userType === 'orga') {
-      changeStep(2);
-      setVisibleAlert(false);
+    if (role === 'user' || role === 'orga') {
+      let _role;
+
+      if (role === 'user') {
+        _role = 'INDIVIDUAL_ADMIN';
+      }
+
+      if (role === 'orga') {
+        _role = 'ORGANIZATION_ADMIN';
+      }
+
+      callPatch(`${apiList.user}/role`, { roleCode: _role }).then((res) => {
+        if (res?.status) {
+          sendUserRole(_role);
+
+          changeStep(2);
+          setVisibleAlert(false);
+        }
+      });
     } else {
       setVisibleAlert(true);
     }
@@ -39,9 +56,9 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              userType === 'orga' ? 'border-2 border-primary' : '',
+              role === 'orga' ? 'border-2 border-primary' : '',
             ].join(' ')}
-            onClick={() => setUserType('orga')}
+            onClick={() => setRole('orga')}
           >
             <Image
               className='w-[108px] h-[108px] object-contain'
@@ -55,7 +72,7 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
             <p
               className={[
                 'text-dark text-sm font-medium',
-                userType === 'orga' ? 'text-primary' : '',
+                role === 'orga' ? 'text-primary' : '',
               ].join(' ')}
             >
               Байгууллага
@@ -65,9 +82,9 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              userType === 'user' ? 'border-2 border-primary' : '',
+              role === 'user' ? 'border-2 border-primary' : '',
             ].join(' ')}
-            onClick={() => setUserType('user')}
+            onClick={() => setRole('user')}
           >
             <Image
               className='w-[108px] h-[108px] object-contain'
@@ -81,7 +98,7 @@ const ChooseType = ({ userType, setUserType, changeStep }) => {
             <p
               className={[
                 'text-dark text-sm font-medium',
-                userType === 'user' ? 'text-primary' : '',
+                role === 'user' ? 'text-primary' : '',
               ].join(' ')}
             >
               Хувь хүн

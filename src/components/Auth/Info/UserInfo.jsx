@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { FormElement } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import { apiList, callPost } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
 
@@ -21,6 +22,7 @@ const schema = Yup.object({
 
 const UserInfo = ({ changeStep }) => {
   const router = useRouter();
+  const { fetchUserStatus } = useMainContext();
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -42,6 +44,7 @@ const UserInfo = ({ changeStep }) => {
     }).then((res) => {
       if (res.status) {
         router.push('/register/verification');
+        fetchUserStatus();
       } else {
         setIsLoading(false);
       }

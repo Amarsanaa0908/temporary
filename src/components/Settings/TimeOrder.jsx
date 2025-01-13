@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { formatAmount } from '@/lib/helper';
-import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
+import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
+import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
 import EditTimeOrder from '../Modals/Settings/EditTimeOrder';
-import { getRole } from '@/lib/auth';
 
 const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -13,7 +13,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
-    if (getRole() === 'SUPER_ADMIN' && id) {
+    if (getUserRole() === 'SUPER_ADMIN' && id) {
       callGet(`${apiList.order}/conf/?id=${id}`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -25,7 +25,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   }, [id]);
 
   useEffect(() => {
-    if (getRole() !== 'SUPER_ADMIN') {
+    if (getUserRole() !== 'SUPER_ADMIN') {
       callGet(`${apiList.order}/conf/`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -67,7 +67,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
           Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'}
         </p>
 
-        {getRole() === 'SUPER_ADMIN' || (
+        {getUserRole() === 'SUPER_ADMIN' || (
           <button
             className='normal_btn gap-2'
             onClick={() => setOpenEdit(true)}

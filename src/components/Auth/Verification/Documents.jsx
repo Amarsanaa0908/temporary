@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { v4 as uuid } from 'uuid';
 import { useAlert } from '@/context/AlertContext';
+import { useMainContext } from '@/context/MainContext';
 import { PhotoUploader, Switch } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
@@ -12,6 +13,7 @@ const Documents = ({ isOrga, setStatus }) => {
   const searchParams = useSearchParams();
   const fromAnotherPage = searchParams.get('from');
 
+  const { fetchUserStatus } = useMainContext();
   const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -39,6 +41,8 @@ const Documents = ({ isOrga, setStatus }) => {
         callPost(`${apiList.user}/file/skip`).then((res) => {
           if (res?.status) {
             hideAlert();
+            fetchUserStatus();
+
             router.push('/dashboard');
           }
         }),

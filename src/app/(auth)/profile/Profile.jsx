@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
 import { useMainContext } from '@/context/MainContext';
-import { getRole, getUserStatus } from '@/lib/auth';
+import { getUserRole, getUserStatus } from '@/lib/auth';
 import {
   IdCardIcon,
   KeyIcon,
@@ -37,7 +37,7 @@ const Profile = ({ title }) => {
   const [openCofirmNew, setOpenCofirmNew] = useState(false);
 
   useEffect(() => {
-    setRole(getRole());
+    setRole(getUserRole());
     setUserStatus(getUserStatus());
   }, []);
 

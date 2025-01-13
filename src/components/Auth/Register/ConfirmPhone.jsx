@@ -89,9 +89,8 @@ const ConfirmPhone = ({ userID, phone }) => {
         router.push('/login');
       } else {
         setValue('code', '');
+        setIsLoading(false);
       }
-
-      setIsLoading(false);
     });
   };
 

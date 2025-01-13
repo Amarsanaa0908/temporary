@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { GoChevronDown, GoDotFill } from 'react-icons/go';
-import { getRole, getUserStatus } from '@/lib/auth';
+import { getUserRole, getUserStatus } from '@/lib/auth';
 import { GetMenuIcon } from '../icons';
 
 const MenuItem = ({
@@ -24,7 +24,7 @@ const MenuItem = ({
   const [isOpenMenu, setIsOpenMenu] = useState(false);
 
   useEffect(() => {
-    setRole(getRole());
+    setRole(getUserRole());
     setUserStatus(getUserStatus());
   }, []);
 

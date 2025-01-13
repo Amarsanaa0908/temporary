@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { RadioButton } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
-import { getRole } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { apiList, callGet, callPost } from '@/axios/api';
 import Box from '@/utils/Box';
 import Items from './Items';
@@ -39,7 +39,7 @@ const Packages = ({ title = '', subtitle }) => {
   }, []);
 
   useEffect(() => {
-    if (getRole() !== 'SUPER_ADMIN') {
+    if (getUserRole() !== 'SUPER_ADMIN') {
       callGet(`${apiList.payment}/user`).then((res) => {
         if (res?.status) {
           setActivatedPack(res.data);
@@ -51,7 +51,7 @@ const Packages = ({ title = '', subtitle }) => {
   useEffect(() => {
     let API = `${apiList.payment}/conf`;
 
-    if (getRole() === 'SUPER_ADMIN') {
+    if (getUserRole() === 'SUPER_ADMIN') {
       API = `${apiList.admin}/package`;
     }
 
@@ -103,7 +103,7 @@ const Packages = ({ title = '', subtitle }) => {
       title={title}
       subtitle={subtitle}
       right={
-        getRole() === 'SUPER_ADMIN' || activatedPack ? null : (
+        getUserRole() === 'SUPER_ADMIN' || activatedPack ? null : (
           <button onClick={activeFreePack}>Үнэгүй турших</button>
         )
       }

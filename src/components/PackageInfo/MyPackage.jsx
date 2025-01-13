@@ -123,83 +123,89 @@ const MyPackage = () => {
 
   return (
     <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
-      <div className='lg:col-span-2 xl:col-span-1 flex flex-col gap-2 border-2 rounded-3xl p-4.5'>
-        {String(data?.packageName).includes('Free') ? (
-          <div className='w-10 h-10 flex justify-center items-center border rounded-full pr-[2px]'>
-            <Photo
-              className='w-5'
-              image={DATA.icon}
-              noIMG_URL
-            />
-          </div>
-        ) : (
-          DATA.icon
-        )}
-
-        <span>
-          <b className='text-primary'>{data?.packageName}</b>
-          <p className='text-sm text-gray-500'>{DATA.desc}</p>
-        </span>
-
-        <span className='flex items-end'>
-          <b className='text-2xl'>
-            {formatAmount(data?.packagePrice).formatted}
-          </b>
-          <p className='text-sm text-gray-500 pb-1'>/{data?.interval}</p>
-        </span>
-      </div>
-
-      <div className='grid grid-cols-2 gap-4.5 text-sm'>
-        <div className='flex flex-col border-2 rounded-3xl p-4.5'>
-          <p className='text-gray-500'>Эхлэх</p>
-          <b>{moment(data?.startDate).format(dateFormats.WITHOUT_TIME)}</b>
-        </div>
-
-        <div className='flex flex-col border-2 rounded-3xl p-4.5'>
-          <p className='text-gray-500'>Дуусах</p>
-          <b>{moment(data?.endDate).format(dateFormats.WITHOUT_TIME)}</b>
-        </div>
-
-        <div className='col-span-2 flex flex-col justify-center items-center border-2 rounded-3xl p-4.5'>
-          <p className='text-gray-500'>Үлдсэн хугацаа</p>
-          <p className='text-primary'>{data?.remainingDays} өдөр</p>
-        </div>
-      </div>
-
-      <ul className='flex flex-col justify-between gap-4'>
-        <li className='flex items-center gap-3'>
-          <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
-            {DATA.text1?.icon}
-          </div>
+      {data?.packageName && data?.packagePrice && data?.interval && (
+        <div className='lg:col-span-2 xl:col-span-1 flex flex-col gap-2 border-2 rounded-3xl p-4.5'>
+          {String(data.packageName).includes('Free') ? (
+            <div className='w-10 h-10 flex justify-center items-center border rounded-full pr-[2px]'>
+              <Photo
+                className='w-5'
+                image={DATA.icon}
+                noIMG_URL
+              />
+            </div>
+          ) : (
+            DATA.icon
+          )}
 
           <span>
-            <b className='font-medium'>{DATA.text1?.title}</b>
-            <p className='text-gray-500 text-sm'>{DATA.text1?.text}</p>
+            <b className='text-primary'>{data.packageName}</b>
+            <p className='text-sm text-gray-500'>{DATA.desc}</p>
           </span>
-        </li>
 
-        <li className='flex items-center gap-3'>
-          <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
-            {DATA.text2?.icon}
+          <span className='flex items-end'>
+            <b className='text-2xl'>
+              {formatAmount(data.packagePrice).formatted}
+            </b>
+            <p className='text-sm text-gray-500 pb-1'>/{data.interval}</p>
+          </span>
+        </div>
+      )}
+
+      {data?.startDate && data?.endDate && data?.remainingDays && (
+        <div className='grid grid-cols-2 gap-4.5 text-sm'>
+          <div className='flex flex-col border-2 rounded-3xl p-4.5'>
+            <p className='text-gray-500'>Эхлэх</p>
+            <b>{moment(data.startDate).format(dateFormats.WITHOUT_TIME)}</b>
           </div>
 
-          <span>
-            <b className='font-medium'>{DATA.text2?.title}</b>
-            <p className='text-gray-500 text-sm'>{DATA.text2?.text}</p>
-          </span>
-        </li>
-
-        <li className='flex items-center gap-3'>
-          <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
-            {DATA.text3?.icon}
+          <div className='flex flex-col border-2 rounded-3xl p-4.5'>
+            <p className='text-gray-500'>Дуусах</p>
+            <b>{moment(data.endDate).format(dateFormats.WITHOUT_TIME)}</b>
           </div>
 
-          <span>
-            <b className='font-medium'>{DATA.text3?.title}</b>
-            <p className='text-gray-500 text-sm'>{DATA.text3?.text}</p>
-          </span>
-        </li>
-      </ul>
+          <div className='col-span-2 flex flex-col justify-center items-center border-2 rounded-3xl p-4.5'>
+            <p className='text-gray-500'>Үлдсэн хугацаа</p>
+            <p className='text-primary'>{data.remainingDays} өдөр</p>
+          </div>
+        </div>
+      )}
+
+      {DATA.text1 && DATA.text2 && DATA.text3 && (
+        <ul className='flex flex-col justify-between gap-4'>
+          <li className='flex items-center gap-3'>
+            <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+              {DATA.text1?.icon}
+            </div>
+
+            <span>
+              <b className='font-medium'>{DATA.text1?.title}</b>
+              <p className='text-gray-500 text-sm'>{DATA.text1?.text}</p>
+            </span>
+          </li>
+
+          <li className='flex items-center gap-3'>
+            <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+              {DATA.text2?.icon}
+            </div>
+
+            <span>
+              <b className='font-medium'>{DATA.text2?.title}</b>
+              <p className='text-gray-500 text-sm'>{DATA.text2?.text}</p>
+            </span>
+          </li>
+
+          <li className='flex items-center gap-3'>
+            <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
+              {DATA.text3?.icon}
+            </div>
+
+            <span>
+              <b className='font-medium'>{DATA.text3?.title}</b>
+              <p className='text-gray-500 text-sm'>{DATA.text3?.text}</p>
+            </span>
+          </li>
+        </ul>
+      )}
     </div>
   );
 };

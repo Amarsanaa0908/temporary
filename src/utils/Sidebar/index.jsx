@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useMainContext } from '@/context/MainContext';
 import { useAlert } from '@/context/AlertContext';
-import { destroyTokens, getRole } from '@/lib/auth';
+import { destroyTokens, getUserRole, getUserStatus } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
 import { Photo } from '@/ui';
 import {
@@ -34,7 +34,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const [menu, setMenu] = useState([]);
 
   useEffect(() => {
-    setRole(getRole());
+    setRole(getUserRole());
 
     fecthUserInfo();
     fetchMenu(setMenu);
@@ -286,7 +286,11 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   'flex items-center text-sm rounded-lg text-nowrap overflow-hidden py-2 hover:bg-[#F6F0FF]',
                   pathname === '/package-info' ? 'text-primary' : '',
                 ].join(' ')}
-                href='/package-info'
+                href={
+                  getUserStatus() === 'STATUS_UNPAID'
+                    ? '/payment?type=buy'
+                    : '/package-info'
+                }
               >
                 <span
                   className={[

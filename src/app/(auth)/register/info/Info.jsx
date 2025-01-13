@@ -1,19 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getRole } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
+import { apiList, callGet } from '@/axios/api';
 import ChooseType from '@/components/Auth/Info/ChooseType';
 import UserInfo from '@/components/Auth/Info/UserInfo';
 import OrgaInfo from '@/components/Auth/Info/OrgaInfo';
-import { apiList, callGet } from '@/axios/api';
 
 const Info = () => {
   const [data, setData] = useState();
   const [step, setStep] = useState(1);
-  const [userType, setUserType] = useState('');
+  const [role, setRole] = useState('');
 
   useEffect(() => {
-    let role = getRole();
+    let role = getUserRole();
 
     if (!role || role === 'undefined' || role === 'null') {
       role = null;
@@ -25,9 +25,9 @@ const Info = () => {
 
     if (role) {
       if (role === 'INDIVIDUAL_ADMIN') {
-        setUserType('user');
+        setRole('user');
       } else {
-        setUserType('orga');
+        setRole('orga');
       }
     }
 
@@ -43,18 +43,28 @@ const Info = () => {
       case 1:
         return (
           <ChooseType
-            userType={userType}
-            setUserType={setUserType}
+            role={role}
+            setRole={setRole}
             changeStep={setStep}
           />
         );
 
       case 2:
-        if (userType === 'user') {
-          return <UserInfo data={data} changeStep={setStep} />;
+        if (role === 'user') {
+          return (
+            <UserInfo
+              data={data}
+              changeStep={setStep}
+            />
+          );
         }
-        if (userType === 'orga') {
-          return <OrgaInfo data={data} changeStep={setStep} />;
+        if (role === 'orga') {
+          return (
+            <OrgaInfo
+              data={data}
+              changeStep={setStep}
+            />
+          );
         }
 
       default:

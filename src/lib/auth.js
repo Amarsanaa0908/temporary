@@ -18,11 +18,19 @@ export const destroyTokens = (gotoLogin = false) => {
   window.location.replace(gotoLogin ? '/login' : '/');
 };
 
-export const setRole = (role) => {
+export const sendUserRole = (role) => {
+  /* === ROLES =======
+    - SUPER_ADMIN
+    - ORGANIZATION_ADMIN
+    - COMPANY_ADMIN
+    - BRANCH_ADMIN
+    - INDIVIDUAL_ADMIN
+  ==================== */
+
   localStorage.setItem('ROLE', role);
 };
 
-export const getRole = () => {
+export const getUserRole = () => {
   return localStorage.getItem('ROLE');
 };
 
