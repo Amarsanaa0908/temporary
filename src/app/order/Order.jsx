@@ -228,7 +228,7 @@ const Order = ({ title }) => {
                   value={
                     timeFilter === TIME_FILTER_MONTH ? selectMonth : startDate
                   }
-                  disableDays={timeFilter === TIME_FILTER_MONTH}
+                  onlyMonth={timeFilter === TIME_FILTER_MONTH}
                   onChange={calendarOnChange}
                 />
               </div>

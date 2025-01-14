@@ -30,7 +30,12 @@ const WEEK_DAYS = [
   ['Ням', 'Ня'],
 ];
 
-const TimexCalendar = ({ value, disableDays = false, onChange }) => {
+const TimexCalendar = ({
+  value,
+  onlyMonth = false,
+  disableBeforeDays = false,
+  onChange,
+}) => {
   const [visibleToday, setVisibleToday] = useState(false);
 
   const onChangeHandler = (date, todo) => {
@@ -62,11 +67,12 @@ const TimexCalendar = ({ value, disableDays = false, onChange }) => {
         months={MONTHS}
         weekDays={WEEK_DAYS}
         monthYearSeparator=' '
-        onlyMonthPicker={disableDays}
+        onlyMonthPicker={onlyMonth}
         format={dateFormats.WITHOUT_TIME}
+        minDate={disableBeforeDays && new Date()}
         value={moment(value).format(dateFormats.WITHOUT_TIME)}
-        onMonthChange={(date) => onChangeHandler(date, disableDays)}
-        onYearChange={(date) => onChangeHandler(date, disableDays)}
+        onMonthChange={(date) => onChangeHandler(date, onlyMonth)}
+        onYearChange={(date) => onChangeHandler(date, onlyMonth)}
         onChange={(date) => onChangeHandler(date, true)}
         formatYear={(year) => (
           <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
