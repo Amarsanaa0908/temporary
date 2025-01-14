@@ -36,9 +36,9 @@ export default function Home() {
 
   return (
     <BaseLayout>
-      <div className='background_img_2 lg:h-home_top flex flex-col justify-between gap-6 lg:gap-0 py-8 bg-gray-200'>
-        <div className='flex flex-col gap-8 lg:flex-row justify-between items-center px-12 xl:px-[200px]'>
-          <div>
+      <div className='background_img_2 md:h-home_top flex flex-col'>
+        <div className='h-full flex flex-col gap-8 lg:flex-row justify-between items-center px-12 xl:px-[200px]'>
+          <div className='pt-8'>
             <h3 className='text-center md:text-start text-[42px] md:text-[54px] leading-none font-bold'>
               Цаг захиалгын <span className='text-primary'>платформ</span>
             </h3>
@@ -96,7 +96,7 @@ export default function Home() {
           </div>
 
           <Image
-            className='w-[780px] h-[300px] lg:h-[460px] object-contain'
+            className='w-[780px] h-[300px] xl:h-[460px] object-contain pb-8'
             src={
               isUser
                 ? '/images/home_top_user.png'
@@ -110,8 +110,12 @@ export default function Home() {
         </div>
 
         <div
-          className='bg-white shadow-md py-[10px]'
-          style={{ width: 'calc(100vw - var(--scrollbar-width))' }}
+          className='bg-white py-[10px] mb-8'
+          style={{
+            width: 'calc(100vw - var(--scrollbar-width))',
+            boxShadow:
+              '0 -4px 6px rgba(168, 168, 168, 0.2), 0 4px 6px rgba(168, 168, 168, 0.2)',
+          }}
         >
           <ReactSwiper.Swiper
             modules={[SwiperModules.Autoplay]}
