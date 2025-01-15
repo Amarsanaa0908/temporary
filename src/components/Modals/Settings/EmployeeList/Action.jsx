@@ -7,8 +7,9 @@ import * as Yup from 'yup';
 import { v4 as uuid } from 'uuid';
 import { FormElement, InputAddon, Modal, Photo, Switch } from '@/ui';
 import { getIfEmpty } from '@/lib/helper';
-import { SearchingIcon } from '@/utils/icons';
+import { onlyNumberRegex } from '@/lib/regex';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+import { SearchingIcon } from '@/utils/icons';
 
 const schema = (id) =>
   Yup.object().shape({
@@ -16,7 +17,7 @@ const schema = (id) =>
       ? null
       : Yup.string()
           .required('Утасны дугаараа оруулна уу')
-          .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+          .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   });
 
 const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
@@ -127,7 +128,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
 
   return (
     <Modal
-      title={`Ажилтан ${type}`}
+      title={`Ажилтан1 ${type}`}
       open={open}
       enableForm
       onOK={handleSubmit(saveOnSubmit)}

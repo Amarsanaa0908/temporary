@@ -5,13 +5,14 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import VerificationInput from 'react-verification-input';
+import { onlyNumberRegex } from '@/lib/regex';
 import { FormElement } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const schema = Yup.object({
   code: Yup.string()
     .required('Баталгаажуулах кодоо оруулна уу')
-    .matches(/^\d{6}$/, '6 ширхэг тоо байх ёстой'),
+    .matches(onlyNumberRegex(6).regex, onlyNumberRegex(6).msg),
 });
 
 const ConfirmPhone = ({ userID, phone }) => {

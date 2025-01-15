@@ -6,6 +6,8 @@ import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { getIfEmpty } from '@/lib/helper';
+import { onlyNumberRegex } from '@/lib/regex';
 import {
   FormElement,
   InputAddon,
@@ -16,7 +18,6 @@ import {
 } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
-import { getIfEmpty } from '@/lib/helper';
 import { LinkIcon } from '@/utils/icons';
 
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
@@ -26,7 +27,7 @@ const schema = Yup.object({
   name: Yup.string().required('Салбарын нэрээ оруулна уу'),
   phoneNumber: Yup.string()
     .required('Утасны дугаараа оруулна уу')
-    .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+    .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   categoryName: Yup.string().required('Үйл ажиллагааны төрлөө оруулна уу'),
   operatingYears: Yup.string().required('Ажилласан жилээ оруулна уу'),
   fbLink: null,

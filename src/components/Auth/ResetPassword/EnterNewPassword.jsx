@@ -5,20 +5,18 @@ import { CgUndo } from 'react-icons/cg';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { FormElement, InputPassword, InputPrefix } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const schema = Yup.object({
   code: Yup.string()
     .required('Баталгаажуулах кодоо оруулна уу')
-    .matches(/^\d{6}$/, '6 ширхэг тоо байх ёстой'),
+    .matches(onlyNumberRegex(6).regex, onlyNumberRegex(6).msg),
   password: Yup.string()
     .required('Нууц үгээ оруулна уу')
     .min(6, 'Хамгийн багадаа 6 тэмдэгт байх ёстой')
-    .matches(
-      /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,
-      'Таны нууц үг латин үсгээр, ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт агуулсан байх ёстой'
-    ),
+    .matches(passwordRegex.regex, passwordRegex.msg),
   rePassword: Yup.string()
     .required('Нууц үгээ давтан оруулна уу')
     .oneOf([Yup.ref('password')], 'Нууц үг таарахгүй байна'),

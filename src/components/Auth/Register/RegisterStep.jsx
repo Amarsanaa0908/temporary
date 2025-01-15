@@ -3,6 +3,7 @@ import { RiSmartphoneLine, RiLockPasswordLine } from 'react-icons/ri';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import {
   Checkbox,
   FormElement,
@@ -17,14 +18,11 @@ import TermsContent from '../../TermsPrivacy/TermsContent';
 const schema = Yup.object({
   phone_number: Yup.string()
     .required('Утасны дугаараа оруулна уу')
-    .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+    .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   password: Yup.string()
     .required('Нууц үгээ оруулна уу')
     .min(6, 'Хамгийн багадаа 6 тэмдэгт байх ёстой')
-    .matches(
-      /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,
-      'Таны нууц үг латин үсгээр, ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт агуулсан байх ёстой'
-    ),
+    .matches(passwordRegex.regex, passwordRegex.msg),
   rePassword: Yup.string()
     .required('Нууц үгээ давтан оруулна уу')
     .oneOf([Yup.ref('password')], 'Нууц үг таарахгүй байна'),

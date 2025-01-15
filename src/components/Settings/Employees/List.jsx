@@ -8,6 +8,7 @@ import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Info from '@/components/Modals/Settings/EmployeeList/Info';
 import Action from '@/components/Modals/Settings/EmployeeList/Action';
+import AddTip from '@/components/Modals/Settings/EmployeeList/AddTip';
 
 const List = ({ setStepDone }) => {
   const { showAlert } = useAlert();
@@ -16,12 +17,16 @@ const List = ({ setStepDone }) => {
   const [data, setData] = useState();
   const [openInfo, setOpenInfo] = useState(false);
   const [actionType, setActionType] = useState('');
+  const [tipStep, setTipStep] = useState(0);
+  const [openTip, setOpenTip] = useState(false);
   const [openAction, setOpenAction] = useState(false);
 
   const createHandler = () => {
     setData('');
     setActionType('нэмэх');
-    setOpenAction(true);
+
+    setTipStep(1);
+    setOpenTip(true);
   };
 
   const actionsHandler = (key, data) => {
@@ -69,10 +74,12 @@ const List = ({ setStepDone }) => {
 
   return (
     <>
-      <Info
-        data={data}
-        open={openInfo}
-        setOpen={setOpenInfo}
+      <AddTip
+        step={tipStep}
+        open={openTip}
+        setOpen={setOpenTip}
+        setStep={setTipStep}
+        showAction={() => setOpenAction(true)}
       />
 
       <Action
@@ -82,6 +89,12 @@ const List = ({ setStepDone }) => {
         setIsLoading={setIsLoading}
         setOpen={setOpenAction}
         setStepDone={setStepDone}
+      />
+
+      <Info
+        data={data}
+        open={openInfo}
+        setOpen={setOpenInfo}
       />
 
       <Table

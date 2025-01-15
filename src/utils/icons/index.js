@@ -42,6 +42,7 @@ export { default as CardMinusIcon } from './CardMinus';
 export { default as CardPlusIcon } from './CardPlus';
 export { default as InfoCircleIcon } from './InfoCircle';
 export { default as CopyIcon } from './Copy';
+export { default as DownloadIcon } from './Download';
 
 export { default as PersonIcon } from './Person';
 export { default as InfinityIcon } from './Infinity';

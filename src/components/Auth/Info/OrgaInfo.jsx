@@ -6,6 +6,7 @@ import { FiArrowLeft } from 'react-icons/fi';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { emailRegex, onlyNumberRegex } from '@/lib/regex';
 import { FormElement, Switch } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
@@ -13,9 +14,11 @@ import BaseLayout from '@/layouts/BaseLayout';
 const schema = Yup.object({
   registerNo: Yup.string()
     .required('Аж ахуй нэгжийн регистрээ оруулна уу')
-    .matches(/^\d{7}$/, '7 оронтой тоо бичнэ үү'),
+    .matches(onlyNumberRegex(7).regex, onlyNumberRegex(7).msg),
   firstName: Yup.string().required('Аж ахуй нэгжийн нэрээ оруулна уу'),
-  email: Yup.string().required('И-Мэйлээ оруулна уу'),
+  email: Yup.string()
+    .required('И-Мэйлээ оруулна уу')
+    .matches(emailRegex.regex, emailRegex.msg),
 });
 
 const OrgaInfo = ({ data, changeStep }) => {

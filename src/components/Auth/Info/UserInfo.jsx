@@ -6,18 +6,25 @@ import { FiArrowLeft } from 'react-icons/fi';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { emailRegex, nameRegex, registerRegex } from '@/lib/regex';
 import { FormElement } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callPost } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
 
 const schema = Yup.object({
-  firstName: Yup.string().required('Нэрээ оруулна уу'),
-  lastName: Yup.string().required('Овогоо оруулна уу'),
+  firstName: Yup.string()
+    .required('Нэрээ оруулна уу')
+    .matches(nameRegex.regex, nameRegex.msg),
+  lastName: Yup.string()
+    .required('Овогоо оруулна уу')
+    .matches(nameRegex.regex, nameRegex.msg),
   registerNo: Yup.string()
     .required('Регистрийн дугаараа оруулна уу')
-    .matches(/^[А-Яа-яӨҮ]{2}\d{8}$/, 'Зөв форматаар бичнэ үү'),
-  email: Yup.string().required('И-Мэйлээ оруулна уу'),
+    .matches(registerRegex.regex, registerRegex.msg),
+  email: Yup.string()
+    .required('И-Мэйлээ оруулна уу')
+    .matches(emailRegex.regex, emailRegex.msg),
 });
 
 const UserInfo = ({ changeStep }) => {

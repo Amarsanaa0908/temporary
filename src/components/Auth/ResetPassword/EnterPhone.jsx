@@ -3,13 +3,14 @@ import { RiSmartphoneLine } from 'react-icons/ri';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { onlyNumberRegex } from '@/lib/regex';
 import { FormElement, InputPrefix } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const schema = Yup.object({
   phone_number: Yup.string()
     .required('Утасны дугаараа оруулна уу')
-    .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+    .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
 });
 
 const EnterPhone = ({ setPhone, changeStep }) => {

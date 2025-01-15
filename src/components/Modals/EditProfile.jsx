@@ -1,6 +1,7 @@
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { emailRegex, onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { FormElement, InputPassword, Modal, PhotoUploader, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callPatch, callPost } from '@/axios/api';
@@ -12,29 +13,25 @@ const schema = {
   phoneNumber: Yup.object({
     confirm_code: Yup.string()
       .required('Баталгаажуулах кодоо оруулна уу')
-      .matches(/^\d{6}$/, '6 ширхэг тоо байх ёстой'),
+      .matches(onlyNumberRegex(6).regex, onlyNumberRegex(6).msg),
     new_phone_number: Yup.string()
       .required('Шинэ утасны дугаараа оруулна уу')
-      .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+      .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   }),
   email: Yup.object({
-    email: Yup.string().required('И-Мэйлээ оруулна уу'),
+    email: Yup.string()
+      .required('И-Мэйлээ оруулна уу')
+      .matches(emailRegex.regex, emailRegex.msg),
   }),
   password: Yup.object({
     old_password: Yup.string()
       .required('Нууц үгээ оруулна уу')
       .min(6, 'Хамгийн багадаа 6 тэмдэгт байх ёстой')
-      .matches(
-        /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,
-        'Таны нууц үг латин үсгээр, ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт агуулсан байх ёстой'
-      ),
+      .matches(passwordRegex.regex, passwordRegex.msg),
     password: Yup.string()
       .required('Нууц үгээ оруулна уу')
       .min(6, 'Хамгийн багадаа 6 тэмдэгт байх ёстой')
-      .matches(
-        /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,
-        'Таны нууц үг латин үсгээр, ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт агуулсан байх ёстой'
-      ),
+      .matches(passwordRegex.regex, passwordRegex.msg),
     re_password: Yup.string()
       .required('Нууц үгээ давтан оруулна уу')
       .oneOf([Yup.ref('password')], 'Нууц үг таарахгүй байна'),

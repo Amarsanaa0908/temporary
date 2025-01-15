@@ -1,0 +1,37 @@
+export const onlyNumberRegex = (length) => {
+  return {
+    regex: new RegExp(`^\\d{${length}}$`),
+    msg: `${length} ширхэг тоо бичнэ үү`,
+  };
+};
+
+export const passwordRegex = {
+  regex:
+    /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,
+  msg: 'Ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт ашиглана уу',
+};
+
+export const nameRegex = {
+  regex: /^[А-ЯӨҮ]{1}[а-яөүё]*$/,
+  msg: 'Зөвхөн кирилл, эхний үсгийг томоор бичнэ үү',
+};
+
+export const registerRegex = {
+  regex: /^[А-ЯӨҮ]{2}\d{8}$/,
+  msg: 'Эхний 2 үсгийг томоор, 8 ширхэг тоо бичнэ үү',
+};
+
+export const emailRegex = {
+  regex: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+  msg: 'Зөв форматаар бичнэ үү',
+};
+
+export const cyrillicRegex = {
+  regex: /^[а-яА-ЯөӨүҮёЁ_.?,\s]+$/,
+  msg: 'Зөвхөн кирилл үсэг ашиглана уу',
+};
+
+export const cyrillicNumberSymbolsRegex = {
+  regex: /^[а-яА-ЯөӨүҮёЁ0-9,-@:%,._+~#=[\]"/!$^&*(){};<>/'`|\\?№₮¥,\s]*$/,
+  msg: 'Зөвхөн крилл үсэг болон тоо, тусгай тэмдэгт ашиглана уу',
+};

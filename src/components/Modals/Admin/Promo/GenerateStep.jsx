@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { onlyNumberRegex } from '@/lib/regex';
 import { FormElement, RadioButton } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
@@ -13,7 +14,7 @@ const schema = (generateType) =>
     lastname: Yup.string().required('Нэрээ оруулна уу'),
     phone: Yup.string()
       .required('Утасны дугаараа оруулна уу')
-      .matches(/^\d{8}$/, '8 ширхэг тоо байх ёстой'),
+      .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
     generateType: Yup.string().required('Үүсгэх төрөлөө сонгоно уу'),
     quantity:
       generateType === 'system'

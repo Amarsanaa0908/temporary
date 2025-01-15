@@ -7,15 +7,16 @@ import * as Yup from 'yup';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { getIfEmpty } from '@/lib/helper';
+import { onlyNumberRegex } from '@/lib/regex';
 import { DatePicker, Drawer, FormElement, Photo, Select } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import TimesRow from './TimesRow';
 
 const schema = (type) =>
   Yup.object().shape({
-    customerPhoneNumber: Yup.string().required(
-      'Захиалагчийн утасаа оруулна уу'
-    ),
+    customerPhoneNumber: Yup.string()
+      .required('Захиалагчийн утасаа оруулна уу')
+      .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
     employeeId: Yup.string().required('Ажилтнаа сонгоно уу'),
     services: Yup.array().required('Үйлчилгээгээ сонгоно уу'),
     startDate: Yup.string().required('Захиалгын огноогоо сонгоно уу'),
