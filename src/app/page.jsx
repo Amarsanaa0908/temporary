@@ -57,8 +57,8 @@ export default function Home() {
                   className='w-[100px] h-[100px] object-contain'
                   src='/images/app_qr_code.png'
                   alt='Logo'
-                  width={1000}
-                  height={1000}
+                  width={600}
+                  height={600}
                   priority
                 />
 
@@ -69,7 +69,7 @@ export default function Home() {
                   >
                     <Image
                       className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px]  object-contain'
-                      src='/images/store_google.png'
+                      src='/images/store_google.svg'
                       alt='Logo'
                       width={500}
                       height={500}
@@ -83,7 +83,7 @@ export default function Home() {
                   >
                     <Image
                       className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px]  object-contain'
-                      src='/images/store_apple.png'
+                      src='/images/store_apple.svg'
                       alt='Logo'
                       width={500}
                       height={500}
