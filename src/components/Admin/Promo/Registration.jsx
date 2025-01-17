@@ -5,28 +5,21 @@ import { Table } from '@/ui';
 import { registrationC } from '@/lib/TableColumns/Admin/Promo/registrationC';
 import { apiList, callDelete } from '@/axios/api';
 import { useAlert } from '@/context/AlertContext';
-import ActionPromo from '@/components/Modals/Admin/Promo/ActionPromo';
+import CreatePromo from '@/components/Modals/Admin/Promo/CreatePromo';
+import EditPromo from '@/components/Modals/Admin/Promo/EditPromo';
 
 const Registration = () => {
   const { showAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [type, setType] = useState('');
   const [data, setData] = useState();
+  const [openCreate, setOpenCreate] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
-
-  const createHandler = () => {
-    setData();
-    setType('нэмэх');
-    setOpenEdit(true);
-  };
 
   const actionsHandler = (key, data) => {
     switch (key) {
       case 'EDIT':
         setData(data);
-        setType('засах');
-
         setOpenEdit(true);
         break;
       case 'DELETE':
@@ -52,21 +45,26 @@ const Registration = () => {
 
   return (
     <>
-      <ActionPromo
-        type={type}
-        data={data}
+      <CreatePromo
+        open={openCreate}
+        setIsLoading={setIsLoading}
+        setOpen={setOpenCreate}
+      />
+
+      <EditPromo
         open={openEdit}
+        data={data}
         setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
       />
 
       <Table
         api='/promo/'
-        customQuery='&sort=-createdAt'
+        customQuery='&sort=-startDate'
         columns={registrationC}
         loading={isLoading}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
-        createHandler={createHandler}
+        createHandler={() => setOpenCreate(true)}
         actionsHandler={actionsHandler}
       />
     </>

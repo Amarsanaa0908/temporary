@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { IoClose } from 'react-icons/io5';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -39,13 +39,12 @@ const schema = (generateType, availableType) =>
   });
 
 const SaveStep = ({
-  shownModal,
-  data,
   generateType,
   codes,
   firstInfos,
-  onCloseModal,
+  setSection,
   setIsLoading,
+  onCloseModal,
 }) => {
   const [availableType, setAvailableType] = useState('');
   const [choseUsers, setChoseUsers] = useState([]);
@@ -60,14 +59,6 @@ const SaveStep = ({
   } = useForm({
     resolver: yupResolver(schema(generateType, availableType)),
   });
-
-  useEffect(() => {
-    if (shownModal) {
-      reset(data);
-    } else {
-      reset({});
-    }
-  }, [shownModal, data]);
 
   const availableTypeOnChange = (e, onChange) => {
     const { value } = e.target;
@@ -395,6 +386,7 @@ const SaveStep = ({
                 onChange={(date) => onChange(getDates(date))}
                 range
                 shownCleaner
+                disableBeforeDays
               />
             );
           }}
@@ -426,9 +418,9 @@ const SaveStep = ({
         <button
           className='normal_btn w-full'
           type='button'
-          onClick={closeModalHandler}
+          onClick={() => setSection('generate')}
         >
-          Болих
+          Буцах
         </button>
 
         <button

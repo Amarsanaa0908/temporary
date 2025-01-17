@@ -97,6 +97,8 @@ const List = ({ setStepDone }) => {
         setOpen={setOpenInfo}
       />
 
+      <button onClick={() => setOpenTip(true)}>Заавар</button>
+
       <Table
         api='/employee/list'
         columns={employeeC()}

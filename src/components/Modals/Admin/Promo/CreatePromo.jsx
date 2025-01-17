@@ -5,30 +5,31 @@ import { Modal } from '@/ui';
 import GenerateStep from './GenerateStep';
 import SaveStep from './SaveStep';
 
-const ActionPromo = ({ type, data, open, setIsLoading, setOpen }) => {
+const CreatePromo = ({ open, setIsLoading, setOpen }) => {
   const [section, setSection] = useState('generate');
   const [generateType, setGenerateType] = useState('');
   const [generating, setGenerating] = useState(false);
   const [codes, setCodes] = useState([]);
-  const [firstInfos, setFirstInfos] = useState();
+  const [firstInfos, setFirstInfos] = useState({});
 
   const onClose = () => {
     setSection('generate');
+
+    setFirstInfos({});
     setOpen(false);
   };
 
   return (
     <Modal
-      title={`Промо код ${type}`}
+      title={`Промо код нэмэх (Алхам ${section === 'generate' ? 1 : 2})`}
       open={open}
       scrolling
       onClose={generating || onClose}
     >
       {section === 'generate' ? (
         <GenerateStep
-          shownModal={open}
-          data={data}
           generateType={generateType}
+          initialInfos={firstInfos}
           generating={generating}
           onCloseModal={onClose}
           setSection={setSection}
@@ -39,18 +40,16 @@ const ActionPromo = ({ type, data, open, setIsLoading, setOpen }) => {
         />
       ) : (
         <SaveStep
-          shownModal={open}
-          data={data}
           generateType={generateType}
           codes={codes}
           firstInfos={firstInfos}
           setIsLoading={setIsLoading}
-          setSection={setSection}
           onCloseModal={onClose}
+          setSection={setSection}
         />
       )}
     </Modal>
   );
 };
 
-export default ActionPromo;
+export default CreatePromo;

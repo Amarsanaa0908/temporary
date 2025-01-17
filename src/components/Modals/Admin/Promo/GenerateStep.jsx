@@ -4,14 +4,24 @@ import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { onlyNumberRegex } from '@/lib/regex';
+import {
+  nameCyrillicRegex,
+  nameUppercaseRegex,
+  onlyNumberRegex,
+} from '@/lib/regex';
 import { FormElement, RadioButton } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const schema = (generateType) =>
   Yup.object({
-    firstname: Yup.string().required('Овогоо оруулна уу'),
-    lastname: Yup.string().required('Нэрээ оруулна уу'),
+    firstname: Yup.string()
+      .required('Овогоо оруулна уу')
+      .matches(nameCyrillicRegex.regex, nameCyrillicRegex.msg)
+      .matches(nameUppercaseRegex.regex, nameUppercaseRegex.msg),
+    lastname: Yup.string()
+      .required('Нэрээ оруулна уу')
+      .matches(nameCyrillicRegex.regex, nameCyrillicRegex.msg)
+      .matches(nameUppercaseRegex.regex, nameUppercaseRegex.msg),
     phone: Yup.string()
       .required('Утасны дугаараа оруулна уу')
       .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
@@ -31,9 +41,8 @@ const schema = (generateType) =>
   });
 
 const GenerateStep = ({
-  shownModal,
-  data,
   generateType,
+  initialInfos,
   generating,
   onCloseModal,
   setSection,
@@ -54,12 +63,8 @@ const GenerateStep = ({
   });
 
   useEffect(() => {
-    if (shownModal) {
-      reset(data);
-    } else {
-      reset({});
-    }
-  }, [shownModal, data]);
+    reset(initialInfos);
+  }, [initialInfos]);
 
   const generateTypeOnChange = (e, onChange) => {
     const { value } = e.target;
@@ -288,23 +293,13 @@ const GenerateStep = ({
 
       {renderGenerateCode()}
 
-      <div className='flex gap-4 mt-2'>
-        <button
-          className='normal_btn w-full'
-          type='button'
-          onClick={closeModalHandler}
-        >
-          Болих
-        </button>
-
-        <button
-          className='w-full'
-          type='submit'
-          disabled={generating}
-        >
-          {generating ? <span className='load_spinner w-4' /> : 'Дараах'}
-        </button>
-      </div>
+      <button
+        className='w-full'
+        type='submit'
+        disabled={generating}
+      >
+        {generating ? <span className='load_spinner w-4' /> : 'Дараах'}
+      </button>
     </form>
   );
 };

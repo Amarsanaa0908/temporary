@@ -6,7 +6,12 @@ import { FiArrowLeft } from 'react-icons/fi';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { emailRegex, nameRegex, registerRegex } from '@/lib/regex';
+import {
+  emailRegex,
+  nameCyrillicRegex,
+  nameUppercaseRegex,
+  registerRegex,
+} from '@/lib/regex';
 import { FormElement } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callPost } from '@/axios/api';
@@ -14,11 +19,13 @@ import BaseLayout from '@/layouts/BaseLayout';
 
 const schema = Yup.object({
   firstName: Yup.string()
-    .required('Нэрээ оруулна уу')
-    .matches(nameRegex.regex, nameRegex.msg),
-  lastName: Yup.string()
     .required('Овогоо оруулна уу')
-    .matches(nameRegex.regex, nameRegex.msg),
+    .matches(nameCyrillicRegex.regex, nameCyrillicRegex.msg)
+    .matches(nameUppercaseRegex.regex, nameUppercaseRegex.msg),
+  lastName: Yup.string()
+    .required('Нэрээ оруулна уу')
+    .matches(nameCyrillicRegex.regex, nameCyrillicRegex.msg)
+    .matches(nameUppercaseRegex.regex, nameUppercaseRegex.msg),
   registerNo: Yup.string()
     .required('Регистрийн дугаараа оруулна уу')
     .matches(registerRegex.regex, registerRegex.msg),

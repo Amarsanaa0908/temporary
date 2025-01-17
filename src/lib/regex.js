@@ -11,9 +11,14 @@ export const passwordRegex = {
   msg: 'Ядаж 1 том үсэг, жижиг үсэг, тоо, тусгай тэмдэгт ашиглана уу',
 };
 
-export const nameRegex = {
-  regex: /^[А-ЯӨҮ]{1}[а-яөүё]*$/,
-  msg: 'Зөвхөн кирилл, эхний үсгийг томоор бичнэ үү',
+export const nameUppercaseRegex = {
+  regex: /^[А-ЯӨҮЁ]{1}[а-яөүё]*(-[А-ЯӨҮЁ]{1}[а-яөүё]*)?$/,
+  msg: 'Эхний үсгийг томоор бичнэ үү (Анар, Амарсанаа, Сэр-Од)',
+};
+
+export const nameCyrillicRegex = {
+  regex: /^[а-яА-ЯөӨүҮёЁ-\s]*$/,
+  msg: 'Зөвхөн кириллээр бичнэ үү',
 };
 
 export const registerRegex = {

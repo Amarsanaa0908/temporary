@@ -116,7 +116,10 @@ export const GetColumns = ({
           cell: ({ getValue }) =>
             getValue() && (
               <center>
-                {moment(getValue()).format(dateFormats.WITH_TIME)}
+                {moment(getValue()).format(dateFormats.WITHOUT_TIME) ===
+                '0001-01-01'
+                  ? null
+                  : moment(getValue()).format(dateFormats.WITH_TIME)}
               </center>
             ),
         };
@@ -127,7 +130,10 @@ export const GetColumns = ({
           cell: ({ getValue }) =>
             getValue() && (
               <center>
-                {moment(getValue()).format(dateFormats.WITHOUT_TIME)}
+                {moment(getValue()).format(dateFormats.WITHOUT_TIME) ===
+                '0001-01-01'
+                  ? null
+                  : moment(getValue()).format(dateFormats.WITHOUT_TIME)}
               </center>
             ),
         };

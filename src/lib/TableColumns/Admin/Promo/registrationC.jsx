@@ -21,8 +21,13 @@ export const registrationC = [
     header: 'Нэр',
   },
   {
-    accessorKey: 'createdAt',
-    header: 'Үүсгэсэн огноо',
-    filterType: dataType.DATETIME,
+    accessorKey: 'startDate',
+    header: 'Эхлэх огноо',
+    filterType: dataType.DATE,
+  },
+  {
+    accessorKey: 'endDate',
+    header: 'Дуусах огноо',
+    filterType: dataType.DATE,
   },
 ];

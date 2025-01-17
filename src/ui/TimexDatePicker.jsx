@@ -39,6 +39,7 @@ const TimexDatePicker = ({
   shownCleaner = false,
   alert = false,
   rounded = false,
+  disableBeforeDays = false,
   disabled = false,
   onChange,
 }) => {
@@ -201,6 +202,7 @@ const TimexDatePicker = ({
       months={MONTHS}
       weekDays={WEEK_DAYS}
       format={getFormat()}
+      minDate={disableBeforeDays && new Date().setHours(0, 0, 0, 0)}
       value={tempValue}
       range={getRange()}
       rangeHover={getRange()}

@@ -3,13 +3,23 @@
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { onlyNumberRegex } from '@/lib/regex';
+import {
+  nameCyrillicRegex,
+  nameUppercaseRegex,
+  onlyNumberRegex,
+} from '@/lib/regex';
 import { FormElement, Modal } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const schema = Yup.object({
-  firstName: Yup.string().required('Нэрээ оруулна уу'),
-  lastName: Yup.string().required('Овогоо оруулна уу'),
+  firstName: Yup.string()
+    .required('Овогоо оруулна уу')
+    .matches(nameCyrillicRegex.regex, nameCyrillicRegex.msg)
+    .matches(nameUppercaseRegex.regex, nameUppercaseRegex.msg),
+  lastName: Yup.string()
+    .required('Нэрээ оруулна уу')
+    .matches(nameCyrillicRegex.regex, nameCyrillicRegex.msg)
+    .matches(nameUppercaseRegex.regex, nameUppercaseRegex.msg),
   username: Yup.string()
     .required('Утасны дугаараа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
