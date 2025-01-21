@@ -10,7 +10,7 @@ import { apiList, callGet, callPost } from '@/axios/api';
 import Box from '@/utils/Box';
 import Items from './Items';
 
-const Packages = ({ title = '', subtitle }) => {
+const Packages = ({ title = '', subtitle, noShadow = false }) => {
   const router = useRouter();
 
   const { setReload, fetchUserStatus } = useMainContext();
@@ -107,6 +107,7 @@ const Packages = ({ title = '', subtitle }) => {
           <button onClick={activeFreePack}>Үнэгүй турших</button>
         )
       }
+      noShadow={noShadow}
     >
       <b className='text-lg font-medium'>Багцын хугацаа</b>
       <div className='flex flex-wrap gap-x-4.5 gap-y-2 mt-1 mb-6'>

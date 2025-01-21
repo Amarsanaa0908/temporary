@@ -7,16 +7,14 @@ const NotFound = () => {
   return (
     <main className='grid place-content-center text-center sm:text-start px-6 mt-36'>
       <Link
-        className='flex items-center gap-2 hover:text-dark'
+        className='w-fit'
         href='/'
       >
         <Photo
-          className='w-10 h-10'
-          image='/images/logo.svg'
+          className='h-10'
+          image='/images/logo_black_name.svg'
           noIMG_URL
         />
-
-        <b className='text-xl'>timex</b>
       </Link>
 
       <p className='text-red-500 text-2xl font-medium mt-2'>404!</p>

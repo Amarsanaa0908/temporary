@@ -10,6 +10,7 @@ const TimexModal = ({
   enableForm = false,
   noCloseIcon = false,
   widthFit = false,
+  noSpace = false,
   scrolling = false,
   onOK,
   onCancel,
@@ -33,6 +34,7 @@ const TimexModal = ({
       className={[
         scrolling ? 'overflow-scroll' : 'overflow-visible',
         widthFit ? '!max-w-fit' : '',
+        noSpace ? '!p-0 !bg-transparent !border-none' : '',
       ].join(' ')}
       title={title}
       width={width}

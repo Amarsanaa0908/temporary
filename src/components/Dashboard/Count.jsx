@@ -33,17 +33,13 @@ const Count = ({ branchID }) => {
         }}
       >
         Нийт захиалгын тоо
-        <p className='text-2xl font-semibold mt-2'>
-          {getIfEmpty(data?.all?.cnt)}
-        </p>
+        <b className='block text-2xl mt-2'>{getIfEmpty(data?.all?.cnt)}</b>
       </li>
 
       <li className='flex justify-between gap-2 bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
         <div className='flex flex-col gap-2 text-sm'>
           Энэ 7 хоногт
-          <p className='text-2xl font-semibold'>
-            {getIfEmpty(data?.week?.cnt)}
-          </p>
+          <b className='text-2xl'>{getIfEmpty(data?.week?.cnt)}</b>
           <span className='flex items-end sm:items-center gap-2 text-gray-500'>
             Өмнөх 7 хоногоос
             <p
@@ -68,9 +64,7 @@ const Count = ({ branchID }) => {
       <li className='flex justify-between gap-2 bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
         <div className='flex flex-col gap-2 text-sm'>
           Энэ сард
-          <p className='text-2xl font-semibold'>
-            {getIfEmpty(data?.month?.cnt)}
-          </p>
+          <b className='text-2xl'>{getIfEmpty(data?.month?.cnt)}</b>
           <span className='flex items-end sm:items-center gap-2 text-gray-500'>
             Өмнөх сараас
             <p

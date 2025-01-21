@@ -51,7 +51,7 @@ const MenuItem = ({
     }
   };
 
-  const menuIsActive = () => {
+  const checkMenuIsActive = () => {
     if (checkEnabledLink()) {
       if (subMenu?.length > 0) {
         const parentIdx = role === 'SUPER_ADMIN' ? 2 : 1;
@@ -79,7 +79,7 @@ const MenuItem = ({
       <button
         className={[
           'text_btn w-full hover:bg-[#F6F0FF] disabled:bg-transparent',
-          menuIsActive() ? 'text-primary' : '',
+          checkMenuIsActive() ? 'text-primary' : '',
           checkEnabledLink() ? '' : '!text-zinc-400',
           subMenu.length > 0 ? 'pr-2' : '',
           fromSub ? 'py-[6px]' : 'py-2',
@@ -87,7 +87,7 @@ const MenuItem = ({
         disabled={!checkEnabledLink()}
         onClick={onClickHandler}
       >
-        <div className='w-full flex items-center text-sm font-light'>
+        <div className='w-full flex items-center text-sm font-thin'>
           {icon === 'SmallDashOutlined' ? (
             <span className='min-w-4 ml-1 mr-2'>
               <GoDotFill />
@@ -101,7 +101,7 @@ const MenuItem = ({
             >
               <GetMenuIcon
                 name={icon}
-                active={menuIsActive()}
+                active={checkMenuIsActive()}
               />
             </span>
           )}

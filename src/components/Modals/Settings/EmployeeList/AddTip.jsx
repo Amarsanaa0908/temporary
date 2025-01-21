@@ -125,7 +125,7 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
         onClose={onClose}
       >
         <div className='flex flex-col items-center gap-4'>
-          <b className='font-semibold'>Алхам {step}</b>
+          <b>Алхам {step}</b>
 
           {renderStep()}
 

@@ -361,9 +361,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                       ? 'SUPER ADMIN'
                       : userInfo?.lastName}
                   </p>
-                  <b className='font-semibold truncate'>
-                    {userInfo?.firstName}
-                  </b>
+                  <b className='truncate'>{userInfo?.firstName}</b>
                 </span>
               </div>
 

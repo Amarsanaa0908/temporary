@@ -1,10 +1,14 @@
 import Header from '@/utils/Header';
 import Footer from '@/utils/Footer';
 
-const BaseLayout = ({ children, shownBackground = false }) => {
+const BaseLayout = ({
+  children,
+  onFreePromo = false,
+  shownBackground = false,
+}) => {
   return (
     <main className='base_layout'>
-      <Header />
+      <Header onFreePromo={onFreePromo} />
 
       <div
         className={[

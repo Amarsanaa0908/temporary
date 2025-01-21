@@ -4,14 +4,16 @@ const Box = ({
   subtitle = '',
   right,
   widthFit = false,
+  noShadow = false,
   noDivider = false,
   noBodyPadding = false,
 }) => {
   return (
     <div
       className={[
-        'h-fit flex flex-col bg-white rounded-4.5 shadow',
+        'h-fit flex flex-col bg-white rounded-4.5',
         widthFit ? 'lg:w-fit' : '',
+        noShadow ? '' : 'shadow',
       ].join(' ')}
     >
       {(title || subtitle || right) && (

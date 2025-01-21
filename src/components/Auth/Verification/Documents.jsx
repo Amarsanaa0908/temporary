@@ -85,7 +85,7 @@ const Documents = ({ isOrga, setStatus }) => {
           {isLicense && (
             <div className='w-full grid sm:grid-cols-2 sm:gap-8 lg:gap-0'>
               <div>
-                <b className='font-semibold'>1. Тусгай зөвшөөрөл (Нүүр)</b>
+                <b>1. Тусгай зөвшөөрөл (Нүүр)</b>
 
                 <PhotoUploader
                   id={uuid()}
@@ -97,7 +97,7 @@ const Documents = ({ isOrga, setStatus }) => {
               </div>
 
               <div className='mt-4 sm:mt-0'>
-                <b className='font-semibold'>2. Тусгай зөвшөөрөл (Ар)</b>
+                <b>2. Тусгай зөвшөөрөл (Ар)</b>
 
                 <PhotoUploader
                   id={uuid()}
@@ -120,9 +120,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
       <div className='w-full grid sm:grid-cols-2 sm:gap-8 lg:gap-0 -mt-3'>
         <div>
-          <b className='font-semibold'>
-            1. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Нүүр)
-          </b>
+          <b>1. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Нүүр)</b>
 
           <PhotoUploader
             id={uuid()}
@@ -134,9 +132,7 @@ const Documents = ({ isOrga, setStatus }) => {
         </div>
 
         <div className='mt-4 sm:mt-0'>
-          <b className='font-semibold'>
-            2. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Ар)
-          </b>
+          <b>2. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Ар)</b>
 
           <PhotoUploader
             id={uuid()}

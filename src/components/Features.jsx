@@ -1,11 +1,12 @@
 import { CheckedFill } from '@/utils/icons';
 import Box from '@/utils/Box';
 
-const Features = () => {
+const Features = ({ noTitle = false, noShadow = false }) => {
   return (
     <Box
       title='Онцлог ✨'
-      subtitle='Таньд санал болгож буй боломжууд'
+      subtitle={noTitle || 'Таньд санал болгож буй боломжууд'}
+      noShadow={noShadow}
     >
       <div className='overflow-auto'>
         <table className='w-full'>

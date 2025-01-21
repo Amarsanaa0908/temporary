@@ -87,7 +87,7 @@ const Tops = ({ branchID }) => {
       <ul className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4.5'>
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
-            <b className='font-semibold'>Топ 10 үйлчлүүлэгч</b>
+            <b>Топ 10 үйлчлүүлэгч</b>
 
             <p className='font-light'>(Давтамжаар)</p>
           </span>
@@ -105,7 +105,7 @@ const Tops = ({ branchID }) => {
                   ].join(' ')}
                 >
                   {frequency.name}
-                  <b className='font-semibold'>{frequency.value}</b>
+                  <b>{frequency.value}</b>
                 </li>
               ))}
           </ul>
@@ -113,7 +113,7 @@ const Tops = ({ branchID }) => {
 
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
-            <b className='font-semibold'>Топ 10 үйлчлүүлэгч</b>
+            <b>Топ 10 үйлчлүүлэгч</b>
 
             <p className='font-light'>(Орлогоор)</p>
           </span>
@@ -132,9 +132,7 @@ const Tops = ({ branchID }) => {
                 >
                   <p className='w-24 truncate'>{income.name}</p>
 
-                  <b className='font-semibold'>
-                    {formatAmount(income.value).formatted}
-                  </b>
+                  <b>{formatAmount(income.value).formatted}</b>
                 </li>
               ))}
           </ul>
@@ -142,7 +140,7 @@ const Tops = ({ branchID }) => {
 
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
-            <b className='font-semibold'>Топ 5 үйлчилгээ</b>
+            <b>Топ 5 үйлчилгээ</b>
 
             <p className='font-light'>(Давтамжаар)</p>
           </span>
@@ -161,7 +159,7 @@ const Tops = ({ branchID }) => {
                 >
                   <p className='w-28 truncate'>{frequency.name}</p>
 
-                  <b className='font-semibold'>{frequency.value}</b>
+                  <b>{frequency.value}</b>
                 </li>
               ))}
           </ul>
@@ -169,7 +167,7 @@ const Tops = ({ branchID }) => {
 
         <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
-            <b className='font-semibold'>Топ 5 үйлчилгээ</b>
+            <b>Топ 5 үйлчилгээ</b>
 
             <p className='font-light'>(Орлогоор)</p>
           </span>
@@ -188,9 +186,7 @@ const Tops = ({ branchID }) => {
                 >
                   <p className='w-28 truncate'>{income.name}</p>
 
-                  <b className='font-semibold'>
-                    {formatAmount(income.value).formatted}
-                  </b>
+                  <b>{formatAmount(income.value).formatted}</b>
                 </li>
               ))}
           </ul>

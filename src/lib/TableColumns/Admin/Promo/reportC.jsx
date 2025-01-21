@@ -4,7 +4,7 @@ export const reportC = [
   {
     accessorKey: 'code',
     header: 'Промо',
-    cell: ({ getValue }) => <b className='font-semibold'>{getValue()}</b>,
+    cell: ({ getValue }) => <b>{getValue()}</b>,
   },
   {
     accessorKey: 'phone',

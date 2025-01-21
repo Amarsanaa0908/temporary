@@ -279,7 +279,7 @@ const ActionTimes = ({
         {allSame ? (
           <div className='flex flex-col sm:flex-row gap-3 sm:gap-6'>
             <div>
-              <b className='text-sm font-semibold'>Ажлын цаг</b>
+              <b className='text-sm'>Ажлын цаг</b>
 
               <div className='w-full sm:w-[260px] flex'>
                 <SelectTimes
@@ -298,7 +298,7 @@ const ActionTimes = ({
             </div>
 
             <div>
-              <b className='text-sm font-semibold'>Цайны цаг</b>
+              <b className='text-sm'>Цайны цаг</b>
 
               <div className='w-full sm:w-[260px] flex'>
                 <SelectTimes

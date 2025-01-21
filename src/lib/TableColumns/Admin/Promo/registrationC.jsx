@@ -5,7 +5,7 @@ export const registrationC = [
     accessorKey: 'promoCode',
     header: 'Промо',
     enableColumnFilter: false,
-    cell: ({ getValue }) => <b className='font-semibold'>{getValue()}</b>,
+    cell: ({ getValue }) => <b>{getValue()}</b>,
   },
   {
     accessorKey: 'phone',

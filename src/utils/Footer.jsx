@@ -23,15 +23,13 @@ const Footer = () => {
         ].join(' ')}
       >
         <li className='flex flex-col gap-1 md:gap-4 lg:gap-6 text-sm'>
-          <span className='flex items-center gap-[6px]'>
+          <figure className='w-fit'>
             <Photo
-              className='w-10 h-10'
-              image='/images/logo.svg'
+              className='h-10'
+              image='/images/logo_black_name.svg'
               noIMG_URL
             />
-
-            <b className='text-2xl'>timex</b>
-          </span>
+          </figure>
 
           <p className='text-primary text-nowrap'>Цаг захиалгын платформ</p>
         </li>
@@ -155,10 +153,10 @@ const Footer = () => {
           &copy; Copyright {1900 + new Date().getYear()}
         </p>
 
-        <div className='flex flex-col md:flex-row items-center gap-2'>
+        <div className='flex flex-col md:flex-row items-center gap-1 md:gap-2'>
           <p>Биднийг дагаарай</p>
 
-          <div className='flex flex-col md:flex-row gap-4 md:gap-2'>
+          <div className='flex gap-4 md:gap-2'>
             <Link
               className='w-[34px] h-[34px] grid place-content-center bg-[#1877F2] text-white rounded-full hover:text-white hover:opacity-80'
               href='https://www.facebook.com/timex.mn'

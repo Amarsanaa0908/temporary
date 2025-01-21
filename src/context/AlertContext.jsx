@@ -95,7 +95,7 @@ export const AlertProvider = ({ children }) => {
           </span>
 
           <div className='flex flex-col gap-1'>
-            {config.title && <b className='font-semibold'>{config.title}</b>}
+            {config.title && <b>{config.title}</b>}
 
             {config.content}
           </div>

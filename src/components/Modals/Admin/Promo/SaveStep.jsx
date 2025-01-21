@@ -141,7 +141,7 @@ const SaveStep = ({
             {generateType === 'system' ? (
               <p className='text-neutral-400'>Нийт: {codes.length}</p>
             ) : (
-              <b className='font-semibold'>{codes[0]}</b>
+              <b>{codes[0]}</b>
             )}
           </span>
 

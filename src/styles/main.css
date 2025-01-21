@@ -111,8 +111,12 @@ body *:disabled::placeholder {
   h4,
   h5,
   h6 {
+    display: inline;
+
     line-height: normal;
-    font-weight: bolder;
+    font-weight: bold;
+
+    font-family: 'Montserrat', sans;
   }
 
   h1 {
@@ -132,6 +136,10 @@ body *:disabled::placeholder {
   }
   h6 {
     font-size: 0.68em;
+  }
+
+  b {
+    font-weight: 600;
   }
 
   .like_btn,

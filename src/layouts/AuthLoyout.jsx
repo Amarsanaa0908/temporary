@@ -53,30 +53,24 @@ const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
             ))}
           </ReactSwiper.Swiper>
         ) : (
-          <span className='flex items-center gap-[6px]'>
-            <Photo
-              className='w-12 h-12'
-              image='/images/logo.svg'
-              noIMG_URL
-            />
-
-            <b className='text-2xl'>timex</b>
-          </span>
+          <Photo
+            className='h-12'
+            image='/images/logo_black_name.svg'
+            noIMG_URL
+          />
         )}
       </div>
 
       <div className='relative flex flex-col justify-center bg-white px-8 md:px-48 lg:px-8'>
         <Link
-          className='absolute top-8 lef-8 flex items-center gap-[6px] hover:text-dark'
+          className='absolute top-8 lef-8'
           href='/'
         >
           <Photo
-            className='w-8 h-8'
-            image='/images/logo.svg'
+            className='h-8'
+            image='/images/logo_black_name.svg'
             noIMG_URL
           />
-
-          <b className='text-xl'>timex</b>
         </Link>
 
         <h3 className='relative h-8 flex justify-center items-center text-center font-semibold mb-8'>

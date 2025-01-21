@@ -12,6 +12,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Golos Text', 'sans-serif'],
+        second: ['Montserrat', 'sans'],
+      },
       spacing: {
         4.5: '1.125rem', // 18px = 1.125rem
       },

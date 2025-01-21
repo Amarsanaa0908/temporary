@@ -98,9 +98,9 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
           <div>
             <p className='font-medium mb-1'>Захиалга нээх хугацаа</p>
 
-            <p className='bg-grey font-semibold rounded-full px-4 py-2'>
+            <b className='bg-grey rounded-full px-4 py-2'>
               {`${data?.orderOpenDay} хоногийн өмнө`}
-            </p>
+            </b>
           </div>
 
           <div>

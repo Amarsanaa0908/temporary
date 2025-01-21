@@ -12,7 +12,13 @@ const Photo = ({
   rounded = false,
   noIMG_URL = false,
 }) => {
-  const [photo, setPhoto] = useState(defaultImage);
+  let default_img = defaultImage;
+
+  if (noIMG_URL) {
+    default_img = image;
+  }
+
+  const [photo, setPhoto] = useState(default_img);
 
   useLayoutEffect(() => {
     if (image) {
@@ -22,9 +28,9 @@ const Photo = ({
         setPhoto(IMG_URL + image);
       }
     } else {
-      setPhoto(defaultImage);
+      setPhoto(default_img);
     }
-  }, [image, noIMG_URL, IMG_URL, defaultImage]);
+  }, [image, noIMG_URL, IMG_URL, default_img]);
 
   return (
     <figure className={className}>
@@ -35,7 +41,7 @@ const Photo = ({
         ].join(' ')}
         src={photo}
         alt='photo'
-        onError={() => setPhoto(defaultImage)}
+        onError={() => setPhoto(default_img)}
       />
     </figure>
   );

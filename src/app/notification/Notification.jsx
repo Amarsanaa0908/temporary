@@ -98,7 +98,7 @@ const Notification = ({ title }) => {
             <div className='flex flex-col gap-3'>
               <div className='text-sm'>
                 <div className='flex flex-col lg:flex-row lg:gap-1 mb-3'>
-                  <span className='font-semibold'>{item.title}</span>
+                  <b>{item.title}</b>
                   <span className='hidden lg:block'>•</span>
 
                   <span className='text-primary'>

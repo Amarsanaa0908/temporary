@@ -174,7 +174,7 @@ const EmployeeRate = ({ title }) => {
                 className='flex flex-col text-sm border-t px-4.5 py-3'
               >
                 <div className='flex flex-col lg:flex-row lg:gap-1'>
-                  <span className='font-semibold'>{item.userNickname}</span>
+                  <b>{item.userNickname}</b>
                   <span className='hidden lg:block'>•</span>
 
                   <span className='text-primary'>

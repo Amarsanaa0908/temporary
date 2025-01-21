@@ -77,7 +77,7 @@ export const calendarC = [
         />
 
         <div>
-          <b className='font-semibold'>{data?.employeeName}</b>
+          <b>{data?.employeeName}</b>
           <p className='text-sm'>{data?.profession}</p>
         </div>
       </div>

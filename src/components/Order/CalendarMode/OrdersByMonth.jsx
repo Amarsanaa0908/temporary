@@ -96,9 +96,7 @@ const OrdersByMonth = ({
               avatar
             />
 
-            <div>
-              <b className='font-semibold'>{rowData?.nickname}</b>
-            </div>
+            <b>{rowData?.nickname}</b>
           </div>
         ),
       },

@@ -6,6 +6,7 @@ const Popover = ({
   topSpace = 6,
   content,
   contentDirection = 'right',
+  contentRadius = 4,
   children,
 }) => {
   const popoverRef = useRef(null);
@@ -27,10 +28,12 @@ const Popover = ({
   const getContentDirection = () => {
     switch (contentDirection) {
       case 'right':
-        return 'right-0 translate-x-1/2 lg:translate-x-0';
+        // return 'right-0 translate-x-1/2 lg:translate-x-0';
+        return 'right-0';
 
       case 'left':
-        return 'left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0';
+        // return 'left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0';
+        return 'left-0';
 
       default:
         return '';
@@ -48,11 +51,11 @@ const Popover = ({
 
       <div
         className={[
-          'block absolute bg-white rounded shadow-tooltip p-1',
+          'block absolute bg-white shadow-tooltip p-1',
           getContentDirection(),
           openMenu ? '' : 'hidden',
         ].join(' ')}
-        style={{ marginTop: topSpace }}
+        style={{ borderRadius: contentRadius, marginTop: topSpace }}
       >
         {children}
       </div>
