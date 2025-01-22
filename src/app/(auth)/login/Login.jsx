@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { HiChevronRight } from 'react-icons/hi2';
@@ -11,7 +11,7 @@ import * as Yup from 'yup';
 import { sendUserRole, setToken, setUserStatus } from '@/lib/auth';
 import { onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { FormElement, InputPassword, InputPrefix } from '@/ui';
-import { apiList, callPost } from '@/axios/api';
+import { apiList, callGet, callPost } from '@/axios/api';
 import AuthLoyout from '@/layouts/AuthLoyout';
 
 const schema = Yup.object({
@@ -30,6 +30,7 @@ const Login = ({ title }) => {
   const searchParams = useSearchParams();
   const fromAnotherPage = searchParams.get('from');
 
+  const [banners, setBanners] = useState();
   const [isLoading, setIsLoading] = useState(false);
 
   const {
@@ -40,6 +41,20 @@ const Login = ({ title }) => {
   } = useForm({
     resolver: yupResolver(schema),
   });
+
+  useEffect(() => {
+    callGet('/ref/login').then((res) => {
+      if (res?.items?.length > 0) {
+        const { items } = res;
+
+        const _banners = items
+          .sort((a, b) => a.category.localeCompare(b.category))
+          .map((item) => item.imagePath);
+
+        setBanners(_banners);
+      }
+    });
+  }, []);
 
   const loginHandler = () => {
     setIsLoading(true);
@@ -90,7 +105,7 @@ const Login = ({ title }) => {
   return (
     <AuthLoyout
       title={title}
-      covers={[...Array(1)].fill('/images/cover_login.png')}
+      banners={banners}
     >
       <form onSubmit={handleSubmit(loginHandler)}>
         <div className='flex flex-col gap-2'>

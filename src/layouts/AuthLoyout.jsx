@@ -2,21 +2,20 @@
 
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { FiArrowLeft } from 'react-icons/fi';
 import * as ReactSwiper from 'swiper/react';
 import * as SwiperModules from 'swiper/modules';
 import { v4 as uuid } from 'uuid';
 import { Photo } from '@/ui';
 
-const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
+const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
   const router = useRouter();
 
   /* ======== Neg zurag bhad div-ee duurgej haragdahgui bga tul bichiw ======== */
-  let COVERS = covers && [...covers];
+  let BANNERS = banners && [...banners];
 
-  if (covers?.length === 1) {
-    COVERS = [...covers, covers[0]];
+  if (banners?.length === 1) {
+    BANNERS = [...banners, banners[0]];
   }
   /* ========================================================================== */
 
@@ -31,23 +30,19 @@ const AuthLoyout = ({ children, title = '', covers, step, changeStep }) => {
   return (
     <div className='h-screen grid lg:grid-cols-[4fr_2fr] xl:grid-cols-[6fr_2fr]'>
       <div className='hidden lg:grid place-content-center border-r'>
-        {covers?.length > 0 ? (
+        {banners?.length > 0 ? (
           <ReactSwiper.Swiper
-            modules={covers?.length === 1 || [SwiperModules.Autoplay]}
-            autoplay={{ delay: 6000 }}
+            modules={banners?.length === 1 || [SwiperModules.Autoplay]}
+            autoplay={{ delay: 3000 }}
             speed={4000}
             allowTouchMove={false}
             loop
           >
-            {COVERS?.map((item) => (
+            {BANNERS?.map((item) => (
               <ReactSwiper.SwiperSlide key={uuid()}>
-                <Image
-                  className='w-full h-screen object-cover'
-                  src={item}
-                  alt='Logo'
-                  width={1600}
-                  height={1600}
-                  priority
+                <Photo
+                  className='w-full h-screen'
+                  image={item}
                 />
               </ReactSwiper.SwiperSlide>
             ))}

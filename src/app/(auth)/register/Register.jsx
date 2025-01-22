@@ -1,14 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AuthLoyout from '@/layouts/AuthLoyout';
 import RegisterStep from '@/components/Auth/Register/RegisterStep';
 import ConfirmPhone from '@/components/Auth/Register/ConfirmPhone';
+import { callGet } from '@/axios/api';
 
 const Register = () => {
+  const [banners, setBanners] = useState();
   const [step, setStep] = useState(1);
   const [userID, setUserID] = useState('');
   const [phone, setPhone] = useState('');
+
+  useEffect(() => {
+    callGet('/ref/register').then((res) => {
+      if (res?.items?.length > 0) {
+        const { items } = res;
+
+        const _banners = items
+          .sort((a, b) => a.category.localeCompare(b.category))
+          .map((item) => item.imagePath);
+
+        setBanners(_banners);
+      }
+    });
+  }, []);
 
   const getTitle = () => {
     switch (step) {
@@ -31,7 +47,12 @@ const Register = () => {
         );
 
       case 2:
-        return <ConfirmPhone userID={userID} phone={phone} />;
+        return (
+          <ConfirmPhone
+            userID={userID}
+            phone={phone}
+          />
+        );
 
       default:
         return;
@@ -41,7 +62,7 @@ const Register = () => {
   return (
     <AuthLoyout
       title={getTitle()}
-      covers={[...Array(1)].fill('/images/cover_register.png')}
+      banners={banners}
       step={step}
       changeStep={setStep}
     >
