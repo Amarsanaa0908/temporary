@@ -4,18 +4,17 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Photo } from '@/ui';
 
-const DanComponent = () => {
+const Component = () => {
   const searchParams = useSearchParams();
+  const code = searchParams.get('code');
 
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    const code = searchParams.get('code');
-
     if (code) {
       setSuccess(true);
     }
-  }, [searchParams]);
+  }, [code]);
 
   return success ? (
     <main className='h-screen flex flex-col justify-center items-center gap-4'>
@@ -40,7 +39,7 @@ const DanComponent = () => {
 const Dan = () => {
   return (
     <Suspense>
-      <DanComponent />
+      <Component />
     </Suspense>
   );
 };

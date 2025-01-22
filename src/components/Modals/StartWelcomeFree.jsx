@@ -1,13 +1,46 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { IoInfinite } from 'react-icons/io5';
+import { getToken } from '@/lib/auth';
 import { Modal } from '@/ui';
 import { ThunderIcon } from '@/utils/icons';
+import { useMainContext } from '@/context/MainContext';
 
-const WelcomeFreeConfirm = ({ open, setOpen }) => {
+const StartWelcomeFree = ({ open, setOpen }) => {
+  const router = useRouter();
+
+  const { activeWelcomeFree } = useMainContext();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [token, setToken] = useState('');
+
+  useEffect(() => {
+    setToken(getToken());
+  }, []);
+
+  const onClose = () => {
+    if (!isLoading) {
+      setOpen(false);
+    }
+  };
+
+  const activateOnClick = () => {
+    setIsLoading(true);
+
+    if (token) {
+      activeWelcomeFree(setIsLoading);
+    } else {
+      router.push('/login?from=activate_welcome');
+    }
+  };
+
   return (
     <Modal
       width={480}
       open={open}
-      onClose={() => setOpen(false)}
+      onClose={onClose}
       noCloseIcon
       noSpace
     >
@@ -16,19 +49,21 @@ const WelcomeFreeConfirm = ({ open, setOpen }) => {
           <p className='text-xl font-medium mb-6'>Баталгаажуулах</p>
 
           <div className='flex flex-col gap-8 text-sm'>
-            <div className='flex justify-between'>
-              <div className='flex items-center gap-2'>
-                <div className='w-10 h-10 flex justify-center items-center border-2 rounded-full'>
+            <div className='flex justify-between gap-4.5'>
+              <div className='flex items-center gap-3'>
+                <span className='min-w-10 h-10 flex justify-center items-center border-2 rounded-full'>
                   <ThunderIcon color='white' />
-                </div>
+                </span>
 
                 <span className='flex flex-col'>
-                  <p className='text-xs text-gray-500'>Багцын нэр</p>
+                  <p className='text-xs text-gray-500 whitespace-nowrap'>
+                    Багцын нэр
+                  </p>
                   <b>Welcome free</b>
                 </span>
               </div>
 
-              <div className='flex flex-col items-end'>
+              <div className='flex flex-col items-end text-end'>
                 <p className='text-xs text-gray-500'>Үргэлжлэх хугацаа</p>
                 <b>2025-01-01 ~ 2025-06-01</b>
               </div>
@@ -61,15 +96,24 @@ const WelcomeFreeConfirm = ({ open, setOpen }) => {
             <div className='flex gap-4'>
               <button
                 className='normal_btn w-full bg-transparent text-white border-gray-500 rounded-2xl'
-                onClick={() => setOpen(false)}
+                disabled={isLoading}
+                onClick={onClose}
               >
                 Цуцлах
               </button>
 
-              <button className='normal_btn w-full bg-white rounded-2xl'>
-                <b className='bg-[linear-gradient(90deg,#FF0000,#0073FF)] bg-clip-text text-transparent'>
-                  Идэвхжүүлэх
-                </b>
+              <button
+                className='group normal_btn w-full bg-white border-none rounded-2xl hover:bg-[linear-gradient(90deg,#FF0000,#0073FF)]'
+                disabled={isLoading}
+                onClick={activateOnClick}
+              >
+                {isLoading ? (
+                  <span className='load_spinner w-4' />
+                ) : (
+                  <b className='bg-[linear-gradient(90deg,#FF0000,#0073FF)] bg-clip-text text-transparent group-hover:text-white'>
+                    Идэвхжүүлэх
+                  </b>
+                )}
               </button>
             </div>
           </div>
@@ -79,4 +123,4 @@ const WelcomeFreeConfirm = ({ open, setOpen }) => {
   );
 };
 
-export default WelcomeFreeConfirm;
+export default StartWelcomeFree;

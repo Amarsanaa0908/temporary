@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { HiChevronRight } from 'react-icons/hi2';
 import { RiSmartphoneLine, RiLockPasswordLine } from 'react-icons/ri';
@@ -26,6 +26,9 @@ const schema = Yup.object({
 
 const Login = ({ title }) => {
   const router = useRouter();
+
+  const searchParams = useSearchParams();
+  const fromAnotherPage = searchParams.get('from');
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -62,7 +65,15 @@ const Login = ({ title }) => {
             if (res.data.roleCode === 'SUPER_ADMIN') {
               router.push('/admin/dashboard');
             } else {
-              router.push('/dashboard');
+              let url = '/dashboard';
+
+              if (fromAnotherPage === 'welcome') {
+                url = '/payment?type=extend';
+              } else if (fromAnotherPage === 'activate_welcome') {
+                url += '?from=activate_welcome';
+              }
+
+              router.push(url);
             }
           } else if (res.data.status === 'STATUS_REGISTER') {
             router.push('/register/info');

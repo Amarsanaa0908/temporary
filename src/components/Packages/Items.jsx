@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { v4 as uuid } from 'uuid';
 import {
   CorporateIcon,
@@ -28,6 +28,9 @@ const Items = ({
   packBusiness,
   setSettingLoading,
 }) => {
+  const router = useRouter();
+  const pathname = usePathname();
+
   const searchParams = useSearchParams();
   const payType = searchParams.get('type');
 
@@ -157,7 +160,9 @@ const Items = ({
   };
 
   const onClickHandler = (num) => {
-    if (getUserRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
+    if (pathname === '/welcome-free/info') {
+      router.push('/login?from=welcome');
+    } else if (getUserRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
       showAlert({
         content: (
           <div className='flex flex-col gap-4'>
@@ -206,9 +211,9 @@ const Items = ({
 
         <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
           <div className='flex flex-col gap-2'>
-            <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+            <span className='max-w-10 h-10 flex justify-center items-center border rounded-full'>
               {PACK_PRO.icon}
-            </div>
+            </span>
 
             <b>{packPro.name}</b>
             <p className='text-sm text-gray-500'>{PACK_PRO.desc}</p>
@@ -271,9 +276,9 @@ const Items = ({
         >
           <div className='flex flex-col gap-2'>
             <div className='flex justify-between'>
-              <div className='w-10 h-10 flex justify-center items-center bg-white border rounded-full'>
+              <span className='w-10 h-10 flex justify-center items-center bg-white border rounded-full'>
                 {PACK_TEAM.icon}
-              </div>
+              </span>
 
               {getUserRole() === 'SUPER_ADMIN' || (
                 <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
@@ -336,9 +341,9 @@ const Items = ({
 
         <div className='flex flex-col justify-between border rounded-3xl p-4.5'>
           <div className='flex flex-col gap-2'>
-            <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+            <span className='w-10 h-10 flex justify-center items-center border rounded-full'>
               {PACK_BUSINESS.icon}
-            </div>
+            </span>
 
             <b>{packBusiness.name}</b>
             <p className='text-sm text-gray-500'>{PACK_BUSINESS.desc}</p>

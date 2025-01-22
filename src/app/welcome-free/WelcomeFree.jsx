@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import useDaysTimer from '@/lib/hook/daysTimer';
 import { Photo } from '@/ui';
-import useDaysTimer from '@/utils/useDaysTimer';
 
+const WELCOME_DATE = process.env.NEXT_PUBLIC_WELCOME_DATE;
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const WelcomeFree = ({ title }) => {
-  const TIME = useDaysTimer();
+  const TIME = useDaysTimer(WELCOME_DATE);
 
   return (
     <main className='min-h-screen flex items-end md:bg-[url("/images/welcome_promo_cover.svg")] bg-center bg-cover'>
@@ -25,7 +26,7 @@ const WelcomeFree = ({ title }) => {
 
         <Link
           class='click_effect group rounded-full bg-[linear-gradient(90deg,#FF0000,#0073FF)] text-white p-[2px] hover:text-white'
-          href='/welcome-free-promo/info'
+          href='/welcome-free/info'
         >
           <p class='bg-black rounded-full text-sm font-medium uppercase px-3 xl:px-4 py-1 xl:py-2 group-hover:bg-transparent'>
             Одоо эхлэх
@@ -47,8 +48,8 @@ const WelcomeFree = ({ title }) => {
             </p>
 
             <ul className='flex flex-col md:flex-row items-center lg:items-start gap-4.5 md:gap-6 xl:gap-8'>
-              <li className='flex items-end gap-1'>
-                <b className='w-28 lg:w-14 xl:w-28 text-[80px] lg:text-[40px] xl:text-[80px] text-light_grey leading-none'>
+              <li className='flex items-end gap-2 xl:gap-4.5'>
+                <b className='text-[80px] lg:text-[40px] xl:text-[80px] text-light_grey leading-none'>
                   {TIME.days}
                 </b>
                 <p className='text-[#333333] leading-loose lg:leading-none xl:leading-loose font-medium'>
@@ -57,7 +58,7 @@ const WelcomeFree = ({ title }) => {
               </li>
 
               <li className='flex items-end gap-2 xl:gap-4.5'>
-                <b className='w-28 lg:w-14 xl:w-28 text-end text-[80px] lg:text-[40px] xl:text-[80px] text-light_grey leading-none'>
+                <b className='text-[80px] lg:text-[40px] xl:text-[80px] text-light_grey leading-none'>
                   {TIME.hours}
                 </b>
                 <p className='text-[#333333] leading-loose lg:leading-none xl:leading-loose font-medium'>

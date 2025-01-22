@@ -110,14 +110,14 @@ const Header = ({ onFreePromo }) => {
             <div className='flex flex-col gap-2 text-sm py-1'>
               <Link
                 className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                href='/welcome-free-promo/info'
+                href='/welcome-free/info'
               >
                 Үнэ
               </Link>
 
               <Link
                 className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                href='/welcome-free-promo'
+                href='/welcome-free'
               >
                 Урамшуулал
               </Link>

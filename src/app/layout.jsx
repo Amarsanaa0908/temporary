@@ -38,22 +38,22 @@ export default function RootLayout({ children }) {
       </head>
 
       <body>
-        <BaseProvider>
-          <MainProvider>
-            <LoadBox />
-            <ToastContainer
-              style={{ zIndex: 'var(--notif-z-index)' }}
-              position='top-right'
-              autoClose={2000}
-              transition={Slide}
-              hideProgressBar
-            />
+        <AlertProvider>
+          <BaseProvider>
+            <MainProvider>
+              <LoadBox />
+              <ToastContainer
+                style={{ zIndex: 'var(--notif-z-index)' }}
+                position='top-right'
+                autoClose={2000}
+                transition={Slide}
+                hideProgressBar
+              />
 
-            <AlertProvider>
               <MiddlewareStatus>{children}</MiddlewareStatus>
-            </AlertProvider>
-          </MainProvider>
-        </BaseProvider>
+            </MainProvider>
+          </BaseProvider>
+        </AlertProvider>
       </body>
     </html>
   );

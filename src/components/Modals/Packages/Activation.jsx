@@ -160,18 +160,20 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
       >
         <div className='flex flex-col gap-4'>
           <div className='flex justify-between'>
-            <div className='flex items-center gap-2'>
-              <div className='w-10 h-10 flex justify-center items-center border rounded-full'>
+            <div className='flex items-center gap-3'>
+              <div className='min-w-10 h-10 flex justify-center items-center border rounded-full'>
                 {ICON}
               </div>
 
               <span className='flex flex-col'>
-                <p className='text-xs text-gray-500'>Багцын нэр</p>
+                <p className='text-xs text-gray-500 whitespace-nowrap'>
+                  Багцын нэр
+                </p>
                 <b className='text-sm'>{data?.name}</b>
               </span>
             </div>
 
-            <div className='flex flex-col items-end'>
+            <div className='flex flex-col items-end text-end'>
               <p className='text-xs text-gray-500'>Үргэлжлэх хугацаа</p>
               <b className='text-sm text-primary'>
                 {moment(data?.startDate).format(dateFormats.WITHOUT_TIME)}

@@ -80,11 +80,11 @@
 
   button:disabled {
     cursor: not-allowed;
-    text-shadow: unset;
+    text-shadow: unset !important;
     box-shadow: unset !important;
-    transform: unset;
+    transform: unset !important;
 
-    background: #f4f4f4;
-    border-color: #d9d9d9;
+    background: #f4f4f4 !important;
+    border-color: #d9d9d9 !important;
   }
 }

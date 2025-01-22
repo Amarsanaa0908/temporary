@@ -1,20 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { RadioButton } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
+// import { useMainContext } from '@/context/MainContext';
+// import { useAlert } from '@/context/AlertContext';
 import { getUserRole } from '@/lib/auth';
 import { apiList, callGet, callPost } from '@/axios/api';
 import Box from '@/utils/Box';
 import Items from './Items';
 
 const Packages = ({ title = '', subtitle, noShadow = false }) => {
-  const router = useRouter();
+  // const router = useRouter();
+  const pathname = usePathname();
 
-  const { setReload, fetchUserStatus } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
+  // const { setReload, fetchUserStatus } = useMainContext();
+  // const { showAlert, hideAlert } = useAlert();
 
   const [activatedPack, setActivatedPack] = useState();
   const [intervals, setIntervals] = useState([]);
@@ -39,14 +40,14 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
   }, []);
 
   useEffect(() => {
-    if (getUserRole() !== 'SUPER_ADMIN') {
+    if (getUserRole() !== 'SUPER_ADMIN' && pathname !== '/welcome-free/info') {
       callGet(`${apiList.payment}/user`).then((res) => {
         if (res?.status) {
           setActivatedPack(res.data);
         }
       });
     }
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     let API = `${apiList.payment}/conf`;
@@ -78,35 +79,35 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
     );
   }, [settingLoading, checkedIntervalCode]);
 
-  const activeFreePack = () => {
-    showAlert({
-      width: 400,
-      content: 'Та үнэгүй хувилбарыг авах гэж байна',
-      onYes: async () => {
-        hideAlert();
-        setReload(true);
+  // const activeFreePack = () => {
+  //   showAlert({
+  //     width: 400,
+  //     content: 'Та үнэгүй хувилбарыг авах гэж байна',
+  //     onYes: async () => {
+  //       hideAlert();
+  //       setReload(true);
 
-        await callPost(`${apiList.payment}/free`).then((res) => {
-          if (res?.status) {
-            router.push('/package-info');
-            fetchUserStatus();
-          }
+  //       await callPost(`${apiList.payment}/free`).then((res) => {
+  //         if (res?.status) {
+  //           router.push('/package-info');
+  //           fetchUserStatus();
+  //         }
 
-          setReload(false);
-        });
-      },
-    });
-  };
+  //         setReload(false);
+  //       });
+  //     },
+  //   });
+  // };
 
   return (
     <Box
       title={title}
       subtitle={subtitle}
-      right={
-        getUserRole() === 'SUPER_ADMIN' || activatedPack ? null : (
-          <button onClick={activeFreePack}>Үнэгүй турших</button>
-        )
-      }
+      // right={
+      //   getUserRole() === 'SUPER_ADMIN' || activatedPack ? null : (
+      //     <button onClick={activeFreePack}>Үнэгүй турших</button>
+      //   )
+      // }
       noShadow={noShadow}
     >
       <b className='text-lg font-medium'>Багцын хугацаа</b>
