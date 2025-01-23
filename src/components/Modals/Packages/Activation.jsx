@@ -121,10 +121,17 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
 
     callPost(`${apiList.payment}/${PAY_TYPE}`, DATA).then((res) => {
       if (res?.status) {
-        setPayData(res.data);
-        setOpenPayment(true);
+        // setPayData(res.data);
+        // setOpenPayment(true);
 
-        setOpen(false);
+        // setOpen(false);
+
+        if (promoAfter?.percent == 100) {
+          window.location.replace('/package-info');
+        } else {
+          setPayData(res.data);
+          setOpenPayment(true);
+        }
       }
     });
   };
@@ -132,8 +139,12 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
   const renderPaidAmount = () => {
     let amount = formatAmount(data?.subtotal).formatted;
 
-    if (data?.total > 0) {
-      amount = formatAmount(data.total).formatted;
+    // if (data?.total > 0) {
+    //   amount = formatAmount(data.total).formatted;
+    // }
+
+    if (promoAfter?.discounted) {
+      amount = formatAmount(promoAfter?.discounted).formatted;
     }
 
     return (
@@ -207,12 +218,13 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
               </li>
             )}
 
-            {data?.discount > 0 && (
+            {promoAfter?.percent > 0 && (
               <li className='flex justify-between items-center'>
                 Промо хөнгөлөлт
-                <b className='text-red-500 text-sm'>
-                  -{formatAmount(data.discount).formatted}
-                </b>
+                {/* <b className='text-red-500 text-sm'>
+                  -{formatAmount(promoAfter.percent).formatted}
+                </b> */}
+                <b className='text-red-500 text-sm'>-{promoAfter.percent}%</b>
               </li>
             )}
 

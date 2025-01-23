@@ -13,6 +13,9 @@ const getStatus = (value) => {
   let bgColor = '';
 
   switch (value) {
+    case 'NEW':
+      _status = `${'Шинэ'.toUpperCase()}`;
+      break;
     case 'ACTIVE':
       _status = `${'Идэвхтэй'.toUpperCase()}`;
       break;
@@ -22,6 +25,9 @@ const getStatus = (value) => {
     case 'SOON':
     case 'PENDING':
       _status = `${'Хүлээгдэж буй'.toUpperCase()}`;
+      break;
+    case 'EXPIRED':
+      _status = `${'Хугацаа дууссан'.toUpperCase()}`;
       break;
     case 'CANCELLED':
       _status = `${'Цуцалсан'.toUpperCase()}`;
@@ -36,6 +42,8 @@ const getStatus = (value) => {
   }
 
   switch (_status) {
+    case 'Шинэ':
+    case `${'Шинэ'.toUpperCase()}`:
     case 'Ирсэн':
     case `${'Ирсэн'.toUpperCase()}`:
     case 'Биелсэн':

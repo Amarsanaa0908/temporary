@@ -45,11 +45,7 @@ export const MainProvider = ({ children }) => {
   }, []);
 
   const activeWelcomeFree = (setIsLoading, gotoDashboard = false) => {
-    callPost(
-      `${apiList.payment}/free`, //a34cb795-e3aa-4121-8626-bd54f36aefb1
-      {},
-      true
-    ).then((res) => {
+    callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
       if (res?.status) {
         showAlert({
           width: 400,
