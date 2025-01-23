@@ -11,6 +11,7 @@ import StatusAndIncome from '@/components/Dashboard/StatusAndIncome';
 import Tops from '@/components/Dashboard/Tops';
 import Order from '@/components/Dashboard/Order';
 import TopEmployees from '@/components/Dashboard/TopEmployees';
+import StartWelcomeFree from '@/components/Modals/StartWelcomeFree';
 
 const Dashboard = ({ title }) => {
   const { userInfo } = useMainContext();
@@ -20,6 +21,7 @@ const Dashboard = ({ title }) => {
   const [branchID, setBranchID] = useState('');
   const [branches, setBranches] = useState([]);
   const [orderMonth, setOrderMonth] = useState(1);
+  const [openWelcome, setOpenWelcome] = useState(false);
 
   useEffect(() => {
     setRole(getUserRole());
@@ -27,6 +29,25 @@ const Dashboard = ({ title }) => {
 
     callGet(`${apiList.branch}/list`).then((res) => {
       res?.items && setBranches(res.items);
+    });
+  }, []);
+
+  useEffect(() => {
+    callGet(`${apiList.payment}/list`).then((res) => {
+      let showWelcome = false;
+
+      if (res?.items?.length > 0) {
+        const { items } = res;
+
+        const activeArr = items.map((item) => item.active);
+        const hasActive = activeArr.includes(true);
+
+        showWelcome = !hasActive;
+      } else {
+        showWelcome = true;
+      }
+
+      setOpenWelcome(showWelcome);
     });
   }, []);
 
@@ -50,6 +71,11 @@ const Dashboard = ({ title }) => {
 
   return (
     <AdminLayout title={title}>
+      <StartWelcomeFree
+        open={openWelcome}
+        setOpen={setOpenWelcome}
+      />
+
       {(userStatus === 'STATUS_UNPAID' && role !== 'COMPANY_ADMIN') || (
         <div className='flex flex-col gap-4.5'>
           <header className='w-full min-h-[40px] flex items-center rounded-2xl sm:rounded-3xl bg-white text-xl font-semibold px-3'>

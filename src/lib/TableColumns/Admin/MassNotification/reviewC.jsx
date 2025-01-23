@@ -10,7 +10,7 @@ export const reviewC = [
   {
     accessorKey: 'username',
     header: 'Утас',
-    filterlabel: 'Утасны дугаар',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'statusName',

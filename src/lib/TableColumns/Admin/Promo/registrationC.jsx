@@ -37,15 +37,15 @@ export const registrationC = [
     optionItems: [
       {
         value: 'NEW',
-        name: 'Шинэ',
+        label: 'Шинэ',
       },
       {
         value: 'ACTIVE',
-        name: 'Идэвхтэй',
+        label: 'Идэвхтэй',
       },
       {
-        value: 'CANCELLED',
-        name: 'Цуцалсан',
+        value: 'EXPIRED',
+        label: 'Хугацаа дууссан',
       },
     ],
   },
