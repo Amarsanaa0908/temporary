@@ -12,9 +12,11 @@ import Tops from '@/components/Dashboard/Tops';
 import Order from '@/components/Dashboard/Order';
 import TopEmployees from '@/components/Dashboard/TopEmployees';
 import StartWelcomeFree from '@/components/Modals/StartWelcomeFree';
+import { useAlert } from '@/context/AlertContext';
 
 const Dashboard = ({ title }) => {
   const { userInfo } = useMainContext();
+  const { hideAlert } = useAlert();
 
   const [role, setRole] = useState('');
   const [userStatus, setUserStatus] = useState('');
@@ -33,6 +35,8 @@ const Dashboard = ({ title }) => {
   }, []);
 
   useEffect(() => {
+    hideAlert();
+
     callGet(`${apiList.payment}/list`).then((res) => {
       let showWelcome = false;
 

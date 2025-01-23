@@ -46,7 +46,7 @@ export const MainProvider = ({ children }) => {
 
   const activeWelcomeFree = (setIsLoading, gotoDashboard = false) => {
     callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
-      if (res?.status) {
+      if (res?.code === '0000') {
         showAlert({
           width: 400,
           icon: (
