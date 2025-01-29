@@ -6,7 +6,7 @@ import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
 import {
   FormElement,
@@ -300,6 +300,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
       onClose={onClose}
     >
       <Modal
+        key={createUUID()}
         title='Байршил сонгох'
         open={openMap}
         widthFit

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import moment from 'moment';
-import { v4 as uuid } from 'uuid';
 import { dateFormats } from '@/lib/constants';
+import { createUUID } from '@/lib/helper';
 import { InputAddon, Photo, Select } from '@/ui';
 import { CleanIcon, SearchingIcon, StarOutline } from '@/utils/icons';
 import Box from '@/utils/Box';
@@ -170,7 +170,7 @@ const EmployeeRate = ({ title }) => {
           {data?.length > 0 ? (
             data.map((item) => (
               <li
-                key={uuid()}
+                key={createUUID()}
                 className='flex flex-col text-sm border-t px-4.5 py-3'
               >
                 <div className='flex flex-col lg:flex-row lg:gap-1'>
@@ -197,7 +197,7 @@ const EmployeeRate = ({ title }) => {
                     <span className='flex'>
                       {[...Array(item.rate)].map((_) => (
                         <StarOutline
-                          key={uuid()}
+                          key={createUUID()}
                           color='#F79009'
                           size={16}
                         />

@@ -26,7 +26,7 @@ const Info = ({ data, open, setOpen }) => {
 
   return (
     <Modal
-      title='Ажилтаны мэдээлэл'
+      title='Ажилтны мэдээлэл'
       width={600}
       open={open}
       onClose={closeHandler}

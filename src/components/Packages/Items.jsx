@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { v4 as uuid } from 'uuid';
 import {
   CorporateIcon,
   DashboardIcon,
@@ -14,8 +13,8 @@ import {
   TransactionIcon,
 } from '@/utils/icons';
 import { getUserRole } from '@/lib/auth';
-import { formatAmount } from '@/lib/helper';
-import { useAlert } from '@/context/AlertContext';
+import { createUUID, formatAmount } from '@/lib/helper';
+import { Modal } from '@/ui';
 import Setting from '../Modals/Packages/Setting';
 import Activation from '../Modals/Packages/Activation';
 
@@ -33,8 +32,6 @@ const Items = ({
 
   const searchParams = useSearchParams();
   const payType = searchParams.get('type');
-
-  const { showAlert, hideAlert } = useAlert();
 
   const [selectedPack, setSelectedPack] = useState({});
   const [openActivation, setOpenActivation] = useState(false);
@@ -163,7 +160,8 @@ const Items = ({
     if (pathname === '/welcome-free/info') {
       router.push('/login?from=welcome');
     } else if (getUserRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
-      showAlert({
+      Modal.warning({
+        width: 480,
         content: (
           <div className='flex flex-col gap-4'>
             <p>
@@ -178,9 +176,9 @@ const Items = ({
         ),
         yesText: 'Ойлголоо',
         noText: 'Буцах',
-        onYes: () => {
+        yesOnClick: (id) => {
           activeHandler(num);
-          hideAlert();
+          Modal.hide(id);
         },
       });
     } else {
@@ -240,7 +238,7 @@ const Items = ({
             <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
               {PACK_PRO.texts.map((item) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='flex items-center gap-2 text-sm'
                 >
                   <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
@@ -312,7 +310,7 @@ const Items = ({
             <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
               {PACK_TEAM.texts.map((item) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='flex items-center gap-2 text-sm'
                 >
                   <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
@@ -370,7 +368,7 @@ const Items = ({
             <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
               {PACK_BUSINESS.texts.map((item) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='flex items-center gap-2 text-sm'
                 >
                   <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>

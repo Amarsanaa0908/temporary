@@ -3,16 +3,14 @@
 import { useState } from 'react';
 import moment from 'moment';
 import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
 import { dateFormats } from '@/lib/constants';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { employeeVacationC } from '@/lib/TableColumns/Admin/Settings/employeeVacationC';
 import ActionEmpVacation from '@/components/Modals/Settings/Timetable/ActionEmpVacation';
 import { apiList, callDelete } from '@/axios/api';
 
 const EmployeeVacation = () => {
   const { setReload } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
@@ -42,16 +40,15 @@ const EmployeeVacation = () => {
         break;
 
       case 'DELETE':
-        showAlert({
+        Modal.warning({
           content: 'Устгахдаа итгэлтэй байна уу?',
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setReload(true);
 
             await callDelete(
               `${apiList.vacation}/?employeeId=${data.employeeId}`
             );
-            hideAlert();
+            Modal.hide(id);
 
             setReload(false);
           },

@@ -1,9 +1,9 @@
 import { ChevronDoubleArrow, PencilIcon } from '@/utils/icons';
 
 const Container = ({ children, open, onClick }) => (
-  <main
+  <div
     className={[
-      'fixed inset-0 z-50 bg-black bg-opacity-50 transition-opacity',
+      'fixed inset-0 z-50 bg-black/50 transition-opacity',
       open
         ? 'opacity-100 duration-300'
         : 'pointer-events-none opacity-0 duration-500',
@@ -19,7 +19,7 @@ const Container = ({ children, open, onClick }) => (
     >
       {children}
     </div>
-  </main>
+  </div>
 );
 
 const Drawer = ({

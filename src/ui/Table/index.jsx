@@ -12,7 +12,7 @@ import { saveAs } from 'file-saver';
 import Pagination from 'react-responsive-pagination';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
-import { getIfEmpty, getParamsTable } from '@/lib/helper';
+import { createUUID, getIfEmpty, getParamsTable } from '@/lib/helper';
 import { ChevronArrow } from '@/utils/icons';
 import { callGetExcelInstance, callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
@@ -232,7 +232,7 @@ const Table = ({
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
-                      key={header.id}
+                      key={createUUID()}
                       className='font-medium border-r last-of-type:border-r-0 border-r-gray-300 p-2'
                       colSpan={header.colSpan}
                     >

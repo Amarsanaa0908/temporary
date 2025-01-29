@@ -92,7 +92,11 @@ const Profile = ({ title }) => {
               <b className='font-medium'>
                 {role === 'SUPER_ADMIN'
                   ? 'SUPER ADMIN'
-                  : `${userInfo?.lastName} ${userInfo?.firstName}`}
+                  : `${
+                      userInfo?.lastName && userInfo?.firstName
+                        ? userInfo?.lastName + ' ' + userInfo?.firstName
+                        : 'Хоосон'
+                    }`}
               </b>
             </div>
 

@@ -39,7 +39,7 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
 
             <div className='flex justify-center items-center gap-8'>
               <Photo
-                className='w-32 h-32'
+                className='w-20 sm:w-32 h-20 sm:h-32'
                 image='/images/app_qr_code.png'
                 noIMG_URL
               />
@@ -50,7 +50,7 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
                   target='_blank'
                 >
                   <Photo
-                    className='w-36'
+                    className='w-32 sm:w-36'
                     image='/images/store_apple.svg'
                     noIMG_URL
                   />
@@ -61,7 +61,7 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
                   target='_blank'
                 >
                   <Photo
-                    className='w-36'
+                    className='w-32 sm:w-36'
                     image='/images/store_google.svg'
                     noIMG_URL
                   />
@@ -120,7 +120,7 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
   return (
     step > 0 && (
       <Modal
-        width={step === 4 ? 460 : 460}
+        width={460}
         open={open}
         onClose={onClose}
       >

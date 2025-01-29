@@ -8,6 +8,9 @@ import { Modal } from '@/ui';
 import { ThunderIcon } from '@/utils/icons';
 import { useMainContext } from '@/context/MainContext';
 
+const WELCOME_START_DATE = process.env.NEXT_PUBLIC_WELCOME_START_DATE;
+const WELCOME_END_DATE = process.env.NEXT_PUBLIC_WELCOME_END_DATE;
+
 const StartWelcomeFree = ({ open, setOpen }) => {
   const router = useRouter();
 
@@ -21,9 +24,7 @@ const StartWelcomeFree = ({ open, setOpen }) => {
   }, []);
 
   const onClose = () => {
-    if (!isLoading) {
-      setOpen(false);
-    }
+    if (!isLoading) setOpen(false);
   };
 
   const activateOnClick = () => {
@@ -42,7 +43,7 @@ const StartWelcomeFree = ({ open, setOpen }) => {
       open={open}
       onClose={onClose}
       noCloseIcon
-      noSpace
+      noPadding
     >
       <div className='bg-[linear-gradient(192deg,#000000_-14.36%,#333333_52.52%,#f3f3f3_122.64%)] rounded-3xl p-[2px]'>
         <div className='bg-[url("/images/welcome_promo_cover.svg")] bg-[50%_72%] bg-cover text-white border-2 border-dark rounded-3xl p-4'>
@@ -65,7 +66,9 @@ const StartWelcomeFree = ({ open, setOpen }) => {
 
               <div className='flex flex-col items-end text-end'>
                 <p className='text-xs text-gray-500'>Үргэлжлэх хугацаа</p>
-                <b>2025-01-01 ~ 2025-06-01</b>
+                <b>
+                  {WELCOME_START_DATE} ~ {WELCOME_END_DATE}
+                </b>
               </div>
             </div>
 

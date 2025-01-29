@@ -4,17 +4,18 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
+import { createUUID } from '@/lib/helper';
 import {
   PhotoUploader,
-  Modal,
   FormElement,
   Select,
   DatePicker,
   RadioButton,
+  Modal,
 } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
-import moment from 'moment';
-import { dateFormats } from '@/lib/constants';
 
 const schema = (linkType) =>
   Yup.object({
@@ -164,10 +165,10 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
+      key={createUUID()}
       title={`Баннер ${type}`}
       open={open}
       enableForm
-      scrolling
       onOK={handleSubmit(saveHandler)}
       onClose={onClose}
     >

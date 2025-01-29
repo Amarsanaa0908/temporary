@@ -45,6 +45,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
+      width={420}
       title='Тайлангын эрхийн тохиргоо'
       open={open}
       onOK={saveOnClick}
@@ -65,64 +66,76 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
       </Infos>
 
       <ul className='flex flex-col gap-4 mt-4'>
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Гүйлгээний тайлан харах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>
+            Гүйлгээний тайлан харах:
+          </b>
           <Switch
             checked={roles?.accReport}
             onChange={(checked) => onChange('accReport', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Гүйлгээний тайлан татах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>
+            Гүйлгээний тайлан татах:
+          </b>
           <Switch
             checked={roles?.accExcel}
             onChange={(checked) => onChange('accExcel', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Захиалгын тайлан харах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>
+            Захиалгын тайлан харах:
+          </b>
           <Switch
             checked={roles?.orderReport}
             onChange={(checked) => onChange('orderReport', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Захиалгын тайлан татах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>
+            Захиалгын тайлан татах:
+          </b>
           <Switch
             checked={roles?.orderExcel}
             onChange={(checked) => onChange('orderExcel', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Орлогын тайлан харах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>
+            Орлогын тайлан харах:
+          </b>
           <Switch
             checked={roles?.incomeReport}
             onChange={(checked) => onChange('incomeReport', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Орлогын тайлан татах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>
+            Орлогын тайлан татах:
+          </b>
           <Switch
             checked={roles?.incomeExcel}
             onChange={(checked) => onChange('incomeExcel', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Топ тайлан харах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>Топ тайлан харах:</b>
           <Switch
             checked={roles?.topReport}
             onChange={(checked) => onChange('topReport', checked)}
           />
         </li>
 
-        <li className='flex'>
-          <b className='w-52 flex font-medium'>Топ тайлан татах:</b>
+        <li className='flex justify-between'>
+          <b className='text-nowrap text-sm sm:text-base'>Топ тайлан татах:</b>
           <Switch
             checked={roles?.topExcel}
             onChange={(checked) => onChange('topExcel', checked)}

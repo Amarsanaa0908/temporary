@@ -1,6 +1,7 @@
-import { apiList, callPost } from '@/axios/api';
-import { PhotoUploader, Modal } from '@/ui';
 import { useState } from 'react';
+import { createUUID } from '@/lib/helper';
+import { Modal, PhotoUploader } from '@/ui';
+import { apiList, callPost } from '@/axios/api';
 
 const EditWeb = ({ code, banner, open, setIsLoading, setOpen }) => {
   const [uploadFile, setUploadFile] = useState();
@@ -37,6 +38,7 @@ const EditWeb = ({ code, banner, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
+      key={createUUID()}
       title='Баннер солих'
       open={open}
       onClose={onClose}

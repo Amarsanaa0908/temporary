@@ -5,11 +5,10 @@ import { IoClose } from 'react-icons/io5';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { v4 as uuid } from 'uuid';
 import moment from 'moment';
 import { DatePicker, FormElement, InputAddon, RadioButton } from '@/ui';
 import { dateFormats } from '@/lib/constants';
-import { copyClipboard } from '@/lib/helper';
+import { copyClipboard, createUUID } from '@/lib/helper';
 import { apiList, callPost } from '@/axios/api';
 import { CopyIcon } from '@/utils/icons';
 
@@ -149,7 +148,7 @@ const SaveStep = ({
             <ul className='max-h-32 overflow-scroll flex flex-wrap gap-2 border-2 rounded-xl px-2 py-3'>
               {codes.map((code) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='text-sm border shadow rounded-full px-2'
                 >
                   {code}
@@ -339,7 +338,7 @@ const SaveStep = ({
                 <div className='w-full max-h-32 overflow-scroll flex flex-wrap gap-2 border-2 rounded-xl px-2 py-3'>
                   {choseUsers?.map((user) => (
                     <p
-                      key={uuid()}
+                      key={createUUID()}
                       className='h-7 flex justify-center items-center gap-1 text-sm border shadow rounded-full px-2'
                     >
                       {user}
@@ -353,7 +352,7 @@ const SaveStep = ({
                   ))}
 
                   <input
-                    key={uuid()}
+                    key={createUUID()}
                     className='no_arrow w-24 h-7'
                     placeholder='Бичих...'
                     maxLength={8}

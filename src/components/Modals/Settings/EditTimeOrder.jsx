@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { useAlert } from '@/context/AlertContext';
+import { formatAmount } from '@/lib/helper';
 import {
   Checkbox,
   FormElement,
@@ -14,7 +14,6 @@ import {
   Notification,
   Select,
 } from '@/ui';
-import { formatAmount } from '@/lib/helper';
 import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
 import { apiList, callGet, callPost } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
@@ -43,7 +42,6 @@ const EditTimeOrder = ({
   setCurrentStep,
 }) => {
   const { userInfo, setReload, fecthUserInfo } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
 
   const [bankList, setBankList] = useState([]);
 
@@ -122,7 +120,8 @@ const EditTimeOrder = ({
           if (res?.status) {
             onClose();
           } else if (res.msg[0] === 'CONTRACT_ERROR') {
-            showAlert({
+            Modal.warning({
+              width: 620,
               content: (
                 <span>
                   <p>
@@ -137,8 +136,8 @@ const EditTimeOrder = ({
                 </span>
               ),
               yesText: 'Ойлголоо',
-              hiddenNoButton: true,
-              onYes: () => hideAlert(),
+              hideNoButton: true,
+              onYes: Modal.hide,
             });
           } else {
             Notification.error({ desc: res.msg[0] });
@@ -190,22 +189,23 @@ const EditTimeOrder = ({
 
   const onSubmit = () => {
     if (watch('isPrePayment')) {
-      showAlert({
+      Modal.warning({
+        width: 520,
         content: (
           <>
             <p className='font-medium'>QPay шимтгэл 1.0%</p>
 
             <p>
               Системээр дамжуулан хийсэн гүйлгээ тутамд Qpay үйлчилгээний
-              шимтгэл хасагдсан дүнгээр таны дансанд орох болохыг анхаарна уу !!
+              шимтгэл хасагдсан дүнгээр таны дансанд орох болохыг анхаарна уу!
             </p>
           </>
         ),
         yesText: 'Ойлголоо',
         noText: 'Хаах',
-        onYes: () => {
+        onYes: (id) => {
+          Modal.hide(id);
           saveHandler();
-          hideAlert();
         },
       });
     } else {
@@ -218,7 +218,6 @@ const EditTimeOrder = ({
       title='Цаг захиалга'
       open={open}
       enableForm
-      scrolling
       onOK={handleSubmit(onSubmit)}
       onClose={onClose}
     >

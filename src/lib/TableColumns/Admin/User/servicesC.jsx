@@ -1,12 +1,9 @@
-import { useAlert } from '@/context/AlertContext';
 import { dataType } from '@/lib/constants';
 import { getIfEmpty } from '@/lib/helper';
-import { Switch, Tooltip } from '@/ui';
+import { Modal, Switch, Tooltip } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
 
 export const servicesC = (setIsLoading) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const handleSwitchChange = (id, name, checked) => {
     let type = 'идэвхгүй';
 
@@ -14,20 +11,21 @@ export const servicesC = (setIsLoading) => {
       type = 'идэвхтэй';
     }
 
-    showAlert({
+    Modal.warning({
+      width: 520,
       content: (
         <p>
           Та "<b>{name}</b>" үйлчилгээг {type} болгох гэж байна!
         </p>
       ),
-      onYes: async () => {
+      yesOnClick: async (_id) => {
         setIsLoading(true);
 
         await callPatch(`${apiList.service}/`, {
           id,
           isActive: checked,
         });
-        hideAlert();
+        Modal.hide(_id);
 
         setIsLoading(false);
       },

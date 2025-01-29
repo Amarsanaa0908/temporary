@@ -2,14 +2,12 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 import Leaflet from 'leaflet';
+import { Modal } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
-import { useAlert } from '@/context/AlertContext';
 
 let LOCATION;
 
 const FindLocation = () => {
-  const { showAlert, hideAlert } = useAlert();
-
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null); // Ref to store the map instance
   const positionRef = useRef(null); // Ref to store the marker instance
@@ -37,12 +35,13 @@ const FindLocation = () => {
 
       LOCATION = e.latlng;
 
-      showAlert({
+      Modal.warning({
+        width: 520,
         content:
           'Газрын зураг дээр таны одоогийн байршлыг харуулж байгаа бөгөөд ажлын газрын байршлаа зөв сонгож хадгална уу!',
         yesText: 'Ойлголоо',
-        hiddenNoButton: true,
-        onYes: () => hideAlert(),
+        hideNoButton: true,
+        yesOnClick: Modal.hide,
       });
     });
 
@@ -51,11 +50,13 @@ const FindLocation = () => {
 
       map.setView(defaultLatLng, 13);
 
-      showAlert({
-        title: 'Таны одоогийн байршлыг авч чадсангүй.',
+      Modal.warning({
+        title: null,
+        content: 'Таны одоогийн байршлыг авч чадсангүй.',
         yesText: 'Ойлголоо',
-        onYes: () => hideAlert(),
-        borderColor: 'red',
+        widthFit: true,
+        hideNoButton: true,
+        yesOnClick: Modal.hide,
       });
     });
 

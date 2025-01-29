@@ -56,7 +56,7 @@ const StatusModal = ({ userID, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
-      width={400}
+      width={420}
       title='Мэдээлэл өгсөн эсэх хадгалах'
       open={open}
       onOK={saveOnClick}

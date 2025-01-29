@@ -1,4 +1,4 @@
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { CheckedOutline, ChevronArrow } from '@/utils/icons';
 import MobileHeader from './MobileHeader';
 
@@ -39,7 +39,7 @@ const Steps = ({
   const renderHeaders = (inMobile = false) =>
     steps.map((item, idx) => [
       <button
-        key={uuid()}
+        key={createUUID()}
         className={[
           'normal_btn flex gap-1 text-gray-400 text-sm font-medium rounded-full hover:text-gray-400',
           item.isDone ? '!text-dark' : '',
@@ -59,7 +59,7 @@ const Steps = ({
       inMobile ||
         (idx < LAST_IDX && (
           <ChevronArrow
-            key={uuid()}
+            key={createUUID()}
             rotate='right'
           />
         )),

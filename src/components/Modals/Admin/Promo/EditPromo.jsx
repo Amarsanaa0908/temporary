@@ -77,7 +77,6 @@ const EditPromo = ({ open, data, setIsLoading, setOpen }) => {
     <Modal
       title='Промо код засах'
       open={open}
-      scrolling
       onClose={onClose}
     >
       <form

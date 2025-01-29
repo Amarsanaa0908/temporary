@@ -21,9 +21,9 @@ const CreatePromo = ({ open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
+      width={480}
       title={`Промо код нэмэх (Алхам ${section === 'generate' ? 1 : 2})`}
       open={open}
-      scrolling
       onClose={generating || onClose}
     >
       {section === 'generate' ? (

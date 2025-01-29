@@ -2,21 +2,25 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { useAlert } from '@/context/AlertContext';
 import { destroyTokens, sendUserRole } from '@/lib/auth';
-import AuthLoyout from '@/layouts/AuthLoyout';
+import { Modal } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import { apiList, callPatch } from '@/axios/api';
+import AuthLoyout from '@/layouts/AuthLoyout';
 
 const ChooseType = ({ role, setRole, changeStep }) => {
-  const { showAlert } = useAlert();
+  const { setReload } = useMainContext();
 
   const [visibleAlert, setVisibleAlert] = useState(false);
 
   const logoutHandler = () => {
-    showAlert({
-      width: 400,
+    Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
-      onYes: () => destroyTokens(),
+      widthFit: true,
+      yesOnClick: () => {
+        setReload(true);
+        destroyTokens();
+      },
     });
   };
 

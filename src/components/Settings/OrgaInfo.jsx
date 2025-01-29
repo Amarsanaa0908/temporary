@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { FiPlusCircle } from 'react-icons/fi';
-import { v4 as uuid } from 'uuid';
 import { Photo } from '@/ui';
 import {
   CallingPhoneIcon,
@@ -13,7 +12,7 @@ import {
   PencilIcon,
   VerifyOutline,
 } from '@/utils/icons';
-import { getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import EditOrgaInfo from '../Modals/Settings/EditOrgaInfo';
 
@@ -136,7 +135,7 @@ const OrgaInfo = ({ setStepDone }) => {
               <div className='flex flex-wrap gap-2'>
                 {data.images.map((image) => (
                   <Photo
-                    key={uuid()}
+                    key={createUUID()}
                     className='w-24 h-24'
                     image={image}
                   />

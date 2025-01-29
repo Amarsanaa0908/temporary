@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getIfEmpty } from '@/lib/helper';
 import { FormElement, Modal } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { callPost } from '@/axios/api';
@@ -40,7 +41,7 @@ const ConfirmNewPhone = ({ newPhoneNumber, open, setOpen }) => {
       >
         <div className='w-full flex flex-col items-end'>
           <p className='w-full bg-gray-400/20 text-sm rounded-lg p-2'>
-            {newPhoneNumber}
+            {getIfEmpty(newPhoneNumber)}
           </p>
         </div>
       </FormElement>

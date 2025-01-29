@@ -6,7 +6,7 @@ export { default as Steps } from './Steps';
 export { default as Tabs } from './Tabs';
 
 export { default as Drawer } from './Drawer';
-export { default as Modal } from './TimexModal';
+export { default as Modal } from './Modal';
 export { default as FormElement } from './FormElement';
 export { default as Photo } from './Photo';
 export { default as PhotoUploader } from './PhotoUploader';

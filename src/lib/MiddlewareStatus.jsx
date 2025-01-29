@@ -2,12 +2,10 @@
 
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { BackedIcon } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
-import { LockIcon } from '@/utils/icons';
 import { getUserRole, getUserStatus } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
+import { Modal } from '@/ui';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -16,17 +14,79 @@ const MiddlewareStatus = ({ children }) => {
   const router = useRouter();
 
   const { reload, setReload } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
 
   useEffect(() => {
     setReload(true);
 
-    if (!checkAuthPage()) {
-      window.location.replace('/login');
-    }
+    const isAuthPage = checkAuthPage();
 
-    checkAuthPage() && setReload(false);
+    if (!isAuthPage) {
+      window.location.replace('/login');
+    } else {
+      setReload(false);
+    }
   }, []);
+
+  const handleStatusActions = () => {
+    switch (getUserStatus()) {
+      case 'STATUS_FIRST_LOGIN':
+        Modal.warning({
+          title: 'Timex.mn-д тавтай морилно уу',
+          content:
+            'Салбартай байгууллагын эрхээр нэгдсэн мэдээлэл хүлээн авахын тулд бүртгэсэн салбар тус бүр Timex Business багц идэвхжүүлэх шаардлагатайг анхаарна уу!',
+          yesText: 'Ойлголоо',
+          hiddenNoButton: true,
+          yesOnClick: Modal.hide,
+        });
+        break;
+
+      case 'STATUS_UNPAID':
+        if (
+          getUserRole() !== 'COMPANY_ADMIN' &&
+          pathname !== '/payment' &&
+          pathname !== '/profile'
+        ) {
+          Modal.error({
+            id: 'UNPAID_ERROR_MODAL',
+            zIndex: 40,
+            width: 520,
+            title: 'Төлөлт хийгдээгүй байна',
+            content:
+              getUserRole() === 'BRANCH_ADMIN'
+                ? 'Салбартай байгууллагын эрхээр нэгдсэн мэдээлэл хүлээн авахын тулд бүртгэсэн салбар тус бүр Timex Business багц идэвхжүүлэх шаардлагатайг анхаарна уу!'
+                : 'Та төлбөр төлөлтөө хийснээр хяналтын самбар болон захиалгын дэлгэцээ удирдаж, захиалга хүлээн авах боломжтой.',
+            yesText: 'Ойлголоо',
+            hiddenNoButton: true,
+            yesOnClick: () => window.location.replace('/payment?type=buy'),
+          });
+        }
+        break;
+
+      case 'STATUS_CONTRACT':
+        Modal.warning({
+          title: 'Таны үйлчилгээний эрх нээгдээгүй байна',
+          content: (
+            <span>
+              <p>
+                Манай борлуулалтын албанаас холбогдтол түр хүлээнэ үү. Хэрвээ
+                холбогдохыг хүсвэл доорх дугаараар холбогдоно уу.
+              </p>
+              <p className='font-medium sm:text-end mt-2'>{CONTACT_PHONE}</p>
+            </span>
+          ),
+          yesText: 'За',
+          noText: 'Хаах',
+          yesOnClick: (id) => {
+            router.push('/dashboard');
+            Modal.hide(id);
+          },
+        });
+        break;
+
+      default:
+        break;
+    }
+  };
 
   useEffect(() => {
     if (getUserStatus() === 'STATUS_REGISTER' && pathname === '/dashboard') {
@@ -54,75 +114,9 @@ const MiddlewareStatus = ({ children }) => {
       //   router.push('/register/verification');
       // }
 
-      if (getUserStatus() === 'STATUS_FIRST_LOGIN') {
-        showAlert({
-          title: 'Timex.mn-д тавтай морилно уу',
-          content:
-            'Салбартай байгууллагын эрхээр нэгдсэн мэдээлэл хүлээн авахын тулд бүртгэсэн салбар тус бүр Timex Business багц идэвхжүүлэх шаардлагатайг анхаарна уу!',
-          yesText: 'Ойлголоо',
-          hiddenNoButton: true,
-          onYes: hideAlert,
-        });
-      }
-
-      if (
-        getUserStatus() === 'STATUS_UNPAID' &&
-        getUserRole() !== 'COMPANY_ADMIN'
-      ) {
-        if (pathname !== '/payment' && pathname !== '/profile') {
-          showAlert({
-            icon: (
-              <BackedIcon>
-                <LockIcon />
-              </BackedIcon>
-            ),
-            title: 'Төлөлт хийгдээгүй байна',
-            content:
-              getUserRole() === 'BRANCH_ADMIN'
-                ? 'Салбартай байгууллагын эрхээр нэгдсэн мэдээлэл хүлээн авахын тулд бүртгэсэн салбар тус бүр Timex Business багц идэвхжүүлэх шаардлагатайг анхаарна уу!'
-                : 'Та төлбөр төлөлтөө хийснээр хяналтын самбар болон захиалгын дэлгэцээ удирдаж, захиалга хүлээн авах боломжтой.',
-            yesText: 'Ойлголоо',
-            borderColor: 'red',
-            hiddenNoButton: true,
-            onYes: () => {
-              setReload(true);
-              hideAlert();
-
-              window.location.replace('/payment?type=buy');
-            },
-          });
-        }
-      }
-
-      if (getUserStatus() === 'STATUS_CONTRACT') {
-        showAlert({
-          icon: (
-            <BackedIcon>
-              <LockIcon />
-            </BackedIcon>
-          ),
-          title: 'Таны үйлчилгээний эрх нээгдээгүй байна',
-          content: (
-            <span>
-              <p>
-                Манай борлуулалтын албанаас холбогдтол түр хүлээнэ үү. Хэрвээ
-                холбогдохыг хүсвэл доорх дугаараар холбогдоно уу.
-              </p>
-
-              <p className='font-medium sm:text-end mt-2'>{CONTACT_PHONE}</p>
-            </span>
-          ),
-          yesText: 'За',
-          noText: 'Хаах',
-          borderColor: 'red',
-          onYes: () => {
-            router.push('/dashboard');
-            hideAlert();
-          },
-        });
-      }
+      handleStatusActions();
     }
-  }, [router, pathname]);
+  }, [pathname]);
 
   return reload || children;
 };

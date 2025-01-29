@@ -1,16 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { registrationC } from '@/lib/TableColumns/Admin/Promo/registrationC';
 import { apiList, callDelete } from '@/axios/api';
-import { useAlert } from '@/context/AlertContext';
 import CreatePromo from '@/components/Modals/Admin/Promo/CreatePromo';
 import EditPromo from '@/components/Modals/Admin/Promo/EditPromo';
 
 const Registration = () => {
-  const { showAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [openCreate, setOpenCreate] = useState(false);
@@ -23,16 +20,17 @@ const Registration = () => {
         setOpenEdit(true);
         break;
       case 'DELETE':
-        showAlert({
+        Modal.warning({
           content: (
             <p>
               Та "<b>{data.promoCode}</b>" промо кодыг устгах гэж байна!
             </p>
           ),
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.promo}?id=${data.id}`);
+            Modal.hide(id);
 
             setIsLoading(false);
           },

@@ -7,8 +7,7 @@ import { dateFormats } from '@/lib/constants';
 import { getUserStatus } from '@/lib/auth';
 import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
 import { getOrderCalenderAPI, weekToMGL } from '@/lib/helper';
-import { useAlert } from '@/context/AlertContext';
-import { Calendar, Photo, Popover, Select } from '@/ui';
+import { Calendar, Modal, Photo, Popover, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
@@ -22,8 +21,6 @@ import AddMemo from '@/components/Modals/Order/AddMemo';
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Order = ({ title }) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const TIME_FILTER_DAY = '1day';
   const TIME_FILTER_MONTH = '1month';
 
@@ -87,12 +84,13 @@ const Order = ({ title }) => {
 
   const addOnclick = () => {
     if (userStatus === 'STATUS_INACTIVE') {
-      showAlert({
-        title: 'Таны үйлчилгээний эрхийг хаасан байна.',
-        content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу`,
+      Modal.warning({
+        width: 520,
+        title: 'Таны үйлчилгээний эрхийг хаасан байна',
+        content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу.`,
         yesText: 'Ойлголоо',
-        hiddenNoButton: true,
-        onYes: () => hideAlert(),
+        hideNoButton: true,
+        onYes: Modal.hide,
       });
     } else {
       setOpenAction(true);

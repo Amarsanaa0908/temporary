@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import * as ReactSwiper from 'swiper/react';
 import * as SwiperModules from 'swiper/modules';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { BackedIcon } from '@/ui';
 import { useBaseContext } from '@/context/BaseContext';
 import { Picon1, Picon2, Picon3, Picon4 } from '@/utils/icons';
@@ -132,7 +132,7 @@ export default function Home() {
             }}
           >
             {SLIDE_IMGs.map((item) => (
-              <ReactSwiper.SwiperSlide key={uuid()}>
+              <ReactSwiper.SwiperSlide key={createUUID()}>
                 <Image
                   className='w-[60px] h-[60px] object-cover rounded-md'
                   src={item}

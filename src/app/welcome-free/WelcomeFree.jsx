@@ -4,11 +4,10 @@ import Link from 'next/link';
 import useDaysTimer from '@/lib/hook/daysTimer';
 import { Photo } from '@/ui';
 
-const WELCOME_DATE = process.env.NEXT_PUBLIC_WELCOME_DATE;
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const WelcomeFree = ({ title }) => {
-  const TIME = useDaysTimer(WELCOME_DATE);
+  const TIME = useDaysTimer();
 
   return (
     <main className='min-h-screen flex items-end md:bg-[url("/images/welcome_promo_cover.svg")] bg-center bg-cover'>
@@ -25,10 +24,10 @@ const WelcomeFree = ({ title }) => {
         </Link>
 
         <Link
-          class='click_effect group h-fit rounded-full bg-[linear-gradient(90deg,#FF0000,#0073FF)] text-white p-[2px] hover:text-white'
+          className='click_effect group h-fit rounded-full bg-[linear-gradient(90deg,#FF0000,#0073FF)] text-white p-[2px] hover:text-white'
           href='/welcome-free/info'
         >
-          <p class='bg-black rounded-full text-sm font-medium uppercase px-3 xl:px-4 py-1 xl:py-2 group-hover:bg-transparent'>
+          <p className='bg-black rounded-full text-sm font-medium uppercase px-3 xl:px-4 py-1 xl:py-2 group-hover:bg-transparent'>
             Одоо эхлэх
           </p>
         </Link>

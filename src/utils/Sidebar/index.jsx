@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
 import { destroyTokens, getUserRole, getUserStatus } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
-import { Photo } from '@/ui';
+import { Modal, Photo } from '@/ui';
 import {
   ChevronDoubleArrow,
   LogoutIcon,
@@ -28,7 +27,6 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const pathname = usePathname();
 
   const { userInfo, setReload, fecthUserInfo } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
 
   const [role, setRole] = useState('');
   const [menu, setMenu] = useState([]);
@@ -78,13 +76,11 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   };
 
   const logoutHandler = () => {
-    showAlert({
-      width: 400,
+    Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
-      onYes: async () => {
-        await hideAlert();
+      widthFit: true,
+      yesOnClick: () => {
         setReload(true);
-
         destroyTokens();
       },
     });

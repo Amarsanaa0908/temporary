@@ -28,7 +28,8 @@ const Setting = ({ selectedPack, open, setSettingLoading, setOpen }) => {
 
   return (
     <Modal
-      title='Багц тохируулах'
+      width={480}
+      title='Багц тохируулах!!!!!!'
       open={open}
       onClose={() => setOpen(false)}
     >

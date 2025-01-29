@@ -199,7 +199,6 @@ const ActionService = ({
       title={`Үйлчилгээ ${type}`}
       open={open}
       enableForm
-      scrolling
       onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >

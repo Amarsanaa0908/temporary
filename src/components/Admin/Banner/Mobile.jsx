@@ -1,15 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { mobileC } from '@/lib/TableColumns/Admin/Banner/mobileC';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import ActionApp from '@/components/Modals/Admin/Banner/ActionApp';
 
 const Mobile = () => {
-  const { showAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [type, setType] = useState('');
@@ -30,12 +27,13 @@ const Mobile = () => {
         setOpenEdit(true);
         break;
       case 'DELETE':
-        showAlert({
-          content: 'Баннерыг устгахдаа итгэлтэй байна уу?',
-          onYes: async () => {
+        Modal.warning({
+          content: 'Устгахдаа итгэлтэй байна уу?',
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.banner}/?id=${data.id}`);
+            Modal.hide(id);
 
             setIsLoading(false);
           },

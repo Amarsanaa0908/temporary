@@ -2,10 +2,9 @@
 
 import { useMemo } from 'react';
 import moment from 'moment';
-import { v4 as uuid } from 'uuid';
 import { Tooltip } from '@/ui';
 import { dataType, dateFormats } from '@/lib/constants';
-import { formatAmount, getIfEmpty } from '@/lib/helper';
+import { createUUID, formatAmount, getIfEmpty } from '@/lib/helper';
 import { BinIcon, SettingsIcon } from '@/utils/icons';
 
 const getStatus = (value) => {
@@ -287,7 +286,7 @@ export const GetColumns = ({
 
               return (
                 <div
-                  key={uuid()}
+                  key={createUUID()}
                   className={disabled ? 'pointer-events-none opacity-30' : ''}
                 >
                   {content}

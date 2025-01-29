@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { FiArrowLeft } from 'react-icons/fi';
 import * as ReactSwiper from 'swiper/react';
 import * as SwiperModules from 'swiper/modules';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { Photo } from '@/ui';
 
 const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
@@ -39,7 +39,7 @@ const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
             loop
           >
             {BANNERS?.map((item) => (
-              <ReactSwiper.SwiperSlide key={uuid()}>
+              <ReactSwiper.SwiperSlide key={createUUID()}>
                 <Photo
                   className='w-full h-screen'
                   image={item}

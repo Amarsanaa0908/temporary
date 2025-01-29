@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { v4 as uuid } from 'uuid';
-import { useAlert } from '@/context/AlertContext';
+import { createUUID } from '@/lib/helper';
 import { useMainContext } from '@/context/MainContext';
-import { PhotoUploader, Switch } from '@/ui';
+import { Modal, PhotoUploader, Switch } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const Documents = ({ isOrga, setStatus }) => {
@@ -14,7 +13,6 @@ const Documents = ({ isOrga, setStatus }) => {
   const fromAnotherPage = searchParams.get('from');
 
   const { fetchUserStatus } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
   const [file1, setFile1] = useState('');
@@ -32,16 +30,17 @@ const Documents = ({ isOrga, setStatus }) => {
   }
 
   const skipHandler = () => {
-    showAlert({
+    Modal.warning({
+      width: 480,
       content:
         'Системээр дамжуулан төлбөр тооцоо хийх бол бүртгэлээ баталгаажуулах шаардлагатай болохыг анхаарна уу!',
       yesText: 'Ойлголоо',
       hiddenNoButton: true,
-      onYes: () =>
+      yesOnClick: (id) =>
         callPost(`${apiList.user}/file/skip`).then((res) => {
           if (res?.status) {
-            hideAlert();
             fetchUserStatus();
+            Modal.hide(id);
 
             router.push('/dashboard');
           }
@@ -88,7 +87,7 @@ const Documents = ({ isOrga, setStatus }) => {
                 <b>1. Тусгай зөвшөөрөл (Нүүр)</b>
 
                 <PhotoUploader
-                  id={uuid()}
+                  id={createUUID()}
                   className='h-72'
                   aspect={IMG_ASPECT}
                   noIMG_URL
@@ -100,7 +99,7 @@ const Documents = ({ isOrga, setStatus }) => {
                 <b>2. Тусгай зөвшөөрөл (Ар)</b>
 
                 <PhotoUploader
-                  id={uuid()}
+                  id={createUUID()}
                   className='h-72'
                   aspect={IMG_ASPECT}
                   noIMG_URL
@@ -123,7 +122,7 @@ const Documents = ({ isOrga, setStatus }) => {
           <b>1. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Нүүр)</b>
 
           <PhotoUploader
-            id={uuid()}
+            id={createUUID()}
             className={isOrga ? 'h-72' : 'h-40'}
             aspect={IMG_ASPECT}
             noIMG_URL
@@ -135,7 +134,7 @@ const Documents = ({ isOrga, setStatus }) => {
           <b>2. {isOrga ? 'Гэрчилгээ' : 'Иргэний үнэмлэх'} (Ар)</b>
 
           <PhotoUploader
-            id={uuid()}
+            id={createUUID()}
             className={isOrga ? 'h-72' : 'h-40'}
             aspect={IMG_ASPECT}
             noIMG_URL

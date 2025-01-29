@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Photo, RadioButton } from '@/ui';
 // import { useMainContext } from '@/context/MainContext';
-// import { useAlert } from '@/context/AlertContext';
 import { getUserRole } from '@/lib/auth';
 import useDaysTimer from '@/lib/hook/daysTimer';
 import { apiList, callGet } from '@/axios/api';
@@ -12,16 +11,13 @@ import Box from '@/utils/Box';
 import StartWelcomeFree from '@/components/Modals/StartWelcomeFree';
 import Items from './Items';
 
-const WELCOME_DATE = process.env.NEXT_PUBLIC_WELCOME_DATE;
-
 const Packages = ({ title = '', subtitle, noShadow = false }) => {
-  const TIME = useDaysTimer(WELCOME_DATE);
+  const TIME = useDaysTimer();
 
   // const router = useRouter();
   const pathname = usePathname();
 
   // const { setReload, fetchUserStatus } = useMainContext();
-  // const { showAlert, hideAlert } = useAlert();
 
   const [activatedPack, setActivatedPack] = useState();
   const [intervals, setIntervals] = useState([]);
@@ -37,13 +33,13 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
   const [packBusiness, setPackBusiness] = useState({});
 
   useEffect(() => {
-    callGet(`${apiList.ref}filters=["parent_code","PAYMENT_INTERVAL"]`).then(
-      (res) => {
-        if (res?.items?.length > 0) {
-          setIntervals(res.items);
-        }
+    callGet(
+      `${apiList.ref}filters=[["parent_code","PAYMENT_INTERVAL"],["code","NOT LIKE","PAYMENT_INTERVAL_BIANNUAL"]]`
+    ).then((res) => {
+      if (res?.items?.length > 0) {
+        setIntervals(res.items);
       }
-    );
+    });
   }, []);
 
   useEffect(() => {
@@ -87,11 +83,10 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
   }, [settingLoading, checkedIntervalCode]);
 
   // const activeFreePack = () => {
-  //   showAlert({
-  //     width: 400,
+  //   Modal.warning({
   //     content: 'Та үнэгүй хувилбарыг авах гэж байна',
-  //     onYes: async () => {
-  //       hideAlert();
+  //     yesOnClick: async (id) => {
+  //       Modal.hide(id);
   //       setReload(true);
 
   //       await callPost(`${apiList.payment}/free`).then((res) => {
@@ -161,7 +156,7 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
       <Box noShadow={noShadow}>
         <div className='flex flex-col items-center gap-16 my-12'>
           <span className='lg:w-2/3 text-center'>
-            <h3 class='w-fit bg-[linear-gradient(90deg,#555555,#000000,#555555)] bg-clip-text text-transparent text-4xl lg:text-5xl xl:text-7xl'>
+            <h3 className='w-fit bg-[linear-gradient(90deg,#555555,#000000,#555555)] bg-clip-text text-transparent text-4xl lg:text-5xl xl:text-7xl'>
               Шинэ хэрэглэгчдэд зориулсан онцгой багц
             </h3>
           </span>

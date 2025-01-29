@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { useTabsScrolling } from '@/lib/hook/tabsScrolling';
 import { ChevronArrow } from '@/utils/icons';
 
@@ -28,7 +28,7 @@ const Tabs = ({ tabs }) => {
               (tab, idx) =>
                 tab && (
                   <li
-                    key={uuid()}
+                    key={createUUID()}
                     className='h-fit border-b border-b-primary'
                   >
                     <button

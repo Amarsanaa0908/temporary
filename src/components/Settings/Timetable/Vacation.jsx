@@ -3,16 +3,14 @@
 import { useState } from 'react';
 import moment from 'moment';
 import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
 import { dateFormats } from '@/lib/constants';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { vacationC } from '@/lib/TableColumns/Admin/Settings/vacationC';
 import ActionVacation from '@/components/Modals/Settings/Timetable/ActionVacation';
 import { apiList, callDelete } from '@/axios/api';
 
 const Vacation = () => {
   const { setReload } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
@@ -42,14 +40,13 @@ const Vacation = () => {
         break;
 
       case 'DELETE':
-        showAlert({
+        Modal.warning({
           content: 'Устгахдаа итгэлтэй байна уу?',
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setReload(true);
 
             await callDelete(`${apiList.vacation}/?id=${data.id}`);
-            hideAlert();
+            Modal.hide(id);
 
             setReload(false);
           },

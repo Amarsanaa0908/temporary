@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { saveAs } from 'file-saver';
-import { v4 as uuid } from 'uuid';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
+import { createUUID } from '@/lib/helper';
 import {
   DatePicker,
   FormElement,
@@ -440,7 +440,7 @@ const Filters = ({
     if (filters?.length > 0) {
       return filters.map((filter) => (
         <div
-          key={uuid()}
+          key={createUUID()}
           className={[
             filter.type === 'rangeTime' ? 'lg:col-span-2 xl:col-span-1' : '',
             filter.type === 'multiSelect' ? 'md:col-span-2 xl:col-span-1' : '',

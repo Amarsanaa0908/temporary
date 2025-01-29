@@ -2,17 +2,14 @@
 
 import { useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { settingsC } from '@/lib/TableColumns/Admin/MassNotification/settingsC';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
 import MassNotifSettings from '@/components/Modals/Admin/MassNotifSettings';
 
 const Settings = ({ title }) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [modalType, setModalType] = useState('');
@@ -33,20 +30,17 @@ const Settings = ({ title }) => {
         break;
 
       case 'CANCEL':
-        showAlert({
+        Modal.warning({
           content: (
             <p>
               Та "<b>{data.username}</b>" харилцагчийн эрхийг цуцлах гэж байна!
             </p>
           ),
-          yesText: 'Цуцлах',
-          noText: 'Хаах',
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.notification}/count?id=${data.id}`);
-            hideAlert();
+            Modal.hide(id);
 
             setIsLoading(false);
           },

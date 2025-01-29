@@ -4,9 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { v4 as uuid } from 'uuid';
 import { FormElement, InputAddon, Modal, Photo, Switch } from '@/ui';
-import { getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { SearchingIcon } from '@/utils/icons';
@@ -128,9 +127,10 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
 
   return (
     <Modal
-      title={`Ажилтан1 ${type}`}
+      title={`Ажилтан ${type}`}
       open={open}
       enableForm
+      widthFit
       onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >
@@ -169,7 +169,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
                 {employees?.length > 0 &&
                   employees.map((user) => (
                     <li
-                      key={uuid()}
+                      key={createUUID()}
                       className='flex items-center gap-2'
                     >
                       <Photo
@@ -191,15 +191,15 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
           </>
         )}
 
-        <div className='flex gap-4'>
+        <div className='flex flex-col sm:flex-row gap-4'>
           <b className='font-medium whitespace-nowrap'>Үзүүлэх үйлчилгээ</b>
 
           <ul className='w-full flex flex-col gap-3'>
             {services?.length > 0 &&
               services.map((service) => (
                 <li
-                  key={uuid()}
-                  className='w-full flex justify-between'
+                  key={createUUID()}
+                  className='w-full flex justify-between gap-4'
                 >
                   <span className='flex items-center gap-2'>
                     <Switch

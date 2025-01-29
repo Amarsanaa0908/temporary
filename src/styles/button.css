@@ -32,9 +32,11 @@
   .second_btn:hover,
   .third_btn:hover,
   .normal_btn:hover {
-    box-shadow: 4px 4px 15.8px 0px rgba(112, 62, 254, 0.4),
+    /* box-shadow: 4px 4px 15.8px 0px rgba(112, 62, 254, 0.4),
       0px -4px 12px 0px rgba(0, 0, 0, 0.07),
-      0px 4px 4px 0px rgba(255, 255, 255, 0.25) inset;
+      0px 4px 4px 0px rgba(255, 255, 255, 0.25) inset; */
+
+    box-shadow: 8px 8px 12px 1px rgba(0, 0, 0, 0.12);
   }
 
   .first_btn {

@@ -2,31 +2,25 @@
 
 import { useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { invitedC } from '@/lib/TableColumns/branch/invitedC';
 
 const Invited = () => {
-  const { showAlert, hideAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
 
   const actionsHandler = (_, data) => {
-    showAlert({
+    Modal.warning({
       content: (
         <p>
           Та "<b>{data.name}</b>" салбарын хүсэлтийг цуцлах гэж байна!
         </p>
       ),
-      yesText: 'Цуцлах',
-      noText: 'Хаах',
-      borderColor: 'red',
-      onYes: async () => {
+      onYes: async (id) => {
         setIsLoading(true);
 
         await callDelete(`${apiList.branch}?id=${data.id}`);
-        hideAlert();
+        Modal.hide(id);
 
         setIsLoading(false);
       },

@@ -15,7 +15,6 @@ const PayBill = ({ open, qrCode, onClose, totalAmount }) => {
 
   return (
     <Modal
-      width={400}
       open={open}
       cancelText='Гарах'
       noCloseIcon

@@ -20,6 +20,17 @@ export const unauthPages = [
   '/TATAX',
 ];
 
+export const createUUID = () => {
+  // return 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+  //   const random = (Math.random() * 16) | 0;
+  //   const res = char === 'x' ? random : (random & 0x3) | 0x8;
+
+  //   return res.toString(16);
+  // });
+
+  return crypto.randomUUID();
+};
+
 export const checkAuthPage = () => {
   const pathname = window.location.pathname;
 

@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import moment from 'moment';
-import { Modal } from '@/ui';
 import { dateFormats } from '@/lib/constants';
 import { formatAmount } from '@/lib/helper';
 import { CorporateIcon, PeopleTeamIcon, ThunderIcon } from '@/utils/icons';
 import { apiList, callGet, callPost } from '@/axios/api';
 import Payment from './Payment';
+import { Modal } from '@/ui';
 
 const Activation = ({ open, payType, activatedID, id, setOpen }) => {
   const [data, setData] = useState();
@@ -165,7 +165,6 @@ const Activation = ({ open, payType, activatedID, id, setOpen }) => {
 
       <Modal
         title='Багц идэвхжүүлэх'
-        width={400}
         open={open}
         onClose={onClose}
       >

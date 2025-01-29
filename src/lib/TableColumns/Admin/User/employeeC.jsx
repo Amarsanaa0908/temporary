@@ -1,12 +1,9 @@
-import { useAlert } from '@/context/AlertContext';
 import { dataType } from '@/lib/constants';
 import { getIfEmpty } from '@/lib/helper';
-import { Switch, Tooltip } from '@/ui';
+import { Modal, Switch, Tooltip } from '@/ui';
 import { apiList, callPut } from '@/axios/api';
 
 export const employeeC = (setIsLoading) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const handleSwitchChange = (id, nickname, checked) => {
     let type = 'идэвхгүй';
 
@@ -14,17 +11,17 @@ export const employeeC = (setIsLoading) => {
       type = 'идэвхтэй';
     }
 
-    showAlert({
+    Modal.warning({
       content: (
         <p>
           Та "<b>{nickname}</b>" ажилтанг {type} болгох гэж байна!
         </p>
       ),
-      onYes: async () => {
+      yesOnClick: async (_id) => {
         setIsLoading(true);
 
         await callPut(`${apiList.employee}/?id=${id}`);
-        hideAlert();
+        Modal.hide(_id);
 
         setIsLoading(false);
       },

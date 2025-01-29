@@ -2,7 +2,8 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex, passwordRegex } from '@/lib/regex';
-import { FormElement, InputPassword, Modal, PhotoUploader, Select } from '@/ui';
+import { getIfEmpty } from '@/lib/helper';
+import { FormElement, InputPassword, Modal, PhotoUploader } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callPatch, callPost } from '@/axios/api';
 
@@ -158,7 +159,7 @@ const EditProfile = ({
         >
           <div className='w-full flex flex-col items-end'>
             <p className='w-full bg-gray-400/20 text-sm rounded-lg p-2'>
-              {data?.phoneNumber}
+              {getIfEmpty(data?.phoneNumber)}
             </p>
 
             <button
@@ -252,8 +253,8 @@ const EditProfile = ({
 
   return (
     <Modal
-      title={`${getTitle()} солих`}
       width={which === 'profile' ? 600 : 400}
+      title={`${getTitle()} солих`}
       open={open}
       okText='Солих'
       enableForm

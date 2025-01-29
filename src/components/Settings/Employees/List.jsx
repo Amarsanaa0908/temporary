@@ -2,17 +2,14 @@
 
 import { useState } from 'react';
 import { AiOutlineEye } from 'react-icons/ai';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Info from '@/components/Modals/Settings/EmployeeList/Info';
 import Action from '@/components/Modals/Settings/EmployeeList/Action';
 import AddTip from '@/components/Modals/Settings/EmployeeList/AddTip';
 
 const List = ({ setStepDone }) => {
-  const { showAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [openInfo, setOpenInfo] = useState(false);
@@ -51,19 +48,17 @@ const List = ({ setStepDone }) => {
         break;
 
       case 'DELETE':
-        showAlert({
+        Modal.warning({
           content: (
             <p>
               Та "<b>{data.nickname}</b>" ажилтанг устгах гэж байна!
             </p>
           ),
-          yesText: 'Устгах',
-          noText: 'Хаах',
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.employee}/?id=${data.id}`);
+            Modal.hide(id);
 
             setIsLoading(false);
           },
@@ -101,10 +96,10 @@ const List = ({ setStepDone }) => {
 
       <Table
         api='/employee/list'
-        columns={employeeC()}
+        columns={employeeC(setIsLoading)}
         loading={isLoading}
         actions={[
-          { key: 'INFO', icon: <AiOutlineEye />, label: 'Ажилтаны мэдээлэл' },
+          { key: 'INFO', icon: <AiOutlineEye />, label: 'Ажилтны мэдээлэл' },
           { key: 'EDIT' },
           { key: 'DELETE' },
         ]}

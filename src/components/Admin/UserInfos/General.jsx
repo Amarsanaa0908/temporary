@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import moment from 'moment';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { Modal, Photo, Switch } from '@/ui';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { dateFormats } from '@/lib/constants';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch } from '@/axios/api';
-
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
 const General = ({ userID, setUserType }) => {
   const { setReload } = useMainContext();
@@ -85,6 +83,7 @@ const General = ({ userID, setUserType }) => {
   return (
     <>
       <Modal
+        width={460}
         title='Татгалзсан шалтгаанаа бичнэ үү'
         open={openReason}
         okText='Илгээх'
@@ -161,7 +160,7 @@ const General = ({ userID, setUserType }) => {
             <div className='grid sm:grid-cols-2 xl:grid-cols-[400px_400px] gap-4.5 sm:gap-8'>
               {data.images.map((image) => (
                 <Photo
-                  key={uuid()}
+                  key={createUUID()}
                   className='w-[260px]'
                   image={image}
                   defaultImage='/images/identity_card_front.svg'

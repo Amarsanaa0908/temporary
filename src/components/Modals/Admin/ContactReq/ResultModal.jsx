@@ -56,7 +56,6 @@ const ResultModal = ({ userID, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
-      width={400}
       title='Үр дүн хадгалах'
       open={open}
       onOK={saveOnClick}

@@ -5,21 +5,17 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useMemo,
   useState,
 } from 'react';
 import { useRouter } from 'next/navigation';
 import { getToken, setUserStatus } from '@/lib/auth';
+import { Modal } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
-import { useAlert } from './AlertContext';
-import { CheckedFill } from '@/utils/icons';
 
 const MainContext = createContext();
 
 export const MainProvider = ({ children }) => {
   const router = useRouter();
-
-  const { showAlert, hideAlert } = useAlert();
 
   const [reload, setReload] = useState(false);
   const [userInfo, setUserInfo] = useState();
@@ -47,36 +43,30 @@ export const MainProvider = ({ children }) => {
   const activeWelcomeFree = (setIsLoading, gotoDashboard = false) => {
     callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
       if (res?.code === '0000') {
-        showAlert({
-          width: 400,
-          icon: (
-            <CheckedFill
-              color='green'
-              size={24}
-            />
-          ),
-          title: 'Амжилттай',
+        Modal.confirm({
+          title: null,
           content: 'Таны урамшууллын багц идэвхэжлээ',
           yesText: 'Ойлголоо',
-          borderColor: 'green',
           hiddenNoButton: true,
-          onYes: () => {
+          yesOnClick: (id) => {
             fetchUserStatus();
 
             setIsLoading(true);
             router.push('/package-info');
-            hideAlert();
+
+            Modal.hide(id);
+            Modal.hide('UNPAID_ERROR_MODAL');
           },
         });
       } else {
-        showAlert({
-          width: 400,
+        Modal.error({
           content: res.msg[0],
           yesText: 'Ойлголоо',
           hiddenNoButton: true,
-          onYes: () => {
+          yesOnClick: (id) => {
             gotoDashboard && router.push('/dashboard');
-            hideAlert();
+
+            Modal.hide(id);
           },
         });
       }
@@ -91,24 +81,14 @@ export const MainProvider = ({ children }) => {
 
   return (
     <MainContext.Provider
-      value={useMemo(
-        () => ({
-          reload,
-          userInfo,
-          setReload,
-          fecthUserInfo,
-          fetchUserStatus,
-          activeWelcomeFree,
-        }),
-        [
-          reload,
-          userInfo,
-          setReload,
-          fecthUserInfo,
-          fetchUserStatus,
-          activeWelcomeFree,
-        ]
-      )}
+      value={{
+        reload,
+        userInfo,
+        setReload,
+        fecthUserInfo,
+        fetchUserStatus,
+        activeWelcomeFree,
+      }}
     >
       {children}
     </MainContext.Provider>

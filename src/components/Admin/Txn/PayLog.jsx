@@ -43,7 +43,6 @@ const PayLog = () => {
   return (
     <>
       <Modal
-        width={400}
         title='Батлах'
         open={openCofirm}
         okText='Батлах'

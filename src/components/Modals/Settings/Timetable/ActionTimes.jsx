@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
@@ -267,7 +267,7 @@ const ActionTimes = ({
       widthFit
       onClose={onClose}
     >
-      <div>
+      <div className='w-[260px] sm:w-[480px] lg:w-auto'>
         <div className='flex items-center gap-2 mb-4 my-auto'>
           Долоо хоногийн бүх өдөрөөр тохируулах
           <Switch
@@ -404,7 +404,7 @@ const ActionTimes = ({
 
               <tbody>
                 {Object.keys(times).map((day) => (
-                  <tr key={uuid()}>
+                  <tr key={createUUID()}>
                     <td className='text-gray-500 border text-sm text-center py-3'>
                       {times[day]?.name}
                     </td>

@@ -9,7 +9,7 @@ import {
   PiUserListBold,
 } from 'react-icons/pi';
 import { useBaseContext } from '@/context/BaseContext';
-import { useAlert } from '@/context/AlertContext';
+import { useMainContext } from '@/context/MainContext';
 import {
   destroyTokens,
   getUserRole,
@@ -17,11 +17,11 @@ import {
   getUserStatus,
 } from '@/lib/auth';
 import { PersonIcon } from './icons';
-import { Photo, Popover, Tooltip } from '@/ui';
+import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
 const Header = ({ onFreePromo }) => {
   const { isUser, setIsUser } = useBaseContext();
-  const { showAlert } = useAlert();
+  const { setReload } = useMainContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -46,10 +46,13 @@ const Header = ({ onFreePromo }) => {
   };
 
   const logoutHandler = () => {
-    showAlert({
-      width: 400,
+    Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
-      onYes: () => destroyTokens(),
+      widthFit: true,
+      yesOnClick: () => {
+        setReload(true);
+        destroyTokens();
+      },
     });
   };
 
@@ -98,40 +101,6 @@ const Header = ({ onFreePromo }) => {
             Апп татах
           </Link>
         </div>
-
-        <div className='lg:hidden'>
-          <Popover
-            content={
-              <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
-                <PiSortAscendingBold size={20} />
-              </button>
-            }
-          >
-            <div className='flex flex-col gap-2 text-sm py-1'>
-              <Link
-                className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                href='/welcome-free/info'
-              >
-                Үнэ
-              </Link>
-
-              <Link
-                className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                href='/welcome-free'
-              >
-                Урамшуулал
-              </Link>
-
-              <Link
-                className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                href='https://onelink.to/5ttqsq'
-                target='_blank'
-              >
-                Апп татах
-              </Link>
-            </div>
-          </Popover>
-        </div>
       </div>
 
       {token ? (
@@ -164,7 +133,7 @@ const Header = ({ onFreePromo }) => {
         <>
           {onFreePromo ? (
             <Link
-              className='click_effect text-sm font-medium border rounded-full px-3 py-1'
+              className='click_effect text-sm font-medium border whitespace-nowrap rounded-full px-3 py-1'
               href='/login'
             >
               Бизнес эрхлэгч
@@ -208,54 +177,90 @@ const Header = ({ onFreePromo }) => {
             </div>
           )}
 
-          <div className='lg:hidden'>
+          <div className='lg:hidden ml-4.5'>
             <Popover
               content={
-                <button className='normal_btn h-auto px-[6px] py-1 '>
-                  <PiUserListBold size={20} />
+                <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
+                  <PiSortAscendingBold size={20} />
                 </button>
               }
-              contentRadius={isUser ? 52 : 12}
             >
-              <div className='flex flex-col p-1'>
-                <div className='flex gap-1 '>
-                  <button
-                    className={[
-                      'h-auto rounded-full px-2',
-                      isUser ? 'third_btn' : 'text_btn text-gray-500',
-                    ].join(' ')}
-                    onClick={() => modeHandler('user')}
-                  >
-                    Хэрэглэгч
-                  </button>
+              <div className='flex flex-col gap-2 text-sm py-1'>
+                <Link
+                  className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+                  href='/welcome-free/info'
+                >
+                  Үнэ
+                </Link>
 
-                  <button
-                    className={[
-                      'h-auto rounded-full px-2',
-                      isUser ? 'text_btn text-gray-500' : 'third_btn',
-                    ].join(' ')}
-                    onClick={() => modeHandler('business')}
-                  >
-                    Бизнес
-                  </button>
-                </div>
+                <Link
+                  className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+                  href='/welcome-free'
+                >
+                  Урамшуулал
+                </Link>
 
-                {isUser || (
-                  <div className='flex flex-col items-center gap-3 border-t pt-2 mt-2 mb-1'>
-                    <button
-                      className='text_btn click_effect !w-full text-primary hover:opacity-60'
-                      onClick={() => router.push('/login')}
-                    >
-                      Нэвтрэх
-                    </button>
-                    <button onClick={() => router.push('/register')}>
-                      Бүртгүүлэх
-                    </button>
-                  </div>
-                )}
+                <Link
+                  className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+                  href='https://onelink.to/5ttqsq'
+                  target='_blank'
+                >
+                  Апп татах
+                </Link>
               </div>
             </Popover>
           </div>
+
+          {onFreePromo || (
+            <div className='lg:hidden'>
+              <Popover
+                content={
+                  <button className='normal_btn h-auto px-[6px] py-1 '>
+                    <PiUserListBold size={20} />
+                  </button>
+                }
+                contentRadius={isUser ? 52 : 12}
+              >
+                <div className='flex flex-col p-1'>
+                  <div className='flex gap-1 '>
+                    <button
+                      className={[
+                        'h-auto rounded-full px-2',
+                        isUser ? 'third_btn' : 'text_btn text-gray-500',
+                      ].join(' ')}
+                      onClick={() => modeHandler('user')}
+                    >
+                      Хэрэглэгч
+                    </button>
+
+                    <button
+                      className={[
+                        'h-auto rounded-full px-2',
+                        isUser ? 'text_btn text-gray-500' : 'third_btn',
+                      ].join(' ')}
+                      onClick={() => modeHandler('business')}
+                    >
+                      Бизнес
+                    </button>
+                  </div>
+
+                  {isUser || (
+                    <div className='flex flex-col items-center gap-3 border-t pt-2 mt-2 mb-1'>
+                      <button
+                        className='text_btn click_effect !w-full text-primary hover:opacity-60'
+                        onClick={() => router.push('/login')}
+                      >
+                        Нэвтрэх
+                      </button>
+                      <button onClick={() => router.push('/register')}>
+                        Бүртгүүлэх
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </Popover>
+            </div>
+          )}
         </>
       )}
     </header>
