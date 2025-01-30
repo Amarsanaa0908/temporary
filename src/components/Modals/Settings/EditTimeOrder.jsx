@@ -137,7 +137,7 @@ const EditTimeOrder = ({
               ),
               yesText: 'Ойлголоо',
               hideNoButton: true,
-              onYes: Modal.hide,
+              yesOnClick: Modal.hide,
             });
           } else {
             Notification.error({ desc: res.msg[0] });
@@ -203,7 +203,7 @@ const EditTimeOrder = ({
         ),
         yesText: 'Ойлголоо',
         noText: 'Хаах',
-        onYes: (id) => {
+        yesOnClick: (id) => {
           Modal.hide(id);
           saveHandler();
         },
@@ -215,6 +215,7 @@ const EditTimeOrder = ({
 
   return (
     <Modal
+      width={460}
       title='Цаг захиалга'
       open={open}
       enableForm

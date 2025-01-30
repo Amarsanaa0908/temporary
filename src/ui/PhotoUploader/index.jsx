@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Modal, Photo } from '..';
 import CropperModal from './CropperModal';
+import { createUUID } from '@/lib/helper';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
@@ -18,7 +19,7 @@ const PhotoUploader = ({
   center = false,
   getUploadedIMG,
 }) => {
-  const INPUT_ID = 'PHOTO_INPUT' + `${id ? `__${id}` : ''}`;
+  const INPUT_ID = 'PHOTO_INPUT' + `${id ? `__${id}` : createUUID()}`;
 
   const [isLoading, setIsLoading] = useState(true);
   const [openCropper, setOpenCropper] = useState(false);

@@ -14,13 +14,14 @@ export const RawModal = (props) => {
     open,
     okText,
     cancelText,
+    isLoading,
     confirmModal,
     warningModal,
     errorModal,
+    noCloseIcon,
     widthFit,
     noPadding,
     enableForm,
-    noCloseIcon,
     onOK,
     onCancel,
     onClose,
@@ -49,12 +50,7 @@ export const RawModal = (props) => {
   };
 
   const okHandler = () => {
-    if (enableForm) {
-      onOK();
-      return;
-    }
-
-    onOK();
+    if (!enableForm) onOK();
   };
 
   const element = (
@@ -169,9 +165,14 @@ export const RawModal = (props) => {
                           : '',
                       ].join(' ')}
                       type={enableForm ? 'submit' : 'button'}
+                      disabled={isLoading}
                       onClick={okHandler}
                     >
-                      {okText}
+                      {isLoading ? (
+                        <span className='load_spinner w-4' />
+                      ) : (
+                        okText
+                      )}
                     </button>
                   )}
                 </div>

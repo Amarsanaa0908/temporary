@@ -7,7 +7,7 @@ const FormElement = ({
   shownInputAsterrisk = false,
 }) => {
   return (
-    <div className='h-full flex flex-col justify-end'>
+    <div className='h-full flex flex-col'>
       <div className='w-full flex flex-col'>
         <span className='flex gap-[2px]'>
           {label && (

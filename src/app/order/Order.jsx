@@ -90,7 +90,7 @@ const Order = ({ title }) => {
         content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу.`,
         yesText: 'Ойлголоо',
         hideNoButton: true,
-        onYes: Modal.hide,
+        yesOnClick: Modal.hide,
       });
     } else {
       setOpenAction(true);

@@ -36,7 +36,6 @@ const Login = ({ title }) => {
   const {
     formState: { errors },
     register,
-    getValues,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema),
@@ -56,12 +55,12 @@ const Login = ({ title }) => {
     });
   }, []);
 
-  const loginHandler = () => {
+  const loginHandler = (values) => {
     setIsLoading(true);
 
     callPost(apiList.login, {
-      phoneNumber: getValues('phone_number'),
-      password: btoa(getValues('password')),
+      phoneNumber: values.phone_number,
+      password: btoa(values.password),
     })
       .then((res) => {
         if (res?.status) {

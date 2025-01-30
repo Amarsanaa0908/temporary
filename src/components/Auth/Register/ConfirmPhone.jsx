@@ -79,12 +79,12 @@ const ConfirmPhone = ({ userID, phone }) => {
     });
   };
 
-  const confirmHandler = () => {
+  const confirmHandler = (values) => {
     setIsLoading(true);
 
     callPost(`${apiList.auth}/phone/confirm`, {
       id: userID,
-      code: getValues('code'),
+      code: values.code,
     }).then((res) => {
       if (res?.status) {
         router.push('/login');

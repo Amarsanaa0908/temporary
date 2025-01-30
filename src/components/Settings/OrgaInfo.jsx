@@ -183,7 +183,6 @@ const OrgaInfo = ({ setStepDone }) => {
       <EditOrgaInfo
         data={data}
         open={openEdit}
-        setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
         setStepDone={setStepDone}
       />

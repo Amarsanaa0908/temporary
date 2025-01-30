@@ -5,6 +5,22 @@ export const onlyNumberRegex = (length) => {
   };
 };
 
+export const facebookRegex = {
+  regex:
+    /^(https?:\/\/)?(www\.)?(facebook\.com|fb\.com|fb\.me|fb\.watch|m\.facebook\.com)\/.*/,
+  msg: 'Зөвхөн Facebook хаяг бичнэ үү',
+};
+
+export const instagramRegex = {
+  regex: /^(https?:\/\/)?(www\.)?(instagram\.com|m\.instagram\.com)\/.*/,
+  msg: 'Зөвхөн Instagram хаяг бичнэ үү',
+};
+
+export const webRegex = {
+  regex: /(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?:\/[^\s]*)?/,
+  msg: 'Зөв линк бичнэ үү',
+};
+
 export const passwordRegex = {
   regex:
     /^(?=.*[\W_])(?=.*\d)(?=.*[A-Z])[A-Za-z0-9!@#%^&*()_+{}[\]:;<>,.?/~`'"\-|=№₮¥$\\]*$/,

@@ -32,24 +32,24 @@ const MyPackage = () => {
   let DATA = '';
 
   if (data) {
-    if (String(data.packageName).includes('Free')) {
+    if (String(data.packageName).includes('Welcome')) {
       DATA = {
         icon: '/images/logo_white.png',
-        desc: 'Үнэгүй туршилт таалагдсан бол үргэлжлүүлэн ашиглаарай!',
+        desc: 'Шинэ хэрэглэгчдэд зориулсан онцгой багц',
         text1: {
           icon: <PersonIcon />,
-          title: '1 ажилтан',
-          text: 'Та 1 ажилтан бүртгэх боломжтой',
+          title: `${data.availableEmployeeCnt}/${data.employeeCnt} ажилтан`,
+          text: `Та ${data.availableEmployeeCnt} хүртэлх ажилтан бүртгэх боломжтой`,
         },
         text2: {
           icon: <InfinityIcon />,
-          title: '8 үйлчилгээ',
-          text: 'Та 8 үйлчилгээ бүртгэх боломжтой',
+          title: 'Хязгааргүй үйлчилгээ бүртгэх',
+          text: 'Бүх төрлийн үйлчилгээнүүд',
         },
         text3: {
           icon: <TransactionIcon />,
-          title: 'Тайлан харах болон татах боломжгүй',
-          text: 'Захиалга, гүйлгээ, орлого',
+          title: 'Гүйлгээний тайлан харах эрх’',
+          text: 'Timex дээр хийгдсэн гүйлгээ бүр’',
         },
       };
     }
@@ -125,7 +125,7 @@ const MyPackage = () => {
     <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
       {data?.packageName && data?.packagePrice && data?.interval && (
         <div className='lg:col-span-2 xl:col-span-1 flex flex-col gap-2 border-2 rounded-3xl p-4.5'>
-          {String(data.packageName).includes('Free') ? (
+          {String(data.packageName).includes('Welcome') ? (
             <div className='w-10 h-10 flex justify-center items-center border rounded-full pr-[2px]'>
               <Photo
                 className='w-5'

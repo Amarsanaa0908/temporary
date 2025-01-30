@@ -17,7 +17,7 @@ const List = () => {
           Та "<b>{data.nickname}</b>" салбарыг устгах гэж байна!
         </p>
       ),
-      onYes: async (id) => {
+      yesOnClick: async (id) => {
         setIsLoading(true);
 
         await callDelete(`${apiList.branch}/kick?id=${data.id}`);

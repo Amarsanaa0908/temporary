@@ -19,10 +19,11 @@ const Modal = ({
   open = false,
   okText = 'Хадгалах',
   cancelText = 'Болих',
+  isLoading = false,
+  noCloseIcon = false,
   widthFit = false,
   noPadding = false,
   enableForm = false,
-  noCloseIcon = false,
   onOK,
   onCancel,
   onClose,
@@ -35,10 +36,11 @@ const Modal = ({
     open={open}
     okText={okText}
     cancelText={cancelText}
+    isLoading={isLoading}
+    noCloseIcon={noCloseIcon}
     widthFit={widthFit}
     noPadding={noPadding}
     enableForm={enableForm}
-    noCloseIcon={noCloseIcon}
     onOK={onOK}
     onCancel={onCancel}
     onClose={onClose}
@@ -100,8 +102,8 @@ const showMessage = ({
       confirmModal={confirmModal}
       warningModal={warningModal}
       errorModal={errorModal}
-      widthFit={widthFit}
       noCloseIcon
+      widthFit={widthFit}
       onOK={() => yesOnClick(id)}
       onCancel={hideNoButton ? null : noHandler}
     >

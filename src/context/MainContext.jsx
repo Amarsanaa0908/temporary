@@ -52,7 +52,7 @@ export const MainProvider = ({ children }) => {
             fetchUserStatus();
 
             setIsLoading(true);
-            router.push('/package-info');
+            router.push('/settings');
 
             Modal.hide(id);
             Modal.hide('UNPAID_ERROR_MODAL');
