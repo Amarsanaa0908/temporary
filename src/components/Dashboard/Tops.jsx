@@ -84,7 +84,7 @@ const Tops = ({ branchID }) => {
       </span>
 
       <ul className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4.5'>
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 10 үйлчлүүлэгч</b>
 
@@ -110,7 +110,7 @@ const Tops = ({ branchID }) => {
           </ul>
         </li>
 
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 10 үйлчлүүлэгч</b>
 
@@ -137,7 +137,7 @@ const Tops = ({ branchID }) => {
           </ul>
         </li>
 
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 5 үйлчилгээ</b>
 
@@ -164,7 +164,7 @@ const Tops = ({ branchID }) => {
           </ul>
         </li>
 
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 5 үйлчилгээ</b>
 

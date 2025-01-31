@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { SlDocs } from 'react-icons/sl';
+import { PiFileDoc } from 'react-icons/pi';
 import { Modal, Photo, Table } from '@/ui';
 import { userC } from '@/lib/TableColumns/Admin/User/userC';
 import { getIfEmpty } from '@/lib/helper';
@@ -79,7 +79,7 @@ const UserList = ({ title }) => {
           actions={[
             {
               key: 'DOC',
-              icon: <SlDocs size={16} />,
+              icon: <PiFileDoc size={20} />,
               label: 'Бичиг баримт',
             },
             { key: 'DELETE' },

@@ -233,7 +233,7 @@ const Table = ({
                   {headerGroup.headers.map((header) => (
                     <th
                       key={createUUID()}
-                      className='font-medium border-r last-of-type:border-r-0 border-r-gray-300 p-2'
+                      className='font-medium border-r last-of-type:border-r-0 p-2'
                       colSpan={header.colSpan}
                     >
                       <button
@@ -342,7 +342,7 @@ const Table = ({
             </div>
 
             <select
-              className='hidden sm:block cursor-pointer w-fit px-1'
+              className='hidden sm:block cursor-pointer w-fit border hover:border hover:border-primary px-1'
               value={pageSize}
               onChange={pageSizeOnChange}
             >

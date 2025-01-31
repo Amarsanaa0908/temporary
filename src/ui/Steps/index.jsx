@@ -46,7 +46,7 @@ const Steps = ({
           idx === current
             ? `${
                 normal ? 'bg-primary/10' : 'bg-primary/5'
-              } !text-dark border-2 border-primary`
+              } !text-dark border border-primary`
             : '',
         ].join(' ')}
         disabled={enabledStepChecker(idx)}

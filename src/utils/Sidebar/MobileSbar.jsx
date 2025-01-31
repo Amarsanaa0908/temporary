@@ -29,7 +29,7 @@ const MobileSbar = ({
 
   return (
     <div className='h-header block sm:hidden'>
-      <div className='background_img_1 fixed z-50 w-screen h-header bg-white border-b border-white'>
+      <div className='fixed z-50 w-full h-header bg-white shadow-[0_0_24px_0_#0E0E0E1F]'>
         <div className='h-full flex justify-between items-center px-4.5'>
           <button
             className='normal_btn p-2'
@@ -56,7 +56,7 @@ const MobileSbar = ({
             onClick={closeOnClick}
           >
             <aside className='w-3/4 h-full overflow-auto bg-white shadow-md border-r'>
-              <div className='sticky top-0 flex justify-between items-center bg-white border-b px-4 py-3'>
+              <div className='sticky top-0 flex justify-between items-center bg-white border-b px-2 py-3'>
                 <Link
                   className='flex items-center gap-2'
                   href='/profile'
@@ -92,7 +92,7 @@ const MobileSbar = ({
                 </button>
               </div>
 
-              <div className='flex flex-col py-2 mx-2'>
+              <div className='flex flex-col py-2'>
                 {showPackage && (
                   <Link
                     className={[

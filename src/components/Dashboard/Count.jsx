@@ -26,7 +26,7 @@ const Count = ({ branchID }) => {
   return (
     <ul className='grid lg:grid-cols-3 gap-6'>
       <li
-        className='border-2 border-dark_grey rounded-3xl p-4.5'
+        className='border rounded-3xl p-4.5'
         style={{
           background:
             'radial-gradient(88.95% 88.95% at 50% 11.05%,rgba(236, 0, 255, 0.11) 7.19%,rgba(239, 204, 94, 0.12) 50.73%,rgba(64, 255, 61, 0.05) 77.62%,rgba(255, 255, 255, 0.15) 100%),#fff',
@@ -36,7 +36,7 @@ const Count = ({ branchID }) => {
         <b className='block text-2xl mt-2'>{getIfEmpty(data?.all?.cnt)}</b>
       </li>
 
-      <li className='flex justify-between gap-2 bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+      <li className='flex justify-between gap-2 bg-white border rounded-3xl p-4.5'>
         <div className='flex flex-col gap-2 text-sm'>
           Энэ 7 хоногт
           <b className='text-2xl'>{getIfEmpty(data?.week?.cnt)}</b>
@@ -61,7 +61,7 @@ const Count = ({ branchID }) => {
         />
       </li>
 
-      <li className='flex justify-between gap-2 bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+      <li className='flex justify-between gap-2 bg-white border rounded-3xl p-4.5'>
         <div className='flex flex-col gap-2 text-sm'>
           Энэ сард
           <b className='text-2xl'>{getIfEmpty(data?.month?.cnt)}</b>

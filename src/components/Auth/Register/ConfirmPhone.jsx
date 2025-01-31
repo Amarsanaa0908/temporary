@@ -109,7 +109,7 @@ const ConfirmPhone = ({ userID, phone }) => {
             classNames={{
               container: '',
               character:
-                'grid place-content-center border-none w-[58px] bg-light_grey text-dark text-2xl rounded-full p-0 m-0',
+                'grid place-content-center border-0 w-[58px] bg-light_grey text-dark text-2xl rounded-full p-0 m-0',
               characterInactive: 'text-dark_grey',
               characterSelected: 'outline-[3.2px] outline-primary/60',
             }}

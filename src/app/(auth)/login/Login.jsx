@@ -64,35 +64,22 @@ const Login = ({ title }) => {
     })
       .then((res) => {
         if (res?.status) {
-          const AUTH_STATUS = [
-            'STATUS_INACTIVE',
-            'STATUS_NORMAL',
-            'STATUS_CONTRACT',
-            'STATUS_UNPAID',
-          ];
-
           setToken(res.data.token, res.data.exp);
           sendUserRole(res.data.roleCode);
           setUserStatus(res.data.status);
 
-          if (AUTH_STATUS.includes(res.data.status)) {
-            if (res.data.roleCode === 'SUPER_ADMIN') {
-              router.push('/admin/dashboard');
-            } else {
-              let url = '/dashboard';
-
-              if (fromAnotherPage === 'welcome') {
-                url = '/payment?type=extend';
-              } else if (fromAnotherPage === 'activate_welcome') {
-                url += '?from=activate_welcome';
-              }
-
-              router.push(url);
-            }
-          } else if (res.data.status === 'STATUS_REGISTER') {
-            router.push('/register/info');
+          if (res.data.roleCode === 'SUPER_ADMIN') {
+            router.push('/admin/dashboard');
           } else {
-            router.push('/register/verification');
+            let url = '/dashboard';
+
+            if (fromAnotherPage === 'welcome') {
+              url = '/payment?type=extend';
+            } else if (fromAnotherPage === 'activate_welcome') {
+              url += '?from=activate_welcome';
+            }
+
+            router.push(url);
           }
         } else {
           setIsLoading(false);

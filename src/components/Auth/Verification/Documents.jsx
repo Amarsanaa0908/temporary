@@ -114,7 +114,7 @@ const Documents = ({ isOrga, setStatus }) => {
   };
 
   return (
-    <div className='lg:w-[800px] flex flex-col gap-6 bg-white border-2 rounded-4.5 p-4.5 m-4.5'>
+    <div className='lg:w-[800px] flex flex-col gap-6 bg-white border rounded-4.5 p-4.5 m-4.5'>
       <b className='text-lg'>Бичиг баримт баталгаажуулах</b>
 
       <div className='w-full grid sm:grid-cols-2 sm:gap-8 lg:gap-0 -mt-3'>

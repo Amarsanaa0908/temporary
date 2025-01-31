@@ -73,7 +73,7 @@ const Profile = ({ title }) => {
           subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
         >
           <div className='flex flex-col gap-4'>
-            <div className='flex flex-col items-center gap-4 border-2 rounded-xl p-16'>
+            <div className='flex flex-col items-center gap-4 border rounded-xl p-16'>
               <div className='relative w-16 h-16'>
                 <Photo
                   className='w-16 h-16'
@@ -102,7 +102,7 @@ const Profile = ({ title }) => {
 
             <div className='grid sm:grid-cols-2 gap-4'>
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('phoneNumber')}
               >
                 <div className='w-full flex justify-between'>
@@ -115,7 +115,7 @@ const Profile = ({ title }) => {
               </button>
 
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('email')}
               >
                 <div className='w-full flex justify-between'>
@@ -128,7 +128,7 @@ const Profile = ({ title }) => {
               </button>
 
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('password')}
               >
                 <div className='w-full flex justify-between'>
@@ -147,7 +147,7 @@ const Profile = ({ title }) => {
 
               <button
                 className={[
-                  'normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md',
+                  'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
                   userStatus === 'STATUS_FILE' ? '' : 'pointer-events-none',
                 ].join(' ')}
                 onClick={() =>
@@ -253,7 +253,7 @@ const Profile = ({ title }) => {
                 </p>
 
                 <a
-                  className='block w-fit border-2 rounded-2xl px-2 py-1 mt-3'
+                  className='block w-fit border rounded-2xl px-2 py-1 mt-3'
                   href={`tel:${CONTACT_PHONE}`}
                 >
                   {CONTACT_PHONE}

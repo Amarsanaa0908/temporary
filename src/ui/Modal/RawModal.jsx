@@ -71,7 +71,7 @@ export const RawModal = (props) => {
             confirmModal ? 'border-green-500' : '',
             warningModal ? 'border-orange-400' : '',
             errorModal ? 'border-red-500' : '',
-            noPadding ? '' : 'bg-white border-2 rounded-xl px-4 py-3',
+            noPadding ? '' : 'bg-white border rounded-xl px-4 py-3',
           ].join(' ')}
         >
           {icon && <span className='min-w-fit mt-1'>{icon}</span>}

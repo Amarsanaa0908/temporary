@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMainContext } from '@/context/MainContext';
-import { getUserRole, getUserStatus } from './auth';
+import { getToken, getUserRole, getUserStatus } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
 import { Modal } from '@/ui';
 
@@ -16,16 +16,49 @@ const MiddlewareStatus = ({ children }) => {
   const { reload, setReload } = useMainContext();
 
   useEffect(() => {
-    setReload(true);
-
     const isAuthPage = checkAuthPage();
+    const token = getToken();
+    const userRole = getUserRole();
+    const userStatus = getUserStatus();
 
     if (!isAuthPage) {
-      window.location.replace('/login');
+      router.push('/login');
+    } else if (
+      token &&
+      (userStatus === 'STATUS_REGISTER' ||
+        userStatus === 'STATUS_FILE' ||
+        userStatus === 'STATUS_FILE_CHECK')
+    ) {
+      setReload(true);
+
+      switch (userStatus) {
+        case 'STATUS_REGISTER':
+          router.push('/register/info');
+          break;
+
+        case 'STATUS_FILE':
+        case 'STATUS_FILE_CHECK':
+          router.push('/register/verification');
+          break;
+      }
+
+      if (
+        pathname === '/register/info' ||
+        pathname === '/register/verification'
+      ) {
+        setReload(false);
+      }
+    } else if (
+      token &&
+      (pathname === '/login' ||
+        pathname === '/register' ||
+        pathname === '/reset-password')
+    ) {
+      router.push((userRole === 'SUPER_ADMIN' ? '/admin' : '') + '/dashboard');
     } else {
       setReload(false);
     }
-  }, []);
+  }, [pathname]);
 
   const handleStatusActions = () => {
     switch (getUserStatus()) {

@@ -40,13 +40,8 @@ const Verification = () => {
       case 'STATUS_UNPAID':
       case 'STATUS_CONTRACT':
       case 'STATUS_INACTVE':
-        if (role === 'SUPER_ADMIN') {
-          router.push('/admin/dashboard');
-          break;
-        } else {
-          router.push('/dashboard');
-          break;
-        }
+        router.push((role === 'SUPER_ADMIN' ? '/admin' : '') + '/dashboard');
+        break;
 
       case 'STATUS_INFO':
       case 'STATUS_SERVICE':

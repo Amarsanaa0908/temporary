@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { SlDocs } from 'react-icons/sl';
+import { PiFileDoc } from 'react-icons/pi';
 import moment from 'moment';
 import { createUUID, getIfEmpty } from '@/lib/helper';
 import { dateFormats } from '@/lib/constants';
@@ -132,7 +132,7 @@ const Verify = ({ title }) => {
           actions={[
             {
               key: 'DOC',
-              icon: <SlDocs size={16} />,
+              icon: <PiFileDoc size={20} />,
               label: 'Бичиг баримт',
             },
           ]}

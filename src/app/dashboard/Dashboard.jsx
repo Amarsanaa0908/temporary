@@ -5,7 +5,7 @@ import { getUserRole, getUserStatus } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
 import { Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
-import AdminLayout from '@/layouts/AdminLayout';
+import DashboardLayout from '@/layouts/DashboardLayout';
 import Count from '@/components/Dashboard/Count';
 import StatusAndIncome from '@/components/Dashboard/StatusAndIncome';
 import Tops from '@/components/Dashboard/Tops';
@@ -70,18 +70,18 @@ const Dashboard = ({ title }) => {
   };
 
   return (
-    <AdminLayout title={title}>
-      <StartWelcomeFree
-        open={openWelcome}
-        setOpen={setOpenWelcome}
-      />
+    (userStatus === 'STATUS_UNPAID' && role !== 'COMPANY_ADMIN') || (
+      <DashboardLayout
+        title={title}
+        firstName={userInfo?.firstName}
+        subtitle='Хэрэглэгчийн статистик болон захиалгын шинэчлэгдсэн мэдээлэл бүгд энд'
+      >
+        <StartWelcomeFree
+          open={openWelcome}
+          setOpen={setOpenWelcome}
+        />
 
-      {(userStatus === 'STATUS_UNPAID' && role !== 'COMPANY_ADMIN') || (
         <div className='flex flex-col gap-4.5'>
-          <header className='w-full min-h-[40px] flex items-center rounded-2xl sm:rounded-3xl bg-white text-xl font-semibold px-3'>
-            {title}, {userInfo?.firstName}
-          </header>
-
           {branches?.length > 0 && (
             <span className='w-fit'>
               <Select
@@ -106,8 +106,8 @@ const Dashboard = ({ title }) => {
             lastMonth={orderMonth}
           />
         </div>
-      )}
-    </AdminLayout>
+      </DashboardLayout>
+    )
   );
 };
 

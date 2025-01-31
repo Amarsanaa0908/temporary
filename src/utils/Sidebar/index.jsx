@@ -18,15 +18,12 @@ import {
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
 
-const MENU_WIDTH = 'w-[260px]';
-const SMALL_MENU_WIDTH = 'w-[80px]';
-const MIN_ICON_WIDTH = 'min-w-[42px]';
-const SMALL_MIN_ICON_WIDTH = 'min-w-[80px]';
+const ICON_MIN_WIDTH = 'min-w-[48px]';
 
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const pathname = usePathname();
 
-  const { userInfo, setReload, fecthUserInfo } = useMainContext();
+  const { userInfo, fecthUserInfo } = useMainContext();
 
   const [role, setRole] = useState('');
   const [menu, setMenu] = useState([]);
@@ -43,8 +40,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
       <MenuItem
         key={_item.id}
         smallMenu={smallMenu}
-        MIN_ICON_WIDTH={MIN_ICON_WIDTH}
-        SMALL_MIN_ICON_WIDTH={SMALL_MIN_ICON_WIDTH}
+        ICON_MIN_WIDTH={ICON_MIN_WIDTH}
         {..._item}
       />
     );
@@ -56,8 +52,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
         key={_item.id}
         smallMenu={smallMenu}
         subMenu={subMenu}
-        MIN_ICON_WIDTH={MIN_ICON_WIDTH}
-        SMALL_MIN_ICON_WIDTH={SMALL_MIN_ICON_WIDTH}
+        ICON_MIN_WIDTH={ICON_MIN_WIDTH}
         {..._item}
       />
     );
@@ -79,10 +74,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => {
-        setReload(true);
-        destroyTokens();
-      },
+      yesOnClick: destroyTokens,
     });
   };
 
@@ -195,25 +187,20 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-20 h-screen p-5',
+          'my_effect hidden sm:block fixed top-0 z-20 h-screen py-5 pl-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >
-        <nav className='relative h-full bg-white rounded-2xl'>
-          <div
-            className={[
-              'my_effect h-[50px] flex justify-between px-2 pt-3',
-              smallMenu ? SMALL_MENU_WIDTH : MENU_WIDTH,
-            ].join(' ')}
-          >
+        <nav className='relative h-full rounded-3xl shadow-[0_0_24px_0_#0E0E0E1F]'>
+          <div className='my_effect h-[50px] flex justify-between px-4 pt-3'>
             <Link
               className='flex items-center text-nowrap overflow-hidden hover:text-dark'
               href='/'
             >
               <span
                 className={[
-                  'my_effect flex justify-center',
-                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  'my_effect flex justify-center mr-2',
+                  smallMenu ? ICON_MIN_WIDTH : '',
                 ].join(' ')}
               >
                 <Photo
@@ -226,20 +213,41 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <b className='text-xl'>timex</b>
             </Link>
 
-            <div className='flex items-center gap-3'>
+            <div className='flex items-center gap-2'>
               {role === 'SUPER_ADMIN' || smallMenu || (
                 <Link
-                  className='normal_btn click_effect relative w-8 h-8 grid place-content-center rounded-xl'
+                  className={[
+                    'normal_btn relative w-8 h-8 grid place-content-center rounded-xl hover:border-primary',
+                    pathname === '/notification'
+                      ? 'bg-primary/50 border-primary/10'
+                      : '',
+                    getUserStatus() === 'STATUS_UNPAID'
+                      ? 'cursor-not-allowed'
+                      : 'click_effect',
+                  ].join(' ')}
                   href='/notification'
+                  onClick={(e) =>
+                    getUserStatus() === 'STATUS_UNPAID' && e.preventDefault()
+                  }
                 >
-                  <DollIcon />
+                  <DollIcon
+                    color={
+                      pathname === '/notification'
+                        ? 'white'
+                        : `var(${
+                            getUserStatus() === 'STATUS_UNPAID'
+                              ? '--dark-grey-color'
+                              : '--dark-color'
+                          })`
+                    }
+                  />
                   {renderBadgeNumber()}
                 </Link>
               )}
 
               <button
                 className={[
-                  'group normal_btn p-0 w-[32px] h-[32px]',
+                  'group normal_btn w-[32px] h-[32px] rounded-xl p-0',
                   smallMenu ? 'absolute -right-4.5' : '',
                 ].join(' ')}
                 onClick={smallMenuHandler}
@@ -256,24 +264,24 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'my_effect overflow-auto py-[10px] mt-1',
+              'group/menu my_effect w-full overflow-auto bg-white py-2 mt-1',
               smallMenu
-                ? `${SMALL_MENU_WIDTH} hover:w-[260px] bg-white rounded-lg hover:shadow`
-                : MENU_WIDTH,
+                ? 'hover:w-[280px] rounded-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
+                : '',
             ].join(' ')}
             /* calc(VH - [sidebar's Y padding] - [header's height] - [footer's height]) */
-            style={{ height: 'calc(100vh - 44px - 50px - 120px)' }}
+            style={{ height: 'calc(100vh - 44px - 50px - 160px)' }}
           >
             <div className='flex flex-col gap-1'>{renderMenu()}</div>
           </div>
 
           <div
             className={[
-              'my_effect absolute bottom-0 flex flex-col justify-center bg-white rounded-b-2xl px-2',
+              'group/footer my_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
               showPackageChecker() ? 'h-[160px]' : 'h-[120px]',
               smallMenu
-                ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:shadow hover:rounded-2xl`
-                : `${MENU_WIDTH}`,
+                ? 'px-4 hover:w-[280px] hover:shadow-[0_0_24px_0_#0E0E0E1F] hover:rounded-t-2xl'
+                : 'px-2',
             ].join(' ')}
           >
             {showPackageChecker() && (
@@ -291,7 +299,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 <span
                   className={[
                     'my_effect flex justify-center',
-                    smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                    ICON_MIN_WIDTH,
+                    smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                   ].join(' ')}
                 >
                   <WalletPackageIcon
@@ -300,13 +309,13 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                         ? 'var(--primary-color)'
                         : '#354558'
                     }
+                    active={pathname === '/package-info'}
                   />
                 </span>
 
                 <span className='font-light'>Багцын мэдээлэл</span>
               </Link>
             )}
-
             <button
               className='text_btn group w-full justify-start overflow-hidden text-sm py-2 mt-2 hover:bg-orange-400'
               onClick={logoutHandler}
@@ -314,7 +323,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <span
                 className={[
                   'my_effect flex justify-center',
-                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  ICON_MIN_WIDTH,
+                  smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                 ].join(' ')}
               >
                 <LogoutIcon />
@@ -323,17 +333,17 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <span className='font-light group-hover:text-white'>Гарах</span>
             </button>
 
-            <hr className='mx-2 my-2' />
+            <div className='w-full h-[2px] bg-light_grey my-2' />
 
             <Link
               className='flex justify-between items-center text-nowrap overflow-hidden mt-1'
               href='/profile'
             >
-              <div className='flex items-center text-sm rounded-lg hover:bg-white'>
+              <div className='flex items-center gap-2 text-sm rounded-lg hover:bg-white'>
                 <span
                   className={[
                     'my_effect flex justify-center hover:opacity-65',
-                    smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                    smallMenu ? 'mr-4 group-hover/footer:mr-2' : '',
                   ].join(' ')}
                 >
                   <div className='relative m-1'>
@@ -351,7 +361,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   </div>
                 </span>
 
-                <span className='w-40 flex flex-col ml-[6px]'>
+                <span className='w-40 flex flex-col'>
                   <p className='truncate'>
                     {role === 'SUPER_ADMIN'
                       ? 'SUPER ADMIN'
@@ -361,11 +371,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 </span>
               </div>
 
-              {role === 'SUPER_ADMIN' || (
-                <div className={smallMenu ? 'ml-4' : ''}>
-                  {renderUserLevel()}
-                </div>
-              )}
+              {role === 'SUPER_ADMIN' || smallMenu || renderUserLevel()}
             </Link>
           </div>
         </nav>

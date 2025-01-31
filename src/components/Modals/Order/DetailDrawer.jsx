@@ -345,7 +345,7 @@ const DetailDrawer = ({
                     <b>{data?.DAY}</b>
                   </li>
 
-                  <li className='flex flex-col justify-center items-center border-x border-x-gray-300 p-3'>
+                  <li className='flex flex-col justify-center items-center border-x p-3'>
                     Цаг
                     <b>{data?.HOUR}</b>
                   </li>

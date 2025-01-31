@@ -4,7 +4,6 @@ import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { getIfEmpty } from '@/lib/helper';
 import { FormElement, InputPassword, Modal, PhotoUploader } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callPatch, callPost } from '@/axios/api';
 
 const schema = {
@@ -47,8 +46,6 @@ const EditProfile = ({
   setNewPhoneNumber,
   setOpen,
 }) => {
-  const { setReload, fecthUserInfo } = useMainContext();
-
   const {
     formState: { errors },
     control,
@@ -93,8 +90,6 @@ const EditProfile = ({
   };
 
   const submitHandler = () => {
-    setReload(true);
-
     if (which === 'profile') {
       const formData = new FormData();
       formData.append('profile', getValues('profile'));
@@ -102,14 +97,9 @@ const EditProfile = ({
       callPatch(`${apiList.user}/info`, formData).then((res) => {
         if (res.status) {
           closeHandler();
-          fecthUserInfo();
         }
-
-        setReload(false);
       });
     } else if (which === 'phoneNumber') {
-      setReload(false);
-
       const DATA = {
         code: getValues('confirm_code'),
         newPhoneNumber: getValues('new_phone_number'),
@@ -118,8 +108,6 @@ const EditProfile = ({
       callPost('/phone/change/confirm', DATA).then((res) => {
         if (res?.status) {
           closeHandler();
-          fecthUserInfo();
-
           showCofirmNew();
         }
       });
@@ -129,10 +117,7 @@ const EditProfile = ({
       }).then((res) => {
         if (res?.status) {
           closeHandler();
-          fecthUserInfo();
         }
-
-        setReload(false);
       });
     } else if (which === 'password') {
       callPatch(`${apiList.user}/password`, {
@@ -142,10 +127,7 @@ const EditProfile = ({
       }).then((res) => {
         if (res?.status) {
           closeHandler();
-          fecthUserInfo();
         }
-
-        setReload(false);
       });
     }
   };

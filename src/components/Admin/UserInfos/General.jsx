@@ -6,12 +6,9 @@ import { createUUID } from '@/lib/helper';
 import { Modal, Photo, Switch } from '@/ui';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { dateFormats } from '@/lib/constants';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch } from '@/axios/api';
 
 const General = ({ userID, setUserType }) => {
-  const { setReload } = useMainContext();
-
   const [data, setData] = useState();
   const [isChecked, setIsChecked] = useState(false);
   const [openReason, setOpenReason] = useState(false);
@@ -32,42 +29,25 @@ const General = ({ userID, setUserType }) => {
     }
   }, [userID]);
 
-  let status = '';
-
-  switch (isChecked) {
-    case true:
-      status = '1';
-      break;
-    case false:
-      status = '0';
-      break;
-  }
-
   const switchOnChange = (checked) => {
     if (data) {
       if (checked) {
-        setReload(true);
-
-        const DATA = { userId: data.id, status, reason };
+        setOpenReason(true);
+      } else {
+        const DATA = { userId: data.id, status: '1', reason };
 
         callPatch(`${apiList.admin}/user/status`, DATA).then((res) => {
           if (res?.status) {
             setIsChecked(true);
           }
         });
-
-        setReload(false);
-      } else {
-        setOpenReason(true);
       }
     }
   };
 
   const sendReason = () => {
     if (data && isChecked) {
-      setReload(true);
-
-      const DATA = { userId: data.id, status, reason };
+      const DATA = { userId: data.id, status: '0', reason };
 
       callPatch(`${apiList.admin}/user/status`, DATA).then((res) => {
         if (res?.status) {
@@ -75,8 +55,6 @@ const General = ({ userID, setUserType }) => {
           setOpenReason(false);
         }
       });
-
-      setReload(false);
     }
   };
 

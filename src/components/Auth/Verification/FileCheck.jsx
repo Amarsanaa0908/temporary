@@ -3,7 +3,7 @@ import { Photo } from '@/ui';
 
 const FileCheck = () => {
   return (
-    <div className='w-96 flex flex-col justify-center items-center bg-white border-2 rounded-4.5 p-4.5'>
+    <div className='w-96 flex flex-col justify-center items-center bg-white border rounded-4.5 p-4.5'>
       <Photo
         className='w-14'
         image='/images/clapping_hands.svg'

@@ -36,7 +36,7 @@ const Tabs = ({ tabs }) => {
                         'relative normal_btn border-b-0 rounded-b-none mx-[2px] hover:shadow-none',
                         idx === activeTab
                           ? 'text-primary border-primary'
-                          : 'text-dark bg-gray-100 hover:border-none',
+                          : 'text-dark bg-gray-100 hover:border-0',
                       ].join(' ')}
                       style={{ borderWidth: 1 }}
                       onClick={() => setActiveTab(idx)}

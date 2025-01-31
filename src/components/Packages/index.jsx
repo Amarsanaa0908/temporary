@@ -14,10 +14,9 @@ import Items from './Items';
 const Packages = ({ title = '', subtitle, noShadow = false }) => {
   const TIME = useDaysTimer();
 
-  // const router = useRouter();
   const pathname = usePathname();
 
-  // const { setReload, fetchUserStatus } = useMainContext();
+  // const { fetchUserStatus } = useMainContext();
 
   const [activatedPack, setActivatedPack] = useState();
   const [intervals, setIntervals] = useState([]);
@@ -87,15 +86,12 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
   //     content: 'Та үнэгүй хувилбарыг авах гэж байна',
   //     yesOnClick: async (id) => {
   //       Modal.hide(id);
-  //       setReload(true);
 
   //       await callPost(`${apiList.payment}/free`).then((res) => {
   //         if (res?.status) {
   //           router.push('/package-info');
   //           fetchUserStatus();
   //         }
-
-  //         setReload(false);
   //       });
   //     },
   //   });
@@ -218,7 +214,7 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
 
         <div className='flex flex-col justify-center items-center gap-2 mt-12 mb-6'>
           <button
-            className='bg-[linear-gradient(90deg,#FF0000,#0073FF)] text-sm border-0 rounded-full px-10 hover:border-2'
+            className='bg-[linear-gradient(90deg,#FF0000,#0073FF)] text-sm border-0 rounded-full px-10 hover:border'
             onClick={() => setOpenModal(true)}
           >
             Одоо эхлэх

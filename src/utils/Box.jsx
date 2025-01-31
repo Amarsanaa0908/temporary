@@ -11,9 +11,9 @@ const Box = ({
   return (
     <div
       className={[
-        'h-fit flex flex-col bg-white rounded-4.5',
+        'h-fit flex flex-col bg-white rounded-3xl',
         widthFit ? 'lg:w-fit' : '',
-        noShadow ? '' : 'shadow',
+        noShadow ? '' : 'shadow-[0_0_24px_0_#0E0E0E1F]',
       ].join(' ')}
     >
       {(title || subtitle || right) && (
@@ -28,7 +28,7 @@ const Box = ({
               <h3 className='text-xl font-semibold leading-none'>{title}</h3>
             )}
 
-            {subtitle && <p className='text-gray-500'>{subtitle}</p>}
+            {subtitle && <p className='text-sm text-gray-500'>{subtitle}</p>}
           </span>
 
           {right}

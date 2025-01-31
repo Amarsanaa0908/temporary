@@ -4,23 +4,17 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { destroyTokens, sendUserRole } from '@/lib/auth';
 import { Modal } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callPatch } from '@/axios/api';
 import AuthLoyout from '@/layouts/AuthLoyout';
 
 const ChooseType = ({ role, setRole, changeStep }) => {
-  const { setReload } = useMainContext();
-
   const [visibleAlert, setVisibleAlert] = useState(false);
 
   const logoutHandler = () => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => {
-        setReload(true);
-        destroyTokens();
-      },
+      yesOnClick: destroyTokens,
     });
   };
 
@@ -60,7 +54,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              role === 'orga' ? 'border-2 border-primary' : '',
+              role === 'orga' ? 'border-primary' : '',
             ].join(' ')}
             onClick={() => setRole('orga')}
           >
@@ -86,7 +80,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              role === 'user' ? 'border-2 border-primary' : '',
+              role === 'user' ? 'border-primary' : '',
             ].join(' ')}
             onClick={() => setRole('user')}
           >

@@ -17,7 +17,7 @@ const MainContext = createContext();
 export const MainProvider = ({ children }) => {
   const router = useRouter();
 
-  const [reload, setReload] = useState(false);
+  const [reload, setReload] = useState(true);
   const [userInfo, setUserInfo] = useState();
 
   const fecthUserInfo = useCallback(() => {

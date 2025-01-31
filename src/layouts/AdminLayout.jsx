@@ -55,7 +55,7 @@ const Component = ({ children }) => {
         </b>
       </main>
     ) : (
-      <main className='w-full h-full min-h-screen sm:h-screen background_img_2 bg-[#f0f2f5]'>
+      <main className='min-h-screen bg-white'>
         <Sidebar
           smallMenu={smallMenu}
           smallMenuHandler={smallMenuHandler}
@@ -65,18 +65,15 @@ const Component = ({ children }) => {
           className={[
             'my_effect sm:absolute sm:h-screen overflow-auto p-5',
             smallMenu
-              ? 'left-small_menu sm:w-adn_small_content'
-              : 'left-menu sm:pl-0 sm:pr-5 sm:w-adn_content',
+              ? 'left-small_menu sm:w-adn_small_content pl-8'
+              : 'left-menu sm:w-adn_content',
           ].join(' ')}
-          style={{ minHeight: 'calc(100vh - 60px)' }}
         >
           {children}
         </div>
       </main>
     );
   }
-
-  return <main className='w-full h-screen background_img_2 bg-[#f0f2f5]' />;
 };
 
 const AdminLayout = ({ children }) => {

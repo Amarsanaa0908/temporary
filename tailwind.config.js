@@ -11,6 +11,14 @@ module.exports = {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    borderWidth: {
+      // Notice we do NOT define "2px" (border-2) here, so Tailwind won't generate it
+      DEFAULT: '2px',
+      0: '0px',
+      4: '4px',
+      8: '8px',
+    },
+
     extend: {
       fontFamily: {
         sans: ['Golos Text', 'sans-serif'],
@@ -21,6 +29,9 @@ module.exports = {
       },
       borderRadius: {
         4.5: '1.125rem', // 18px = 1.125rem
+      },
+      borderColor: {
+        DEFAULT: 'var(--light-grey-color)',
       },
       /* left, top, right, bottom */
       inset: {

@@ -3,26 +3,18 @@
 import { useState } from 'react';
 import { getIfEmpty } from '@/lib/helper';
 import { FormElement, Modal } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
 import { callPost } from '@/axios/api';
 
 const ConfirmNewPhone = ({ newPhoneNumber, open, setOpen }) => {
-  const { setReload, fecthUserInfo } = useMainContext();
-
   const [code, setCode] = useState('');
 
   const saveOnClick = () => {
-    setReload(true);
-
     callPost('/phone/new/confirm', {
       code: code,
     }).then((res) => {
-      if (res.status) {
-        fecthUserInfo();
+      if (res?.status) {
         setOpen(false);
       }
-
-      setReload(false);
     });
   };
 

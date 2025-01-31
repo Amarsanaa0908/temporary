@@ -9,7 +9,6 @@ import {
   PiUserListBold,
 } from 'react-icons/pi';
 import { useBaseContext } from '@/context/BaseContext';
-import { useMainContext } from '@/context/MainContext';
 import {
   destroyTokens,
   getUserRole,
@@ -21,7 +20,6 @@ import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
 const Header = ({ onFreePromo }) => {
   const { isUser, setIsUser } = useBaseContext();
-  const { setReload } = useMainContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -50,7 +48,6 @@ const Header = ({ onFreePromo }) => {
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
       yesOnClick: () => {
-        setReload(true);
         destroyTokens();
       },
     });
@@ -105,7 +102,9 @@ const Header = ({ onFreePromo }) => {
 
       {token ? (
         <>
-          {userStatus === 'STATUS_FILE' || userStatus === 'STATUS_REGISTER' ? (
+          {userStatus === 'STATUS_REGISTER' ||
+          userStatus === 'STATUS_FILE' ||
+          userStatus === 'STATUS_FILE_CHECK' ? (
             <Tooltip
               content='Системээс гарах'
               placement='right'

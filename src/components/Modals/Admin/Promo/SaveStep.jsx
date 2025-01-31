@@ -145,7 +145,7 @@ const SaveStep = ({
           </span>
 
           {generateType === 'system' && (
-            <ul className='max-h-32 overflow-scroll flex flex-wrap gap-2 border-2 rounded-xl px-2 py-3'>
+            <ul className='max-h-32 overflow-scroll flex flex-wrap gap-2 border rounded-xl px-2 py-3'>
               {codes.map((code) => (
                 <li
                   key={createUUID()}
@@ -335,7 +335,7 @@ const SaveStep = ({
               };
 
               return (
-                <div className='w-full max-h-32 overflow-scroll flex flex-wrap gap-2 border-2 rounded-xl px-2 py-3'>
+                <div className='w-full max-h-32 overflow-scroll flex flex-wrap gap-2 border rounded-xl px-2 py-3'>
                   {choseUsers?.map((user) => (
                     <p
                       key={createUUID()}
@@ -343,14 +343,13 @@ const SaveStep = ({
                     >
                       {user}
                       <button
-                        className='normal_btn h-fit border-0 p-0'
+                        className='normal_btn h-fit border p-0'
                         onClick={() => removeUsersHandler(user, onChange)}
                       >
                         <IoClose />
                       </button>
                     </p>
                   ))}
-
                   <input
                     key={createUUID()}
                     className='no_arrow w-24 h-7'

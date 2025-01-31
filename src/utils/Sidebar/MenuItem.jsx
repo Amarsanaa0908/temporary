@@ -13,8 +13,7 @@ const MenuItem = ({
   link,
   subMenu = [],
   fromSub = false,
-  MIN_ICON_WIDTH,
-  SMALL_MIN_ICON_WIDTH,
+  ICON_MIN_WIDTH,
 }) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -75,13 +74,18 @@ const MenuItem = ({
   };
 
   return (
-    <div className='overflow-hidden px-2'>
+    <div className={['overflow-hidden', smallMenu ? 'px-4' : 'px-2'].join(' ')}>
       <button
         className={[
           'text_btn w-full hover:bg-[#F6F0FF] disabled:bg-transparent',
           checkMenuIsActive() ? 'text-primary' : '',
           checkEnabledLink() ? '' : '!text-zinc-400',
           subMenu.length > 0 ? 'pr-2' : '',
+          isOpenMenu
+            ? `bg-zinc-100/60 ${
+                smallMenu ? 'group-hover/menu:rounded-b-none' : 'rounded-b-none'
+              }`
+            : '',
           fromSub ? 'py-[6px]' : 'py-2',
         ].join(' ')}
         disabled={!checkEnabledLink()}
@@ -96,7 +100,8 @@ const MenuItem = ({
             <span
               className={[
                 'my_effect flex justify-center',
-                smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                ICON_MIN_WIDTH,
+                smallMenu ? 'mr-4 group-hover/menu:mr-0' : '',
               ].join(' ')}
             >
               <GetMenuIcon
@@ -123,9 +128,10 @@ const MenuItem = ({
       {subMenu.length > 0 && (
         <div
           className={[
-            'w-full flex-col gap-1',
-            isOpenMenu ? 'flex' : 'hidden',
-            smallMenu ? 'pl-8 sm:pl-[58px] pb-2' : 'pl-8',
+            'my_effect w-full flex-col gap-1 rounded-b-xl bg-zinc-100/60 pb-2 pl-8',
+            isOpenMenu
+              ? `${smallMenu ? 'hidden group-hover/menu:flex' : ''}`
+              : 'hidden',
           ].join(' ')}
         >
           {subMenu.map((item) => (

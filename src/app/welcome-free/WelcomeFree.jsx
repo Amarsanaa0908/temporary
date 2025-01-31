@@ -93,7 +93,7 @@ const WelcomeFree = ({ title }) => {
             </p>
 
             <a
-              className='block w-fit bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text text-transparent border-2 border-[#333333] rounded-full px-3 py-1 mt-2 ml-auto'
+              className='block w-fit bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text text-transparent border rounded-full px-3 py-1 mt-2 ml-auto'
               href={`tel:${CONTACT_PHONE}`}
             >
               {CONTACT_PHONE}

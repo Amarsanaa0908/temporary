@@ -41,7 +41,7 @@ const EditTimeOrder = ({
   setStepDone,
   setCurrentStep,
 }) => {
-  const { userInfo, setReload, fecthUserInfo } = useMainContext();
+  const { userInfo } = useMainContext();
 
   const [bankList, setBankList] = useState([]);
 
@@ -143,7 +143,6 @@ const EditTimeOrder = ({
             Notification.error({ desc: res.msg[0] });
           }
 
-          fecthUserInfo();
           setIsLoading(false);
         });
       }
@@ -167,7 +166,6 @@ const EditTimeOrder = ({
           onClose();
         }
 
-        fecthUserInfo();
         setIsLoading(false);
       });
     }
@@ -179,7 +177,6 @@ const EditTimeOrder = ({
       !userInfo?.accountNumber &&
       !userInfo?.accountName
     ) {
-      setReload(true);
       setStepDone(true);
       setCurrentStep(4);
 

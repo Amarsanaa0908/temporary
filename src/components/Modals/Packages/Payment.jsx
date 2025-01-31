@@ -9,7 +9,7 @@ const Payment = ({ data, open, setOpen }) => {
       open={open}
       onClose={() => setOpen(false)}
     >
-      <div className='bg-red-100 border-2 border-red-400 rounded-xl p-4.5 mb-6'>
+      <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 mb-6'>
         <b className='text-red-500'>Анхааруулга</b>
 
         <p>
