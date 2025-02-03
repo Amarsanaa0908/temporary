@@ -62,7 +62,7 @@ const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
           href='/'
         >
           <Photo
-            className='h-8'
+            className='w-32'
             image='/images/logo_black_name.svg'
             noIMG_URL
           />
