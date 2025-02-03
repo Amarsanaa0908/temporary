@@ -20,6 +20,17 @@ module.exports = {
     },
 
     extend: {
+      animation: {
+        bell: 'bell 0.4s ease-in-out infinite',
+      },
+      keyframes: {
+        bell: {
+          '0%, 100%': { transform: 'rotate(0deg)' },
+          '25%': { transform: 'rotate(10deg)' },
+          '75%': { transform: 'rotate(-10deg)' },
+        },
+      },
+
       fontFamily: {
         sans: ['Golos Text', 'sans-serif'],
         second: ['Montserrat', 'sans'],

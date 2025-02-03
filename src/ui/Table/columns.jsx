@@ -13,76 +13,85 @@ const getStatus = (value) => {
 
   switch (value) {
     case 'NEW':
-      _status = `${'Шинэ'.toUpperCase()}`;
+      _status = 'Шинэ'.toUpperCase();
       break;
     case 'ACTIVE':
-      _status = `${'Идэвхтэй'.toUpperCase()}`;
+      _status = 'Идэвхтэй'.toUpperCase();
       break;
     case 'ACCEPTED':
-      _status = `${'Зөвшөөрсөн'.toUpperCase()}`;
+      _status = 'Зөвшөөрсөн'.toUpperCase();
       break;
     case 'SOON':
     case 'PENDING':
-      _status = `${'Хүлээгдэж буй'.toUpperCase()}`;
+      _status = 'Хүлээгдэж буй'.toUpperCase();
       break;
     case 'EXPIRED':
-      _status = `${'Хугацаа дууссан'.toUpperCase()}`;
+      _status = 'Хугацаа дууссан'.toUpperCase();
       break;
     case 'CANCELLED':
-      _status = `${'Цуцалсан'.toUpperCase()}`;
+      _status = 'Цуцалсан'.toUpperCase();
+      break;
+    case 'DELETED':
+      _status = 'Утгасан'.toUpperCase();
       break;
     case 'QUIT':
-      _status = `${'Ажлаас хассан'.toUpperCase()}`;
+      _status = 'Ажлаас хассан'.toUpperCase();
       break;
     case 'REJECTED':
     case 'DENIED':
-      _status = `${'Татгалзсан'.toUpperCase()}`;
+      _status = 'Татгалзсан'.toUpperCase();
       break;
   }
 
   switch (_status) {
-    case 'Шинэ':
-    case `${'Шинэ'.toUpperCase()}`:
-    case 'Ирсэн':
-    case `${'Ирсэн'.toUpperCase()}`:
+    case 'Тийм':
+    case 'Тийм'.toUpperCase():
     case 'Биелсэн':
-    case `${'Биелсэн'.toUpperCase()}`:
+    case 'Биелсэн'.toUpperCase():
     case 'Зөвшөөрсөн':
-    case `${'Зөвшөөрсөн'.toUpperCase()}`:
+    case 'Зөвшөөрсөн'.toUpperCase():
     case 'Зөвшөөрөгдсөн':
-    case `${'Зөвшөөрөгдсөн'.toUpperCase()}`:
+    case 'Зөвшөөрөгдсөн'.toUpperCase():
+    case 'Идэвхтэй':
+    case 'Идэвхтэй'.toUpperCase():
       bgColor = '#87d068'; // green
       break;
 
-    case 'Идэвхтэй':
-    case `${'Идэвхтэй'.toUpperCase()}`:
+    case 'Шинэ':
+    case 'Шинэ'.toUpperCase():
     case 'Явуулсан':
-    case `${'Явуулсан'.toUpperCase()}`:
+    case 'Явуулсан'.toUpperCase():
+    case 'Ирсэн':
+    case 'Ирсэн'.toUpperCase():
       bgColor = '#1e90ff'; // blue
       break;
 
     case 'Хугацаа дууссан':
-    case `${'Хугацаа дууссан'.toUpperCase()}`:
+    case 'Хугацаа дууссан'.toUpperCase():
     case 'Татгалзсан':
-    case `${'Татгалзсан'.toUpperCase()}`:
+    case 'Татгалзсан'.toUpperCase():
+    case 'Ирээгүй':
+    case 'Ирээгүй'.toUpperCase():
+    case 'Ажлаас хассан':
+    case 'Ажлаас хассан'.toUpperCase():
       bgColor = 'var(--dark-color)';
       break;
 
+    case 'Утгасан':
+    case 'Утгасан'.toUpperCase():
     case 'Цуцлагдсан':
-    case `${'Цуцлагдсан'.toUpperCase()}`:
+    case 'Цуцлагдсан'.toUpperCase():
     case 'Цуцалсан':
-    case `${'Цуцалсан'.toUpperCase()}`:
-    case 'Ирээгүй':
-    case `${'Ирээгүй'.toUpperCase()}`:
+    case 'Цуцалсан'.toUpperCase():
       bgColor = '#ff5252'; // red
       break;
 
     case 'Төлбөр хүлээгдэж буй':
-    case `${'Төлбөр хүлээгдэж буй'.toUpperCase()}`:
-    case 'Ажлаас хассан':
-    case `${'Ажлаас хассан'.toUpperCase()}`:
+    case 'Төлбөр хүлээгдэж буй'.toUpperCase():
     case 'Хүлээгдэж буй':
-    case `${'Хүлээгдэж буй'.toUpperCase()}`:
+    case 'Хүлээгдэж буй'.toUpperCase():
+    case 'Холбогдож чадаагүй':
+    case 'Холбогдож чадаагүй'.toUpperCase():
       bgColor = '#ffa500'; // orange
       break;
 

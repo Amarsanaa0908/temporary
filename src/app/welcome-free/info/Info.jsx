@@ -24,7 +24,7 @@ const Info = ({ title }) => {
       <BaseLayout onFreePromo>
         <div className='mx-1 md:mx-4.5 lg:mx-24'>
           <div className='h-home_top grid place-content-center text-center'>
-            <span className='flex justify-center flex-wrap lg:gap-2 text-3xl lg:text-4xl font-bold'>
+            <span className='flex justify-center flex-wrap gap-2 text-3xl lg:text-4xl font-bold'>
               <p className='bg-[linear-gradient(180deg,#b947ff,#4a19d6,#33b3ca)] bg-clip-text text-transparent'>
                 {cutTitle(2).firstStr}
               </p>

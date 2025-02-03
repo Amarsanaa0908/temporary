@@ -245,26 +245,23 @@ const EditProfile = ({
       onClose={closeHandler}
     >
       {which === 'password' && (
-        <div>
-          <FormElement
-            label='Хуучин нууц үг давтах'
-            message={errors.old_password?.message}
-          >
-            <Controller
-              name='old_password'
-              control={control}
-              defaultValue={data && data[which]}
-              render={({ field }) => (
-                <InputPassword
-                  id='old_password'
-                  alert={errors.old_password}
-                  {...field}
-                />
-              )}
-            />
-          </FormElement>
-          <button className='text_btn'>Баталгаажуулах код авах</button>
-        </div>
+        <FormElement
+          label='Хуучин нууц үг давтах'
+          message={errors.old_password?.message}
+        >
+          <Controller
+            name='old_password'
+            control={control}
+            defaultValue={data && data[which]}
+            render={({ field }) => (
+              <InputPassword
+                id='old_password'
+                alert={errors.old_password}
+                {...field}
+              />
+            )}
+          />
+        </FormElement>
       )}
 
       {which === 'phoneNumber' ? (

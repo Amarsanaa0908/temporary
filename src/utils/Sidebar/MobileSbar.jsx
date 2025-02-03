@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { LuMenu } from 'react-icons/lu';
+import { USER_STATUS } from '@/lib/constants';
+import { getUserStatus } from '@/lib/auth';
 import { Photo } from '@/ui';
 import { DollIcon, LogoutIcon, WalletPackageIcon } from '../icons';
 
@@ -10,7 +12,7 @@ const MobileSbar = ({
   profile,
   lastName,
   firstName,
-  badgeNumber,
+  renderBadgeNumber,
   menu,
   showPackage,
   logoutHandler,
@@ -43,8 +45,27 @@ const MobileSbar = ({
               className='normal_btn click_effect relative w-8 h-8 grid place-content-center rounded-xl'
               href='/notification'
             >
-              <DollIcon />
-              {badgeNumber}
+              <span
+                className={renderBadgeNumber()?.count ? 'animate-bell' : ''}
+              >
+                <DollIcon
+                  color={
+                    pathname === '/notification'
+                      ? 'var(--primary-color)'
+                      : `var(${
+                          getUserStatus() === USER_STATUS.unpaid
+                            ? '--dark-grey-color'
+                            : '--dark-color'
+                        })`
+                  }
+                  fillColor={
+                    pathname === '/notification'
+                      ? 'var(--primary-color)'
+                      : 'none'
+                  }
+                />
+              </span>
+              {renderBadgeNumber()?.view}
             </Link>
           )}
         </div>

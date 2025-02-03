@@ -186,7 +186,12 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
           </ul>
         </div>
 
-        <ul className='w-fit flex flex-col md:flex-row items-center gap-6 bg-dark text-white rounded-3xl font-second px-8 py-4 mx-auto'>
+        <ul
+          className={[
+            'w-fit flex flex-col items-center gap-6 bg-dark text-white rounded-3xl font-second px-8 py-4 mx-auto',
+            String(pathname).includes('admin') ? 'lg:flex-row' : 'md:flex-row',
+          ].join(' ')}
+        >
           <li className='flex gap-1 items-end font-thin'>
             <p className='text-6xl leading-none'>{TIME.days}</p>
             <p className='text-sm leading-loose'>өдөр</p>

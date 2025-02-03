@@ -315,7 +315,7 @@ const Order = ({ title }) => {
                 </button>
               </span>
 
-              <span className='flex gap-2'>
+              <span className='flex flex-wrap gap-2'>
                 <FilterPopover
                   filterService={filterService}
                   hideService={timeFilter === TIME_FILTER_MONTH}

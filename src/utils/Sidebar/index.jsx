@@ -80,20 +80,29 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   };
 
   const renderBadgeNumber = () => {
-    let badge;
+    let count;
 
     if (userInfo?.cnt > 0) {
       const { cnt } = userInfo;
 
-      badge = cnt > 9 ? '9+' : cnt;
+      count = cnt > 9 ? '9+' : cnt;
     }
 
-    if (badge) {
-      return (
-        <p className='absolute -top-[6px] -right-[10px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
-          {badge}
-        </p>
-      );
+    if (count) {
+      return {
+        count,
+        view: (
+          <p className='absolute -top-[6px] -right-[10px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
+            <span
+              className={
+                smallMenu && userInfo?.cnt > 0 ? 'sm:animate-bell' : ''
+              }
+            >
+              {count}
+            </span>
+          </p>
+        ),
+      };
     }
   };
 
@@ -179,7 +188,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
         profile={userInfo?.profileImage}
         firstName={userInfo?.firstName}
         lastName={userInfo?.lastName}
-        badgeNumber={renderBadgeNumber()}
+        renderBadgeNumber={renderBadgeNumber}
         menu={renderMenu()}
         showPackage={showPackageChecker()}
         userLevel={renderUserLevel}
@@ -219,9 +228,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 <Link
                   className={[
                     'normal_btn relative w-8 h-8 grid place-content-center rounded-xl hover:border-primary',
-                    pathname === '/notification'
-                      ? 'bg-primary/50 border-primary/10'
-                      : '',
+
                     getUserStatus() === USER_STATUS.unpaid
                       ? 'cursor-not-allowed'
                       : 'click_effect',
@@ -231,18 +238,25 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                     getUserStatus() === USER_STATUS.unpaid && e.preventDefault()
                   }
                 >
-                  <DollIcon
-                    color={
-                      pathname === '/notification'
-                        ? 'white'
-                        : `var(${
-                            getUserStatus() === USER_STATUS.unpaid
-                              ? '--dark-grey-color'
-                              : '--dark-color'
-                          })`
-                    }
-                  />
-                  {renderBadgeNumber()}
+                  <span className={userInfo?.cnt > 0 ? 'animate-bell' : ''}>
+                    <DollIcon
+                      color={
+                        pathname === '/notification'
+                          ? 'var(--primary-color)'
+                          : `var(${
+                              getUserStatus() === USER_STATUS.unpaid
+                                ? '--dark-grey-color'
+                                : '--dark-color'
+                            })`
+                      }
+                      fillColor={
+                        pathname === '/notification'
+                          ? 'var(--primary-color)'
+                          : 'none'
+                      }
+                    />
+                  </span>
+                  {renderBadgeNumber()?.view}
                 </Link>
               )}
 
@@ -258,7 +272,9 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   rotate={smallMenu ? 'right' : ''}
                 />
 
-                {smallMenu && role !== 'SUPER_ADMIN' && renderBadgeNumber()}
+                {smallMenu &&
+                  role !== 'SUPER_ADMIN' &&
+                  renderBadgeNumber()?.view}
               </button>
             </div>
           </div>
@@ -270,8 +286,12 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 ? 'hover:w-[280px] rounded-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
                 : '',
             ].join(' ')}
-            /* calc(VH - [sidebar's Y padding] - [header's height] - [footer's height]) */
-            style={{ height: 'calc(100vh - 44px - 50px - 160px)' }}
+            style={{
+              /* calc(100vh - [sidebar's Y padding] - [header's height] - [footer's height]) */
+              height: `calc(100vh - 44px - 50px - ${
+                showPackageChecker() ? '160px' : '120px'
+              })`,
+            }}
           >
             <div className='flex flex-col gap-1'>{renderMenu()}</div>
           </div>
@@ -317,6 +337,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 <span className='font-light'>Багцын мэдээлэл</span>
               </Link>
             )}
+
             <button
               className='text_btn group w-full justify-start overflow-hidden text-sm py-2 mt-2 hover:bg-orange-400'
               onClick={logoutHandler}

@@ -19,7 +19,7 @@ const Box = ({
       {(title || subtitle || right) && (
         <div
           className={[
-            'flex flex-col lg:flex-row justify-between lg:items-center px-4.5 pt-4.5',
+            'flex flex-col sm:flex-row justify-between sm:items-center flex-wrap gap-2 px-4.5 pt-4.5',
             noDivider ? '' : 'border-b pb-4.5',
           ].join(' ')}
         >

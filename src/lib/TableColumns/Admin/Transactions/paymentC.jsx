@@ -29,13 +29,13 @@ export const paymentC = [
 
       switch (getValue()) {
         case 'Сараар':
-          bgColor = 'blue';
+          bgColor = 'hotpink';
           break;
         case 'Улирлаар':
-          bgColor = 'green';
+          bgColor = 'plum';
           break;
         case 'Жилээр':
-          bgColor = 'purple';
+          bgColor = 'darkorchid';
           break;
       }
 
