@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
-import { useMainContext } from '@/context/MainContext';
+import { USER_STATUS } from '@/lib/constants';
 import { getUserRole, getUserStatus } from '@/lib/auth';
+import { useMainContext } from '@/context/MainContext';
 import {
   IdCardIcon,
   KeyIcon,
@@ -148,10 +149,10 @@ const Profile = ({ title }) => {
               <button
                 className={[
                   'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
-                  userStatus === 'STATUS_FILE' ? '' : 'pointer-events-none',
+                  userStatus === USER_STATUS.file ? '' : 'pointer-events-none',
                 ].join(' ')}
                 onClick={() =>
-                  userStatus === 'STATUS_FILE' &&
+                  userStatus === USER_STATUS.file &&
                   router.push('/register/verification')
                 }
               >
@@ -163,12 +164,12 @@ const Profile = ({ title }) => {
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
                 <p
                   className={
-                    userStatus === 'STATUS_FILE'
+                    userStatus === USER_STATUS.file
                       ? 'text-main_orange'
                       : 'text-primary'
                   }
                 >
-                  {userStatus === 'STATUS_FILE'
+                  {userStatus === USER_STATUS.file
                     ? 'Баталгаажуулах'
                     : 'Баталгаажсан'}
                 </p>

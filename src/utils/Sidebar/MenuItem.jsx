@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { GoChevronDown, GoDotFill } from 'react-icons/go';
+import { USER_STATUS } from '@/lib/constants';
 import { getUserRole, getUserStatus } from '@/lib/auth';
 import { GetMenuIcon } from '../icons';
 
@@ -30,19 +31,19 @@ const MenuItem = ({
   const checkEnabledLink = () => {
     if (
       link &&
-      ((link === '/settings' && userStatus !== 'STATUS_UNPAID') ||
-        (link === '/package-info' && userStatus !== 'STATUS_UNPAID'))
+      ((link === '/settings' && userStatus !== USER_STATUS.unpaid) ||
+        (link === '/package-info' && userStatus !== USER_STATUS.unpaid))
     ) {
       return true;
     }
 
     if (
-      userStatus === 'STATUS_INFO' ||
-      userStatus === 'STATUS_SERVICE' ||
-      userStatus === 'STATUS_EMPLOYEE' ||
-      userStatus === 'STATUS_TIMETABLE' ||
-      userStatus === 'STATUS_ORDER' ||
-      (userStatus === 'STATUS_UNPAID' && role !== 'COMPANY_ADMIN')
+      userStatus === USER_STATUS.info ||
+      userStatus === USER_STATUS.service ||
+      userStatus === USER_STATUS.employee ||
+      userStatus === USER_STATUS.timetable ||
+      userStatus === USER_STATUS.order ||
+      (userStatus === USER_STATUS.unpaid && role !== 'COMPANY_ADMIN')
     ) {
       return false;
     } else {

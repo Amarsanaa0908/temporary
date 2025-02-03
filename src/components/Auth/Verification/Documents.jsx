@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { USER_STATUS } from '@/lib/constants';
 import { createUUID } from '@/lib/helper';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, PhotoUploader, Switch } from '@/ui';
@@ -62,7 +63,7 @@ const Documents = ({ isOrga, setStatus }) => {
 
     callPost(`${apiList.user}/file`, formData).then((res) => {
       if (res?.status) {
-        setStatus('STATUS_FILE_CHECK');
+        setStatus(USER_STATUS.fileCheck);
       }
 
       setIsLoading(false);

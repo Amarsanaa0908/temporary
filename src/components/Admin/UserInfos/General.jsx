@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import moment from 'moment';
+import { dateFormats, USER_STATUS } from '@/lib/constants';
 import { createUUID } from '@/lib/helper';
 import { Modal, Photo, Switch } from '@/ui';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
-import { dateFormats } from '@/lib/constants';
 import { apiList, callGet, callPatch } from '@/axios/api';
 
 const General = ({ userID, setUserType }) => {
@@ -20,7 +20,7 @@ const General = ({ userID, setUserType }) => {
         (res) => {
           if (res?.items?.length > 0) {
             setData(res.items[0]);
-            setIsChecked(res.items[0].statusCode === 'STATUS_NORMAL');
+            setIsChecked(res.items[0].statusCode === USER_STATUS.normal);
 
             setUserType(res?.items[0].typeCode);
           }

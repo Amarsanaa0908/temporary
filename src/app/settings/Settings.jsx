@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { USER_STATUS } from '@/lib/constants';
+import { getUserStatus } from '@/lib/auth';
 import {
   CalendarIcon,
   DollIcon,
@@ -11,7 +13,6 @@ import {
 } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { useMainContext } from '@/context/MainContext';
-import { getUserStatus } from '@/lib/auth';
 import { Steps } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -85,27 +86,27 @@ const Settings = ({ title }) => {
     const userStatus = getUserStatus();
 
     switch (userStatus) {
-      case 'STATUS_INFO':
+      case USER_STATUS.info:
         setCurrentStep(0);
         setOpenedStep(1);
         break;
 
-      case 'STATUS_SERVICE':
+      case USER_STATUS.service:
         setOrgaDone(true);
         setCurrentStep(1);
         break;
 
-      case 'STATUS_EMPLOYEE':
+      case USER_STATUS.employee:
         setServiceDone(true);
         setCurrentStep(2);
         break;
 
-      case 'STATUS_TIMETABLE':
+      case USER_STATUS.timetable:
         setEmpoyeeDone(true);
         setCurrentStep(3);
         break;
 
-      case 'STATUS_ORDER':
+      case USER_STATUS.order:
         setTimeDone(true);
         setCurrentStep(4);
         break;

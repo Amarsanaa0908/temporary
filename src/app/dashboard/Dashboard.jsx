@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { USER_STATUS } from '@/lib/constants';
 import { getUserRole, getUserStatus } from '@/lib/auth';
-import { useMainContext } from '@/context/MainContext';
 import { Select } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet } from '@/axios/api';
 import DashboardLayout from '@/layouts/DashboardLayout';
 import Count from '@/components/Dashboard/Count';
@@ -70,7 +71,7 @@ const Dashboard = ({ title }) => {
   };
 
   return (
-    (userStatus === 'STATUS_UNPAID' && role !== 'COMPANY_ADMIN') || (
+    (userStatus === USER_STATUS.unpaid && role !== 'COMPANY_ADMIN') || (
       <DashboardLayout
         title={title}
         firstName={userInfo?.firstName}

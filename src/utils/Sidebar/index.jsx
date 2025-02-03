@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useMainContext } from '@/context/MainContext';
+import { USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getUserStatus } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
 import { Modal, Photo } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import {
   ChevronDoubleArrow,
   LogoutIcon,
@@ -221,13 +222,13 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                     pathname === '/notification'
                       ? 'bg-primary/50 border-primary/10'
                       : '',
-                    getUserStatus() === 'STATUS_UNPAID'
+                    getUserStatus() === USER_STATUS.unpaid
                       ? 'cursor-not-allowed'
                       : 'click_effect',
                   ].join(' ')}
                   href='/notification'
                   onClick={(e) =>
-                    getUserStatus() === 'STATUS_UNPAID' && e.preventDefault()
+                    getUserStatus() === USER_STATUS.unpaid && e.preventDefault()
                   }
                 >
                   <DollIcon
@@ -235,7 +236,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                       pathname === '/notification'
                         ? 'white'
                         : `var(${
-                            getUserStatus() === 'STATUS_UNPAID'
+                            getUserStatus() === USER_STATUS.unpaid
                               ? '--dark-grey-color'
                               : '--dark-color'
                           })`
@@ -291,7 +292,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   pathname === '/package-info' ? 'text-primary' : '',
                 ].join(' ')}
                 href={
-                  getUserStatus() === 'STATUS_UNPAID'
+                  getUserStatus() === USER_STATUS.unpaid
                     ? '/payment?type=buy'
                     : '/package-info'
                 }

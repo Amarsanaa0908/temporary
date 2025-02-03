@@ -17,7 +17,7 @@ const WelcomeFree = ({ title }) => {
           href='/'
         >
           <Photo
-            className='h-12 xl:h-16'
+            className='w-32 xl:w-40'
             image='/images/logo_white_name.svg'
             noIMG_URL
           />

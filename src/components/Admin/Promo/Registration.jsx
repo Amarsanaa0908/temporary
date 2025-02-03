@@ -29,7 +29,7 @@ const Registration = () => {
           yesOnClick: async (id) => {
             setIsLoading(true);
 
-            await callDelete(`${apiList.promo}?id=${data.id}`);
+            await callDelete(`${apiList.admin}/promo?id=${data.id}`);
             Modal.hide(id);
 
             setIsLoading(false);

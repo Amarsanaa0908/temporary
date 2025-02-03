@@ -8,7 +8,7 @@ import {
   PiSortAscendingBold,
   PiUserListBold,
 } from 'react-icons/pi';
-import { useBaseContext } from '@/context/BaseContext';
+import { USER_STATUS } from '@/lib/constants';
 import {
   destroyTokens,
   getUserRole,
@@ -16,6 +16,7 @@ import {
   getUserStatus,
 } from '@/lib/auth';
 import { PersonIcon } from './icons';
+import { useBaseContext } from '@/context/BaseContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
 const Header = ({ onFreePromo }) => {
@@ -61,10 +62,10 @@ const Header = ({ onFreePromo }) => {
         onFreePromo ? 'shadow-sm' : 'background_img_1',
       ].join(' ')}
     >
-      <div className='w-full lg:w-auto flex justify-between lg:justify-normal items-center gap-8 '>
+      <div className='w-full lg:w-auto flex justify-between lg:justify-normal items-center gap-8'>
         <Link href='/'>
           <Photo
-            className='h-8'
+            className='w-24'
             image='/images/logo_black_name.svg'
             noIMG_URL
           />
@@ -100,11 +101,45 @@ const Header = ({ onFreePromo }) => {
         </div>
       </div>
 
+      <div className='lg:hidden ml-4.5'>
+        <Popover
+          content={
+            <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
+              <PiSortAscendingBold size={20} />
+            </button>
+          }
+        >
+          <div className='flex flex-col gap-2 text-sm py-1'>
+            <Link
+              className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+              href='/welcome-free/info'
+            >
+              Үнэ
+            </Link>
+
+            <Link
+              className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+              href='/welcome-free'
+            >
+              Урамшуулал
+            </Link>
+
+            <Link
+              className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+              href='https://onelink.to/5ttqsq'
+              target='_blank'
+            >
+              Апп татах
+            </Link>
+          </div>
+        </Popover>
+      </div>
+
       {token ? (
         <>
-          {userStatus === 'STATUS_REGISTER' ||
-          userStatus === 'STATUS_FILE' ||
-          userStatus === 'STATUS_FILE_CHECK' ? (
+          {userStatus === USER_STATUS.register ||
+          userStatus === USER_STATUS.file ||
+          userStatus === USER_STATUS.fileCheck ? (
             <Tooltip
               content='Системээс гарах'
               placement='right'
@@ -175,40 +210,6 @@ const Header = ({ onFreePromo }) => {
               )}
             </div>
           )}
-
-          <div className='lg:hidden ml-4.5'>
-            <Popover
-              content={
-                <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
-                  <PiSortAscendingBold size={20} />
-                </button>
-              }
-            >
-              <div className='flex flex-col gap-2 text-sm py-1'>
-                <Link
-                  className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                  href='/welcome-free/info'
-                >
-                  Үнэ
-                </Link>
-
-                <Link
-                  className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                  href='/welcome-free'
-                >
-                  Урамшуулал
-                </Link>
-
-                <Link
-                  className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-                  href='https://onelink.to/5ttqsq'
-                  target='_blank'
-                >
-                  Апп татах
-                </Link>
-              </div>
-            </Popover>
-          </div>
 
           {onFreePromo || (
             <div className='lg:hidden'>

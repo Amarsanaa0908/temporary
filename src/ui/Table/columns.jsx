@@ -176,125 +176,129 @@ export const GetColumns = ({
         accessorKey: 'action',
         header: actionHeader,
         enableColumnFilter: false,
-        cell: ({ row: { original: data } }) => (
-          <div className='flex justify-center items-center gap-1 text-[20px]'>
-            {actions.map((action) => {
-              let content;
-              let disabled;
+        cell: ({ row: { original: data } }) => {
+          delete data?.number;
 
-              if (data?.statusCode) {
-                if (
-                  (action.key !== 'NOTE' &&
-                    data.statusCode === 'ORDER_STATUS_DONE') ||
-                  data.statusCode === 'ORDER_STATUS_CANCELLED'
-                ) {
-                  disabled = true;
-                } else {
-                  disabled = false;
+          return (
+            <div className='flex justify-center items-center gap-1 text-[20px]'>
+              {actions.map((action) => {
+                let content;
+                let disabled;
+
+                if (data?.statusCode) {
+                  if (
+                    (action.key !== 'NOTE' &&
+                      data.statusCode === 'ORDER_STATUS_DONE') ||
+                    data.statusCode === 'ORDER_STATUS_CANCELLED'
+                  ) {
+                    disabled = true;
+                  } else {
+                    disabled = false;
+                  }
                 }
-              }
 
-              if (data?.status) {
-                if (
-                  (action.key === 'EDIT' && data.status === 'APPROVED') ||
-                  data.status === 'CANCELLED' ||
-                  data.status === 'SENT' ||
-                  data.status === 'EXPIRED' ||
-                  data.status === 'DENIED' ||
-                  data.status === 'REJECTED' ||
-                  data.status === 'ACCEPTED'
-                ) {
-                  disabled = true;
-                } else {
-                  disabled = false;
+                if (data?.status) {
+                  if (
+                    (action.key === 'EDIT' && data.status === 'APPROVED') ||
+                    data.status === 'CANCELLED' ||
+                    data.status === 'SENT' ||
+                    data.status === 'EXPIRED' ||
+                    data.status === 'DENIED' ||
+                    data.status === 'REJECTED' ||
+                    data.status === 'ACCEPTED'
+                  ) {
+                    disabled = true;
+                  } else {
+                    disabled = false;
+                  }
                 }
-              }
 
-              switch (action.key) {
-                case 'EDIT':
-                  content = (
-                    <Tooltip
-                      key={action.key}
-                      placement='top'
-                      content={
-                        <p className='text-sm text-nowrap'>
-                          {action?.label ? action.label : 'Засах'}
-                        </p>
-                      }
-                    >
-                      <button
-                        className='text_btn click_effect p-[2px] hover:bg-sky-400'
-                        onClick={
-                          actionsHandler
-                            ? () => actionsHandler(action.key, data)
-                            : null
+                switch (action.key) {
+                  case 'EDIT':
+                    content = (
+                      <Tooltip
+                        key={action.key}
+                        placement='top'
+                        content={
+                          <p className='text-sm text-nowrap'>
+                            {action?.label ? action.label : 'Засах'}
+                          </p>
                         }
                       >
-                        <SettingsIcon />
-                      </button>
-                    </Tooltip>
-                  );
-                  break;
+                        <button
+                          className='text_btn click_effect p-[2px] hover:bg-sky-400'
+                          onClick={
+                            actionsHandler
+                              ? () => actionsHandler(action.key, data)
+                              : null
+                          }
+                        >
+                          <SettingsIcon />
+                        </button>
+                      </Tooltip>
+                    );
+                    break;
 
-                case 'DELETE':
-                  content = (
-                    <Tooltip
-                      key={action.key}
-                      placement='top'
-                      content={
-                        <p className='text-sm text-nowrap'>
-                          {action?.label ? action.label : 'Устгах'}
-                        </p>
-                      }
-                    >
-                      <button
-                        className='text_btn click_effect p-[2px] hover:bg-red-500'
-                        onClick={
-                          actionsHandler
-                            ? () => actionsHandler(action.key, data)
-                            : null
+                  case 'DELETE':
+                    content = (
+                      <Tooltip
+                        key={action.key}
+                        placement='top'
+                        content={
+                          <p className='text-sm text-nowrap'>
+                            {action?.label ? action.label : 'Устгах'}
+                          </p>
                         }
                       >
-                        <BinIcon />
-                      </button>
-                    </Tooltip>
-                  );
-                  break;
+                        <button
+                          className='text_btn click_effect p-[2px] hover:bg-red-500'
+                          onClick={
+                            actionsHandler
+                              ? () => actionsHandler(action.key, data)
+                              : null
+                          }
+                        >
+                          <BinIcon />
+                        </button>
+                      </Tooltip>
+                    );
+                    break;
 
-                default:
-                  content = (
-                    <Tooltip
-                      key={action.key}
-                      placement='top'
-                      content={
-                        <p className='text-sm text-nowrap'>{action.label}</p>
-                      }
-                    >
-                      <button
-                        className='text_btn click_effect p-[3px] hover:bg-gray-200 hover:text-dark'
-                        onClick={
-                          actionsHandler
-                            ? () => actionsHandler(action.key, data)
-                            : null
+                  default:
+                    content = (
+                      <Tooltip
+                        key={action.key}
+                        placement='top'
+                        content={
+                          <p className='text-sm text-nowrap'>{action.label}</p>
                         }
                       >
-                        <span className='p-[3px]'>{action.icon}</span>
-                      </button>
-                    </Tooltip>
-                  );
-              }
+                        <button
+                          className='text_btn click_effect p-[3px] hover:bg-gray-200 hover:text-dark'
+                          onClick={
+                            actionsHandler
+                              ? () => actionsHandler(action.key, data)
+                              : null
+                          }
+                        >
+                          <span className='p-[3px]'>{action.icon}</span>
+                        </button>
+                      </Tooltip>
+                    );
+                }
 
-              return (
-                <div
-                  key={createUUID()}
-                  className={disabled ? 'pointer-events-none opacity-30' : ''}
-                >
-                  {content}
-                </div>
-              );
-            })}
-          </div>
-        ),
+                return (
+                  <div
+                    key={createUUID()}
+                    className={disabled ? 'pointer-events-none opacity-30' : ''}
+                  >
+                    {content}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        },
       },
     ];
 

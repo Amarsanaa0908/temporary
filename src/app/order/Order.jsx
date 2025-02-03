@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
-import { dateFormats } from '@/lib/constants';
+import { dateFormats, PLANBY_DEFAULT_SIZE, USER_STATUS } from '@/lib/constants';
 import { getUserStatus } from '@/lib/auth';
-import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
 import { getOrderCalenderAPI, weekToMGL } from '@/lib/helper';
 import { Calendar, Modal, Photo, Popover, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
@@ -83,7 +82,7 @@ const Order = ({ title }) => {
   }, [getDatas]);
 
   const addOnclick = () => {
-    if (userStatus === 'STATUS_INACTIVE') {
+    if (userStatus === USER_STATUS.inactive) {
       Modal.warning({
         width: 520,
         title: 'Таны үйлчилгээний эрхийг хаасан байна',

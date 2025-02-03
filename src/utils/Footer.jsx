@@ -25,7 +25,7 @@ const Footer = () => {
         <li className='flex flex-col gap-1 md:gap-4 lg:gap-6 text-sm'>
           <figure className='w-fit'>
             <Photo
-              className='h-10'
+              className='w-32'
               image='/images/logo_black_name.svg'
               noIMG_URL
             />

@@ -39,7 +39,7 @@ export default function Home() {
       <div className='background_img_2 md:h-home_top flex flex-col'>
         <div className='h-full flex flex-col gap-8 lg:flex-row justify-between items-center px-12 xl:px-[200px]'>
           <div className='pt-8'>
-            <h3 className='text-center md:text-start text-[42px] md:text-[54px] leading-none font-bold'>
+            <h3 className='text-center md:text-start text-[42px] md:text-[54px]'>
               Цаг захиалгын <span className='text-primary'>платформ</span>
             </h3>
 

@@ -111,8 +111,6 @@ body *:disabled::placeholder {
   h4,
   h5,
   h6 {
-    display: inline;
-
     line-height: normal;
     font-weight: bold;
 

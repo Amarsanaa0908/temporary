@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMainContext } from '@/context/MainContext';
+import { USER_STATUS } from './constants';
 import { getToken, getUserRole, getUserStatus } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
 import { Modal } from '@/ui';
@@ -25,19 +26,19 @@ const MiddlewareStatus = ({ children }) => {
       router.push('/login');
     } else if (
       token &&
-      (userStatus === 'STATUS_REGISTER' ||
-        userStatus === 'STATUS_FILE' ||
-        userStatus === 'STATUS_FILE_CHECK')
+      (userStatus === USER_STATUS.register ||
+        userStatus === USER_STATUS.file ||
+        userStatus === USER_STATUS.fileCheck)
     ) {
       setReload(true);
 
       switch (userStatus) {
-        case 'STATUS_REGISTER':
+        case USER_STATUS.register:
           router.push('/register/info');
           break;
 
-        case 'STATUS_FILE':
-        case 'STATUS_FILE_CHECK':
+        case USER_STATUS.file:
+        case USER_STATUS.fileCheck:
           router.push('/register/verification');
           break;
       }
@@ -62,7 +63,7 @@ const MiddlewareStatus = ({ children }) => {
 
   const handleStatusActions = () => {
     switch (getUserStatus()) {
-      case 'STATUS_FIRST_LOGIN':
+      case USER_STATUS.firstLogin:
         Modal.warning({
           title: 'Timex.mn-д тавтай морилно уу',
           content:
@@ -73,7 +74,7 @@ const MiddlewareStatus = ({ children }) => {
         });
         break;
 
-      case 'STATUS_UNPAID':
+      case USER_STATUS.unpaid:
         if (
           getUserRole() !== 'COMPANY_ADMIN' &&
           pathname !== '/payment' &&
@@ -95,7 +96,7 @@ const MiddlewareStatus = ({ children }) => {
         }
         break;
 
-      case 'STATUS_CONTRACT':
+      case USER_STATUS.contract:
         Modal.warning({
           title: 'Таны үйлчилгээний эрх нээгдээгүй байна',
           content: (
@@ -122,7 +123,7 @@ const MiddlewareStatus = ({ children }) => {
   };
 
   useEffect(() => {
-    if (getUserStatus() === 'STATUS_REGISTER' && pathname === '/dashboard') {
+    if (getUserStatus() === USER_STATUS.register && pathname === '/dashboard') {
       router.push('/register/info');
     }
 
@@ -130,17 +131,18 @@ const MiddlewareStatus = ({ children }) => {
       // if (
       //   getToken() &&
       //   ![
-      //     'STATUS_NORMAL',
-      //     'STATUS_CONTRACT',
-      //     'STATUS_UNPAID',
+      //     USER_STATUS.normal,
+      //     USER_STATUS.contract,
+      //     USER_STATUS.unpaid,
+      //     USER_STATUS.register,
+      //     USER_STATUS.inactive,
+
       //     /* ======== SETTINGS [start] ======== */
-      //     'STATUS_INFO',
-      //     'STATUS_SERVICE',
-      //     'STATUS_EMPLOYEE',
-      //     'STATUS_TIMETABLE',
-      //     'STATUS_ORDER',
-      //     'STATUS_REGISTER',
-      //     'STATUS_INACTIVE',
+      //     USER_STATUS.info,
+      //     USER_STATUS.service,
+      //     USER_STATUS.employee,
+      //     USER_STATUS.timetable,
+      //     USER_STATUS.order,
       //     /* ======== SETTINGS [end] ========== */
       //   ].includes(getUserStatus())
       // ) {

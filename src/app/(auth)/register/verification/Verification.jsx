@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { USER_STATUS } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
@@ -34,20 +35,20 @@ const Verification = () => {
 
   useEffect(() => {
     switch (status) {
-      case 'STATUS_FIRST_LOGIN':
-      case 'STATUS_ORG_CONFIRM':
-      case 'STATUS_PENDING':
-      case 'STATUS_UNPAID':
-      case 'STATUS_CONTRACT':
-      case 'STATUS_INACTVE':
+      case USER_STATUS.firstLogin:
+      case USER_STATUS.orgConfirm:
+      case USER_STATUS.pending:
+      case USER_STATUS.unpaid:
+      case USER_STATUS.contract:
+      case USER_STATUS.inactive:
         router.push((role === 'SUPER_ADMIN' ? '/admin' : '') + '/dashboard');
         break;
 
-      case 'STATUS_INFO':
-      case 'STATUS_SERVICE':
-      case 'STATUS_EMPLOYEE':
-      case 'STATUS_TIMETABLE':
-      case 'STATUS_ORDER':
+      case USER_STATUS.info:
+      case USER_STATUS.service:
+      case USER_STATUS.employee:
+      case USER_STATUS.timetable:
+      case USER_STATUS.order:
         router.push('/settings');
         break;
     }
@@ -55,11 +56,11 @@ const Verification = () => {
 
   const renderContent = () => {
     switch (status) {
-      case 'STATUS_FILE_CHECK':
+      case USER_STATUS.fileCheck:
         return <FileCheck />;
 
-      case 'STATUS_NORMAL':
-      case 'STATUS_FILE':
+      case USER_STATUS.file:
+      case USER_STATUS.normal:
         return (
           <Documents
             isOrga={isOrga}
