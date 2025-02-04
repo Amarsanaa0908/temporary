@@ -48,8 +48,8 @@ const MyPackage = () => {
         },
         text3: {
           icon: <TransactionIcon />,
-          title: 'Гүйлгээний тайлан харах эрх’',
-          text: 'Timex дээр хийгдсэн гүйлгээ бүр’',
+          title: 'Гүйлгээний тайлан харах эрх',
+          text: 'Timex дээр хийгдсэн гүйлгээ бүр',
         },
       };
     }
@@ -124,7 +124,7 @@ const MyPackage = () => {
   return (
     <div className='grid lg:grid-cols-2 xl:grid-cols-3 gap-4.5'>
       {data?.packageName && data?.packagePrice && data?.interval && (
-        <div className='lg:col-span-2 xl:col-span-1 flex flex-col gap-2 border-2 rounded-3xl p-4.5'>
+        <div className='lg:col-span-2 xl:col-span-1 flex flex-col gap-2 border rounded-3xl p-4.5'>
           {String(data.packageName).includes('Welcome') ? (
             <div className='w-10 h-10 flex justify-center items-center border rounded-full pr-[2px]'>
               <Photo
@@ -153,17 +153,17 @@ const MyPackage = () => {
 
       {data?.startDate && data?.endDate && data?.remainingDays && (
         <div className='grid grid-cols-2 gap-4.5 text-sm'>
-          <div className='flex flex-col border-2 rounded-3xl p-4.5'>
+          <div className='flex flex-col border rounded-3xl p-4.5'>
             <p className='text-gray-500'>Эхлэх</p>
             <b>{moment(data.startDate).format(dateFormats.WITHOUT_TIME)}</b>
           </div>
 
-          <div className='flex flex-col border-2 rounded-3xl p-4.5'>
+          <div className='flex flex-col border rounded-3xl p-4.5'>
             <p className='text-gray-500'>Дуусах</p>
             <b>{moment(data.endDate).format(dateFormats.WITHOUT_TIME)}</b>
           </div>
 
-          <div className='col-span-2 flex flex-col justify-center items-center border-2 rounded-3xl p-4.5'>
+          <div className='col-span-2 flex flex-col justify-center items-center border rounded-3xl p-4.5'>
             <p className='text-gray-500'>Үлдсэн хугацаа</p>
             <p className='text-primary'>{data.remainingDays} өдөр</p>
           </div>

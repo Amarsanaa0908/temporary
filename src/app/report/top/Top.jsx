@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
-import { ADMIN_TYPES } from '@/lib/constants';
 import { topC } from '@/lib/TableColumns/Report/topC';
 import Box from '@/utils/Box';
 import ReportTable from '@/utils/ReportTable';
@@ -51,7 +51,7 @@ const Top = ({ title }) => {
       },
     ];
 
-    if (role === ADMIN_TYPES.company) {
+    if (role === USER_ROLES.company) {
       FILTERS.unshift({
         required: true,
         key: 'branch',

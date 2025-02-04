@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getUserStatus } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
 import { Modal, Photo } from '@/ui';
@@ -26,12 +26,9 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
   const { userInfo, fecthUserInfo } = useMainContext();
 
-  const [role, setRole] = useState('');
   const [menu, setMenu] = useState([]);
 
   useEffect(() => {
-    setRole(getUserRole());
-
     fecthUserInfo();
     fetchMenu(setMenu);
   }, [fecthUserInfo, fetchMenu]);
@@ -60,15 +57,11 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   };
 
   const showPackageChecker = () => {
-    if (
-      role === 'INDIVIDUAL_ADMIN' ||
-      role === 'BRANCH_ADMIN' ||
-      role === 'ORGANIZATION_ADMIN'
-    ) {
-      return true;
-    } else {
-      return false;
-    }
+    return (
+      getUserRole() === USER_ROLES.organization ||
+      getUserRole() === USER_ROLES.branch ||
+      getUserRole() === USER_ROLES.individual
+    );
   };
 
   const logoutHandler = () => {
@@ -184,7 +177,6 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   return (
     <>
       <MobileSbar
-        role={role}
         profile={userInfo?.profileImage}
         firstName={userInfo?.firstName}
         lastName={userInfo?.lastName}
@@ -224,18 +216,20 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             </Link>
 
             <div className='flex items-center gap-2'>
-              {role === 'SUPER_ADMIN' || smallMenu || (
+              {getUserRole() === USER_ROLES.super || smallMenu || (
                 <Link
                   className={[
                     'normal_btn relative w-8 h-8 grid place-content-center rounded-xl hover:border-primary',
-
+                    getUserRole() !== USER_ROLES.company &&
                     getUserStatus() === USER_STATUS.unpaid
                       ? 'cursor-not-allowed'
                       : 'click_effect',
                   ].join(' ')}
                   href='/notification'
                   onClick={(e) =>
-                    getUserStatus() === USER_STATUS.unpaid && e.preventDefault()
+                    getUserRole() !== USER_ROLES.company &&
+                    getUserStatus() === USER_STATUS.unpaid &&
+                    e.preventDefault()
                   }
                 >
                   <span className={userInfo?.cnt > 0 ? 'animate-bell' : ''}>
@@ -244,6 +238,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                         pathname === '/notification'
                           ? 'var(--primary-color)'
                           : `var(${
+                              getUserRole() !== USER_ROLES.company &&
                               getUserStatus() === USER_STATUS.unpaid
                                 ? '--dark-grey-color'
                                 : '--dark-color'
@@ -273,7 +268,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 />
 
                 {smallMenu &&
-                  role !== 'SUPER_ADMIN' &&
+                  getUserRole() !== USER_ROLES.super &&
                   renderBadgeNumber()?.view}
               </button>
             </div>
@@ -385,7 +380,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
                 <span className='w-40 flex flex-col'>
                   <p className='truncate'>
-                    {role === 'SUPER_ADMIN'
+                    {getUserRole() === USER_ROLES.super
                       ? 'SUPER ADMIN'
                       : userInfo?.lastName}
                   </p>
@@ -393,7 +388,10 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 </span>
               </div>
 
-              {role === 'SUPER_ADMIN' || smallMenu || renderUserLevel()}
+              {getUserRole() === USER_ROLES.super ||
+                getUserRole() === USER_ROLES.company ||
+                smallMenu ||
+                renderUserLevel()}
             </Link>
           </div>
         </nav>

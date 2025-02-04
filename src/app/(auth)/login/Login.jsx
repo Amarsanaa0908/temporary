@@ -8,6 +8,7 @@ import { RiSmartphoneLine, RiLockPasswordLine } from 'react-icons/ri';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { USER_ROLES } from '@/lib/constants';
 import { sendUserRole, setToken, setUserStatus } from '@/lib/auth';
 import { onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { FormElement, InputPassword, InputPrefix } from '@/ui';
@@ -68,7 +69,7 @@ const Login = ({ title }) => {
           sendUserRole(res.data.roleCode);
           setUserStatus(res.data.status);
 
-          if (res.data.roleCode === 'SUPER_ADMIN') {
+          if (res.data.roleCode === USER_ROLES.super) {
             router.push('/admin/dashboard');
           } else {
             let url = '/dashboard';

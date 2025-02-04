@@ -281,7 +281,7 @@ const ActionDrawer = ({
           type === 'canceling' ? cancelingHandler : saveHandler
         )}
       >
-        <div className='flex flex-col gap-3 sm:px-4.5'>
+        <div className='flex flex-col gap-3 '>
           {orderID && (
             <FormElement label='Захиалагчийн нэр'>
               <input

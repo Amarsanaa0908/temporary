@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMainContext } from '@/context/MainContext';
-import { USER_STATUS } from './constants';
+import { USER_ROLES, USER_STATUS } from './constants';
 import { getToken, getUserRole, getUserStatus } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
 import { Modal } from '@/ui';
@@ -55,7 +55,9 @@ const MiddlewareStatus = ({ children }) => {
         pathname === '/register' ||
         pathname === '/reset-password')
     ) {
-      router.push((userRole === 'SUPER_ADMIN' ? '/admin' : '') + '/dashboard');
+      router.push(
+        (userRole === USER_ROLES.super ? '/admin' : '') + '/dashboard'
+      );
     } else {
       setReload(false);
     }
@@ -76,7 +78,7 @@ const MiddlewareStatus = ({ children }) => {
 
       case USER_STATUS.unpaid:
         if (
-          getUserRole() !== 'COMPANY_ADMIN' &&
+          getUserRole() !== USER_ROLES.company &&
           pathname !== '/payment' &&
           pathname !== '/profile'
         ) {
@@ -86,7 +88,7 @@ const MiddlewareStatus = ({ children }) => {
             width: 520,
             title: 'Төлөлт хийгдээгүй байна',
             content:
-              getUserRole() === 'BRANCH_ADMIN'
+              getUserRole() === USER_ROLES.branch
                 ? 'Салбартай байгууллагын эрхээр нэгдсэн мэдээлэл хүлээн авахын тулд бүртгэсэн салбар тус бүр Timex Business багц идэвхжүүлэх шаардлагатайг анхаарна уу!'
                 : 'Та төлбөр төлөлтөө хийснээр хяналтын самбар болон захиалгын дэлгэцээ удирдаж, захиалга хүлээн авах боломжтой.',
             yesText: 'Ойлголоо',

@@ -2,7 +2,7 @@ import OrdersByDay from './OrdersByDay';
 import OrdersByMonth from './OrdersByMonth';
 
 const CalendarMode = ({
-  calendarSize,
+  planbySize,
   isLoading,
   employees,
   orders,
@@ -25,7 +25,7 @@ const CalendarMode = ({
   ) : (
     <OrdersByDay
       isLoading={isLoading}
-      calendarSize={calendarSize}
+      planbySize={planbySize}
       employees={employees}
       orders={orders}
       startDate={startDate}

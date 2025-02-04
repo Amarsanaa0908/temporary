@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { getUserRole, getUserStatus } from '@/lib/auth';
 import { Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
@@ -35,20 +35,18 @@ const Dashboard = ({ title }) => {
 
   useEffect(() => {
     callGet(`${apiList.payment}/list`).then((res) => {
-      let showWelcome = false;
-
       if (res?.items?.length > 0) {
         const { items } = res;
 
-        const activeArr = items.map((item) => item.active);
-        const hasActive = activeArr.includes(true);
+        const mine = items.map((item) => item.name);
+        const hasWelcome = mine.includes('Timex Welcome');
 
-        showWelcome = !hasActive;
+        if (!hasWelcome || userStatus === USER_STATUS.unpaid) {
+          setOpenWelcome(true);
+        }
       } else {
-        showWelcome = true;
+        setOpenWelcome(true);
       }
-
-      setOpenWelcome(showWelcome);
     });
   }, []);
 
@@ -71,17 +69,17 @@ const Dashboard = ({ title }) => {
   };
 
   return (
-    (userStatus === USER_STATUS.unpaid && role !== 'COMPANY_ADMIN') || (
-      <DashboardLayout
-        title={title}
-        firstName={userInfo?.firstName}
-        subtitle='Хэрэглэгчийн статистик болон захиалгын шинэчлэгдсэн мэдээлэл бүгд энд'
-      >
-        <StartWelcomeFree
-          open={openWelcome}
-          setOpen={setOpenWelcome}
-        />
+    <DashboardLayout
+      title={title}
+      firstName={userInfo?.firstName}
+      subtitle='Хэрэглэгчийн статистик болон захиалгын шинэчлэгдсэн мэдээлэл бүгд энд'
+    >
+      <StartWelcomeFree
+        open={openWelcome}
+        setOpen={setOpenWelcome}
+      />
 
+      {(userStatus === USER_STATUS.unpaid && role !== USER_ROLES.company) || (
         <div className='flex flex-col gap-4.5'>
           {branches?.length > 0 && (
             <span className='w-fit'>
@@ -107,8 +105,8 @@ const Dashboard = ({ title }) => {
             lastMonth={orderMonth}
           />
         </div>
-      </DashboardLayout>
-    )
+      )}
+    </DashboardLayout>
   );
 };
 

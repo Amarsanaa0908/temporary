@@ -64,6 +64,7 @@ const Documents = ({ isOrga, setStatus }) => {
     callPost(`${apiList.user}/file`, formData).then((res) => {
       if (res?.status) {
         setStatus(USER_STATUS.fileCheck);
+        fetchUserStatus();
       }
 
       setIsLoading(false);

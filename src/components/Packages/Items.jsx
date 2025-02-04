@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { USER_ROLES } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
+import { createUUID, formatAmount } from '@/lib/helper';
 import {
   CorporateIcon,
   DashboardIcon,
@@ -12,8 +15,6 @@ import {
   ThunderIcon,
   TransactionIcon,
 } from '@/utils/icons';
-import { getUserRole } from '@/lib/auth';
-import { createUUID, formatAmount } from '@/lib/helper';
 import { Modal } from '@/ui';
 import Setting from '../Modals/Packages/Setting';
 import Activation from '../Modals/Packages/Activation';
@@ -136,7 +137,7 @@ const Items = ({
   };
 
   const activeHandler = (num) => {
-    if (getUserRole() === 'SUPER_ADMIN') {
+    if (getUserRole() === USER_ROLES.super) {
       setOpenSetting(true);
     } else {
       setOpenActivation(true);
@@ -159,7 +160,10 @@ const Items = ({
   const onClickHandler = (num) => {
     if (pathname === '/welcome-free/info') {
       router.push('/login?from=welcome');
-    } else if (getUserRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
+    } else if (
+      getUserRole() === USER_ROLES.branch &&
+      (num === 1 || num === 2)
+    ) {
       Modal.warning({
         width: 480,
         content: (
@@ -260,7 +264,9 @@ const Items = ({
               disabled={buttonDisabledChecker(packPro)}
               onClick={() => onClickHandler(1)}
             >
-              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === USER_ROLES.super
+                ? 'Тохируулах'
+                : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>
@@ -278,7 +284,7 @@ const Items = ({
                 {PACK_TEAM.icon}
               </span>
 
-              {getUserRole() === 'SUPER_ADMIN' || (
+              {getUserRole() === USER_ROLES.super || (
                 <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
                   Санал болгох
                 </p>
@@ -332,7 +338,9 @@ const Items = ({
               disabled={buttonDisabledChecker(packTeam)}
               onClick={() => onClickHandler(2)}
             >
-              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === USER_ROLES.super
+                ? 'Тохируулах'
+                : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>
@@ -390,7 +398,9 @@ const Items = ({
               disabled={buttonDisabledChecker(packBusiness)}
               onClick={() => onClickHandler(3)}
             >
-              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === USER_ROLES.super
+                ? 'Тохируулах'
+                : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>

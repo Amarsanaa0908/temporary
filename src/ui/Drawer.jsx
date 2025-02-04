@@ -48,7 +48,7 @@ const Drawer = ({
       open={open}
       onClick={onClose}
     >
-      <div className='h-12 flex justify-between items-center border-b px-4'>
+      <div className='h-12 flex justify-between items-center border-b px-4.5'>
         <b className='text-xl'>{title}</b>
 
         <button
@@ -63,7 +63,7 @@ const Drawer = ({
       </div>
 
       <div
-        className='overflow-auto p-4'
+        className='overflow-auto p-4.5'
         style={{ height: 'calc(100vh - 96px)' }}
       >
         {children}
@@ -71,7 +71,7 @@ const Drawer = ({
 
       <div
         className={[
-          'border-t px-4',
+          'border-t px-4.5',
           spaced ? 'grid grid-cols-2 gap-6' : '',
         ].join(' ')}
       >

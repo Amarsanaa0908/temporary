@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { USER_ROLES } from '@/lib/constants';
 import { destroyTokens, sendUserRole } from '@/lib/auth';
 import { Modal } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
@@ -23,11 +24,11 @@ const ChooseType = ({ role, setRole, changeStep }) => {
       let _role;
 
       if (role === 'user') {
-        _role = 'INDIVIDUAL_ADMIN';
+        _role = USER_ROLES.individual;
       }
 
       if (role === 'orga') {
-        _role = 'ORGANIZATION_ADMIN';
+        _role = USER_ROLES.organization;
       }
 
       callPatch(`${apiList.user}/role`, { roleCode: _role }).then((res) => {

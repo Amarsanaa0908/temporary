@@ -8,7 +8,7 @@ import {
   PiSortAscendingBold,
   PiUserListBold,
 } from 'react-icons/pi';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import {
   destroyTokens,
   getUserRole,
@@ -154,7 +154,7 @@ const Header = ({ onFreePromo }) => {
           ) : (
             <Link
               className='first_btn click_effect h-auto rounded-full p-1 hover:bg-primary hover:text-gray-300'
-              href={`${role === 'SUPER_ADMIN' ? '/admin' : ''}/dashboard`}
+              href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
             >
               <PersonIcon
                 size={26}

@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Photo, RadioButton } from '@/ui';
-// import { useMainContext } from '@/context/MainContext';
+import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import useDaysTimer from '@/lib/hook/daysTimer';
+import { Photo, RadioButton } from '@/ui';
+// import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet } from '@/axios/api';
 import Box from '@/utils/Box';
 import StartWelcomeFree from '@/components/Modals/StartWelcomeFree';
@@ -42,7 +43,10 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
   }, []);
 
   useEffect(() => {
-    if (getUserRole() !== 'SUPER_ADMIN' && pathname !== '/welcome-free/info') {
+    if (
+      getUserRole() !== USER_ROLES.super &&
+      pathname !== '/welcome-free/info'
+    ) {
       callGet(`${apiList.payment}/user`).then((res) => {
         if (res?.status) {
           setActivatedPack(res.data);
@@ -54,7 +58,7 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
   useEffect(() => {
     let API = `${apiList.payment}/conf`;
 
-    if (getUserRole() === 'SUPER_ADMIN') {
+    if (getUserRole() === USER_ROLES.super) {
       API = `${apiList.admin}/package`;
     }
 
@@ -103,7 +107,7 @@ const Packages = ({ title = '', subtitle, noShadow = false }) => {
         title={title}
         subtitle={subtitle}
         // right={
-        //   getUserRole() === 'SUPER_ADMIN' || activatedPack ? null : (
+        //   getUserRole() === USER_ROLES.super || activatedPack ? null : (
         //     <button onClick={activeFreePack}>Үнэгүй турших</button>
         //   )
         // }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { USER_ROLES } from '@/lib/constants';
 import { formatAmount } from '@/lib/helper';
 import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
@@ -13,7 +14,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
-    if (getUserRole() === 'SUPER_ADMIN' && id) {
+    if (getUserRole() === USER_ROLES.super && id) {
       callGet(`${apiList.order}/conf/?id=${id}`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -25,7 +26,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   }, [id]);
 
   useEffect(() => {
-    if (getUserRole() !== 'SUPER_ADMIN') {
+    if (getUserRole() !== USER_ROLES.super) {
       callGet(`${apiList.order}/conf/`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -67,7 +68,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
           Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'}
         </p>
 
-        {getUserRole() === 'SUPER_ADMIN' || (
+        {getUserRole() === USER_ROLES.super || (
           <button
             className='normal_btn gap-2'
             onClick={() => setOpenEdit(true)}

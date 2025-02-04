@@ -31,7 +31,7 @@ const Order = ({ title }) => {
   const [employees, setEmployees] = useState([]);
   const [orders, setOrders] = useState([]);
 
-  const [calendarSize, setCalendarSize] = useState(PLANBY_DEFAULT_SIZE);
+  const [planbySize, setPlanbySize] = useState(PLANBY_DEFAULT_SIZE);
   const [startDate, setStartDate] = useState(moment());
   const [selectMonth, setSelectMonth] = useState(
     moment().format(dateFormats.WITHOUT_TIME)
@@ -275,11 +275,11 @@ const Order = ({ title }) => {
                     },
                     {
                       label: 'Том',
-                      value: 5600,
+                      value: 6800,
                     },
                   ]}
-                  value={calendarSize}
-                  onChange={(selected) => setCalendarSize(selected.value)}
+                  value={planbySize}
+                  onChange={(selected) => setPlanbySize(selected.value)}
                 />
               )}
             </span>
@@ -343,7 +343,7 @@ const Order = ({ title }) => {
             orders={orders}
             startDate={startDate}
             selectMonth={selectMonth}
-            calendarSize={calendarSize}
+            planbySize={planbySize}
             timeFilter={timeFilter}
             filterEmployees={filterEmployees}
             setIsLoading={setIsLoading}

@@ -1,9 +1,11 @@
 export const PLANBY_DEFAULT_SIZE = 4200;
 
-export const ADMIN_TYPES = {
+export const USER_ROLES = {
   super: 'SUPER_ADMIN',
+  organization: 'ORGANIZATION_ADMIN',
   company: 'COMPANY_ADMIN',
   branch: 'BRANCH_ADMIN',
+  individual: 'INDIVIDUAL_ADMIN',
 };
 
 export const USER_STATUS = {

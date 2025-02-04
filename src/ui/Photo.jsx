@@ -1,7 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useState } from 'react';
-import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 
@@ -10,42 +9,33 @@ const Photo = ({
   image,
   fit = 'cover',
   avatar = false,
-  defaultImage = avatar ? '/images/default_avatar.svg' : '/images/no_image.png',
+  defaultImage = '/images/no_image.png',
   rounded = false,
   noIMG_URL = false,
 }) => {
-  let default_img = defaultImage;
-
-  if (noIMG_URL) {
-    default_img = image;
-  }
+  const default_img = avatar ? '/images/default_avatar.svg' : defaultImage;
 
   const [photo, setPhoto] = useState(default_img);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (image) {
-      if (noIMG_URL) {
-        setPhoto(image);
-      } else {
-        setPhoto(IMG_URL + image);
-      }
+      setPhoto(noIMG_URL ? image : `${IMG_URL}${image}`);
     } else {
       setPhoto(default_img);
     }
-  }, [image, noIMG_URL, IMG_URL, default_img]);
+  }, [image, noIMG_URL]);
 
   return (
     <figure className={className}>
-      <Image
+      <img
+        key={photo} // Зургийн эх үүсвэр солигдоход дахин render хийнэ
         className={[
-          'w-full h-full ',
+          'w-full h-full',
           fit === 'cover' ? 'object-cover' : '',
           fit === 'contain' ? 'object-contain' : '',
           avatar || rounded ? 'rounded-full' : 'rounded-md',
         ].join(' ')}
         src={photo}
-        width={800}
-        height={800}
         alt='photo'
         onError={() => setPhoto(default_img)}
       />

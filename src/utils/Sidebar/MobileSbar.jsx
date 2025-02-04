@@ -2,13 +2,12 @@ import { useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { LuMenu } from 'react-icons/lu';
-import { USER_STATUS } from '@/lib/constants';
-import { getUserStatus } from '@/lib/auth';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { getUserRole, getUserStatus } from '@/lib/auth';
 import { Photo } from '@/ui';
 import { DollIcon, LogoutIcon, WalletPackageIcon } from '../icons';
 
 const MobileSbar = ({
-  role,
   profile,
   lastName,
   firstName,
@@ -40,7 +39,7 @@ const MobileSbar = ({
             <LuMenu size={20} />
           </button>
 
-          {role === 'SUPER_ADMIN' || (
+          {getUserRole() === USER_ROLES.super || (
             <Link
               className='normal_btn click_effect relative w-8 h-8 grid place-content-center rounded-xl'
               href='/notification'
@@ -89,14 +88,14 @@ const MobileSbar = ({
                       avatar
                     />
 
-                    {role === 'SUPER_ADMIN' || (
+                    {getUserRole() === USER_ROLES.super || (
                       <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
                         {userLevel(18)}
                       </div>
                     )}
                   </div>
 
-                  {role === 'SUPER_ADMIN' ? (
+                  {getUserRole() === USER_ROLES.super ? (
                     'SUPER ADMIN'
                   ) : (
                     <b className='leading-tight'>

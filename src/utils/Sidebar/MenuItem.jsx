@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { GoChevronDown, GoDotFill } from 'react-icons/go';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { getUserRole, getUserStatus } from '@/lib/auth';
 import { GetMenuIcon } from '../icons';
 
@@ -43,7 +43,7 @@ const MenuItem = ({
       userStatus === USER_STATUS.employee ||
       userStatus === USER_STATUS.timetable ||
       userStatus === USER_STATUS.order ||
-      (userStatus === USER_STATUS.unpaid && role !== 'COMPANY_ADMIN')
+      (userStatus === USER_STATUS.unpaid && role !== USER_ROLES.company)
     ) {
       return false;
     } else {
@@ -54,7 +54,7 @@ const MenuItem = ({
   const checkMenuIsActive = () => {
     if (checkEnabledLink()) {
       if (subMenu?.length > 0) {
-        const parentIdx = role === 'SUPER_ADMIN' ? 2 : 1;
+        const parentIdx = role === USER_ROLES.super ? 2 : 1;
         const parentName = String(subMenu[0].link).split('/')[parentIdx];
 
         const parentPath = String(pathname).split('/')[parentIdx];

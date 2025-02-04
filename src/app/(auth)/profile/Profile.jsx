@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { getUserRole, getUserStatus } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
 import {
@@ -66,7 +66,7 @@ const Profile = ({ title }) => {
 
       <div
         className={
-          role === 'SUPER_ADMIN' ? '' : 'grid lg:grid-cols-[5fr_2fr] gap-4'
+          role === USER_ROLES.super ? '' : 'grid lg:grid-cols-[5fr_2fr] gap-4'
         }
       >
         <Box
@@ -91,7 +91,7 @@ const Profile = ({ title }) => {
               </div>
 
               <b className='font-medium'>
-                {role === 'SUPER_ADMIN'
+                {role === USER_ROLES.super
                   ? 'SUPER ADMIN'
                   : `${
                       userInfo?.lastName && userInfo?.firstName
@@ -112,7 +112,7 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Утасны дугаар</p>
-                <p className='text-primary'>Баталгаажсан</p>
+                <p className='text-gray-400'>Шинэчлэх</p>
               </button>
 
               <button
@@ -125,7 +125,7 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Имэйл</p>
-                <p className='text-primary'>Баталгаажсан</p>
+                <p className='text-gray-400'>Шинэчлэх</p>
               </button>
 
               <button
@@ -178,11 +178,11 @@ const Profile = ({ title }) => {
           </div>
         </Box>
 
-        {role === 'SUPER_ADMIN' || (
+        {role === USER_ROLES.super || (
           <Box noDivider>
             <div className='!h-full xl:!h-profile_body_box flex flex-col justify-between gap-20 xl:gap-0'>
               <ul>
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='relative w-fit h-fit'>
                     <UserLevel_1 size={42} />
 
@@ -199,7 +199,7 @@ const Profile = ({ title }) => {
 
                 <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='relative w-fit h-fit'>
                     <UserLevel_2 size={42} />
 
@@ -218,7 +218,7 @@ const Profile = ({ title }) => {
 
                 <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='relative w-fit h-fit'>
                     <UserLevel_3 size={42} />
 
@@ -235,7 +235,7 @@ const Profile = ({ title }) => {
 
                 <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='w-fit h-fit'>
                     <VerifyFill size={42} />
                   </div>
