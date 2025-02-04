@@ -20,17 +20,17 @@ import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   isPrePayment: Yup.boolean(),
-  prePayment: Yup.number(),
+  prePayment: null,
   bankCode: Yup.string().required('Банкны нэрээ оруулна уу'),
   accountNumber: Yup.string().required('Дансны дугаараа оруулна уу'),
   accountName: Yup.string().required('Данс эзэмшигчийн нэрээ оруулна уу'),
-  orderOpenDay: Yup.number(),
-  orderCloseDay: Yup.number(),
-  orderCloseHour: Yup.number(),
-  orderCloseMin: Yup.number(),
-  orderEditDay: Yup.number(),
-  orderEditHour: Yup.number(),
-  orderEditMin: Yup.number(),
+  orderOpenDay: null,
+  orderCloseDay: null,
+  orderCloseHour: null,
+  orderCloseMin: null,
+  orderEditDay: null,
+  orderEditHour: null,
+  orderEditMin: null,
 });
 
 const EditTimeOrder = ({
@@ -41,7 +41,7 @@ const EditTimeOrder = ({
   setStepDone,
   setCurrentStep,
 }) => {
-  const { userInfo } = useMainContext();
+  const { userInfo, fecthUserInfo } = useMainContext();
 
   const [bankList, setBankList] = useState([]);
 
@@ -119,6 +119,7 @@ const EditTimeOrder = ({
         callPost(`${apiList.order}/conf/`, DATA, true).then((res) => {
           if (res?.status) {
             onClose();
+            fecthUserInfo();
           } else if (res.msg[0] === 'CONTRACT_ERROR') {
             Modal.warning({
               width: 620,
@@ -164,6 +165,7 @@ const EditTimeOrder = ({
       callPost(`${apiList.order}/conf/`, DATA).then((res) => {
         if (res?.status) {
           onClose();
+          fecthUserInfo();
         }
 
         setIsLoading(false);
