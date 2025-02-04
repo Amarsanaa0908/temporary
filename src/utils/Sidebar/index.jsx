@@ -320,12 +320,10 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   ].join(' ')}
                 >
                   <WalletPackageIcon
-                    color={
-                      pathname === '/package-info'
-                        ? 'var(--primary-color)'
-                        : '#354558'
+                    active={
+                      pathname === '/package-info' ||
+                      String(pathname).includes('/payment')
                     }
-                    active={pathname === '/package-info'}
                   />
                 </span>
 
