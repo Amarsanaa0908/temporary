@@ -151,6 +151,7 @@ const Items = ({
       case 2:
         setSelectedPack(packTeam);
         break;
+
       case 3:
         setSelectedPack(packBusiness);
         break;

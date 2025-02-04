@@ -39,7 +39,7 @@ const Dashboard = ({ title }) => {
         const { items } = res;
 
         const mine = items.map((item) => item.name);
-        const hasWelcome = mine.includes('Timex Welcome');
+        const hasWelcome = mine.includes('TimeX Welcome');
 
         if (!hasWelcome || userStatus === USER_STATUS.unpaid) {
           setOpenWelcome(true);

@@ -191,8 +191,8 @@ const SaveStep = ({
                 id='all_package'
                 name='packageType'
                 label='Бүгд'
-                value='all'
-                checked={value === 'all'}
+                value='TimeX All'
+                checked={value === 'TimeX All'}
                 onChange={onChange}
               />
 
@@ -200,8 +200,8 @@ const SaveStep = ({
                 id='pro'
                 name='packageType'
                 label='Pro'
-                value='pro'
-                checked={value === 'pro'}
+                value='TimeX Pro'
+                checked={value === 'TimeX Pro'}
                 onChange={onChange}
               />
 
@@ -209,8 +209,8 @@ const SaveStep = ({
                 id='team'
                 name='packageType'
                 label='Team'
-                value='team'
-                checked={value === 'team'}
+                value='TimeX Team'
+                checked={value === 'TimeX Team'}
                 onChange={onChange}
               />
 
@@ -218,8 +218,8 @@ const SaveStep = ({
                 id='business'
                 name='packageType'
                 label='Business'
-                value='business'
-                checked={value === 'business'}
+                value='TimeX Business'
+                checked={value === 'TimeX Business'}
                 onChange={onChange}
               />
             </div>
