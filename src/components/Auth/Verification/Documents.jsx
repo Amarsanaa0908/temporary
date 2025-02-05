@@ -37,13 +37,11 @@ const Documents = ({ isOrga, setStatus }) => {
         'Системээр дамжуулан төлбөр тооцоо хийх бол бүртгэлээ баталгаажуулах шаардлагатай болохыг анхаарна уу!',
       yesText: 'Ойлголоо',
       hiddenNoButton: true,
-      yesOnClick: (id) =>
+      yesOnClick: () =>
         callPost(`${apiList.user}/file/skip`).then((res) => {
           if (res?.status) {
             fetchUserStatus();
-            Modal.hide(id);
-
-            router.push('/dashboard');
+            window.location.replace('/dashboard');
           }
         }),
     });

@@ -24,7 +24,7 @@ const InputPrefix = ({
   return (
     <div
       className={[
-        'w-full h flex justify-between items-center border rounded-lg',
+        'gt_input w-full h flex justify-between items-center border rounded-lg',
         rounded === true ? '!rounded_input' : '',
         alert && !disabled ? 'alert_input' : '',
         HOVER_INPUT,

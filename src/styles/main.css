@@ -162,7 +162,6 @@ body *:disabled::placeholder {
     );
 
     border-radius: 8px;
-    border: 2px solid transparent;
     box-shadow: 4px 4px 15.8px 0px rgba(112, 62, 254, 0.4),
       0px -4px 12px 0px rgba(0, 0, 0, 0.07),
       0px 4px 4px 0px rgba(255, 255, 255, 0.25) inset;
@@ -194,6 +193,10 @@ body *:disabled::placeholder {
     font-size: 14px;
 
     padding-inline: 8px;
+  }
+
+  input:-webkit-autofill {
+    box-shadow: 0 0 0px 1000px white inset !important;
   }
 
   select:hover {

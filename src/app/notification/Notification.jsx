@@ -85,8 +85,7 @@ const Notification = ({ title }) => {
             <li
               key={item.id}
               className={[
-                'flex items-center gap-4.5 px-3 py-4.5',
-                idx + 1 < data.length ? 'border-b' : '',
+                'flex items-center gap-4.5 border-b last:border-0 px-3 py-4.5 last:rounded-b-3xl',
                 item.isRead === 0 ? 'bg-primary/5 border-b-grey' : '',
               ].join(' ')}
             >
