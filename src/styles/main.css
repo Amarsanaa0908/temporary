@@ -111,10 +111,10 @@ body *:disabled::placeholder {
   h4,
   h5,
   h6 {
-    line-height: normal;
-    font-weight: bold;
-
     font-family: 'Montserrat', sans;
+
+    color: var(--dark-color) !important;
+    font-weight: bold;
   }
 
   h1 {
