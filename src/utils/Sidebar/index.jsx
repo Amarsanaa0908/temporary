@@ -278,7 +278,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             className={[
               'group/menu my_effect w-full overflow-auto bg-white py-2 mt-1',
               smallMenu
-                ? 'hover:w-[280px] rounded-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
+                ? 'hover:w-[280px] rounded-r-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
                 : '',
             ].join(' ')}
             style={{
@@ -296,7 +296,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               'group/footer my_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
               showPackageChecker() ? 'h-[160px]' : 'h-[120px]',
               smallMenu
-                ? 'px-4 hover:w-[280px] hover:shadow-[0_0_24px_0_#0E0E0E1F] hover:rounded-t-2xl'
+                ? 'px-4 hover:w-[280px] hover:shadow-[0_0_24px_0_#0E0E0E1F] hover:rounded-tr-2xl'
                 : 'px-2',
             ].join(' ')}
           >

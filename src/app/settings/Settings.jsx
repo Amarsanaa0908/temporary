@@ -6,10 +6,10 @@ import { USER_STATUS } from '@/lib/constants';
 import { getUserStatus } from '@/lib/auth';
 import {
   CalendarIcon,
-  DollIcon,
   UsersIcon,
-  SearchingIcon,
   TimeSettingsIcon,
+  InfoIcon,
+  ListOutline,
 } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { useMainContext } from '@/context/MainContext';
@@ -38,15 +38,15 @@ const Settings = ({ title }) => {
   const activeIconColor = 'var(--primary-color)';
   const initialSteps = [
     {
-      icon: <DollIcon />,
-      activeIcon: <DollIcon color={activeIconColor} />,
+      icon: <InfoIcon />,
+      activeIcon: <InfoIcon color={activeIconColor} />,
       title: 'Ажлын газар',
       content: <OrgaInfo setStepDone={setOrgaDone} />,
       isDone: false,
     },
     {
-      icon: <SearchingIcon />,
-      activeIcon: <SearchingIcon color={activeIconColor} />,
+      icon: <ListOutline />,
+      activeIcon: <ListOutline color={activeIconColor} />,
       title: 'Үйлчилгээнүүд',
       content: <Services setStepDone={setServiceDone} />,
       isDone: false,

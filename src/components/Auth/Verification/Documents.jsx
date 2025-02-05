@@ -79,7 +79,7 @@ const Documents = ({ isOrga, setStatus }) => {
             Тусгай зөвшөөрөлтэй эсэх
             <Switch
               checked={isLicense}
-              onChange={setIsLicensed}
+              onChange={() => setIsLicensed((prev) => !prev)}
             />
           </div>
 

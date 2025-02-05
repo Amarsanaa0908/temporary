@@ -114,7 +114,7 @@ export const servicesC = (setIsLoading) => {
           <Switch
             checked={data.is_active}
             onChange={(checked) =>
-              handleSwitchChange(data.id, data.name, checked)
+              handleSwitchChange(data.id, data.name, !checked)
             }
           />
         </center>

@@ -33,6 +33,7 @@ const Report = ({ title }) => {
 
         <Table
           api='/report/permission'
+          customQuery='&sort=name'
           columns={reportC}
           loading={isLoading}
           actions={[{ key: 'EDIT', label: 'Тохиргоо' }]}

@@ -216,9 +216,9 @@ const DetailDrawer = ({
 
         setOpenPayBill(noModal);
         setQrImage(qr_image);
-
-        setPayLoading(false);
       }
+
+      setPayLoading(false);
     });
   };
 

@@ -72,7 +72,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           </b>
           <Switch
             checked={roles?.accReport}
-            onChange={(checked) => onChange('accReport', checked)}
+            onChange={(checked) => onChange('accReport', !checked)}
           />
         </li>
 
@@ -82,7 +82,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           </b>
           <Switch
             checked={roles?.accExcel}
-            onChange={(checked) => onChange('accExcel', checked)}
+            onChange={(checked) => onChange('accExcel', !checked)}
           />
         </li>
 
@@ -92,7 +92,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           </b>
           <Switch
             checked={roles?.orderReport}
-            onChange={(checked) => onChange('orderReport', checked)}
+            onChange={(checked) => onChange('orderReport', !checked)}
           />
         </li>
 
@@ -102,7 +102,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           </b>
           <Switch
             checked={roles?.orderExcel}
-            onChange={(checked) => onChange('orderExcel', checked)}
+            onChange={(checked) => onChange('orderExcel', !checked)}
           />
         </li>
 
@@ -112,7 +112,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           </b>
           <Switch
             checked={roles?.incomeReport}
-            onChange={(checked) => onChange('incomeReport', checked)}
+            onChange={(checked) => onChange('incomeReport', !checked)}
           />
         </li>
 
@@ -122,7 +122,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           </b>
           <Switch
             checked={roles?.incomeExcel}
-            onChange={(checked) => onChange('incomeExcel', checked)}
+            onChange={(checked) => onChange('incomeExcel', !checked)}
           />
         </li>
 
@@ -130,7 +130,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           <b className='text-nowrap text-sm sm:text-base'>Топ тайлан харах:</b>
           <Switch
             checked={roles?.topReport}
-            onChange={(checked) => onChange('topReport', checked)}
+            onChange={(checked) => onChange('topReport', !checked)}
           />
         </li>
 
@@ -138,7 +138,7 @@ const ReportRoleSettings = ({ data, open, setIsLoading, setOpen }) => {
           <b className='text-nowrap text-sm sm:text-base'>Топ тайлан татах:</b>
           <Switch
             checked={roles?.topExcel}
-            onChange={(checked) => onChange('topExcel', checked)}
+            onChange={(checked) => onChange('topExcel', !checked)}
           />
         </li>
       </ul>

@@ -10,9 +10,6 @@ const Switch = ({ checked, onChange }) => {
   }, [checked]);
 
   const onChangeHandler = () => {
-    // onChange(!checked);
-    // setIsON((prev) => !prev);
-
     onChange(checked);
     setIsON(checked);
   };

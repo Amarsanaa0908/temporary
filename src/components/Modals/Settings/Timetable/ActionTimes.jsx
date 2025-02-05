@@ -116,9 +116,9 @@ const ActionTimes = ({
     }
   }
 
-  const activeOnSwitch = (day, val) => {
+  const activeOnSwitch = (day, checked) => {
     let prev = times;
-    prev[day]['is_rest'] = val;
+    prev[day]['is_rest'] = checked;
 
     setTimes((prev) => ({ ...prev }));
 
@@ -414,7 +414,7 @@ const ActionTimes = ({
                       <center>
                         <Switch
                           checked={times[day].is_rest}
-                          onChange={(val) => activeOnSwitch(day, val)}
+                          onChange={(checked) => activeOnSwitch(day, !checked)}
                         />
                       </center>
                     </td>

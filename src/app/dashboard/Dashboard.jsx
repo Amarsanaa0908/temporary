@@ -41,14 +41,16 @@ const Dashboard = ({ title }) => {
         const mine = items.map((item) => item.name);
         const hasWelcome = mine.includes('TimeX Welcome');
 
-        if (!hasWelcome || userStatus === USER_STATUS.unpaid) {
+        if (!hasWelcome && userStatus === USER_STATUS.unpaid) {
           setOpenWelcome(true);
         }
-      } else {
+      }
+
+      if (!res?.items?.length > 0 && userStatus === USER_STATUS.unpaid) {
         setOpenWelcome(true);
       }
     });
-  }, []);
+  }, [userStatus]);
 
   const getOptions = () => {
     const options = [

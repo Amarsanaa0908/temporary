@@ -128,7 +128,7 @@ export const employeeC = (setIsLoading) => {
           <Switch
             checked={getValue()}
             onChange={(checked) =>
-              handleSwitchChange(data.id, data.nickname, checked)
+              handleSwitchChange(data.id, data.nickname, !checked)
             }
           />
         </center>
