@@ -18,7 +18,7 @@ import EditOrgaInfo from '../Modals/Settings/EditOrgaInfo';
 
 const SavedLocation = dynamic(() => import('../iMap/SavedLocation'));
 
-const OrgaInfo = ({ setStepDone }) => {
+const OrgaInfo = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
@@ -184,7 +184,6 @@ const OrgaInfo = ({ setStepDone }) => {
         data={data}
         open={openEdit}
         setOpen={setOpenEdit}
-        setStepDone={setStepDone}
       />
 
       {isLoading || renderData()}

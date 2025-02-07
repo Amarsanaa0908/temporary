@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { USER_ROLES } from '@/lib/constants';
-import { sendUserRole, setToken, setUserStatus } from '@/lib/auth';
+import { sendUserRole, setToken } from '@/lib/auth';
 import { onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { FormElement, InputPassword, InputPrefix } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
@@ -67,7 +67,6 @@ const Login = ({ title }) => {
         if (res?.status) {
           setToken(res.data.token, res.data.exp);
           sendUserRole(res.data.roleCode);
-          setUserStatus(res.data.status);
 
           if (res.data.roleCode === USER_ROLES.super) {
             router.push('/admin/dashboard');

@@ -25,11 +25,3 @@ export const sendUserRole = (role) => {
 export const getUserRole = () => {
   return localStorage.getItem('ROLE');
 };
-
-export const setUserStatus = (status) => {
-  localStorage.setItem('USER_STATUS', status);
-};
-
-export const getUserStatus = () => {
-  return localStorage.getItem('USER_STATUS');
-};

@@ -7,6 +7,7 @@ import * as Yup from 'yup';
 import { formatAmount } from '@/lib/helper';
 import { FormElement, InputAddon, Modal, Select, Textarea } from '@/ui';
 import { apiList, callGet, callPost, callPut } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   name: Yup.string().required('Үйлчилгээний нэрээ оруулна уу'),
@@ -18,14 +19,9 @@ const schema = Yup.object({
   duration_code: Yup.string().required('Хугацаагаа оруулна уу'),
 });
 
-const ActionService = ({
-  type,
-  data,
-  open,
-  setIsLoading,
-  setOpen,
-  setStepDone,
-}) => {
+const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const [categoryList, setCategoryList] = useState([]);
   const [subCateList, setSubCateList] = useState([]);
   const [typeList, setTypeList] = useState([]);
@@ -185,7 +181,7 @@ const ActionService = ({
     } else {
       callPost(`${apiList.service}/`, DATA).then((res) => {
         if (res?.status) {
-          setStepDone(true);
+          fetchUserStatus();
           onClose();
         }
 

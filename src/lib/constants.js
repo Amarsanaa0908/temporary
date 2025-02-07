@@ -12,7 +12,7 @@ export const USER_STATUS = {
   register: 'STATUS_REGISTER',
   firstLogin: 'STATUS_FIRST_LOGIN',
   contract: 'STATUS_CONTRACT',
-  inactive: 'STATUS_INACTVE',
+  inactive: 'STATUS_INACTIVE',
   pending: 'STATUS_PENDING',
   file: 'STATUS_FILE',
   fileCheck: 'STATUS_FILE_CHECK',

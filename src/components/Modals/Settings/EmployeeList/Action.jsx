@@ -9,6 +9,7 @@ import { createUUID, getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { SearchingIcon } from '@/utils/icons';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = (id) =>
   Yup.object().shape({
@@ -19,7 +20,9 @@ const schema = (id) =>
           .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   });
 
-const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
+const Action = ({ data, type, open, setIsLoading, setOpen }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const [phone, setPhone] = useState('');
   const [employees, setEmployees] = useState([]);
   const [services, setServices] = useState([]);
@@ -116,7 +119,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
     } else {
       callPost(`${apiList.employee}/`, DATA).then((res) => {
         if (res?.status) {
-          setStepDone(true);
+          fetchUserStatus();
           onClose();
         }
 

@@ -9,7 +9,7 @@ import Info from '@/components/Modals/Settings/EmployeeList/Info';
 import Action from '@/components/Modals/Settings/EmployeeList/Action';
 import AddTip from '@/components/Modals/Settings/EmployeeList/AddTip';
 
-const List = ({ setStepDone }) => {
+const List = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [openInfo, setOpenInfo] = useState(false);
@@ -83,7 +83,6 @@ const List = ({ setStepDone }) => {
         open={openAction}
         setIsLoading={setIsLoading}
         setOpen={setOpenAction}
-        setStepDone={setStepDone}
       />
 
       <Info

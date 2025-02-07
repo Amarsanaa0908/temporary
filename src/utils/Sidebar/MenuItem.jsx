@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { GoChevronDown, GoDotFill } from 'react-icons/go';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { getUserRole, getUserStatus } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { GetMenuIcon } from '../icons';
+import { useMainContext } from '@/context/MainContext';
 
 const MenuItem = ({
   smallMenu,
@@ -16,17 +17,12 @@ const MenuItem = ({
   fromSub = false,
   ICON_MIN_WIDTH,
 }) => {
+  const { userStatus } = useMainContext();
+
   const router = useRouter();
   const pathname = usePathname();
 
-  const [role, setRole] = useState('');
-  const [userStatus, setUserStatus] = useState('');
   const [isOpenMenu, setIsOpenMenu] = useState(false);
-
-  useEffect(() => {
-    setRole(getUserRole());
-    setUserStatus(getUserStatus());
-  }, []);
 
   const checkEnabledLink = () => {
     if (
@@ -43,7 +39,8 @@ const MenuItem = ({
       userStatus === USER_STATUS.employee ||
       userStatus === USER_STATUS.timetable ||
       userStatus === USER_STATUS.order ||
-      (userStatus === USER_STATUS.unpaid && role !== USER_ROLES.company)
+      (userStatus === USER_STATUS.unpaid &&
+        getUserRole() !== USER_ROLES.company)
     ) {
       return false;
     } else {
@@ -54,7 +51,7 @@ const MenuItem = ({
   const checkMenuIsActive = () => {
     if (checkEnabledLink()) {
       if (subMenu?.length > 0) {
-        const parentIdx = role === USER_ROLES.super ? 2 : 1;
+        const parentIdx = getUserRole() === USER_ROLES.super ? 2 : 1;
         const parentName = String(subMenu[0].link).split('/')[parentIdx];
 
         const parentPath = String(pathname).split('/')[parentIdx];

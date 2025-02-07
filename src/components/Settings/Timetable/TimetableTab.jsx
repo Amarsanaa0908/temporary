@@ -7,7 +7,7 @@ import { timetableC } from '@/lib/TableColumns/Admin/User/timetableC';
 import { apiList, callGet } from '@/axios/api';
 import ActionTimes from '@/components/Modals/Settings/Timetable/ActionTimes';
 
-const TimetableTab = ({ setStepDone }) => {
+const TimetableTab = () => {
   const { userInfo } = useMainContext();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -87,7 +87,6 @@ const TimetableTab = ({ setStepDone }) => {
         open={openEdit}
         setIsLoading={setIsLoading}
         setOpen={setEditOpen}
-        setStepDone={setStepDone}
       />
 
       <div className='flex justify-between mb-4.5'>
