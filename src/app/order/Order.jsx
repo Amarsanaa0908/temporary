@@ -4,12 +4,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { dateFormats, PLANBY_DEFAULT_SIZE, USER_STATUS } from '@/lib/constants';
-import { getUserStatus } from '@/lib/auth';
 import { getOrderCalenderAPI, weekToMGL } from '@/lib/helper';
 import { Calendar, Modal, Photo, Popover, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 import AdminLayout from '@/layouts/AdminLayout';
 import ActionDrawer from '@/components/Modals/Order/ActionDrawer';
 import FilterPopover from '@/components/Order/FilterPopover';
@@ -20,10 +20,11 @@ import AddMemo from '@/components/Modals/Order/AddMemo';
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Order = ({ title }) => {
+  const { userStatus } = useMainContext();
+
   const TIME_FILTER_DAY = '1day';
   const TIME_FILTER_MONTH = '1month';
 
-  const [userStatus, setUserStatus] = useState('');
   const [timeFilter, setTimeFilter] = useState(TIME_FILTER_DAY);
   const [filterEmployees, setFilterEmployees] = useState([]);
   const [filterService, setFilterService] = useState('');
@@ -77,7 +78,6 @@ const Order = ({ title }) => {
   }, [isLoading, onCalendar, startDate, filterEmployees, filterService]);
 
   useEffect(() => {
-    setUserStatus(getUserStatus());
     getDatas();
   }, [getDatas]);
 

@@ -8,7 +8,7 @@ import { apiList, callGet } from '@/axios/api';
 import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
 import EditTimeOrder from '../Modals/Settings/EditTimeOrder';
 
-const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
+const TimeOrder = ({ id }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
@@ -59,8 +59,6 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
         qpAmount={calculateQpAmount()}
         open={openEdit}
         setOpen={setOpenEdit}
-        setStepDone={setStepDone}
-        setCurrentStep={setCurrentStep}
       />
 
       <div className='flex justify-between items-center gap-4.5'>

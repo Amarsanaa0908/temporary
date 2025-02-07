@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMainContext } from '@/context/MainContext';
 import { USER_ROLES, USER_STATUS } from './constants';
-import { getToken, getUserRole, getUserStatus } from './auth';
+import { getToken, getUserRole } from './auth';
 import { checkAuthPage, unauthPages } from './helper';
 import { Modal } from '@/ui';
 
@@ -14,13 +14,12 @@ const MiddlewareStatus = ({ children }) => {
   const pathname = usePathname();
   const router = useRouter();
 
-  const { reload, setReload } = useMainContext();
+  const { reload, userStatus, setReload } = useMainContext();
 
   useEffect(() => {
     const isAuthPage = checkAuthPage();
     const token = getToken();
     const userRole = getUserRole();
-    const userStatus = getUserStatus();
 
     if (!isAuthPage) {
       router.push('/login');
@@ -61,10 +60,10 @@ const MiddlewareStatus = ({ children }) => {
     } else {
       setReload(false);
     }
-  }, [pathname]);
+  }, [userStatus, pathname]);
 
   const handleStatusActions = () => {
-    switch (getUserStatus()) {
+    switch (userStatus) {
       case USER_STATUS.firstLogin:
         Modal.warning({
           title: 'Timex.mn-д тавтай морилно уу',
@@ -125,7 +124,7 @@ const MiddlewareStatus = ({ children }) => {
   };
 
   useEffect(() => {
-    if (getUserStatus() === USER_STATUS.register && pathname === '/dashboard') {
+    if (userStatus === USER_STATUS.register && pathname === '/dashboard') {
       router.push('/register/info');
     }
 
@@ -146,14 +145,14 @@ const MiddlewareStatus = ({ children }) => {
       //     USER_STATUS.timetable,
       //     USER_STATUS.order,
       //     /* ======== SETTINGS [end] ========== */
-      //   ].includes(getUserStatus())
+      //   ].includes(userStatus)
       // ) {
       //   router.push('/register/verification');
       // }
 
       handleStatusActions();
     }
-  }, [pathname]);
+  }, [userStatus, pathname]);
 
   return reload || children;
 };

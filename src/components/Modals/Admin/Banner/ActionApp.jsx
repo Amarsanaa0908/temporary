@@ -38,7 +38,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
   const [categories, setCategories] = useState([]);
   const [users, setUsers] = useState([]);
   const [linkType, setLinkType] = useState('');
-  const [banner, setBanner] = useState();
+  const [banner, setBanner] = useState('');
 
   const {
     formState: { errors },
@@ -54,6 +54,10 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
   useEffect(() => {
     if (open) {
+      console.log('DATA', data);
+
+      setBanner(data?.image);
+
       callGet(`${apiList.ref}filters=["parent_code", "SERVICE_CATEGORY"]`).then(
         (res) => {
           if (res?.items?.length > 0) {
@@ -88,8 +92,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             setUsers(_options);
           }
         });
-    } else {
-      reset({});
     }
   }, [open, linkType]);
 

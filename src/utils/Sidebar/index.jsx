@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { destroyTokens, getUserRole, getUserStatus } from '@/lib/auth';
+import { destroyTokens, getUserRole } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
 import { Modal, Photo } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
@@ -24,14 +24,13 @@ const ICON_MIN_WIDTH = 'min-w-[48px]';
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const pathname = usePathname();
 
-  const { userInfo, fecthUserInfo } = useMainContext();
+  const { userInfo, userStatus } = useMainContext();
 
   const [menu, setMenu] = useState([]);
 
   useEffect(() => {
-    fecthUserInfo();
     fetchMenu(setMenu);
-  }, [fecthUserInfo, fetchMenu]);
+  }, [fetchMenu]);
 
   const getItem = (_item) => {
     return (
@@ -221,14 +220,14 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   className={[
                     'normal_btn relative w-8 h-8 grid place-content-center rounded-xl hover:border-primary',
                     getUserRole() !== USER_ROLES.company &&
-                    getUserStatus() === USER_STATUS.unpaid
+                    userStatus === USER_STATUS.unpaid
                       ? 'cursor-not-allowed'
                       : 'click_effect',
                   ].join(' ')}
                   href='/notification'
                   onClick={(e) =>
                     getUserRole() !== USER_ROLES.company &&
-                    getUserStatus() === USER_STATUS.unpaid &&
+                    userStatus === USER_STATUS.unpaid &&
                     e.preventDefault()
                   }
                 >
@@ -239,7 +238,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                           ? 'var(--primary-color)'
                           : `var(${
                               getUserRole() !== USER_ROLES.company &&
-                              getUserStatus() === USER_STATUS.unpaid
+                              userStatus === USER_STATUS.unpaid
                                 ? '--dark-grey-color'
                                 : '--dark-color'
                             })`
@@ -307,7 +306,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   pathname === '/package-info' ? 'text-primary' : '',
                 ].join(' ')}
                 href={
-                  getUserStatus() === USER_STATUS.unpaid
+                  userStatus === USER_STATUS.unpaid
                     ? '/payment?type=buy'
                     : '/package-info'
                 }

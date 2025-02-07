@@ -3,9 +3,10 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { LuMenu } from 'react-icons/lu';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { getUserRole, getUserStatus } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { Photo } from '@/ui';
 import { DollIcon, LogoutIcon, WalletPackageIcon } from '../icons';
+import { useMainContext } from '@/context/MainContext';
 
 const MobileSbar = ({
   profile,
@@ -17,6 +18,8 @@ const MobileSbar = ({
   logoutHandler,
   userLevel,
 }) => {
+  const { userStatus } = useMainContext();
+
   const pathname = usePathname();
   const drawerRef = useRef();
 
@@ -52,7 +55,7 @@ const MobileSbar = ({
                     pathname === '/notification'
                       ? 'var(--primary-color)'
                       : `var(${
-                          getUserStatus() === USER_STATUS.unpaid
+                          userStatus === USER_STATUS.unpaid
                             ? '--dark-grey-color'
                             : '--dark-color'
                         })`

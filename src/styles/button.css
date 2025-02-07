@@ -6,7 +6,6 @@
   .second_btn,
   .third_btn,
   .normal_btn {
-    border: unset;
     box-shadow: unset;
   }
 
@@ -14,7 +13,7 @@
     width: fit-content;
     height: unset;
     background: unset;
-    border: unset;
+    outline: unset !important;
     box-shadow: unset;
     padding: unset;
 
@@ -23,7 +22,6 @@
   }
   .text_btn:hover {
     background: unset;
-    border: unset;
   }
   .text_btn:active {
     transform: unset;
@@ -34,7 +32,7 @@
   .third_btn:hover,
   .normal_btn:hover {
     box-shadow: 8px 8px 12px 1px rgba(0, 0, 0, 0.12);
-    border: 2px solid var(--primary-color);
+    outline: 2px solid var(--primary-color);
   }
 
   .first_btn {
@@ -55,7 +53,7 @@
   .normal_btn {
     background: white;
     color: var(--primary-color);
-    border: 2px solid var(--light-grey-color);
+    outline: 2px solid var(--light-grey-color);
   }
 }
 
@@ -75,16 +73,18 @@
   .like_btn:hover {
     background: white;
     color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+
+    outline: 2px solid var(--primary-color);
   }
 
-  button:disabled {
+  button:disabled,
+  button:disabled:hover {
     cursor: not-allowed;
     text-shadow: unset;
     box-shadow: unset !important;
     transform: unset;
 
     background: #f4f4f4;
-    border-color: #d9d9d9;
+    outline: 2px solid #d9d9d9;
   }
 }

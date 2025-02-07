@@ -33,15 +33,8 @@ const schema = Yup.object({
   orderEditMin: null,
 });
 
-const EditTimeOrder = ({
-  data,
-  open,
-  setIsLoading,
-  setOpen,
-  setStepDone,
-  setCurrentStep,
-}) => {
-  const { userInfo, fecthUserInfo } = useMainContext();
+const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
+  const { userInfo, fecthUserInfo, fetchUserStatus } = useMainContext();
 
   const [bankList, setBankList] = useState([]);
 
@@ -173,16 +166,11 @@ const EditTimeOrder = ({
     }
 
     if (
-      setStepDone &&
-      setCurrentStep &&
       !userInfo?.bankCode &&
       !userInfo?.accountNumber &&
       !userInfo?.accountName
     ) {
-      setStepDone(true);
-      setCurrentStep(4);
-
-      window.location.replace('/settings?from=finish');
+      fetchUserStatus();
     }
   };
 

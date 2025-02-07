@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { getUserRole, getUserStatus } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
 import {
   IdCardIcon,
@@ -28,19 +28,12 @@ const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 const Profile = ({ title }) => {
   const router = useRouter();
 
-  const { userInfo } = useMainContext();
+  const { userInfo, userStatus } = useMainContext();
 
-  const [role, setRole] = useState('');
-  const [userStatus, setUserStatus] = useState('');
   const [which, setWhich] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
   const [newPhoneNumber, setNewPhoneNumber] = useState('');
   const [openCofirmNew, setOpenCofirmNew] = useState(false);
-
-  useEffect(() => {
-    setRole(getUserRole());
-    setUserStatus(getUserStatus());
-  }, []);
 
   const openModalHandler = (_which) => {
     setWhich(_which);
@@ -66,7 +59,9 @@ const Profile = ({ title }) => {
 
       <div
         className={
-          role === USER_ROLES.super ? '' : 'grid lg:grid-cols-[5fr_2fr] gap-4'
+          getUserRole() === USER_ROLES.super
+            ? ''
+            : 'grid lg:grid-cols-[5fr_2fr] gap-4'
         }
       >
         <Box
@@ -91,7 +86,7 @@ const Profile = ({ title }) => {
               </div>
 
               <b className='font-medium'>
-                {role === USER_ROLES.super
+                {getUserRole() === USER_ROLES.super
                   ? 'SUPER ADMIN'
                   : `${
                       userInfo?.lastName && userInfo?.firstName
@@ -178,7 +173,7 @@ const Profile = ({ title }) => {
           </div>
         </Box>
 
-        {role === USER_ROLES.super || (
+        {getUserRole() === USER_ROLES.super || (
           <Box noDivider>
             <div className='!h-full xl:!h-profile_body_box flex flex-col justify-between gap-20 xl:gap-0'>
               <ul>
