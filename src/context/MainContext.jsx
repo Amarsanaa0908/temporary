@@ -36,7 +36,15 @@ export const MainProvider = ({ children }) => {
     }
   };
 
-  const activeWelcomeFree = (setIsLoading, gotoDashboard = false) => {
+  const activeWelcomeFree = async (setIsLoading, gotoDashboard = false) => {
+    let gotoURL = '/package-info';
+
+    const payRes = await callGet(`${apiList.payment}/list`);
+
+    if (payRes?.items?.length === 0) {
+      gotoURL = '/settings';
+    }
+
     callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
       if (res?.code === '0000') {
         Modal.confirm({
@@ -48,7 +56,7 @@ export const MainProvider = ({ children }) => {
             fetchUserStatus();
 
             setIsLoading(true);
-            router.push('/settings');
+            router.push(gotoURL);
 
             Modal.hide(id);
             Modal.hide('UNPAID_ERROR_MODAL');

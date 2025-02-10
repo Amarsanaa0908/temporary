@@ -219,8 +219,9 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
                 <DatePicker
                   value={value ? new Date(value) : null}
                   alert={errors.start_date}
-                  onChange={onChange}
                   shownCleaner
+                  disableBeforeDays
+                  onChange={onChange}
                 />
               )}
             />
@@ -238,8 +239,8 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
                 <DatePicker
                   value={value ? new Date(value) : null}
                   alert={errors.end_date}
-                  onChange={onChange}
                   shownCleaner
+                  onChange={onChange}
                 />
               )}
             />

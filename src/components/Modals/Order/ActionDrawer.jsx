@@ -393,6 +393,7 @@ const ActionDrawer = ({
                   value={value ? new Date(value) : null}
                   alert={errors.startDate}
                   disabled={type === 'canceling'}
+                  disableBeforeDays
                   onChange={(date) =>
                     onChangeHandler('startDate', date, onChange)
                   }

@@ -3,8 +3,8 @@
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { FiArrowLeft } from 'react-icons/fi';
-import * as ReactSwiper from 'swiper/react';
-import * as SwiperModules from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay } from 'swiper/modules';
 import { createUUID } from '@/lib/helper';
 import { Photo } from '@/ui';
 
@@ -30,23 +30,28 @@ const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
   return (
     <div className='h-screen grid lg:grid-cols-[4fr_2fr] xl:grid-cols-[6fr_2fr]'>
       <div className='hidden lg:grid place-content-center border-r'>
-        {banners?.length > 0 ? (
-          <ReactSwiper.Swiper
-            modules={banners?.length === 1 || [SwiperModules.Autoplay]}
+        {BANNERS?.length > 0 ? (
+          <Swiper
+            modules={BANNERS.length === 1 || [Autoplay]}
             autoplay={{ delay: 3000 }}
             speed={4000}
             allowTouchMove={false}
+            slidesPerView={1}
+            slidesPerGroup={1}
             loop
           >
-            {BANNERS?.map((item) => (
-              <ReactSwiper.SwiperSlide key={createUUID()}>
-                <Photo
-                  className='w-full h-screen'
-                  image={item}
-                />
-              </ReactSwiper.SwiperSlide>
+            {BANNERS.map((item, idx) => (
+              <SwiperSlide key={createUUID()}>
+                <div className='relative w-full h-screen bg-white'>
+                  <p className='text-white'>Banner {idx + 1}</p>
+                  <Photo
+                    className='absolute inset-0'
+                    image={item}
+                  />
+                </div>
+              </SwiperSlide>
             ))}
-          </ReactSwiper.Swiper>
+          </Swiper>
         ) : (
           <Photo
             className='h-12'
