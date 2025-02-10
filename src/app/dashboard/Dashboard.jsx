@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { getUserRole, getUserStatus } from '@/lib/auth';
+import { getUserRole } from '@/lib/auth';
 import { Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet } from '@/axios/api';
@@ -15,19 +15,14 @@ import TopEmployees from '@/components/Dashboard/TopEmployees';
 import StartWelcomeFree from '@/components/Modals/StartWelcomeFree';
 
 const Dashboard = ({ title }) => {
-  const { userInfo } = useMainContext();
+  const { userInfo, userStatus } = useMainContext();
 
-  const [role, setRole] = useState('');
-  const [userStatus, setUserStatus] = useState('');
   const [branchID, setBranchID] = useState('');
   const [branches, setBranches] = useState([]);
   const [orderMonth, setOrderMonth] = useState(1);
   const [openWelcome, setOpenWelcome] = useState(false);
 
   useEffect(() => {
-    setRole(getUserRole());
-    setUserStatus(getUserStatus());
-
     callGet(`${apiList.branch}/list`).then((res) => {
       res?.items && setBranches(res.items);
     });
@@ -81,7 +76,8 @@ const Dashboard = ({ title }) => {
         setOpen={setOpenWelcome}
       />
 
-      {(userStatus === USER_STATUS.unpaid && role !== USER_ROLES.company) || (
+      {(userStatus === USER_STATUS.unpaid &&
+        getUserRole() !== USER_ROLES.company) || (
         <div className='flex flex-col gap-4.5'>
           {branches?.length > 0 && (
             <span className='w-fit'>

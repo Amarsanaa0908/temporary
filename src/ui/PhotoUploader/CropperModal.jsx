@@ -106,6 +106,7 @@ const CropperModal = ({
       open={open}
       okText='Болсон'
       widthFit
+      noCloseIcon
       onOK={onCrop}
       onCancel={onCancelHandler}
     >

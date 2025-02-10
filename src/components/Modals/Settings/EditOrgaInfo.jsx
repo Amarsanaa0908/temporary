@@ -28,7 +28,7 @@ import { LinkIcon } from '@/utils/icons';
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
-  cover: Yup.string(),
+  cover: Yup.string().required('Ковер зурагаа оруулна уу'),
   profile: Yup.string().required('Логогоо оруулна уу'),
   name: Yup.string().required('Салбарын нэрээ оруулна уу'),
   phoneNumber: Yup.string()
@@ -57,8 +57,8 @@ const schema = Yup.object({
   imap_location: Yup.object().required('Байршилаа оруулна уу'),
 });
 
-const EditOrgaInfo = ({ data, open, setOpen, setStepDone }) => {
-  const { setReload } = useMainContext();
+const EditOrgaInfo = ({ data, open, setOpen }) => {
+  const { setReload, fetchUserStatus } = useMainContext();
 
   const [logo, setLogo] = useState('');
   const [cover, setCover] = useState('');
@@ -291,18 +291,19 @@ const EditOrgaInfo = ({ data, open, setOpen, setStepDone }) => {
     if (data) {
       callPatch(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setReload(false);
           onClose();
         }
+
+        setReload(false);
       });
     } else {
       callPost(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setStepDone(true);
-          setReload(false);
-
+          fetchUserStatus();
           onClose();
         }
+
+        setReload(false);
       });
     }
   };
@@ -355,7 +356,6 @@ const EditOrgaInfo = ({ data, open, setOpen, setStepDone }) => {
           <FormElement
             label='Ковер зураг'
             message={errors.cover?.message}
-            hideAsterisk
           >
             <Controller
               name='cover'
@@ -363,9 +363,9 @@ const EditOrgaInfo = ({ data, open, setOpen, setStepDone }) => {
               defaultValue={watch('cover') ?? ''}
               render={({ field: { onChange } }) => (
                 <PhotoUploader
-                  className='w-48'
+                  className='w-80'
                   initial={cover}
-                  aspect={9 / 16}
+                  aspect={16 / 9}
                   getUploadedIMG={(val) => onChange(val)}
                 />
               )}
@@ -545,9 +545,9 @@ const EditOrgaInfo = ({ data, open, setOpen, setStepDone }) => {
             render={({ field: { onChange, value } }) => (
               <Textarea
                 className='w-full'
-                rows={4}
+                rows={6}
                 value={value}
-                maxLength={200}
+                maxLength={300}
                 shownCount
                 onChange={onChange}
               />

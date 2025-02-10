@@ -1,14 +1,8 @@
 'use client';
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from 'react';
-import { useRouter } from 'next/navigation';
-import { getToken, setUserStatus } from '@/lib/auth';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { getToken } from '@/lib/auth';
 import { Modal } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
 
@@ -16,11 +10,13 @@ const MainContext = createContext();
 
 export const MainProvider = ({ children }) => {
   const router = useRouter();
+  const pathname = usePathname();
 
   const [reload, setReload] = useState(true);
   const [userInfo, setUserInfo] = useState();
+  const [userStatus, setUserStatus] = useState('');
 
-  const fecthUserInfo = useCallback(() => {
+  const fecthUserInfo = () => {
     if (getToken()) {
       callGet(`${apiList.user}/info`).then((res) => {
         if (res?.status) {
@@ -28,9 +24,9 @@ export const MainProvider = ({ children }) => {
         }
       });
     }
-  }, []);
+  };
 
-  const fetchUserStatus = useCallback(() => {
+  const fetchUserStatus = () => {
     if (getToken()) {
       callGet(`${apiList.user}/status`).then((res) => {
         if (res?.status) {
@@ -38,7 +34,7 @@ export const MainProvider = ({ children }) => {
         }
       });
     }
-  }, []);
+  };
 
   const activeWelcomeFree = (setIsLoading, gotoDashboard = false) => {
     callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
@@ -76,14 +72,16 @@ export const MainProvider = ({ children }) => {
   };
 
   useEffect(() => {
+    fecthUserInfo();
     fetchUserStatus();
-  }, [fetchUserStatus]);
+  }, [pathname]);
 
   return (
     <MainContext.Provider
       value={{
         reload,
         userInfo,
+        userStatus,
         setReload,
         fecthUserInfo,
         fetchUserStatus,

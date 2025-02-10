@@ -33,7 +33,7 @@ const Tabs = ({ tabs }) => {
                   >
                     <button
                       className={[
-                        'relative normal_btn rounded-b-none mx-[2px] hover:shadow-none',
+                        'relative normal_btn rounded-b-none mx-[2px] hover:shadow-none hover:outline-none',
                         idx === activeTab
                           ? 'text-primary border-primary'
                           : 'text-dark bg-gray-100 hover:bg-gray-100 !border-0',

@@ -9,30 +9,25 @@ import {
   PiUserListBold,
 } from 'react-icons/pi';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import {
-  destroyTokens,
-  getUserRole,
-  getToken,
-  getUserStatus,
-} from '@/lib/auth';
+import { destroyTokens, getUserRole, getToken } from '@/lib/auth';
 import { PersonIcon } from './icons';
 import { useBaseContext } from '@/context/BaseContext';
+import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
 const Header = ({ onFreePromo }) => {
   const { isUser, setIsUser } = useBaseContext();
+  const { userStatus } = useMainContext();
 
   const router = useRouter();
   const pathname = usePathname();
 
   const [token, setToken] = useState('');
   const [role, setRole] = useState('');
-  const [userStatus, setUserStatus] = useState('');
 
   useEffect(() => {
     setToken(getToken());
     setRole(getUserRole());
-    setUserStatus(getUserStatus());
   }, []);
 
   const modeHandler = (mode) => {
@@ -48,9 +43,7 @@ const Header = ({ onFreePromo }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => {
-        destroyTokens();
-      },
+      yesOnClick: () => destroyTokens(),
     });
   };
 

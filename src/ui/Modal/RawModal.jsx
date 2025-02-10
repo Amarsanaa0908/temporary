@@ -100,7 +100,7 @@ export const RawModal = (props) => {
 
               {noCloseIcon || (
                 <button
-                  className='normal_btn h-auto p-2 rounded-full border-none'
+                  className='normal_btn h-auto p-1 rounded-full outline-none'
                   onClick={closeHandler}
                 >
                   <CloseIcon color='red' />
@@ -132,13 +132,13 @@ export const RawModal = (props) => {
                           ? ''
                           : 'w-full',
                         confirmModal
-                          ? 'text-green-500 hover:border-green-500 hover:text-green-500'
+                          ? 'text-green-500 hover:outline-green-500 hover:text-green-500'
                           : '',
                         warningModal
-                          ? 'text-orange-400 hover:border-orange-400 hover:text-orange-400'
+                          ? 'text-orange-400 hover:outline-orange-400 hover:text-orange-400'
                           : '',
                         errorModal
-                          ? 'text-red-500 hover:border-red-500 hover:text-red-500'
+                          ? 'text-red-500 hover:outline-red-500 hover:text-red-500'
                           : '',
                       ].join(' ')}
                       type='button'
@@ -152,16 +152,16 @@ export const RawModal = (props) => {
                     <button
                       className={[
                         confirmModal || warningModal || errorModal
-                          ? 'normal_btn text-white border-transparent px-2'
+                          ? 'normal_btn text-white px-2'
                           : 'w-full',
                         confirmModal
-                          ? 'bg-green-500 hover:border-green-500 hover:text-green-500'
+                          ? 'bg-green-500 hover:outline-green-500 hover:text-green-500'
                           : '',
                         warningModal
-                          ? 'bg-orange-400 hover:border-orange-400 hover:text-orange-400'
+                          ? 'bg-orange-400 hover:outline-orange-400 hover:text-orange-400'
                           : '',
                         errorModal
-                          ? 'bg-red-500 hover:border-red-500 hover:text-red-500'
+                          ? 'bg-red-500 hover:outline-red-500 hover:text-red-500'
                           : '',
                       ].join(' ')}
                       type={enableForm ? 'submit' : 'button'}

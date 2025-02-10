@@ -6,7 +6,7 @@ import { servicesC } from '@/lib/TableColumns/Admin/User/servicesC';
 import { apiList, callDelete } from '@/axios/api';
 import ActionService from '../Modals/Settings/ActionService';
 
-const Services = ({ setStepDone }) => {
+const Services = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [type, setType] = useState('');
@@ -54,7 +54,6 @@ const Services = ({ setStepDone }) => {
         open={openEdit}
         setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
-        setStepDone={setStepDone}
       />
 
       <Table

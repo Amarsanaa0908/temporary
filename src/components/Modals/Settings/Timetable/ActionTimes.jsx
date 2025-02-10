@@ -4,14 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { createUUID } from '@/lib/helper';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
-const ActionTimes = ({
-  employeeID,
-  open,
-  setIsLoading,
-  setOpen,
-  setStepDone,
-}) => {
+const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const [weekdays, setWeekdays] = useState([]);
   const [allSame, setAllSame] = useState(false);
   const [times, setTimes] = useState({});
@@ -250,7 +247,7 @@ const ActionTimes = ({
           idx !== 0
         ).then((res) => {
           if (res?.status) {
-            setStepDone(true);
+            fetchUserStatus();
             onClose();
           }
 
