@@ -28,8 +28,6 @@ export const MainProvider = ({ children }) => {
 
   const fetchUserStatus = () => {
     if (getToken()) {
-      console.log('Called fetchUserStatus');
-
       callGet(`${apiList.user}/status`).then((res) => {
         if (res?.status) {
           setUserStatus(res.data.status);

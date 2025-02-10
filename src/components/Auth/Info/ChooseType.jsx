@@ -15,7 +15,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: destroyTokens,
+      yesOnClick: () => destroyTokens(),
     });
   };
 
@@ -55,7 +55,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              role === 'orga' ? 'border-primary' : '',
+              role === 'orga' ? 'outline-primary' : '',
             ].join(' ')}
             onClick={() => setRole('orga')}
           >
@@ -81,7 +81,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              role === 'user' ? 'border-primary' : '',
+              role === 'user' ? 'outline-primary' : '',
             ].join(' ')}
             onClick={() => setRole('user')}
           >

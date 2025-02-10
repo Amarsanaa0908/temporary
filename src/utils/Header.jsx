@@ -43,9 +43,7 @@ const Header = ({ onFreePromo }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => {
-        destroyTokens();
-      },
+      yesOnClick: () => destroyTokens(),
     });
   };
 
