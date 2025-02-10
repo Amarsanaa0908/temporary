@@ -5,8 +5,8 @@
 }
 
 .rct_paginate .page-link {
-  width: 32px;
-  height: 32px;
+  /* width: 32px;
+  height: 32px; */
 
   display: grid;
   place-content: center;

@@ -54,8 +54,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
   useEffect(() => {
     if (open) {
-      console.log('DATA', data);
-
       setBanner(data?.image);
 
       callGet(`${apiList.ref}filters=["parent_code", "SERVICE_CATEGORY"]`).then(
@@ -231,8 +229,9 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             <DatePicker
               value={value ? new Date(value) : null}
               alert={errors.startDate}
-              onChange={onChange}
               shownCleaner
+              disableBeforeDays
+              onChange={onChange}
             />
           )}
         />

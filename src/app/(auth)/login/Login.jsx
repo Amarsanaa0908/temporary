@@ -56,8 +56,6 @@ const Login = ({ title }) => {
   }, []);
 
   const handleFromLogin = (token, userRole, userStatus) => {
-    console.log('handleFromLogin', token, userRole, userStatus);
-
     if (token) {
       let url = '/dashboard';
 
