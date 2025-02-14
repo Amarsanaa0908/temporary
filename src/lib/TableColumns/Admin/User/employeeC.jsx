@@ -47,6 +47,7 @@ export const employeeC = (setIsLoading) => {
       accessorKey: 'services',
       header: 'Үйлчилгээ',
       enableColumnFilter: false,
+      shownSort: false,
       cell: ({ getValue }) => {
         const _services = getValue();
 
