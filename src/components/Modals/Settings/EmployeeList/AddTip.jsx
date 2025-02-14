@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Modal, Photo } from '@/ui';
 import { DownloadIcon } from '@/utils/icons';
 
-const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
+const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
   const onClose = () => {
     setOpen(false);
     setStep(0);
@@ -19,7 +19,7 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
       onClose();
       showAction();
     } else {
-      setStep(step + 1);
+      setStep(parseInt(step) + 1);
     }
   };
 
@@ -32,10 +32,14 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
               Ажилтан эхлээд <b>Timex</b> апп татна
             </p>
 
-            <Photo
-              image='/images/add_employee_tip_1.svg'
-              noIMG_URL
-            />
+            <div className='h-64'>
+              <Photo
+                className='w-full h-full'
+                fit='contain'
+                image='/images/add_employee_tip_1.svg'
+                noIMG_URL
+              />
+            </div>
 
             <div className='flex justify-center items-center gap-8'>
               <Photo
@@ -108,10 +112,14 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
           <div className='w-full flex flex-col gap-4'>
             <p>Ажилтан аппын мэдэгдэл хэсэг рүү орж хүсэлтийг зөвшөөрөх</p>
 
-            <Photo
-              image='/images/add_employee_tip_4.svg'
-              noIMG_URL
-            />
+            <div className='h-96'>
+              <Photo
+                className='w-full h-full'
+                fit='contaom'
+                image='/images/add_employee_tip_4.svg'
+                noIMG_URL
+              />
+            </div>
           </div>
         );
     }
@@ -147,12 +155,14 @@ const AddTip = ({ step, open, setStep, showAction, setOpen }) => {
               </Link>
             )}
 
-            <button
-              className='w-full'
-              onClick={nextOnClick}
-            >
-              Дараах
-            </button>
+            {(step < 4 || shownAction) && (
+              <button
+                className='w-full'
+                onClick={nextOnClick}
+              >
+                Дараах
+              </button>
+            )}
           </div>
         </div>
       </Modal>

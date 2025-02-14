@@ -4,13 +4,19 @@ import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { FormElement, InputAddon, Modal, Photo, Switch } from '@/ui';
+import {
+  FormElement,
+  InputAddon,
+  Modal,
+  Notification,
+  Photo,
+  Select,
+  Switch,
+} from '@/ui';
 import { createUUID, getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
-import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+import { apiList, callGet, callPatch } from '@/axios/api';
 import { SearchingIcon } from '@/utils/icons';
-import { useMainContext } from '@/context/MainContext';
-
 const schema = (id) =>
   Yup.object().shape({
     phone_number: id
@@ -21,10 +27,11 @@ const schema = (id) =>
   });
 
 const Action = ({ data, type, open, setIsLoading, setOpen }) => {
-  const { fetchUserStatus } = useMainContext();
-
   const [phone, setPhone] = useState('');
   const [employees, setEmployees] = useState([]);
+  const [changeCompany, setChangeCompany] = useState(false);
+  const [companies, setCompanies] = useState([]);
+  const [choseCompany, setChoseCompany] = useState('');
   const [services, setServices] = useState([]);
   const [servicesObj, setServicesObj] = useState({});
 
@@ -59,6 +66,23 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
       });
     }
   }, [open, data]);
+
+  useEffect(() => {
+    if (changeCompany) {
+      callGet(`${apiList.employee}/companies`).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+
+          const options = items.map((item) => ({
+            value: item.id,
+            label: item.name,
+          }));
+
+          setCompanies(options);
+        }
+      });
+    }
+  }, [changeCompany]);
 
   useEffect(() => {
     if (open && String(phone).length === 8) {
@@ -128,6 +152,25 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
     }
   };
 
+  const changeCompanyOnClick = () => {
+    if (choseCompany) {
+      setIsLoading(true);
+
+      const DATA = { id: data.id, parentId: choseCompany };
+
+      callPatch(`${apiList.employee}/parent`, DATA).then((res) => {
+        if (res?.status) {
+          setChangeCompany(false);
+          onClose();
+
+          setIsLoading(false);
+        }
+      });
+    } else {
+      Notification.warning({ desc: 'Компани хоосон байна' });
+    }
+  };
+
   return (
     <Modal
       title={`Ажилтан ${type}`}
@@ -137,13 +180,40 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
       onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >
-      <div className='no_arrow flex flex-col gap-3'>
-        {data?.id ? (
-          <input
-            className='w-full'
-            value={data?.phoneNumber}
-            disabled
+      <Modal
+        open={changeCompany}
+        onClose={() => setChangeCompany(false)}
+        onOK={changeCompanyOnClick}
+      >
+        <FormElement
+          label='Солих боломжтой компаниуд'
+          hideAsterisk
+        >
+          <Select
+            value={choseCompany}
+            options={companies}
+            onChange={(opt) => setChoseCompany(opt.value)}
           />
+        </FormElement>
+      </Modal>
+
+      <div className='no_arrow flex flex-col gap-4'>
+        {data?.id ? (
+          <div className='flex flex-col gap-2'>
+            <div className='flex justify-between'>
+              <span className='flex items-center bg-zinc-300 rounded-lg py-1 px-2'>
+                {data?.phoneNumber}
+              </span>
+
+              <span className='flex items-center gap-2'>
+                <p className='text-sm'>Компани солих</p>
+                <Switch
+                  checked={changeCompany}
+                  onChange={(val) => setChangeCompany(!val)}
+                />
+              </span>
+            </div>
+          </div>
         ) : (
           <>
             <p className='text-gray-500 text-sm'>
@@ -206,7 +276,6 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
                 >
                   <span className='flex items-center gap-2'>
                     <Switch
-                      name={service.id}
                       checked={servicesObj && servicesObj[service.id]}
                       onChange={() => onSwitch(service)}
                     />
