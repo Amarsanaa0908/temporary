@@ -52,7 +52,7 @@ const redirectToLogin = () => {
   setTimeout(() => {
     count = 0;
 
-    destroyTokens(true);
+    destroyTokens();
   }, 1000);
 };
 

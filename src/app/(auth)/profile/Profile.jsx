@@ -153,7 +153,7 @@ const Profile = ({ title }) => {
               >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />
-                  <PencilIcon />
+                  {userStatus === USER_STATUS.file && <PencilIcon />}
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
