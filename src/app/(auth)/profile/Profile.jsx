@@ -112,7 +112,7 @@ const Profile = ({ title }) => {
 
               <button
                 className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
-                onClick={() => openModalHandler('email')}
+                onClick={() => openModalHandler('new_email')}
               >
                 <div className='w-full flex justify-between'>
                   <MailIcon />

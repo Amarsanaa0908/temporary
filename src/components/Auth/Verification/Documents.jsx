@@ -1,15 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { USER_STATUS } from '@/lib/constants';
 import { createUUID } from '@/lib/helper';
 import { useMainContext } from '@/context/MainContext';
-import { Modal, PhotoUploader, Switch } from '@/ui';
+import { PhotoUploader, Switch } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
 const Documents = ({ isOrga, setStatus }) => {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const fromAnotherPage = searchParams.get('from');
 
@@ -29,23 +28,6 @@ const Documents = ({ isOrga, setStatus }) => {
   } else {
     IMG_ASPECT = 3.375 / 2.125;
   }
-
-  const skipHandler = () => {
-    Modal.warning({
-      width: 480,
-      content:
-        'Системээр дамжуулан төлбөр тооцоо хийх бол бүртгэлээ баталгаажуулах шаардлагатай болохыг анхаарна уу!',
-      yesText: 'Ойлголоо',
-      hiddenNoButton: true,
-      yesOnClick: () =>
-        callPost(`${apiList.user}/file/skip`).then((res) => {
-          if (res?.status) {
-            fetchUserStatus();
-            window.location.replace('/dashboard');
-          }
-        }),
-    });
-  };
 
   const sendOnClick = () => {
     setIsLoading(true);
@@ -158,9 +140,14 @@ const Documents = ({ isOrga, setStatus }) => {
           <button
             className='normal_btn w-full rounded-full'
             disabled={isLoading}
-            onClick={skipHandler}
+            onClick={() =>
+              window.open(
+                'https://sso.gov.mn/oauth2/authorize?response_type=code&client_id=876a734b3ebf326222d89f84-d0f16641b11dee4e71eeac77b83d35a6&redirect_uri=https://timex.mn/dan&scope=W3sid3NkbCI6Imh0dHBzOi8veHlwLmdvdi5tbi9jaXRpemVuLTEuMy4wL3dzP1dTREwiLCJzZXJ2aWNlcyI6WyJXUzEwMDEwMV9nZXRDaXRpemVuSURDYXJkSW5mbyJdfV0=&state=be13df147639ccdfb326f3efea9be0es12121',
+                '_blank'
+              )
+            }
           >
-            Алгасах
+            ДАН-аар баталгаажуулах
           </button>
         )}
       </div>
