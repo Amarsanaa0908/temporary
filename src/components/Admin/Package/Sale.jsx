@@ -159,6 +159,7 @@ const Sale = ({ info, setIsLoading, setOpen }) => {
                   onChange={(date) => onChange(getDates(date))}
                   range
                   shownCleaner
+                  disableBeforeDays
                 />
               );
             }}

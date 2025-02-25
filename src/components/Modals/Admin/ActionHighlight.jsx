@@ -209,8 +209,9 @@ const ActionHighlight = ({ data, type, open, setIsLoading, setOpen }) => {
             <DatePicker
               value={value ? new Date(value) : null}
               alert={errors.startDate}
-              onChange={onChange}
               shownCleaner
+              disableBeforeDays
+              onChange={onChange}
             />
           )}
         />

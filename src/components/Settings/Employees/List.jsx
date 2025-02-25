@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AiOutlineEye } from 'react-icons/ai';
+import { FiPlusCircle } from 'react-icons/fi';
 import { Modal, Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
 import { apiList, callDelete } from '@/axios/api';
@@ -14,16 +15,23 @@ const List = () => {
   const [data, setData] = useState();
   const [openInfo, setOpenInfo] = useState(false);
   const [actionType, setActionType] = useState('');
+  const [shownAction, setShownAction] = useState(false);
   const [tipStep, setTipStep] = useState(0);
   const [openTip, setOpenTip] = useState(false);
   const [openAction, setOpenAction] = useState(false);
+
+  const showTip = (action) => {
+    setShownAction(action);
+
+    setTipStep(1);
+    setOpenTip(true);
+  };
 
   const createHandler = () => {
     setData('');
     setActionType('нэмэх');
 
-    setTipStep(1);
-    setOpenTip(true);
+    showTip(true);
   };
 
   const actionsHandler = (key, data) => {
@@ -72,6 +80,7 @@ const List = () => {
       <AddTip
         step={tipStep}
         open={openTip}
+        shownAction={shownAction}
         setOpen={setOpenTip}
         setStep={setTipStep}
         showAction={() => setOpenAction(true)}
@@ -91,7 +100,21 @@ const List = () => {
         setOpen={setOpenInfo}
       />
 
-      <button onClick={() => setOpenTip(true)}>Заавар</button>
+      <span className='flex gap-3'>
+        <button
+          className='gap-1'
+          onClick={createHandler}
+        >
+          <FiPlusCircle size={16} /> Нэмэх
+        </button>
+
+        <button
+          className='normal_btn'
+          onClick={() => showTip(false)}
+        >
+          Заавар
+        </button>
+      </span>
 
       <Table
         api='/employee/list'
@@ -102,7 +125,6 @@ const List = () => {
           { key: 'EDIT' },
           { key: 'DELETE' },
         ]}
-        createHandler={createHandler}
         actionsHandler={actionsHandler}
       />
     </>
