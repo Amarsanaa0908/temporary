@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
 import ChooseType from '@/components/Auth/Info/ChooseType';
@@ -24,7 +25,7 @@ const Info = () => {
     }
 
     if (role) {
-      if (role === 'INDIVIDUAL_ADMIN') {
+      if (role === USER_ROLES.individual) {
         setRole('user');
       } else {
         setRole('orga');

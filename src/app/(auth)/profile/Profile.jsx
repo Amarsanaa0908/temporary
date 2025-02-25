@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
-import { getUserRole, getUserStatus } from '@/lib/auth';
 import {
   IdCardIcon,
   KeyIcon,
@@ -27,19 +28,12 @@ const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 const Profile = ({ title }) => {
   const router = useRouter();
 
-  const { userInfo } = useMainContext();
+  const { userInfo, userStatus } = useMainContext();
 
-  const [role, setRole] = useState('');
-  const [userStatus, setUserStatus] = useState('');
   const [which, setWhich] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
   const [newPhoneNumber, setNewPhoneNumber] = useState('');
   const [openCofirmNew, setOpenCofirmNew] = useState(false);
-
-  useEffect(() => {
-    setRole(getUserRole());
-    setUserStatus(getUserStatus());
-  }, []);
 
   const openModalHandler = (_which) => {
     setWhich(_which);
@@ -65,7 +59,9 @@ const Profile = ({ title }) => {
 
       <div
         className={
-          role === 'SUPER_ADMIN' ? '' : 'grid lg:grid-cols-[5fr_2fr] gap-4'
+          getUserRole() === USER_ROLES.super
+            ? ''
+            : 'grid lg:grid-cols-[5fr_2fr] gap-4'
         }
       >
         <Box
@@ -73,7 +69,7 @@ const Profile = ({ title }) => {
           subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
         >
           <div className='flex flex-col gap-4'>
-            <div className='flex flex-col items-center gap-4 border-2 rounded-xl p-16'>
+            <div className='flex flex-col items-center gap-4 border rounded-xl p-16'>
               <div className='relative w-16 h-16'>
                 <Photo
                   className='w-16 h-16'
@@ -90,15 +86,19 @@ const Profile = ({ title }) => {
               </div>
 
               <b className='font-medium'>
-                {role === 'SUPER_ADMIN'
+                {getUserRole() === USER_ROLES.super
                   ? 'SUPER ADMIN'
-                  : `${userInfo?.lastName} ${userInfo?.firstName}`}
+                  : `${
+                      userInfo?.lastName && userInfo?.firstName
+                        ? userInfo?.lastName + ' ' + userInfo?.firstName
+                        : 'Хоосон'
+                    }`}
               </b>
             </div>
 
             <div className='grid sm:grid-cols-2 gap-4'>
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('phoneNumber')}
               >
                 <div className='w-full flex justify-between'>
@@ -107,11 +107,11 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Утасны дугаар</p>
-                <p className='text-primary'>Баталгаажсан</p>
+                <p className='text-gray-400'>Шинэчлэх</p>
               </button>
 
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('email')}
               >
                 <div className='w-full flex justify-between'>
@@ -120,11 +120,11 @@ const Profile = ({ title }) => {
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Имэйл</p>
-                <p className='text-primary'>Баталгаажсан</p>
+                <p className='text-gray-400'>Шинэчлэх</p>
               </button>
 
               <button
-                className='normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md'
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('password')}
               >
                 <div className='w-full flex justify-between'>
@@ -143,11 +143,11 @@ const Profile = ({ title }) => {
 
               <button
                 className={[
-                  'normal_btn w-full h-auto flex-col items-start border-2 rounded-xl p-4 hover:border-none hover:shadow-md',
-                  userStatus === 'STATUS_FILE' ? '' : 'pointer-events-none',
+                  'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
+                  userStatus === USER_STATUS.file ? '' : 'pointer-events-none',
                 ].join(' ')}
                 onClick={() =>
-                  userStatus === 'STATUS_FILE' &&
+                  userStatus === USER_STATUS.file &&
                   router.push('/register/verification')
                 }
               >
@@ -159,12 +159,12 @@ const Profile = ({ title }) => {
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
                 <p
                   className={
-                    userStatus === 'STATUS_FILE'
+                    userStatus === USER_STATUS.file
                       ? 'text-main_orange'
                       : 'text-primary'
                   }
                 >
-                  {userStatus === 'STATUS_FILE'
+                  {userStatus === USER_STATUS.file
                     ? 'Баталгаажуулах'
                     : 'Баталгаажсан'}
                 </p>
@@ -173,11 +173,11 @@ const Profile = ({ title }) => {
           </div>
         </Box>
 
-        {role === 'SUPER_ADMIN' || (
+        {getUserRole() === USER_ROLES.super || (
           <Box noDivider>
             <div className='!h-full xl:!h-profile_body_box flex flex-col justify-between gap-20 xl:gap-0'>
               <ul>
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='relative w-fit h-fit'>
                     <UserLevel_1 size={42} />
 
@@ -194,7 +194,7 @@ const Profile = ({ title }) => {
 
                 <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='relative w-fit h-fit'>
                     <UserLevel_2 size={42} />
 
@@ -213,7 +213,7 @@ const Profile = ({ title }) => {
 
                 <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='relative w-fit h-fit'>
                     <UserLevel_3 size={42} />
 
@@ -230,7 +230,7 @@ const Profile = ({ title }) => {
 
                 <li className='w-1 h-8 bg-primary rounded-full ml-5 my-2' />
 
-                <li className='flex lg:flex-col-reverse xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
+                <li className='flex lg:flex-col xl:flex-row items-center lg:items-start xl:items-center gap-3 lg:gap-1 xl:gap-3'>
                   <div className='w-fit h-fit'>
                     <VerifyFill size={42} />
                   </div>
@@ -249,7 +249,7 @@ const Profile = ({ title }) => {
                 </p>
 
                 <a
-                  className='block w-fit border-2 rounded-2xl px-2 py-1 mt-3'
+                  className='block w-fit border rounded-2xl px-2 py-1 mt-3'
                   href={`tel:${CONTACT_PHONE}`}
                 >
                   {CONTACT_PHONE}

@@ -4,13 +4,13 @@ import FeaturesOfferedBusiness from '@/components/Home/FeaturesOfferedBusiness';
 import FeaturesOfferedUser from '@/components/Home/FeaturesOfferedUser';
 import { useBaseContext } from '@/context/BaseContext';
 import BaseLayout from '@/layouts/BaseLayout';
+import { createUUID } from '@/lib/helper';
 import { BackedIcon } from '@/ui';
 import { Picon1, Picon2, Picon3, Picon4 } from '@/utils/icons';
 import Image from 'next/image';
 import Link from 'next/link';
 import * as SwiperModules from 'swiper/modules';
 import * as ReactSwiper from 'swiper/react';
-import { v4 as uuid } from 'uuid';
 
 const SLIDE_IMGs = [
   '/logos/logo_1.jpg',
@@ -39,7 +39,7 @@ export default function Home() {
       <div className='background_img_2 md:h-home_top flex flex-col'>
         <div className='h-full flex flex-col gap-8 lg:flex-row justify-between items-center px-12 xl:px-[200px]'>
           <div className='pt-8'>
-            <h3 className='text-center md:text-start text-[42px] md:text-[54px] leading-none font-bold'>
+            <h3 className='text-center md:text-start text-[42px] md:text-[54px]'>
               Цаг захиалгын <span className='text-primary'>платформ</span>
             </h3>
 
@@ -132,7 +132,7 @@ export default function Home() {
             }}
           >
             {SLIDE_IMGs.map((item) => (
-              <ReactSwiper.SwiperSlide key={uuid()}>
+              <ReactSwiper.SwiperSlide key={createUUID()}>
                 <Image
                   className='w-[60px] h-[60px] object-cover rounded-md'
                   src={item}

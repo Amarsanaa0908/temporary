@@ -1,10 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { SlDocs } from 'react-icons/sl';
-import { v4 as uuid } from 'uuid';
+import { PiFileDoc } from 'react-icons/pi';
 import moment from 'moment';
-import { getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty } from '@/lib/helper';
 import { dateFormats } from '@/lib/constants';
 import { verifyC } from '@/lib/TableColumns/Admin/User/verifyC';
 import { Modal, Photo, Table } from '@/ui';
@@ -58,18 +57,17 @@ const Verify = ({ title }) => {
     <AdminLayout>
       <Modal
         title='Бичиг баримт'
+        open={openDoc}
         okText={isReject ? 'Илгээх' : 'Баталгаажуулах'}
         cancelText={isReject || 'Татгалзах'}
-        open={openDoc}
         widthFit
-        scrolling
         onOK={() => checkFilesOnClick(isReject ? 'reject' : 'approve')}
         onCancel={() => setIsReject(!isReject)}
         onClose={onCloseHandler}
       >
         <div className='flex flex-col gap-4'>
           <ul>
-            <li className='grid grid-cols-2 gap-2'>
+            <li className='grid sm:grid-cols-2 gap-2 mb-2 sm:mb-0'>
               {docs?.lastName && (
                 <span>
                   <b className='font-medium'>Овог: </b>
@@ -83,7 +81,7 @@ const Verify = ({ title }) => {
               </span>
             </li>
 
-            <li className='grid grid-cols-2 gap-2'>
+            <li className='grid sm:grid-cols-2 gap-2'>
               <span>
                 <b className='font-medium'>РД: </b>
                 <span>{getIfEmpty(docs?.registerNo)}</span>
@@ -100,11 +98,11 @@ const Verify = ({ title }) => {
             </li>
           </ul>
 
-          <div className='grid grid-cols-2 gap-4'>
+          <div className='grid sm:grid-cols-2 gap-4.5'>
             {docs?.files?.map((file) => (
               <Photo
-                key={uuid()}
-                className='w-full sm:w-[400px]'
+                key={createUUID()}
+                className='w-full lg:w-[400px]'
                 image={file}
               />
             ))}
@@ -134,7 +132,7 @@ const Verify = ({ title }) => {
           actions={[
             {
               key: 'DOC',
-              icon: <SlDocs size={16} />,
+              icon: <PiFileDoc size={20} />,
               label: 'Бичиг баримт',
             },
           ]}

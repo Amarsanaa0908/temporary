@@ -40,16 +40,16 @@ export const highlightC = [
     filterType: dataType.SELECT,
     optionItems: [
       {
-        value: 'ХҮЛЭЭГДЭЖ БУЙ',
-        label: 'Хүлээгдэж буй',
+        value: 'БИЕЛСЭН',
+        label: 'Биелсэн',
       },
       {
         value: 'ИДЭВХТЭЙ',
         label: 'Идэвхтэй',
       },
       {
-        value: 'БИЕЛСЭН',
-        label: 'Биелсэн',
+        value: 'ХҮЛЭЭГДЭЖ БУЙ',
+        label: 'Хүлээгдэж буй',
       },
       {
         value: 'ЦУЦАЛСАН',

@@ -103,84 +103,87 @@ const CropperModal = ({
 
   return (
     <Modal
-      width={800}
       open={open}
       okText='Болсон'
+      widthFit
+      noCloseIcon
       onOK={onCrop}
       onCancel={onCancelHandler}
     >
-      <Cropper
-        ref={cropperRef}
-        className='max-h-[400px] bg-white'
-        src={fileURL}
-        stencilComponent={isCircle ? CircleStencil : RectangleStencil}
-        stencilProps={{
-          aspectRatio: aspect ? aspect : parseInt(aspectSize),
-          shape: 'circle',
-        }}
-      />
+      <div className='w-[260px] sm:w-[480px]'>
+        <Cropper
+          ref={cropperRef}
+          className='w-full max-h-[400px] bg-white'
+          src={fileURL}
+          stencilComponent={isCircle ? CircleStencil : RectangleStencil}
+          stencilProps={{
+            aspectRatio: aspect ? aspect : parseInt(aspectSize),
+            shape: 'circle',
+          }}
+        />
 
-      {file && (
-        <div className='flex justify-center gap-2 mt-2'>
-          {aspect ? null : (
-            <Checkbox
-              checked={isCircle}
-              onChange={(e) => setIsCircle(e.target.checked)}
+        {file && (
+          <div className='flex justify-center gap-2 mt-2'>
+            {aspect ? null : (
+              <Checkbox
+                checked={isCircle}
+                onChange={(e) => setIsCircle(e.target.checked)}
+              >
+                Бөөрөнхий
+              </Checkbox>
+            )}
+
+            <button
+              className='normal_btn text-dark'
+              onClick={() => onRotate(-10)}
             >
-              Бөөрөнхий
-            </Checkbox>
-          )}
+              <TbRotate2 />
+            </button>
 
-          <button
-            className='normal_btn text-dark'
-            onClick={() => onRotate(-10)}
-          >
-            <TbRotate2 />
-          </button>
+            <button
+              className='normal_btn text-dark'
+              onClick={() => onRotate(10)}
+            >
+              <TbRotateClockwise2 />
+            </button>
 
-          <button
-            className='normal_btn text-dark'
-            onClick={() => onRotate(10)}
-          >
-            <TbRotateClockwise2 />
-          </button>
+            <button
+              className='normal_btn text-dark'
+              onClick={() => onFlip({ horizontal: true })}
+            >
+              <TbFlipVertical />
+            </button>
 
-          <button
-            className='normal_btn text-dark'
-            onClick={() => onFlip({ horizontal: true })}
-          >
-            <TbFlipVertical />
-          </button>
+            <button
+              className='normal_btn text-dark'
+              onClick={() => onFlip({ vertical: true })}
+            >
+              <TbFlipHorizontal />
+            </button>
 
-          <button
-            className='normal_btn text-dark'
-            onClick={() => onFlip({ vertical: true })}
-          >
-            <TbFlipHorizontal />
-          </button>
-
-          {aspect
-            ? null
-            : isCircle || (
-                <span className='w-32'>
-                  <Select
-                    options={[
-                      { value: '0', label: 'Чөлөөтэй' },
-                      { value: '1', label: 'Дөрвөлжин' },
-                      { value: '2 / 3', label: '2:3' },
-                      { value: '3 / 4', label: '3:4' },
-                      { value: '3 / 5', label: '3:5' },
-                      { value: '4 / 5', label: '4:5' },
-                      { value: '5 / 7', label: '5:7' },
-                      { value: '9 / 16', label: '9:16' },
-                    ]}
-                    value={aspectSize}
-                    onChange={(sel) => setAspectSize(sel.value)}
-                  />
-                </span>
-              )}
-        </div>
-      )}
+            {aspect
+              ? null
+              : isCircle || (
+                  <span className='w-32'>
+                    <Select
+                      options={[
+                        { value: '0', label: 'Чөлөөтэй' },
+                        { value: '1', label: 'Дөрвөлжин' },
+                        { value: '2 / 3', label: '2:3' },
+                        { value: '3 / 4', label: '3:4' },
+                        { value: '3 / 5', label: '3:5' },
+                        { value: '4 / 5', label: '4:5' },
+                        { value: '5 / 7', label: '5:7' },
+                        { value: '9 / 16', label: '9:16' },
+                      ]}
+                      value={aspectSize}
+                      onChange={(sel) => setAspectSize(sel.value)}
+                    />
+                  </span>
+                )}
+          </div>
+        )}
+      </div>
     </Modal>
   );
 };

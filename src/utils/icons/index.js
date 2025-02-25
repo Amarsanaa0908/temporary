@@ -12,6 +12,8 @@ export { default as ChevronArrow } from './ChevronArrow';
 export { default as CheckedOutline } from './CheckedOutline';
 export { default as CheckedFill } from './CheckedFill';
 export { default as StarOutline } from './StarOutline';
+export { default as ListOutline } from './ListOutline';
+
 export { default as UsersIcon } from './Users';
 export { default as LogoutIcon } from './Logout';
 export { default as SettingsIcon } from './Settings';
@@ -40,6 +42,7 @@ export { default as LocationIcon } from './Location';
 export { default as OfficeIcon } from './Office';
 export { default as CardMinusIcon } from './CardMinus';
 export { default as CardPlusIcon } from './CardPlus';
+export { default as InfoIcon } from './Info';
 export { default as InfoCircleIcon } from './InfoCircle';
 export { default as CopyIcon } from './Copy';
 export { default as DownloadIcon } from './Download';

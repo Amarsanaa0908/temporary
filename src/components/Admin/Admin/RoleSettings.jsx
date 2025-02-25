@@ -1,14 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { roleSettingsC } from '@/lib/TableColumns/Admin/Admin/roleSettingsC';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 
 const RoleSettings = () => {
-  const { showAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
 
   const actionsHandler = (key, data) => {
@@ -16,18 +13,18 @@ const RoleSettings = () => {
       case 'EDIT':
         break;
       case 'DELETE':
-        showAlert({
+        Modal.warning({
           content: (
             <p>
               Та "<b>{data.username}</b>" утасны дугаартай админийг устгах гэж
               байна!
             </p>
           ),
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.sadmin}/?id=${data.id}`);
+            Modal.hide(id);
 
             setIsLoading(false);
           },

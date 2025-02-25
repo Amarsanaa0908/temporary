@@ -2,18 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import moment from 'moment';
-import { v4 as uuid } from 'uuid';
+import { dateFormats, USER_STATUS } from '@/lib/constants';
+import { createUUID } from '@/lib/helper';
 import { Modal, Photo, Switch } from '@/ui';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
-import { dateFormats } from '@/lib/constants';
-import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch } from '@/axios/api';
 
-const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
-
 const General = ({ userID, setUserType }) => {
-  const { setReload } = useMainContext();
-
   const [data, setData] = useState();
   const [isChecked, setIsChecked] = useState(false);
   const [openReason, setOpenReason] = useState(false);
@@ -25,7 +20,7 @@ const General = ({ userID, setUserType }) => {
         (res) => {
           if (res?.items?.length > 0) {
             setData(res.items[0]);
-            setIsChecked(res.items[0].statusCode === 'STATUS_NORMAL');
+            setIsChecked(res.items[0].statusCode === USER_STATUS.normal);
 
             setUserType(res?.items[0].typeCode);
           }
@@ -34,42 +29,25 @@ const General = ({ userID, setUserType }) => {
     }
   }, [userID]);
 
-  let status = '';
-
-  switch (isChecked) {
-    case true:
-      status = '1';
-      break;
-    case false:
-      status = '0';
-      break;
-  }
-
   const switchOnChange = (checked) => {
     if (data) {
       if (checked) {
-        setReload(true);
-
-        const DATA = { userId: data.id, status, reason };
+        setOpenReason(true);
+      } else {
+        const DATA = { userId: data.id, status: '1', reason };
 
         callPatch(`${apiList.admin}/user/status`, DATA).then((res) => {
           if (res?.status) {
             setIsChecked(true);
           }
         });
-
-        setReload(false);
-      } else {
-        setOpenReason(true);
       }
     }
   };
 
   const sendReason = () => {
     if (data && isChecked) {
-      setReload(true);
-
-      const DATA = { userId: data.id, status, reason };
+      const DATA = { userId: data.id, status: '0', reason };
 
       callPatch(`${apiList.admin}/user/status`, DATA).then((res) => {
         if (res?.status) {
@@ -77,14 +55,13 @@ const General = ({ userID, setUserType }) => {
           setOpenReason(false);
         }
       });
-
-      setReload(false);
     }
   };
 
   return (
     <>
       <Modal
+        width={460}
         title='Татгалзсан шалтгаанаа бичнэ үү'
         open={openReason}
         okText='Илгээх'
@@ -161,7 +138,7 @@ const General = ({ userID, setUserType }) => {
             <div className='grid sm:grid-cols-2 xl:grid-cols-[400px_400px] gap-4.5 sm:gap-8'>
               {data.images.map((image) => (
                 <Photo
-                  key={uuid()}
+                  key={createUUID()}
                   className='w-[260px]'
                   image={image}
                   defaultImage='/images/identity_card_front.svg'

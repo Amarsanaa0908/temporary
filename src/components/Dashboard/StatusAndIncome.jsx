@@ -98,7 +98,7 @@ const StatusAndIncome = ({ branchID }) => {
 
   return (
     <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
-      <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+      <div className='bg-white border rounded-3xl p-4.5'>
         <span className='flex justify-between text-sm mb-4'>
           <b>Захиалгын байдал (Төлөвөөр)</b>
           <p className='font-light'>(7 хоногоор)</p>
@@ -107,7 +107,7 @@ const StatusAndIncome = ({ branchID }) => {
         <StackedBarChart data={getStatusData()} />
       </div>
 
-      <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+      <div className='bg-white border rounded-3xl p-4.5'>
         <span className='flex justify-between text-sm mb-4'>
           <b>Орлого</b>
           <p className='font-light'>(7 хоногоор)</p>

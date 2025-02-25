@@ -12,6 +12,7 @@ const Payment = ({ title }) => {
           title={title}
           subtitle='Та доорх багцуудаас аль нэгийг нь сонгож захиалгын системийг ашиглаарай.'
         />
+
         <Features />
 
         <Box

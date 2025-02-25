@@ -5,6 +5,7 @@ import {
   useReactTable,
   flexRender,
   getCoreRowModel,
+  getSortedRowModel,
 } from '@tanstack/react-table';
 import { FaCaretUp, FaCaretDown } from 'react-icons/fa6';
 import { FiPlusCircle } from 'react-icons/fi';
@@ -12,8 +13,8 @@ import { saveAs } from 'file-saver';
 import Pagination from 'react-responsive-pagination';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
-import { getIfEmpty, getParamsTable } from '@/lib/helper';
-import { ChevronArrow } from '@/utils/icons';
+import { createUUID, getIfEmpty, getParamsTable } from '@/lib/helper';
+// import { ChevronArrow } from '@/utils/icons';
 import { callGetExcelInstance, callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
 import Filters from './Filters';
@@ -62,6 +63,7 @@ const Table = ({
   const [fetchData, setFetchData] = useState([]);
   const [filterMap, setFilterMap] = useState(new Map());
   const [sortingCol, setSortingCol] = useState({});
+  const [dataSorting, setDataSorting] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(rowCount);
   const [totalCount, setTotalCount] = useState(null);
@@ -131,24 +133,33 @@ const Table = ({
     data: DATA,
     columns: COLUMNS,
     getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    state: {
+      sorting: dataSorting,
+    },
+    onSortingChange: setDataSorting,
   });
 
-  const sortClickHandler = (key) => {
-    let type;
+  const sortClickHandler = (key, getToggleSortingHandler) => {
+    if (data) {
+      getToggleSortingHandler && getToggleSortingHandler();
+    } else {
+      let type;
 
-    if (!sortingCol[key]) {
-      type = 'asc';
+      if (!sortingCol[key]) {
+        type = 'asc';
+      }
+
+      if (sortingCol[key] === 'asc') {
+        type = 'desc';
+      }
+
+      if (sortingCol[key] === 'desc') {
+        type;
+      }
+
+      setSortingCol({ [key]: type });
     }
-
-    if (sortingCol[key] === 'asc') {
-      type = 'desc';
-    }
-
-    if (sortingCol[key] === 'desc') {
-      type;
-    }
-
-    setSortingCol({ [key]: type });
   };
 
   const downloadHandler = () => {
@@ -232,8 +243,8 @@ const Table = ({
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
-                      key={header.id}
-                      className='font-medium border-r last-of-type:border-r-0 border-r-gray-300 p-2'
+                      key={createUUID()}
+                      className='font-medium border-r last-of-type:border-r-0 p-2'
                       colSpan={header.colSpan}
                     >
                       <button
@@ -336,13 +347,15 @@ const Table = ({
                 total={totalPages}
                 onPageChange={setCurrentPage}
                 maxWidth={100}
-                previousLabel={<ChevronArrow rotate='left' />}
-                nextLabel={<ChevronArrow />}
+                // previousLabel={<ChevronArrow rotate='left' />}
+                // nextLabel={<ChevronArrow />}
+                previousLabel='Өмнөх'
+                nextLabel='Дараах'
               />
             </div>
 
             <select
-              className='hidden sm:block cursor-pointer w-fit px-1'
+              className='hidden sm:block cursor-pointer w-fit border hover:border hover:border-primary px-1'
               value={pageSize}
               onChange={pageSizeOnChange}
             >

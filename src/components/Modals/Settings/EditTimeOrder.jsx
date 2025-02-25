@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { useAlert } from '@/context/AlertContext';
+import { formatAmount } from '@/lib/helper';
 import {
   Checkbox,
   FormElement,
@@ -14,36 +14,27 @@ import {
   Notification,
   Select,
 } from '@/ui';
-import { formatAmount } from '@/lib/helper';
 import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
 import { apiList, callGet, callPost } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   isPrePayment: Yup.boolean(),
-  prePayment: Yup.number(),
+  prePayment: null,
   bankCode: Yup.string().required('Банкны нэрээ оруулна уу'),
   accountNumber: Yup.string().required('Дансны дугаараа оруулна уу'),
   accountName: Yup.string().required('Данс эзэмшигчийн нэрээ оруулна уу'),
-  orderOpenDay: Yup.number(),
-  orderCloseDay: Yup.number(),
-  orderCloseHour: Yup.number(),
-  orderCloseMin: Yup.number(),
-  orderEditDay: Yup.number(),
-  orderEditHour: Yup.number(),
-  orderEditMin: Yup.number(),
+  orderOpenDay: null,
+  orderCloseDay: null,
+  orderCloseHour: null,
+  orderCloseMin: null,
+  orderEditDay: null,
+  orderEditHour: null,
+  orderEditMin: null,
 });
 
-const EditTimeOrder = ({
-  data,
-  open,
-  setIsLoading,
-  setOpen,
-  setStepDone,
-  setCurrentStep,
-}) => {
-  const { userInfo, setReload, fecthUserInfo } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
+const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
+  const { userInfo, fecthUserInfo, fetchUserStatus } = useMainContext();
 
   const [bankList, setBankList] = useState([]);
 
@@ -121,8 +112,10 @@ const EditTimeOrder = ({
         callPost(`${apiList.order}/conf/`, DATA, true).then((res) => {
           if (res?.status) {
             onClose();
+            fecthUserInfo();
           } else if (res.msg[0] === 'CONTRACT_ERROR') {
-            showAlert({
+            Modal.warning({
+              width: 620,
               content: (
                 <span>
                   <p>
@@ -137,14 +130,13 @@ const EditTimeOrder = ({
                 </span>
               ),
               yesText: 'Ойлголоо',
-              hiddenNoButton: true,
-              onYes: () => hideAlert(),
+              hideNoButton: true,
+              yesOnClick: Modal.hide,
             });
           } else {
             Notification.error({ desc: res.msg[0] });
           }
 
-          fecthUserInfo();
           setIsLoading(false);
         });
       }
@@ -166,46 +158,41 @@ const EditTimeOrder = ({
       callPost(`${apiList.order}/conf/`, DATA).then((res) => {
         if (res?.status) {
           onClose();
+          fecthUserInfo();
         }
 
-        fecthUserInfo();
         setIsLoading(false);
       });
     }
 
     if (
-      setStepDone &&
-      setCurrentStep &&
       !userInfo?.bankCode &&
       !userInfo?.accountNumber &&
       !userInfo?.accountName
     ) {
-      setReload(true);
-      setStepDone(true);
-      setCurrentStep(4);
-
-      window.location.replace('/settings?from=finish');
+      fetchUserStatus();
     }
   };
 
   const onSubmit = () => {
     if (watch('isPrePayment')) {
-      showAlert({
+      Modal.warning({
+        width: 520,
         content: (
           <>
             <p className='font-medium'>QPay шимтгэл 1.0%</p>
 
             <p>
               Системээр дамжуулан хийсэн гүйлгээ тутамд Qpay үйлчилгээний
-              шимтгэл хасагдсан дүнгээр таны дансанд орох болохыг анхаарна уу !!
+              шимтгэл хасагдсан дүнгээр таны дансанд орох болохыг анхаарна уу!
             </p>
           </>
         ),
         yesText: 'Ойлголоо',
         noText: 'Хаах',
-        onYes: () => {
+        yesOnClick: (id) => {
+          Modal.hide(id);
           saveHandler();
-          hideAlert();
         },
       });
     } else {
@@ -215,10 +202,10 @@ const EditTimeOrder = ({
 
   return (
     <Modal
+      width={460}
       title='Цаг захиалга'
       open={open}
       enableForm
-      scrolling
       onOK={handleSubmit(onSubmit)}
       onClose={onClose}
     >

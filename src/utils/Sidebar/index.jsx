@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
-import { destroyTokens, getUserRole, getUserStatus } from '@/lib/auth';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { destroyTokens, getUserRole } from '@/lib/auth';
 import { fetchMenu } from '@/lib/helper';
-import { Photo } from '@/ui';
+import { Modal, Photo } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import {
   ChevronDoubleArrow,
   LogoutIcon,
@@ -19,34 +19,25 @@ import {
 import MobileSbar from './MobileSbar';
 import MenuItem from './MenuItem';
 
-const MENU_WIDTH = 'w-[260px]';
-const SMALL_MENU_WIDTH = 'w-[80px]';
-const MIN_ICON_WIDTH = 'min-w-[42px]';
-const SMALL_MIN_ICON_WIDTH = 'min-w-[80px]';
+const ICON_MIN_WIDTH = 'min-w-[48px]';
 
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const pathname = usePathname();
 
-  const { userInfo, setReload, fecthUserInfo } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
+  const { userInfo, userStatus } = useMainContext();
 
-  const [role, setRole] = useState('');
   const [menu, setMenu] = useState([]);
 
   useEffect(() => {
-    setRole(getUserRole());
-
-    fecthUserInfo();
     fetchMenu(setMenu);
-  }, [fecthUserInfo, fetchMenu]);
+  }, [fetchMenu]);
 
   const getItem = (_item) => {
     return (
       <MenuItem
         key={_item.id}
         smallMenu={smallMenu}
-        MIN_ICON_WIDTH={MIN_ICON_WIDTH}
-        SMALL_MIN_ICON_WIDTH={SMALL_MIN_ICON_WIDTH}
+        ICON_MIN_WIDTH={ICON_MIN_WIDTH}
         {..._item}
       />
     );
@@ -58,53 +49,52 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
         key={_item.id}
         smallMenu={smallMenu}
         subMenu={subMenu}
-        MIN_ICON_WIDTH={MIN_ICON_WIDTH}
-        SMALL_MIN_ICON_WIDTH={SMALL_MIN_ICON_WIDTH}
+        ICON_MIN_WIDTH={ICON_MIN_WIDTH}
         {..._item}
       />
     );
   };
 
   const showPackageChecker = () => {
-    if (
-      role === 'INDIVIDUAL_ADMIN' ||
-      role === 'BRANCH_ADMIN' ||
-      role === 'ORGANIZATION_ADMIN'
-    ) {
-      return true;
-    } else {
-      return false;
-    }
+    return (
+      getUserRole() === USER_ROLES.organization ||
+      getUserRole() === USER_ROLES.branch ||
+      getUserRole() === USER_ROLES.individual
+    );
   };
 
   const logoutHandler = () => {
-    showAlert({
-      width: 400,
+    Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
-      onYes: async () => {
-        await hideAlert();
-        setReload(true);
-
-        destroyTokens();
-      },
+      widthFit: true,
+      yesOnClick: () => destroyTokens(),
     });
   };
 
   const renderBadgeNumber = () => {
-    let badge;
+    let count;
 
     if (userInfo?.cnt > 0) {
       const { cnt } = userInfo;
 
-      badge = cnt > 9 ? '9+' : cnt;
+      count = cnt > 9 ? '9+' : cnt;
     }
 
-    if (badge) {
-      return (
-        <p className='absolute -top-[6px] -right-[10px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
-          {badge}
-        </p>
-      );
+    if (count) {
+      return {
+        count,
+        view: (
+          <p className='absolute -top-[6px] -right-[10px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
+            <span
+              className={
+                smallMenu && userInfo?.cnt > 0 ? 'sm:animate-bell' : ''
+              }
+            >
+              {count}
+            </span>
+          </p>
+        ),
+      };
     }
   };
 
@@ -186,11 +176,10 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   return (
     <>
       <MobileSbar
-        role={role}
         profile={userInfo?.profileImage}
         firstName={userInfo?.firstName}
         lastName={userInfo?.lastName}
-        badgeNumber={renderBadgeNumber()}
+        renderBadgeNumber={renderBadgeNumber}
         menu={renderMenu()}
         showPackage={showPackageChecker()}
         userLevel={renderUserLevel}
@@ -199,25 +188,20 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-20 h-screen p-5',
+          'my_effect hidden sm:block fixed top-0 z-20 h-screen py-5 pl-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >
-        <nav className='relative h-full bg-white rounded-2xl'>
-          <div
-            className={[
-              'my_effect h-[50px] flex justify-between px-2 pt-3',
-              smallMenu ? SMALL_MENU_WIDTH : MENU_WIDTH,
-            ].join(' ')}
-          >
+        <nav className='relative h-full rounded-3xl shadow-[0_0_24px_0_#0E0E0E1F]'>
+          <div className='my_effect h-[50px] flex justify-between px-4 pt-3'>
             <Link
               className='flex items-center text-nowrap overflow-hidden hover:text-dark'
               href='/'
             >
               <span
                 className={[
-                  'my_effect flex justify-center',
-                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  'my_effect flex justify-center mr-2',
+                  smallMenu ? ICON_MIN_WIDTH : '',
                 ].join(' ')}
               >
                 <Photo
@@ -230,20 +214,49 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <b className='text-xl'>timex</b>
             </Link>
 
-            <div className='flex items-center gap-3'>
-              {role === 'SUPER_ADMIN' || smallMenu || (
+            <div className='flex items-center gap-2'>
+              {getUserRole() === USER_ROLES.super || smallMenu || (
                 <Link
-                  className='normal_btn click_effect relative w-8 h-8 grid place-content-center rounded-xl'
+                  className={[
+                    'normal_btn relative w-8 h-8 grid place-content-center rounded-xl hover:border-primary',
+                    getUserRole() !== USER_ROLES.company &&
+                    userStatus === USER_STATUS.unpaid
+                      ? 'cursor-not-allowed'
+                      : 'click_effect',
+                  ].join(' ')}
                   href='/notification'
+                  onClick={(e) =>
+                    getUserRole() !== USER_ROLES.company &&
+                    userStatus === USER_STATUS.unpaid &&
+                    e.preventDefault()
+                  }
                 >
-                  <DollIcon />
-                  {renderBadgeNumber()}
+                  <span className={userInfo?.cnt > 0 ? 'animate-bell' : ''}>
+                    <DollIcon
+                      color={
+                        pathname === '/notification'
+                          ? 'var(--primary-color)'
+                          : `var(${
+                              getUserRole() !== USER_ROLES.company &&
+                              userStatus === USER_STATUS.unpaid
+                                ? '--dark-grey-color'
+                                : '--dark-color'
+                            })`
+                      }
+                      fillColor={
+                        pathname === '/notification'
+                          ? 'var(--primary-color)'
+                          : 'none'
+                      }
+                    />
+                  </span>
+                  {renderBadgeNumber()?.view}
                 </Link>
               )}
 
               <button
                 className={[
-                  'group normal_btn p-0 w-[32px] h-[32px]',
+                  'group normal_btn w-[32px] h-[32px] rounded-xl p-0',
                   smallMenu ? 'absolute -right-4.5' : '',
                 ].join(' ')}
                 onClick={smallMenuHandler}
@@ -253,31 +266,37 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   rotate={smallMenu ? 'right' : ''}
                 />
 
-                {smallMenu && role !== 'SUPER_ADMIN' && renderBadgeNumber()}
+                {smallMenu &&
+                  getUserRole() !== USER_ROLES.super &&
+                  renderBadgeNumber()?.view}
               </button>
             </div>
           </div>
 
           <div
             className={[
-              'my_effect overflow-auto py-[10px] mt-1',
+              'group/menu my_effect w-full overflow-auto bg-white py-2 mt-1',
               smallMenu
-                ? `${SMALL_MENU_WIDTH} hover:w-[260px] bg-white rounded-lg hover:shadow`
-                : MENU_WIDTH,
+                ? 'hover:w-[280px] rounded-r-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
+                : '',
             ].join(' ')}
-            /* calc(VH - [sidebar's Y padding] - [header's height] - [footer's height]) */
-            style={{ height: 'calc(100vh - 44px - 50px - 120px)' }}
+            style={{
+              /* calc(100vh - [sidebar's Y padding] - [header's height] - [footer's height]) */
+              height: `calc(100vh - 44px - 50px - ${
+                showPackageChecker() ? '160px' : '120px'
+              })`,
+            }}
           >
             <div className='flex flex-col gap-1'>{renderMenu()}</div>
           </div>
 
           <div
             className={[
-              'my_effect absolute bottom-0 flex flex-col justify-center bg-white rounded-b-2xl px-2',
+              'group/footer my_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
               showPackageChecker() ? 'h-[160px]' : 'h-[120px]',
               smallMenu
-                ? `${SMALL_MENU_WIDTH} hover:w-[260px] hover:shadow hover:rounded-2xl`
-                : `${MENU_WIDTH}`,
+                ? 'px-4 hover:w-[280px] hover:shadow-[0_0_24px_0_#0E0E0E1F] hover:rounded-tr-2xl'
+                : 'px-2',
             ].join(' ')}
           >
             {showPackageChecker() && (
@@ -287,7 +306,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   pathname === '/package-info' ? 'text-primary' : '',
                 ].join(' ')}
                 href={
-                  getUserStatus() === 'STATUS_UNPAID'
+                  userStatus === USER_STATUS.unpaid
                     ? '/payment?type=buy'
                     : '/package-info'
                 }
@@ -295,14 +314,14 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 <span
                   className={[
                     'my_effect flex justify-center',
-                    smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                    ICON_MIN_WIDTH,
+                    smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                   ].join(' ')}
                 >
                   <WalletPackageIcon
-                    color={
-                      pathname === '/package-info'
-                        ? 'var(--primary-color)'
-                        : '#354558'
+                    active={
+                      pathname === '/package-info' ||
+                      String(pathname).includes('/payment')
                     }
                   />
                 </span>
@@ -318,7 +337,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <span
                 className={[
                   'my_effect flex justify-center',
-                  smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                  ICON_MIN_WIDTH,
+                  smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                 ].join(' ')}
               >
                 <LogoutIcon />
@@ -327,17 +347,17 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <span className='font-light group-hover:text-white'>Гарах</span>
             </button>
 
-            <hr className='mx-2 my-2' />
+            <div className='w-full h-[2px] bg-light_grey my-2' />
 
             <Link
               className='flex justify-between items-center text-nowrap overflow-hidden mt-1'
               href='/profile'
             >
-              <div className='flex items-center text-sm rounded-lg hover:bg-white'>
+              <div className='flex items-center gap-2 text-sm rounded-lg hover:bg-white'>
                 <span
                   className={[
                     'my_effect flex justify-center hover:opacity-65',
-                    smallMenu ? `${SMALL_MIN_ICON_WIDTH} pr-4` : MIN_ICON_WIDTH,
+                    smallMenu ? 'mr-4 group-hover/footer:mr-2' : '',
                   ].join(' ')}
                 >
                   <div className='relative m-1'>
@@ -355,9 +375,9 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   </div>
                 </span>
 
-                <span className='w-40 flex flex-col ml-[6px]'>
+                <span className='w-40 flex flex-col'>
                   <p className='truncate'>
-                    {role === 'SUPER_ADMIN'
+                    {getUserRole() === USER_ROLES.super
                       ? 'SUPER ADMIN'
                       : userInfo?.lastName}
                   </p>
@@ -365,11 +385,10 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                 </span>
               </div>
 
-              {role === 'SUPER_ADMIN' || (
-                <div className={smallMenu ? 'ml-4' : ''}>
-                  {renderUserLevel()}
-                </div>
-              )}
+              {getUserRole() === USER_ROLES.super ||
+                getUserRole() === USER_ROLES.company ||
+                smallMenu ||
+                renderUserLevel()}
             </Link>
           </div>
         </nav>

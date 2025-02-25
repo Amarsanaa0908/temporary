@@ -79,12 +79,12 @@ const ConfirmPhone = ({ userID, phone }) => {
     });
   };
 
-  const confirmHandler = () => {
+  const confirmHandler = (values) => {
     setIsLoading(true);
 
     callPost(`${apiList.auth}/phone/confirm`, {
       id: userID,
-      code: getValues('code'),
+      code: values.code,
     }).then((res) => {
       if (res?.status) {
         router.push('/login');
@@ -109,7 +109,7 @@ const ConfirmPhone = ({ userID, phone }) => {
             classNames={{
               container: '',
               character:
-                'grid place-content-center border-none w-[58px] bg-light_grey text-dark text-2xl rounded-full p-0 m-0',
+                'grid place-content-center border-0 w-[58px] bg-light_grey text-dark text-2xl rounded-full p-0 m-0',
               characterInactive: 'text-dark_grey',
               characterSelected: 'outline-[3.2px] outline-primary/60',
             }}

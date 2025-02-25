@@ -4,7 +4,11 @@ const GetIcon = ({ name, active }) => {
   const find = MENU_ICONS(active).find((item) => item.name === name);
 
   if (find) {
-    return find.icon;
+    if (active) {
+      return find?.activeIcon ? find.activeIcon : find.icon;
+    } else {
+      return find.icon;
+    }
   }
 };
 

@@ -19,25 +19,9 @@ export const destroyTokens = (gotoLogin = false) => {
 };
 
 export const sendUserRole = (role) => {
-  /* === ROLES =======
-    - SUPER_ADMIN
-    - ORGANIZATION_ADMIN
-    - COMPANY_ADMIN
-    - BRANCH_ADMIN
-    - INDIVIDUAL_ADMIN
-  ==================== */
-
   localStorage.setItem('ROLE', role);
 };
 
 export const getUserRole = () => {
   return localStorage.getItem('ROLE');
-};
-
-export const setUserStatus = (status) => {
-  localStorage.setItem('USER_STATUS', status);
-};
-
-export const getUserStatus = () => {
-  return localStorage.getItem('USER_STATUS');
 };

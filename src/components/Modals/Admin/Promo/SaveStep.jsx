@@ -5,11 +5,10 @@ import { IoClose } from 'react-icons/io5';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { v4 as uuid } from 'uuid';
 import moment from 'moment';
 import { DatePicker, FormElement, InputAddon, RadioButton } from '@/ui';
 import { dateFormats } from '@/lib/constants';
-import { copyClipboard } from '@/lib/helper';
+import { copyClipboard, createUUID } from '@/lib/helper';
 import { apiList, callPost } from '@/axios/api';
 import { CopyIcon } from '@/utils/icons';
 
@@ -146,10 +145,10 @@ const SaveStep = ({
           </span>
 
           {generateType === 'system' && (
-            <ul className='max-h-32 overflow-scroll flex flex-wrap gap-2 border-2 rounded-xl px-2 py-3'>
+            <ul className='max-h-32 overflow-scroll flex flex-wrap gap-2 border rounded-xl px-2 py-3'>
               {codes.map((code) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='text-sm border shadow rounded-full px-2'
                 >
                   {code}
@@ -192,8 +191,8 @@ const SaveStep = ({
                 id='all_package'
                 name='packageType'
                 label='Бүгд'
-                value='all'
-                checked={value === 'all'}
+                value='TimeX All'
+                checked={value === 'TimeX All'}
                 onChange={onChange}
               />
 
@@ -201,8 +200,8 @@ const SaveStep = ({
                 id='pro'
                 name='packageType'
                 label='Pro'
-                value='pro'
-                checked={value === 'pro'}
+                value='TimeX Pro'
+                checked={value === 'TimeX Pro'}
                 onChange={onChange}
               />
 
@@ -210,8 +209,8 @@ const SaveStep = ({
                 id='team'
                 name='packageType'
                 label='Team'
-                value='team'
-                checked={value === 'team'}
+                value='TimeX Team'
+                checked={value === 'TimeX Team'}
                 onChange={onChange}
               />
 
@@ -219,8 +218,8 @@ const SaveStep = ({
                 id='business'
                 name='packageType'
                 label='Business'
-                value='business'
-                checked={value === 'business'}
+                value='TimeX Business'
+                checked={value === 'TimeX Business'}
                 onChange={onChange}
               />
             </div>
@@ -336,24 +335,23 @@ const SaveStep = ({
               };
 
               return (
-                <div className='w-full max-h-32 overflow-scroll flex flex-wrap gap-2 border-2 rounded-xl px-2 py-3'>
+                <div className='w-full max-h-32 overflow-scroll flex flex-wrap gap-2 border rounded-xl px-2 py-3'>
                   {choseUsers?.map((user) => (
                     <p
-                      key={uuid()}
+                      key={createUUID()}
                       className='h-7 flex justify-center items-center gap-1 text-sm border shadow rounded-full px-2'
                     >
                       {user}
                       <button
-                        className='normal_btn h-fit border-0 p-0'
+                        className='normal_btn h-fit border p-0'
                         onClick={() => removeUsersHandler(user, onChange)}
                       >
                         <IoClose />
                       </button>
                     </p>
                   ))}
-
                   <input
-                    key={uuid()}
+                    key={createUUID()}
                     className='no_arrow w-24 h-7'
                     placeholder='Бичих...'
                     maxLength={8}

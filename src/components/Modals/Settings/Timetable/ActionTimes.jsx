@@ -1,17 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
-const ActionTimes = ({
-  employeeID,
-  open,
-  setIsLoading,
-  setOpen,
-  setStepDone,
-}) => {
+const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const [weekdays, setWeekdays] = useState([]);
   const [allSame, setAllSame] = useState(false);
   const [times, setTimes] = useState({});
@@ -116,9 +113,9 @@ const ActionTimes = ({
     }
   }
 
-  const activeOnSwitch = (day, val) => {
+  const activeOnSwitch = (day, checked) => {
     let prev = times;
-    prev[day]['is_rest'] = val;
+    prev[day]['is_rest'] = checked;
 
     setTimes((prev) => ({ ...prev }));
 
@@ -250,7 +247,7 @@ const ActionTimes = ({
           idx !== 0
         ).then((res) => {
           if (res?.status) {
-            setStepDone(true);
+            fetchUserStatus();
             onClose();
           }
 
@@ -267,7 +264,7 @@ const ActionTimes = ({
       widthFit
       onClose={onClose}
     >
-      <div>
+      <div className='w-[260px] sm:w-[480px] lg:w-auto'>
         <div className='flex items-center gap-2 mb-4 my-auto'>
           Долоо хоногийн бүх өдөрөөр тохируулах
           <Switch
@@ -404,7 +401,7 @@ const ActionTimes = ({
 
               <tbody>
                 {Object.keys(times).map((day) => (
-                  <tr key={uuid()}>
+                  <tr key={createUUID()}>
                     <td className='text-gray-500 border text-sm text-center py-3'>
                       {times[day]?.name}
                     </td>
@@ -414,7 +411,7 @@ const ActionTimes = ({
                       <center>
                         <Switch
                           checked={times[day].is_rest}
-                          onChange={(val) => activeOnSwitch(day, val)}
+                          onChange={(checked) => activeOnSwitch(day, !checked)}
                         />
                       </center>
                     </td>

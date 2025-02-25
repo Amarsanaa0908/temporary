@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import moment from 'moment';
-import { v4 as uuid } from 'uuid';
 import { dateFormats } from '@/lib/constants';
+import { createUUID } from '@/lib/helper';
 import { InputAddon, Photo, Select } from '@/ui';
 import { CleanIcon, SearchingIcon, StarOutline } from '@/utils/icons';
 import Box from '@/utils/Box';
@@ -125,8 +125,9 @@ const EmployeeRate = ({ title }) => {
       <Box
         title={title}
         noDivider
+        noBodyPadding
       >
-        <div className='flex flex-col lg:flex-row gap-x-8 gap-y-3'>
+        <div className='flex flex-col lg:flex-row gap-x-8 gap-y-3 px-4.5 my-4.5'>
           <div className='flex flex-col lg:flex-row gap-x-2 gap-y-3'>
             <span className='min-w-[260px] w-full lg:w-auto'>
               <Select
@@ -166,12 +167,12 @@ const EmployeeRate = ({ title }) => {
           </div>
         </div>
 
-        <ul className='mt-8'>
+        <ul>
           {data?.length > 0 ? (
             data.map((item) => (
               <li
-                key={uuid()}
-                className='flex flex-col text-sm border-t px-4.5 py-3'
+                key={createUUID()}
+                className='flex flex-col text-sm border-t p-4.5'
               >
                 <div className='flex flex-col lg:flex-row lg:gap-1'>
                   <b>{item.userNickname}</b>
@@ -182,7 +183,7 @@ const EmployeeRate = ({ title }) => {
                   </span>
                 </div>
 
-                <p className='mt-3 mb-2'>{item.comment}</p>
+                <p className='mt-2'>{item.comment}</p>
 
                 <div className='flex items-center gap-2'>
                   <Photo
@@ -197,7 +198,7 @@ const EmployeeRate = ({ title }) => {
                     <span className='flex'>
                       {[...Array(item.rate)].map((_) => (
                         <StarOutline
-                          key={uuid()}
+                          key={createUUID()}
                           color='#F79009'
                           size={16}
                         />

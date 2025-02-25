@@ -6,8 +6,13 @@ import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { getIfEmpty } from '@/lib/helper';
-import { onlyNumberRegex } from '@/lib/regex';
+import { createUUID, getIfEmpty } from '@/lib/helper';
+import {
+  facebookRegex,
+  instagramRegex,
+  onlyNumberRegex,
+  webRegex,
+} from '@/lib/regex';
 import {
   FormElement,
   InputAddon,
@@ -23,6 +28,7 @@ import { LinkIcon } from '@/utils/icons';
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
+  cover: Yup.string().required('Ковер зурагаа оруулна уу'),
   profile: Yup.string().required('Логогоо оруулна уу'),
   name: Yup.string().required('Салбарын нэрээ оруулна уу'),
   phoneNumber: Yup.string()
@@ -30,9 +36,18 @@ const schema = Yup.object({
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   categoryName: Yup.string().required('Үйл ажиллагааны төрлөө оруулна уу'),
   operatingYears: Yup.string().required('Ажилласан жилээ оруулна уу'),
-  fbLink: null,
-  igLink: null,
-  webSite: null,
+  fbLink: Yup.string()
+    .notRequired()
+    .transform((val) => val || null)
+    .matches(facebookRegex.regex, facebookRegex.msg),
+  igLink: Yup.string()
+    .notRequired()
+    .transform((val) => val || null)
+    .matches(instagramRegex.regex, instagramRegex.msg),
+  webSite: Yup.string()
+    .notRequired()
+    .transform((val) => val || null)
+    .matches(webRegex.regex, webRegex.msg),
   introduction: Yup.string(),
   aimag: Yup.string().required('Хот/Аймагаа оруулна уу'),
   soumDuureg: Yup.string().required('Дүүрэг/Сумаа оруулна уу'),
@@ -42,10 +57,11 @@ const schema = Yup.object({
   imap_location: Yup.object().required('Байршилаа оруулна уу'),
 });
 
-const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
-  const { setReload } = useMainContext();
+const EditOrgaInfo = ({ data, open, setOpen }) => {
+  const { setReload, fetchUserStatus } = useMainContext();
 
   const [logo, setLogo] = useState('');
+  const [cover, setCover] = useState('');
   const [categoryList, setCategoryList] = useState([]);
   const [aimagList, setAimagList] = useState([]);
   const [changedAimag, setChangedAimag] = useState(false);
@@ -156,6 +172,7 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
     }
 
     setLogo(data?.profile);
+    setCover(data?.cover);
     reset(DATA);
 
     setDuuregList(_duuregList);
@@ -243,16 +260,18 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
   };
 
   const saveOnSubmit = () => {
-    setIsLoading(true);
+    setReload(true);
 
     const formData = new FormData();
 
+    const _cover = getValues('cover') ? getValues('cover') : cover;
     const _phone = getValues('phoneNumber') ? getValues('phoneNumber') : '';
     const _web = getValues('webSite') ? getValues('webSite') : '';
     const _intro = getValues('introduction') ? getValues('introduction') : '';
     const _detail = getValues('detail') ? getValues('detail') : '';
 
     formData.append('profile', getValues('profile'));
+    formData.append('cover', _cover);
     formData.append('name', getValues('name'));
     formData.append('phoneNumber', _phone);
     formData.append('categoryName', getValues('categoryName'));
@@ -274,32 +293,32 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
         if (res?.status) {
           onClose();
         }
+
+        setReload(false);
       });
     } else {
-      setReload(true);
-
       callPost(`${apiList.info}/`, formData).then((res) => {
         if (res?.status) {
-          setStepDone(true);
-          setReload(false);
-
+          fetchUserStatus();
           onClose();
         }
+
+        setReload(false);
       });
     }
   };
 
   return (
     <Modal
+      width={800}
       title='Ажлын газрын мэдээлэл засах'
       open={open}
-      width={800}
-      scrolling
       enableForm
       onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >
       <Modal
+        key={createUUID()}
         title='Байршил сонгох'
         open={openMap}
         widthFit
@@ -311,25 +330,49 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
         {openMap && <FindLocation />}
       </Modal>
 
-      <FormElement
-        message={errors.profile?.message}
-        hideAsterisk
-        shownInputAsterrisk
-      >
-        <Controller
-          name='profile'
-          control={control}
-          defaultValue={watch('profile') ?? ''}
-          render={({ field: { onChange } }) => (
-            <PhotoUploader
-              className='w-16 h-16'
-              initial={logo}
-              rounded
-              getUploadedIMG={(val) => onChange(val)}
+      <div className='grid sm:grid-cols-2 gap-4.5 sm:gap-8 mb-2'>
+        <span className='h-fit mx-auto sm:mx-0'>
+          <FormElement
+            label='Лого'
+            message={errors.profile?.message}
+          >
+            <Controller
+              name='profile'
+              control={control}
+              defaultValue={watch('profile') ?? ''}
+              render={({ field: { onChange } }) => (
+                <PhotoUploader
+                  className='w-16 h-16'
+                  initial={logo}
+                  avatar
+                  getUploadedIMG={(val) => onChange(val)}
+                />
+              )}
             />
-          )}
-        />
-      </FormElement>
+          </FormElement>
+        </span>
+
+        <span className='h-fit mx-auto sm:mx-0'>
+          <FormElement
+            label='Ковер зураг'
+            message={errors.cover?.message}
+          >
+            <Controller
+              name='cover'
+              control={control}
+              defaultValue={watch('cover') ?? ''}
+              render={({ field: { onChange } }) => (
+                <PhotoUploader
+                  className='w-80'
+                  initial={cover}
+                  aspect={16 / 9}
+                  getUploadedIMG={(val) => onChange(val)}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+      </div>
 
       <div className='flex flex-col gap-3'>
         <b className='text-primary -mb-2'>Үндсэн мэдээлэл</b>
@@ -502,9 +545,9 @@ const EditOrgaInfo = ({ data, open, setIsLoading, setOpen, setStepDone }) => {
             render={({ field: { onChange, value } }) => (
               <Textarea
                 className='w-full'
-                rows={4}
+                rows={6}
                 value={value}
-                maxLength={200}
+                maxLength={300}
                 shownCount
                 onChange={onChange}
               />

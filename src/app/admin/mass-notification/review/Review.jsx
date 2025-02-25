@@ -6,12 +6,9 @@ import { Modal, Table } from '@/ui';
 import { reviewC } from '@/lib/TableColumns/Admin/MassNotification/reviewC';
 import AdminLayout from '@/layouts/AdminLayout';
 import Box from '@/utils/Box';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callPatch } from '@/axios/api';
 
 const Review = ({ title }) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [rejectingID, setRejectingID] = useState('');
   const [openReason, setOpenReason] = useState(false);
@@ -21,10 +18,10 @@ const Review = ({ title }) => {
   const actionsHandler = (key, data) => {
     switch (key) {
       case 'APPROVE':
-        showAlert({
-          width: 400,
+        Modal.warning({
           content: 'Та зөвшөөрөхдөө итгэлтэй байна уу?',
-          onYes: async () => {
+          widthFit: true,
+          yesOnClick: async () => {
             setIsLoading(true);
 
             const DATA = { id: data.id, approved: true };
@@ -36,14 +33,13 @@ const Review = ({ title }) => {
         break;
 
       case 'REJECT':
-        showAlert({
-          width: 400,
+        Modal.warning({
           content: 'Та татгалзахдаа итгэлтэй байна уу?',
-          onYes: () => {
+          yesOnClick: (id) => {
             setRejectingID(data.id);
             setOpenReason(true);
 
-            hideAlert();
+            Modal.hide(id);
           },
         });
         break;

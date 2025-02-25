@@ -12,6 +12,7 @@ export const verifyC = [
   {
     accessorKey: 'registerNo',
     header: 'РД',
+    filterLabel: 'Регистрийн дугаар',
   },
   {
     accessorKey: 'updatedAt',

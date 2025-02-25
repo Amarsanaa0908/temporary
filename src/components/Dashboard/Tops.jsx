@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import moment from 'moment';
-import { v4 as uuid } from 'uuid';
-import { formatAmount } from '@/lib/helper';
 import { dateFormats } from '@/lib/constants';
+import { createUUID, formatAmount } from '@/lib/helper';
 import { Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 
@@ -85,7 +84,7 @@ const Tops = ({ branchID }) => {
       </span>
 
       <ul className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4.5'>
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 10 үйлчлүүлэгч</b>
 
@@ -96,7 +95,7 @@ const Tops = ({ branchID }) => {
             {curFrequency?.length > 0 &&
               curFrequency.map((frequency, idx) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className={[
                     'flex justify-between items-center gap-2 text-sm',
                     curFrequency.length !== idx + 1
@@ -111,7 +110,7 @@ const Tops = ({ branchID }) => {
           </ul>
         </li>
 
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 10 үйлчлүүлэгч</b>
 
@@ -122,7 +121,7 @@ const Tops = ({ branchID }) => {
             {curIncome?.length > 0 &&
               curIncome.map((income, idx) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className={[
                     'flex justify-between items-center gap-2 text-sm',
                     curIncome.length !== idx + 1
@@ -138,7 +137,7 @@ const Tops = ({ branchID }) => {
           </ul>
         </li>
 
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 5 үйлчилгээ</b>
 
@@ -149,7 +148,7 @@ const Tops = ({ branchID }) => {
             {serFrequency?.length > 0 &&
               serFrequency.map((frequency, idx) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className={[
                     'flex justify-between items-center gap-2 text-sm',
                     serFrequency.length !== idx + 1
@@ -165,7 +164,7 @@ const Tops = ({ branchID }) => {
           </ul>
         </li>
 
-        <li className='h-fit bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <li className='h-fit bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-3'>
             <b>Топ 5 үйлчилгээ</b>
 
@@ -176,7 +175,7 @@ const Tops = ({ branchID }) => {
             {serIncome?.length > 0 &&
               serIncome.map((income, idx) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className={[
                     'flex justify-between items-center gap-2 text-sm',
                     serIncome.length !== idx + 1

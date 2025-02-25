@@ -3,9 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { onlyNumberRegex } from '@/lib/regex';
 import { FormElement, Modal } from '@/ui';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callPost } from '@/axios/api';
-import { CheckedFill } from '@/utils/icons';
 
 const schema = Yup.object({
   name: Yup.string().required('Салбарын нэрээ оруулна уу'),
@@ -15,8 +13,6 @@ const schema = Yup.object({
 });
 
 const CreateBranch = ({ open, setIsLoading, setOpen }) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const {
     formState: { errors },
     register,
@@ -38,40 +34,23 @@ const CreateBranch = ({ open, setIsLoading, setOpen }) => {
     callPost(`${apiList.branch}/`, getValues()).then((res) => {
       if (res?.status) {
         if (res.data?.isNew) {
-          showAlert({
-            icon: (
-              <CheckedFill
-                color='green'
-                size={24}
-              />
-            ),
-            title: 'Амжилттай',
+          Modal.confirm({
+            width: 520,
             content:
               'Таны бүртгүүлсэн дугаарт салбарын эрхээр нэвтрэх хандах эрхийн мэдээллийг илгээлээ. Илгээсэн хандах эрхийн мэдээллээр системд нэвтэрснээр салбараар бүртгэгдэх болно.',
-            yesText: 'Ойлголоо',
-            borderColor: 'green',
-            hiddenNoButton: true,
-            onYes: () => {
-              hideAlert();
+            hideNoButton: true,
+            yesOnClick: (id) => {
+              Modal.hide(id);
               onClose();
             },
           });
         } else {
-          showAlert({
-            icon: (
-              <CheckedFill
-                color='green'
-                size={24}
-              />
-            ),
-            title: 'Амжилттай',
+          Modal.confirm({
             content:
               'Таны хүсэлтийг салбар байгууллага зөвшөөрснөөр салбараар бүртгэгдэх болно.',
-            yesText: 'Ойлголоо',
-            borderColor: 'green',
-            hiddenNoButton: true,
-            onYes: () => {
-              hideAlert();
+            hideNoButton: true,
+            yesOnClick: (id) => {
+              Modal.hide(id);
               onClose();
             },
           });

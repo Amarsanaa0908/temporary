@@ -2,17 +2,14 @@
 
 import { useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { highlightC } from '@/lib/TableColumns/Admin/Settings/highlightC';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
 import ActionHighlight from '@/components/Modals/Admin/ActionHighlight';
 
 const Highlight = ({ title }) => {
-  const { showAlert, hideAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [modalType, setModalType] = useState('');
@@ -32,7 +29,7 @@ const Highlight = ({ title }) => {
         setOpenModal(true);
         break;
       case 'CANCEL':
-        showAlert({
+        Modal.warning({
           content: (
             <p>
               Та "
@@ -42,12 +39,11 @@ const Highlight = ({ title }) => {
               " онцлох газрыг цуцлах гэж байна!
             </p>
           ),
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.highlight}?id=${data.id}`);
-            hideAlert();
+            Modal.hide(id);
 
             setIsLoading(false);
           },

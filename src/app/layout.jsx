@@ -2,7 +2,6 @@ import { Slide, ToastContainer } from 'react-toastify';
 import { LoadBox } from '@/ui';
 import { BaseProvider } from '@/context/BaseContext';
 import { MainProvider } from '@/context/MainContext';
-import { AlertProvider } from '@/context/AlertContext';
 import MiddlewareStatus from '@/lib/MiddlewareStatus';
 
 import '../styles/main.css';
@@ -38,22 +37,21 @@ export default function RootLayout({ children }) {
       </head>
 
       <body>
-        <AlertProvider>
-          <BaseProvider>
-            <MainProvider>
-              <LoadBox />
-              <ToastContainer
-                style={{ zIndex: 'var(--notif-z-index)' }}
-                position='top-right'
-                autoClose={2000}
-                transition={Slide}
-                hideProgressBar
-              />
+        <BaseProvider>
+          <MainProvider>
+            <LoadBox />
+            <ToastContainer
+              style={{ zIndex: 'var(--notif-z-index)' }}
+              position='top-right'
+              autoClose={2000}
+              transition={Slide}
+              hideProgressBar
+            />
 
-              <MiddlewareStatus>{children}</MiddlewareStatus>
-            </MainProvider>
-          </BaseProvider>
-        </AlertProvider>
+            <MiddlewareStatus>{children}</MiddlewareStatus>
+          </MainProvider>
+        </BaseProvider>
+        <div id='timex_modal'></div>
       </body>
     </html>
   );

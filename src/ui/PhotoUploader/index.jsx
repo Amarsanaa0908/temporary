@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useAlert } from '@/context/AlertContext';
-import { Photo } from '..';
+import { Modal, Photo } from '..';
 import CropperModal from './CropperModal';
+import { createUUID } from '@/lib/helper';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
@@ -19,9 +19,7 @@ const PhotoUploader = ({
   center = false,
   getUploadedIMG,
 }) => {
-  const INPUT_ID = 'PHOTO_INPUT' + `${id ? `__${id}` : ''}`;
-
-  const { showAlert, hideAlert } = useAlert();
+  const INPUT_ID = 'PHOTO_INPUT' + `${id ? `__${id}` : createUUID()}`;
 
   const [isLoading, setIsLoading] = useState(true);
   const [openCropper, setOpenCropper] = useState(false);
@@ -48,7 +46,8 @@ const PhotoUploader = ({
     const isSize5M = file.size / 1024 / 1024 < 5;
 
     if (!isJpgOrPng && !isSize5M) {
-      showAlert({
+      Modal.warning({
+        width: 520,
         content: (
           <p>
             Ихдээ <b>5MB</b> багтаамжтай, <b>PNG / JPG / JPEG</b> форматтай файл
@@ -56,40 +55,40 @@ const PhotoUploader = ({
           </p>
         ),
         yesText: 'Ойлголоо',
-        hiddenNoButton: true,
-        onYes: () => hideAlert(),
+        hideNoButton: true,
+        yesOnClick: Modal.hide,
       });
 
       return false;
     }
 
     if (!isJpgOrPng) {
-      showAlert({
-        width: 420,
+      Modal.warning({
         content: (
           <p>
             Формат нь <b>PNG / JPG / JPEG</b> байх ёстой
           </p>
         ),
+        widthFit: true,
         yesText: 'Ойлголоо',
-        hiddenNoButton: true,
-        onYes: () => hideAlert(),
+        hideNoButton: true,
+        yesOnClick: Modal.hide,
       });
 
       return false;
     }
 
     if (!isSize5M) {
-      showAlert({
-        width: 380,
+      Modal.warning({
         content: (
           <p>
             Багтаамж нь ихдээ <b>5MB</b> байх ёстой
           </p>
         ),
+        widthFit: true,
         yesText: 'Ойлголоо',
-        hiddenNoButton: true,
-        onYes: () => hideAlert(),
+        hideNoButton: true,
+        yesOnClick: Modal.hide,
       });
 
       return false;

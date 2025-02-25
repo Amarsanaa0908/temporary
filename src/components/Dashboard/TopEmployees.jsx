@@ -36,7 +36,7 @@ const TopEmployees = ({ branchID, lastMonth }) => {
 
   return (
     <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
-      <div className='h-fit bg-white border-2 border-dark_grey rounded-3xl'>
+      <div className='h-fit bg-white rounded-3xl'>
         <Table
           data={byOrder ?? []}
           columns={dashboardTopEmpC('rate')}
@@ -45,7 +45,7 @@ const TopEmployees = ({ branchID, lastMonth }) => {
         />
       </div>
 
-      <div className='h-fit bg-white border-2 border-dark_grey rounded-3xl'>
+      <div className='h-fit bg-white rounded-3xl'>
         <Table
           data={byRate ?? []}
           columns={dashboardTopEmpC('order')}

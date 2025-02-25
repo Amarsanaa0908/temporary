@@ -238,7 +238,7 @@ const ActionDrawer = ({
           </span>
 
           <div className='w-full grid grid-cols-3'>
-            <p className='h-[34px] grid place-content-center border-2 border-primary rounded-lg'>
+            <p className='h-[34px] grid place-content-center border border-primary rounded-lg'>
               {gridData.orderTime}
             </p>
           </div>
@@ -281,7 +281,7 @@ const ActionDrawer = ({
           type === 'canceling' ? cancelingHandler : saveHandler
         )}
       >
-        <div className='flex flex-col gap-3 sm:px-4.5'>
+        <div className='flex flex-col gap-3 '>
           {orderID && (
             <FormElement label='Захиалагчийн нэр'>
               <input
@@ -393,6 +393,7 @@ const ActionDrawer = ({
                   value={value ? new Date(value) : null}
                   alert={errors.startDate}
                   disabled={type === 'canceling'}
+                  disableBeforeDays
                   onChange={(date) =>
                     onChangeHandler('startDate', date, onChange)
                   }
@@ -429,7 +430,7 @@ const ActionDrawer = ({
           )}
         </div>
 
-        <div className='bg-red-100 border-2 border-red-400 rounded-xl p-4.5 my-4.5'>
+        <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 my-4.5'>
           <b className='text-red-500'>Анхааруулга</b>
 
           <span>

@@ -14,7 +14,7 @@ const ITEM_WIDTH = 200;
 
 const OrdersByDay = ({
   isLoading,
-  calendarSize,
+  planbySize,
   employees,
   orders,
   startDate,
@@ -50,7 +50,7 @@ const OrdersByDay = ({
       ? moment(startDate).format('YYYY-MM-DDT00:00:00')
       : moment().format('YYYY-MM-DDT00:00:00'),
     itemHeight: itemWidth,
-    dayWidth: calendarSize,
+    dayWidth: planbySize,
     isCurrentTime: true,
     isVerticalMode: true,
     grid: {
@@ -111,7 +111,7 @@ const OrdersByDay = ({
       ref={containerRef}
       className={[
         'border-t',
-        calendarSize < PLANBY_DEFAULT_SIZE ? 'small_planby' : '',
+        planbySize < PLANBY_DEFAULT_SIZE ? 'small_planby' : '',
       ].join(' ')}
       style={{ height: 'calc(100vh - 196px)' }}
     >

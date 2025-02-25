@@ -4,13 +4,19 @@ import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { v4 as uuid } from 'uuid';
-import { FormElement, InputAddon, Modal, Photo, Switch } from '@/ui';
-import { getIfEmpty } from '@/lib/helper';
+import {
+  FormElement,
+  InputAddon,
+  Modal,
+  Notification,
+  Photo,
+  Select,
+  Switch,
+} from '@/ui';
+import { createUUID, getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
-import { apiList, callGet, callPatch, callPost } from '@/axios/api';
+import { apiList, callGet, callPatch } from '@/axios/api';
 import { SearchingIcon } from '@/utils/icons';
-
 const schema = (id) =>
   Yup.object().shape({
     phone_number: id
@@ -20,9 +26,12 @@ const schema = (id) =>
           .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   });
 
-const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
+const Action = ({ data, type, open, setIsLoading, setOpen }) => {
   const [phone, setPhone] = useState('');
   const [employees, setEmployees] = useState([]);
+  const [changeCompany, setChangeCompany] = useState(false);
+  const [companies, setCompanies] = useState([]);
+  const [choseCompany, setChoseCompany] = useState('');
   const [services, setServices] = useState([]);
   const [servicesObj, setServicesObj] = useState({});
 
@@ -57,6 +66,23 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
       });
     }
   }, [open, data]);
+
+  useEffect(() => {
+    if (changeCompany) {
+      callGet(`${apiList.employee}/companies`).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+
+          const options = items.map((item) => ({
+            value: item.id,
+            label: item.name,
+          }));
+
+          setCompanies(options);
+        }
+      });
+    }
+  }, [changeCompany]);
 
   useEffect(() => {
     if (open && String(phone).length === 8) {
@@ -117,7 +143,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
     } else {
       callPost(`${apiList.employee}/`, DATA).then((res) => {
         if (res?.status) {
-          setStepDone(true);
+          fetchUserStatus();
           onClose();
         }
 
@@ -126,21 +152,68 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
     }
   };
 
+  const changeCompanyOnClick = () => {
+    if (choseCompany) {
+      setIsLoading(true);
+
+      const DATA = { id: data.id, parentId: choseCompany };
+
+      callPatch(`${apiList.employee}/parent`, DATA).then((res) => {
+        if (res?.status) {
+          setChangeCompany(false);
+          onClose();
+
+          setIsLoading(false);
+        }
+      });
+    } else {
+      Notification.warning({ desc: 'Компани хоосон байна' });
+    }
+  };
+
   return (
     <Modal
-      title={`Ажилтан1 ${type}`}
+      title={`Ажилтан ${type}`}
       open={open}
       enableForm
+      widthFit
       onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >
-      <div className='no_arrow flex flex-col gap-3'>
-        {data?.id ? (
-          <input
-            className='w-full'
-            value={data?.phoneNumber}
-            disabled
+      <Modal
+        open={changeCompany}
+        onClose={() => setChangeCompany(false)}
+        onOK={changeCompanyOnClick}
+      >
+        <FormElement
+          label='Солих боломжтой компаниуд'
+          hideAsterisk
+        >
+          <Select
+            value={choseCompany}
+            options={companies}
+            onChange={(opt) => setChoseCompany(opt.value)}
           />
+        </FormElement>
+      </Modal>
+
+      <div className='no_arrow flex flex-col gap-4'>
+        {data?.id ? (
+          <div className='flex flex-col gap-2'>
+            <div className='flex justify-between'>
+              <span className='flex items-center bg-zinc-300 rounded-lg py-1 px-2'>
+                {data?.phoneNumber}
+              </span>
+
+              <span className='flex items-center gap-2'>
+                <p className='text-sm'>Компани солих</p>
+                <Switch
+                  checked={changeCompany}
+                  onChange={(val) => setChangeCompany(!val)}
+                />
+              </span>
+            </div>
+          </div>
         ) : (
           <>
             <p className='text-gray-500 text-sm'>
@@ -169,7 +242,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
                 {employees?.length > 0 &&
                   employees.map((user) => (
                     <li
-                      key={uuid()}
+                      key={createUUID()}
                       className='flex items-center gap-2'
                     >
                       <Photo
@@ -191,19 +264,18 @@ const Action = ({ data, type, open, setIsLoading, setOpen, setStepDone }) => {
           </>
         )}
 
-        <div className='flex gap-4'>
+        <div className='flex flex-col sm:flex-row gap-4'>
           <b className='font-medium whitespace-nowrap'>Үзүүлэх үйлчилгээ</b>
 
           <ul className='w-full flex flex-col gap-3'>
             {services?.length > 0 &&
               services.map((service) => (
                 <li
-                  key={uuid()}
-                  className='w-full flex justify-between'
+                  key={createUUID()}
+                  className='w-full flex justify-between gap-4'
                 >
                   <span className='flex items-center gap-2'>
                     <Switch
-                      name={service.id}
                       checked={servicesObj && servicesObj[service.id]}
                       onChange={() => onSwitch(service)}
                     />

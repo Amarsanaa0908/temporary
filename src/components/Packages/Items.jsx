@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { v4 as uuid } from 'uuid';
+import { USER_ROLES } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
+import { createUUID, formatAmount } from '@/lib/helper';
 import {
   CorporateIcon,
   DashboardIcon,
@@ -13,9 +15,7 @@ import {
   ThunderIcon,
   TransactionIcon,
 } from '@/utils/icons';
-import { getUserRole } from '@/lib/auth';
-import { formatAmount } from '@/lib/helper';
-import { useAlert } from '@/context/AlertContext';
+import { Modal } from '@/ui';
 import Setting from '../Modals/Packages/Setting';
 import Activation from '../Modals/Packages/Activation';
 
@@ -33,8 +33,6 @@ const Items = ({
 
   const searchParams = useSearchParams();
   const payType = searchParams.get('type');
-
-  const { showAlert, hideAlert } = useAlert();
 
   const [selectedPack, setSelectedPack] = useState({});
   const [openActivation, setOpenActivation] = useState(false);
@@ -139,7 +137,7 @@ const Items = ({
   };
 
   const activeHandler = (num) => {
-    if (getUserRole() === 'SUPER_ADMIN') {
+    if (getUserRole() === USER_ROLES.super) {
       setOpenSetting(true);
     } else {
       setOpenActivation(true);
@@ -153,6 +151,7 @@ const Items = ({
       case 2:
         setSelectedPack(packTeam);
         break;
+
       case 3:
         setSelectedPack(packBusiness);
         break;
@@ -162,8 +161,12 @@ const Items = ({
   const onClickHandler = (num) => {
     if (pathname === '/welcome-free/info') {
       router.push('/login?from=welcome');
-    } else if (getUserRole() === 'BRANCH_ADMIN' && (num === 1 || num === 2)) {
-      showAlert({
+    } else if (
+      getUserRole() === USER_ROLES.branch &&
+      (num === 1 || num === 2)
+    ) {
+      Modal.warning({
+        width: 480,
         content: (
           <div className='flex flex-col gap-4'>
             <p>
@@ -178,9 +181,9 @@ const Items = ({
         ),
         yesText: 'Ойлголоо',
         noText: 'Буцах',
-        onYes: () => {
+        yesOnClick: (id) => {
           activeHandler(num);
-          hideAlert();
+          Modal.hide(id);
         },
       });
     } else {
@@ -240,7 +243,7 @@ const Items = ({
             <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
               {PACK_PRO.texts.map((item) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='flex items-center gap-2 text-sm'
                 >
                   <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
@@ -262,7 +265,9 @@ const Items = ({
               disabled={buttonDisabledChecker(packPro)}
               onClick={() => onClickHandler(1)}
             >
-              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === USER_ROLES.super
+                ? 'Тохируулах'
+                : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>
@@ -280,7 +285,7 @@ const Items = ({
                 {PACK_TEAM.icon}
               </span>
 
-              {getUserRole() === 'SUPER_ADMIN' || (
+              {getUserRole() === USER_ROLES.super || (
                 <p className='h-fit bg-white rounded-full text-sm px-2 py-[2px]'>
                   Санал болгох
                 </p>
@@ -312,7 +317,7 @@ const Items = ({
             <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
               {PACK_TEAM.texts.map((item) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='flex items-center gap-2 text-sm'
                 >
                   <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
@@ -334,7 +339,9 @@ const Items = ({
               disabled={buttonDisabledChecker(packTeam)}
               onClick={() => onClickHandler(2)}
             >
-              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === USER_ROLES.super
+                ? 'Тохируулах'
+                : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>
@@ -370,7 +377,7 @@ const Items = ({
             <ul className='flex flex-col justify-between gap-4 border-t pt-3 mt-1 mb-3'>
               {PACK_BUSINESS.texts.map((item) => (
                 <li
-                  key={uuid()}
+                  key={createUUID()}
                   className='flex items-center gap-2 text-sm'
                 >
                   <div className='min-w-8 h-8 flex justify-center items-center border rounded-full'>
@@ -392,7 +399,9 @@ const Items = ({
               disabled={buttonDisabledChecker(packBusiness)}
               onClick={() => onClickHandler(3)}
             >
-              {getUserRole() === 'SUPER_ADMIN' ? 'Тохируулах' : 'Идэвхжүүлэх'}
+              {getUserRole() === USER_ROLES.super
+                ? 'Тохируулах'
+                : 'Идэвхжүүлэх'}
             </button>
           </div>
         </div>

@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { v4 as uuid } from 'uuid';
 import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { Modal, Photo, Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/employeeC';
-import { getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
 import Box from '@/utils/Box';
@@ -40,10 +39,9 @@ const Employee = ({ title }) => {
   return (
     <AdminLayout>
       <Modal
-        title='Ажилтаны мэдээлэл'
+        title='Ажилтны мэдээлэл'
         open={openInfo}
         widthFit
-        scrolling
         onClose={closeInfoHandler}
       >
         <div className='flex flex-col gap-4 pb-4 sm:pb-0'>
@@ -54,7 +52,7 @@ const Employee = ({ title }) => {
               <span className='flex flex-col gap-2 sm:grid grid-cols-2 sm:gap-4'>
                 {info.images.map((image) => (
                   <Photo
-                    key={uuid()}
+                    key={createUUID()}
                     className='h-[240px]'
                     image={image}
                   />

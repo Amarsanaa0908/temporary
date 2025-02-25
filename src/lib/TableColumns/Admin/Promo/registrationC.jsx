@@ -30,4 +30,23 @@ export const registrationC = [
     header: 'Дуусах огноо',
     filterType: dataType.DATE,
   },
+  {
+    accessorKey: 'statusCode',
+    header: 'Төлөв',
+    filterType: dataType.SELECT,
+    optionItems: [
+      {
+        value: 'NEW',
+        label: 'Шинэ',
+      },
+      {
+        value: 'ACTIVE',
+        label: 'Идэвхтэй',
+      },
+      {
+        value: 'EXPIRED',
+        label: 'Хугацаа дууссан',
+      },
+    ],
+  },
 ];

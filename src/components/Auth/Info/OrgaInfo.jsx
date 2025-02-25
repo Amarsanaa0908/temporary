@@ -9,6 +9,7 @@ import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex } from '@/lib/regex';
 import { FormElement, Switch } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 import BaseLayout from '@/layouts/BaseLayout';
 
 const schema = Yup.object({
@@ -23,6 +24,7 @@ const schema = Yup.object({
 
 const OrgaInfo = ({ data, changeStep }) => {
   const router = useRouter();
+  const { fetchUserStatus } = useMainContext();
 
   const [isLoading, setIsLoading] = useState(false);
   const [hasBranch, setHasBranch] = useState(false);
@@ -30,6 +32,7 @@ const OrgaInfo = ({ data, changeStep }) => {
   const {
     formState: { errors },
     register,
+    reset,
     getValues,
     handleSubmit,
   } = useForm({
@@ -38,6 +41,7 @@ const OrgaInfo = ({ data, changeStep }) => {
 
   useEffect(() => {
     if (data?.hasBranch) {
+      reset(data);
       setHasBranch(true);
     }
   }, [data]);
@@ -51,6 +55,7 @@ const OrgaInfo = ({ data, changeStep }) => {
     }).then((res) => {
       if (res.status) {
         router.push('/register/verification');
+        fetchUserStatus();
       } else {
         setIsLoading(false);
       }
@@ -79,6 +84,7 @@ const OrgaInfo = ({ data, changeStep }) => {
               label='Аж ахуй нэгжийн регистр'
               message={errors.registerNo?.message}
             >
+              {data?.registerNo}
               <input
                 className={[
                   'no_arrow rounded_input w-full',
@@ -119,7 +125,7 @@ const OrgaInfo = ({ data, changeStep }) => {
             <label className='flex items-center gap-2 text-sm mt-2'>
               <Switch
                 checked={hasBranch}
-                onChange={(checked) => setHasBranch(checked)}
+                onChange={(checked) => setHasBranch(!checked)}
               />
               Салбартай эсэх
             </label>

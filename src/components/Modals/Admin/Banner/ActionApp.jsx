@@ -4,17 +4,18 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
+import { createUUID } from '@/lib/helper';
 import {
   PhotoUploader,
-  Modal,
   FormElement,
   Select,
   DatePicker,
   RadioButton,
+  Modal,
 } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
-import moment from 'moment';
-import { dateFormats } from '@/lib/constants';
 
 const schema = (linkType) =>
   Yup.object({
@@ -37,7 +38,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
   const [categories, setCategories] = useState([]);
   const [users, setUsers] = useState([]);
   const [linkType, setLinkType] = useState('');
-  const [banner, setBanner] = useState();
+  const [banner, setBanner] = useState('');
 
   const {
     formState: { errors },
@@ -53,6 +54,8 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
   useEffect(() => {
     if (open) {
+      setBanner(data?.image);
+
       callGet(`${apiList.ref}filters=["parent_code", "SERVICE_CATEGORY"]`).then(
         (res) => {
           if (res?.items?.length > 0) {
@@ -87,8 +90,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             setUsers(_options);
           }
         });
-    } else {
-      reset({});
     }
   }, [open, linkType]);
 
@@ -164,10 +165,10 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
+      key={createUUID()}
       title={`Баннер ${type}`}
       open={open}
       enableForm
-      scrolling
       onOK={handleSubmit(saveHandler)}
       onClose={onClose}
     >
@@ -228,8 +229,9 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             <DatePicker
               value={value ? new Date(value) : null}
               alert={errors.startDate}
-              onChange={onChange}
               shownCleaner
+              disableBeforeDays
+              onChange={onChange}
             />
           )}
         />

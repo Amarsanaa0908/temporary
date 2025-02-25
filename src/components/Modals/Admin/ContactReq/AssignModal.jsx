@@ -54,7 +54,7 @@ const AssignModal = ({ userID, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
-      width={400}
+      width={420}
       title='Хариуцсан ажилтан хадгалах'
       open={open}
       onOK={saveOnClick}

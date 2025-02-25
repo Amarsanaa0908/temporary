@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { useTabsScrolling } from '@/lib/hook/tabsScrolling';
 import { ChevronArrow } from '@/utils/icons';
 
@@ -28,15 +28,15 @@ const Tabs = ({ tabs }) => {
               (tab, idx) =>
                 tab && (
                   <li
-                    key={uuid()}
-                    className='h-fit border-b border-b-primary'
+                    key={createUUID()}
+                    className='h-fit border-b-[1px] border-b-primary'
                   >
                     <button
                       className={[
-                        'relative normal_btn border-b-0 rounded-b-none mx-[2px] hover:shadow-none',
+                        'relative normal_btn rounded-b-none mx-[2px] hover:shadow-none hover:outline-none',
                         idx === activeTab
                           ? 'text-primary border-primary'
-                          : 'text-dark bg-gray-100 hover:border-none',
+                          : 'text-dark bg-gray-100 hover:bg-gray-100 !border-0',
                       ].join(' ')}
                       style={{ borderWidth: 1 }}
                       onClick={() => setActiveTab(idx)}

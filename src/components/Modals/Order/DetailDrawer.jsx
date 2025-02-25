@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
-import { v4 as uuid } from 'uuid';
 import moment from 'moment';
-import { formatAmount, getIfEmpty } from '@/lib/helper';
+import { createUUID, formatAmount, getIfEmpty } from '@/lib/helper';
 import { Drawer, InputAddon, Photo } from '@/ui';
 import { MailDotIcon } from '@/utils/icons';
 import Box from '@/utils/Box';
@@ -217,9 +216,9 @@ const DetailDrawer = ({
 
         setOpenPayBill(noModal);
         setQrImage(qr_image);
-
-        setPayLoading(false);
       }
+
+      setPayLoading(false);
     });
   };
 
@@ -325,9 +324,9 @@ const DetailDrawer = ({
 
                 {data?.services?.length > 0 && (
                   <ul className='flex flex-col gap-1 text-sm -mt-2'>
-                    {data.services.map((service, idx) => (
+                    {data.services.map((service) => (
                       <li
-                        key={uuid()}
+                        key={createUUID()}
                         className='w-full flex justify-between border-b pb-1'
                       >
                         {service.name}
@@ -346,7 +345,7 @@ const DetailDrawer = ({
                     <b>{data?.DAY}</b>
                   </li>
 
-                  <li className='flex flex-col justify-center items-center border-x border-x-gray-300 p-3'>
+                  <li className='flex flex-col justify-center items-center border-x p-3'>
                     Цаг
                     <b>{data?.HOUR}</b>
                   </li>
@@ -425,7 +424,7 @@ const DetailDrawer = ({
                     <ul className='flex flex-col gap-2 text-sm -mt-2'>
                       {data.services.map((service) => (
                         <li
-                          key={uuid()}
+                          key={createUUID()}
                           className='w-full flex justify-between items-center border-b pb-2'
                         >
                           <span>
@@ -486,7 +485,7 @@ const DetailDrawer = ({
                   <div className='flex flex-col gap-3 -mt-2'>
                     {payTypes.map((item) => (
                       <button
-                        key={uuid()}
+                        key={createUUID()}
                         className={[
                           'normal_btn w-full h-auto justify-start gap-2 text-dark rounded-xl py-2',
                           payType === item.type ? 'border-primary' : '',

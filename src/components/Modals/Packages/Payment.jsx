@@ -7,10 +7,9 @@ const Payment = ({ data, open, setOpen }) => {
     <Modal
       title='Төлбөр төлөх'
       open={open}
-      scrolling
       onClose={() => setOpen(false)}
     >
-      <div className='bg-red-100 border-2 border-red-400 rounded-xl p-4.5 mb-6'>
+      <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 mb-6'>
         <b className='text-red-500'>Анхааруулга</b>
 
         <p>
@@ -22,7 +21,7 @@ const Payment = ({ data, open, setOpen }) => {
         </p>
       </div>
 
-      <ul className='flex flex-col gap-3 -mb-4'>
+      <ul className='flex flex-col gap-3 pb-1'>
         <li className='grid sm:grid-cols-[140px_1fr]'>
           <p className='ml-2 sm:ml-0'>Банк</p>
           <p className='bg-light_grey px-3 py-1 rounded-full'>Хаан банк</p>

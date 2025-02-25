@@ -2,20 +2,24 @@ import { useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { LuMenu } from 'react-icons/lu';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 import { Photo } from '@/ui';
 import { DollIcon, LogoutIcon, WalletPackageIcon } from '../icons';
+import { useMainContext } from '@/context/MainContext';
 
 const MobileSbar = ({
-  role,
   profile,
   lastName,
   firstName,
-  badgeNumber,
+  renderBadgeNumber,
   menu,
   showPackage,
   logoutHandler,
   userLevel,
 }) => {
+  const { userStatus } = useMainContext();
+
   const pathname = usePathname();
   const drawerRef = useRef();
 
@@ -29,7 +33,7 @@ const MobileSbar = ({
 
   return (
     <div className='h-header block sm:hidden'>
-      <div className='background_img_1 fixed z-50 w-screen h-header bg-white border-b border-white'>
+      <div className='fixed z-50 w-full h-header bg-white shadow-[0_0_24px_0_#0E0E0E1F]'>
         <div className='h-full flex justify-between items-center px-4.5'>
           <button
             className='normal_btn p-2'
@@ -38,13 +42,32 @@ const MobileSbar = ({
             <LuMenu size={20} />
           </button>
 
-          {role === 'SUPER_ADMIN' || (
+          {getUserRole() === USER_ROLES.super || (
             <Link
               className='normal_btn click_effect relative w-8 h-8 grid place-content-center rounded-xl'
               href='/notification'
             >
-              <DollIcon />
-              {badgeNumber}
+              <span
+                className={renderBadgeNumber()?.count ? 'animate-bell' : ''}
+              >
+                <DollIcon
+                  color={
+                    pathname === '/notification'
+                      ? 'var(--primary-color)'
+                      : `var(${
+                          userStatus === USER_STATUS.unpaid
+                            ? '--dark-grey-color'
+                            : '--dark-color'
+                        })`
+                  }
+                  fillColor={
+                    pathname === '/notification'
+                      ? 'var(--primary-color)'
+                      : 'none'
+                  }
+                />
+              </span>
+              {renderBadgeNumber()?.view}
             </Link>
           )}
         </div>
@@ -56,7 +79,7 @@ const MobileSbar = ({
             onClick={closeOnClick}
           >
             <aside className='w-3/4 h-full overflow-auto bg-white shadow-md border-r'>
-              <div className='sticky top-0 flex justify-between items-center bg-white border-b px-4 py-3'>
+              <div className='sticky top-0 flex justify-between items-center bg-white border-b px-2 py-3'>
                 <Link
                   className='flex items-center gap-2'
                   href='/profile'
@@ -68,14 +91,14 @@ const MobileSbar = ({
                       avatar
                     />
 
-                    {role === 'SUPER_ADMIN' || (
+                    {getUserRole() === USER_ROLES.super || (
                       <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
                         {userLevel(18)}
                       </div>
                     )}
                   </div>
 
-                  {role === 'SUPER_ADMIN' ? (
+                  {getUserRole() === USER_ROLES.super ? (
                     'SUPER ADMIN'
                   ) : (
                     <b className='leading-tight'>
@@ -92,7 +115,7 @@ const MobileSbar = ({
                 </button>
               </div>
 
-              <div className='flex flex-col py-2 mx-2'>
+              <div className='flex flex-col py-2'>
                 {showPackage && (
                   <Link
                     className={[

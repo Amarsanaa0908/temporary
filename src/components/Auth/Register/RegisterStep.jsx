@@ -81,8 +81,8 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
   return (
     <>
       <Modal
-        title='Үйлчилгээний нөхцөл'
         width={800}
+        title='Үйлчилгээний нөхцөл'
         open={openTerms}
         onClose={() => setOpenTerms(false)}
       >

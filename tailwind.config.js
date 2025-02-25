@@ -11,7 +11,26 @@ module.exports = {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    borderWidth: {
+      // Notice we do NOT define "2px" (border-2) here, so Tailwind won't generate it
+      DEFAULT: '2px',
+      0: '0px',
+      4: '4px',
+      8: '8px',
+    },
+
     extend: {
+      animation: {
+        bell: 'bell 0.4s ease-in-out infinite',
+      },
+      keyframes: {
+        bell: {
+          '0%, 100%': { transform: 'rotate(0deg)' },
+          '25%': { transform: 'rotate(10deg)' },
+          '75%': { transform: 'rotate(-10deg)' },
+        },
+      },
+
       fontFamily: {
         sans: ['Golos Text', 'sans-serif'],
         second: ['Montserrat', 'sans'],
@@ -21,6 +40,9 @@ module.exports = {
       },
       borderRadius: {
         4.5: '1.125rem', // 18px = 1.125rem
+      },
+      borderColor: {
+        DEFAULT: 'var(--light-grey-color)',
       },
       /* left, top, right, bottom */
       inset: {

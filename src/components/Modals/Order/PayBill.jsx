@@ -15,7 +15,6 @@ const PayBill = ({ open, qrCode, onClose, totalAmount }) => {
 
   return (
     <Modal
-      width={400}
       open={open}
       cancelText='Гарах'
       noCloseIcon
@@ -37,7 +36,7 @@ const PayBill = ({ open, qrCode, onClose, totalAmount }) => {
           </b>
         </span>
 
-        <ul className='flex justify-between bg-light_grey text-sm border border-dark_grey rounded-xl p-4.5'>
+        <ul className='flex justify-between bg-light_grey text-sm border rounded-xl p-4.5'>
           <li>
             <CardMinusIcon />
 

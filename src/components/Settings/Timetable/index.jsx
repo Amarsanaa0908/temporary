@@ -3,11 +3,11 @@ import TimetableTab from './TimetableTab';
 import Vacation from './Vacation';
 import EmployeeVacation from './EmployeeVacation';
 
-const Timetable = ({ setStepDone }) => {
+const Timetable = () => {
   const TAB_DATAS = [
     {
       title: 'Цагийн хуваарь',
-      content: <TimetableTab setStepDone={setStepDone} />,
+      content: <TimetableTab />,
     },
     {
       title: 'Амралт',

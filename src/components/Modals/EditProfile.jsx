@@ -2,8 +2,8 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex, passwordRegex } from '@/lib/regex';
-import { FormElement, InputPassword, Modal, PhotoUploader, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
+import { getIfEmpty } from '@/lib/helper';
+import { FormElement, InputPassword, Modal, PhotoUploader } from '@/ui';
 import { apiList, callPatch, callPost } from '@/axios/api';
 
 const schema = {
@@ -46,8 +46,6 @@ const EditProfile = ({
   setNewPhoneNumber,
   setOpen,
 }) => {
-  const { setReload, fecthUserInfo } = useMainContext();
-
   const {
     formState: { errors },
     control,
@@ -92,8 +90,6 @@ const EditProfile = ({
   };
 
   const submitHandler = () => {
-    setReload(true);
-
     if (which === 'profile') {
       const formData = new FormData();
       formData.append('profile', getValues('profile'));
@@ -101,14 +97,9 @@ const EditProfile = ({
       callPatch(`${apiList.user}/info`, formData).then((res) => {
         if (res.status) {
           closeHandler();
-          fecthUserInfo();
         }
-
-        setReload(false);
       });
     } else if (which === 'phoneNumber') {
-      setReload(false);
-
       const DATA = {
         code: getValues('confirm_code'),
         newPhoneNumber: getValues('new_phone_number'),
@@ -117,8 +108,6 @@ const EditProfile = ({
       callPost('/phone/change/confirm', DATA).then((res) => {
         if (res?.status) {
           closeHandler();
-          fecthUserInfo();
-
           showCofirmNew();
         }
       });
@@ -128,10 +117,7 @@ const EditProfile = ({
       }).then((res) => {
         if (res?.status) {
           closeHandler();
-          fecthUserInfo();
         }
-
-        setReload(false);
       });
     } else if (which === 'password') {
       callPatch(`${apiList.user}/password`, {
@@ -141,10 +127,7 @@ const EditProfile = ({
       }).then((res) => {
         if (res?.status) {
           closeHandler();
-          fecthUserInfo();
         }
-
-        setReload(false);
       });
     }
   };
@@ -158,7 +141,7 @@ const EditProfile = ({
         >
           <div className='w-full flex flex-col items-end'>
             <p className='w-full bg-gray-400/20 text-sm rounded-lg p-2'>
-              {data?.phoneNumber}
+              {getIfEmpty(data?.phoneNumber)}
             </p>
 
             <button
@@ -252,8 +235,8 @@ const EditProfile = ({
 
   return (
     <Modal
-      title={`${getTitle()} солих`}
       width={which === 'profile' ? 600 : 400}
+      title={`${getTitle()} солих`}
       open={open}
       okText='Солих'
       enableForm
@@ -262,26 +245,23 @@ const EditProfile = ({
       onClose={closeHandler}
     >
       {which === 'password' && (
-        <div>
-          <FormElement
-            label='Хуучин нууц үг давтах'
-            message={errors.old_password?.message}
-          >
-            <Controller
-              name='old_password'
-              control={control}
-              defaultValue={data && data[which]}
-              render={({ field }) => (
-                <InputPassword
-                  id='old_password'
-                  alert={errors.old_password}
-                  {...field}
-                />
-              )}
-            />
-          </FormElement>
-          <button className='text_btn'>Баталгаажуулах код авах</button>
-        </div>
+        <FormElement
+          label='Хуучин нууц үг давтах'
+          message={errors.old_password?.message}
+        >
+          <Controller
+            name='old_password'
+            control={control}
+            defaultValue={data && data[which]}
+            render={({ field }) => (
+              <InputPassword
+                id='old_password'
+                alert={errors.old_password}
+                {...field}
+              />
+            )}
+          />
+        </FormElement>
       )}
 
       {which === 'phoneNumber' ? (

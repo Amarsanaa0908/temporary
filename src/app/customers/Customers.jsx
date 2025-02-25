@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { LiaNotesMedicalSolid } from 'react-icons/lia';
-import { Modal, Table, Textarea } from '@/ui';
 import { customersC } from '@/lib/TableColumns/customersC';
+import { Modal, Table, Textarea } from '@/ui';
 import Box from '@/utils/Box';
 import { apiList, callPost } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';

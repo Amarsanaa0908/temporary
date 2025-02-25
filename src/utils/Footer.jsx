@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer
       style={{ gridArea: 'footer' }}
-      className='bg-white shadow-footer px-8 xl:px-[120px] py-8'
+      className='bg-white shadow-footer px-8 xl:px-[120px] pt-8'
     >
       <ul
         className={[
@@ -25,7 +25,7 @@ const Footer = () => {
         <li className='flex flex-col gap-1 md:gap-4 lg:gap-6 text-sm'>
           <figure className='w-fit'>
             <Photo
-              className='h-10'
+              className='w-32'
               image='/images/logo_black_name.svg'
               noIMG_URL
             />
@@ -146,15 +146,13 @@ const Footer = () => {
         </li>
       </ul>
 
-      <hr className='my-6' />
-
-      <div className='flex flex-col md:flex-row justify-between items-center'>
-        <p className='text-center mb-4 md:mb-0'>
-          &copy; Copyright {1900 + new Date().getYear()}
+      <div className='flex flex-col md:flex-row justify-between items-center border-t mt-4.5 py-4.5'>
+        <p className='text-zinc-600 text-sm mb-4 md:mb-0'>
+          &copy; {1900 + new Date().getYear()} Timex from Digital Finex
         </p>
 
         <div className='flex flex-col md:flex-row items-center gap-1 md:gap-2'>
-          <p>Биднийг дагаарай</p>
+          <p className='text-zinc-600 text-sm'>Биднийг дагаарай</p>
 
           <div className='flex gap-4 md:gap-2'>
             <Link

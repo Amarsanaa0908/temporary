@@ -1,30 +1,22 @@
 'use client';
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-import { useRouter } from 'next/navigation';
-import { getToken, setUserStatus } from '@/lib/auth';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { getToken } from '@/lib/auth';
+import { Modal } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
-import { useAlert } from './AlertContext';
-import { CheckedFill } from '@/utils/icons';
 
 const MainContext = createContext();
 
 export const MainProvider = ({ children }) => {
   const router = useRouter();
+  const pathname = usePathname();
 
-  const { showAlert, hideAlert } = useAlert();
-
-  const [reload, setReload] = useState(false);
+  const [reload, setReload] = useState(true);
   const [userInfo, setUserInfo] = useState();
+  const [userStatus, setUserStatus] = useState('');
 
-  const fecthUserInfo = useCallback(() => {
+  const fecthUserInfo = () => {
     if (getToken()) {
       callGet(`${apiList.user}/info`).then((res) => {
         if (res?.status) {
@@ -32,9 +24,9 @@ export const MainProvider = ({ children }) => {
         }
       });
     }
-  }, []);
+  };
 
-  const fetchUserStatus = useCallback(() => {
+  const fetchUserStatus = () => {
     if (getToken()) {
       callGet(`${apiList.user}/status`).then((res) => {
         if (res?.status) {
@@ -42,45 +34,43 @@ export const MainProvider = ({ children }) => {
         }
       });
     }
-  }, []);
+  };
 
-  const activeWelcomeFree = (setIsLoading, gotoDashboard = false) => {
-    callPost(
-      `${apiList.payment}/free`, //a34cb795-e3aa-4121-8626-bd54f36aefb1
-      {},
-      true
-    ).then((res) => {
-      if (res?.status) {
-        showAlert({
-          width: 400,
-          icon: (
-            <CheckedFill
-              color='green'
-              size={24}
-            />
-          ),
-          title: 'Амжилттай',
+  const activeWelcomeFree = async (setIsLoading, gotoDashboard = false) => {
+    let gotoURL = '/package-info';
+
+    const payRes = await callGet(`${apiList.payment}/list`);
+
+    if (payRes?.items?.length === 0) {
+      gotoURL = '/settings';
+    }
+
+    callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
+      if (res?.code === '0000') {
+        Modal.confirm({
+          title: null,
           content: 'Таны урамшууллын багц идэвхэжлээ',
           yesText: 'Ойлголоо',
-          borderColor: 'green',
           hiddenNoButton: true,
-          onYes: () => {
+          yesOnClick: (id) => {
             fetchUserStatus();
 
             setIsLoading(true);
-            router.push('/package-info');
-            hideAlert();
+            router.push(gotoURL);
+
+            Modal.hide(id);
+            Modal.hide('UNPAID_ERROR_MODAL');
           },
         });
       } else {
-        showAlert({
-          width: 400,
+        Modal.error({
           content: res.msg[0],
           yesText: 'Ойлголоо',
           hiddenNoButton: true,
-          onYes: () => {
+          yesOnClick: (id) => {
             gotoDashboard && router.push('/dashboard');
-            hideAlert();
+
+            Modal.hide(id);
           },
         });
       }
@@ -90,29 +80,21 @@ export const MainProvider = ({ children }) => {
   };
 
   useEffect(() => {
+    fecthUserInfo();
     fetchUserStatus();
-  }, [fetchUserStatus]);
+  }, [pathname]);
 
   return (
     <MainContext.Provider
-      value={useMemo(
-        () => ({
-          reload,
-          userInfo,
-          setReload,
-          fecthUserInfo,
-          fetchUserStatus,
-          activeWelcomeFree,
-        }),
-        [
-          reload,
-          userInfo,
-          setReload,
-          fecthUserInfo,
-          fetchUserStatus,
-          activeWelcomeFree,
-        ]
-      )}
+      value={{
+        reload,
+        userInfo,
+        userStatus,
+        setReload,
+        fecthUserInfo,
+        fetchUserStatus,
+        activeWelcomeFree,
+      }}
     >
       {children}
     </MainContext.Provider>

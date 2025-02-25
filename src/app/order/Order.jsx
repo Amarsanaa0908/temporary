@@ -3,15 +3,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
-import { dateFormats } from '@/lib/constants';
-import { getUserStatus } from '@/lib/auth';
-import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
+import { dateFormats, PLANBY_DEFAULT_SIZE, USER_STATUS } from '@/lib/constants';
 import { getOrderCalenderAPI, weekToMGL } from '@/lib/helper';
-import { useAlert } from '@/context/AlertContext';
-import { Calendar, Photo, Popover, Select } from '@/ui';
+import { Calendar, Modal, Photo, Popover, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 import AdminLayout from '@/layouts/AdminLayout';
 import ActionDrawer from '@/components/Modals/Order/ActionDrawer';
 import FilterPopover from '@/components/Order/FilterPopover';
@@ -22,12 +20,11 @@ import AddMemo from '@/components/Modals/Order/AddMemo';
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Order = ({ title }) => {
-  const { showAlert, hideAlert } = useAlert();
+  const { userStatus } = useMainContext();
 
   const TIME_FILTER_DAY = '1day';
   const TIME_FILTER_MONTH = '1month';
 
-  const [userStatus, setUserStatus] = useState('');
   const [timeFilter, setTimeFilter] = useState(TIME_FILTER_DAY);
   const [filterEmployees, setFilterEmployees] = useState([]);
   const [filterService, setFilterService] = useState('');
@@ -35,7 +32,7 @@ const Order = ({ title }) => {
   const [employees, setEmployees] = useState([]);
   const [orders, setOrders] = useState([]);
 
-  const [calendarSize, setCalendarSize] = useState(PLANBY_DEFAULT_SIZE);
+  const [planbySize, setPlanbySize] = useState(PLANBY_DEFAULT_SIZE);
   const [startDate, setStartDate] = useState(moment());
   const [selectMonth, setSelectMonth] = useState(
     moment().format(dateFormats.WITHOUT_TIME)
@@ -81,18 +78,18 @@ const Order = ({ title }) => {
   }, [isLoading, onCalendar, startDate, filterEmployees, filterService]);
 
   useEffect(() => {
-    setUserStatus(getUserStatus());
     getDatas();
   }, [getDatas]);
 
   const addOnclick = () => {
-    if (userStatus === 'STATUS_INACTIVE') {
-      showAlert({
-        title: 'Таны үйлчилгээний эрхийг хаасан байна.',
-        content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу`,
+    if (userStatus === USER_STATUS.inactive) {
+      Modal.warning({
+        width: 520,
+        title: 'Таны үйлчилгээний эрхийг хаасан байна',
+        content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу.`,
         yesText: 'Ойлголоо',
-        hiddenNoButton: true,
-        onYes: () => hideAlert(),
+        hideNoButton: true,
+        yesOnClick: Modal.hide,
       });
     } else {
       setOpenAction(true);
@@ -278,11 +275,11 @@ const Order = ({ title }) => {
                     },
                     {
                       label: 'Том',
-                      value: 5600,
+                      value: 6800,
                     },
                   ]}
-                  value={calendarSize}
-                  onChange={(selected) => setCalendarSize(selected.value)}
+                  value={planbySize}
+                  onChange={(selected) => setPlanbySize(selected.value)}
                 />
               )}
             </span>
@@ -318,7 +315,7 @@ const Order = ({ title }) => {
                 </button>
               </span>
 
-              <span className='flex gap-2'>
+              <span className='flex flex-wrap gap-2'>
                 <FilterPopover
                   filterService={filterService}
                   hideService={timeFilter === TIME_FILTER_MONTH}
@@ -346,7 +343,7 @@ const Order = ({ title }) => {
             orders={orders}
             startDate={startDate}
             selectMonth={selectMonth}
-            calendarSize={calendarSize}
+            planbySize={planbySize}
             timeFilter={timeFilter}
             filterEmployees={filterEmployees}
             setIsLoading={setIsLoading}

@@ -1,19 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { USER_ROLES } from '@/lib/constants';
 import { formatAmount } from '@/lib/helper';
 import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
 import { CardMinusIcon, CardPlusIcon, PencilIcon } from '@/utils/icons';
 import EditTimeOrder from '../Modals/Settings/EditTimeOrder';
 
-const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
+const TimeOrder = ({ id }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
-    if (getUserRole() === 'SUPER_ADMIN' && id) {
+    if (getUserRole() === USER_ROLES.super && id) {
       callGet(`${apiList.order}/conf/?id=${id}`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -25,7 +26,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
   }, [id]);
 
   useEffect(() => {
-    if (getUserRole() !== 'SUPER_ADMIN') {
+    if (getUserRole() !== USER_ROLES.super) {
       callGet(`${apiList.order}/conf/`).then((res) => {
         if (res?.status) {
           setData(res.data);
@@ -58,8 +59,6 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
         qpAmount={calculateQpAmount()}
         open={openEdit}
         setOpen={setOpenEdit}
-        setStepDone={setStepDone}
-        setCurrentStep={setCurrentStep}
       />
 
       <div className='flex justify-between items-center gap-4.5'>
@@ -67,7 +66,7 @@ const TimeOrder = ({ id, setStepDone, setCurrentStep }) => {
           Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'}
         </p>
 
-        {getUserRole() === 'SUPER_ADMIN' || (
+        {getUserRole() === USER_ROLES.super || (
           <button
             className='normal_btn gap-2'
             onClick={() => setOpenEdit(true)}

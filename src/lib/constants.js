@@ -1,9 +1,33 @@
 export const PLANBY_DEFAULT_SIZE = 4200;
 
-export const ADMIN_TYPES = {
+export const USER_ROLES = {
   super: 'SUPER_ADMIN',
+  organization: 'ORGANIZATION_ADMIN',
   company: 'COMPANY_ADMIN',
   branch: 'BRANCH_ADMIN',
+  individual: 'INDIVIDUAL_ADMIN',
+};
+
+export const USER_STATUS = {
+  register: 'STATUS_REGISTER',
+  firstLogin: 'STATUS_FIRST_LOGIN',
+  contract: 'STATUS_CONTRACT',
+  inactive: 'STATUS_INACTIVE',
+  pending: 'STATUS_PENDING',
+  file: 'STATUS_FILE',
+  fileCheck: 'STATUS_FILE_CHECK',
+  orgConfirm: 'STATUS_ORG_CONFIRM',
+  unpaid: 'STATUS_UNPAID',
+
+  /* ======== SETTINGS ======== */
+  info: 'STATUS_INFO',
+  service: 'STATUS_SERVICE',
+  employee: 'STATUS_EMPLOYEE',
+  timetable: 'STATUS_TIMETABLE',
+  order: 'STATUS_ORDER',
+  /* ======== SETTINGS ======== */
+
+  normal: 'STATUS_NORMAL',
 };
 
 export const dataType = {

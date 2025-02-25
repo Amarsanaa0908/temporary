@@ -3,15 +3,15 @@
 import { useEffect, useState } from 'react';
 
 const Switch = ({ checked, onChange }) => {
-  const [isON, setIsON] = useState(false);
+  const [isON, setIsON] = useState(checked ? true : false);
 
   useEffect(() => {
     setIsON(checked ? true : false);
   }, [checked]);
 
   const onChangeHandler = () => {
-    onChange(!checked);
-    setIsON((prev) => !prev);
+    onChange(checked);
+    setIsON(checked);
   };
 
   return (

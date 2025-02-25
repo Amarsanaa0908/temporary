@@ -2,21 +2,20 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { useAlert } from '@/context/AlertContext';
+import { USER_ROLES } from '@/lib/constants';
 import { destroyTokens, sendUserRole } from '@/lib/auth';
-import AuthLoyout from '@/layouts/AuthLoyout';
+import { Modal } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
+import AuthLoyout from '@/layouts/AuthLoyout';
 
 const ChooseType = ({ role, setRole, changeStep }) => {
-  const { showAlert } = useAlert();
-
   const [visibleAlert, setVisibleAlert] = useState(false);
 
   const logoutHandler = () => {
-    showAlert({
-      width: 400,
+    Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
-      onYes: () => destroyTokens(),
+      widthFit: true,
+      yesOnClick: () => destroyTokens(),
     });
   };
 
@@ -25,11 +24,11 @@ const ChooseType = ({ role, setRole, changeStep }) => {
       let _role;
 
       if (role === 'user') {
-        _role = 'INDIVIDUAL_ADMIN';
+        _role = USER_ROLES.individual;
       }
 
       if (role === 'orga') {
-        _role = 'ORGANIZATION_ADMIN';
+        _role = USER_ROLES.organization;
       }
 
       callPatch(`${apiList.user}/role`, { roleCode: _role }).then((res) => {
@@ -56,7 +55,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              role === 'orga' ? 'border-2 border-primary' : '',
+              role === 'orga' ? 'outline-primary' : '',
             ].join(' ')}
             onClick={() => setRole('orga')}
           >
@@ -82,7 +81,7 @@ const ChooseType = ({ role, setRole, changeStep }) => {
           <button
             className={[
               'normal_btn h-auto flex flex-col shadow px-3 pt-2 pb-3',
-              role === 'user' ? 'border-2 border-primary' : '',
+              role === 'user' ? 'outline-primary' : '',
             ].join(' ')}
             onClick={() => setRole('user')}
           >

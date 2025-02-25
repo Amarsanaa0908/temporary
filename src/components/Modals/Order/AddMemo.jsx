@@ -30,7 +30,7 @@ const AddMemo = ({ orderID, type, open, setIsLoading, onClose }) => {
     }
   }, [orderID, open]);
 
-  const saveHandler = (values) => {
+  const saveHandler = () => {
     if (memo) {
       setMemoAlert(false);
 

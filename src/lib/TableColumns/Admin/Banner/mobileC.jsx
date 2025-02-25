@@ -66,22 +66,22 @@ export const mobileC = [
     accessorKey: 'status',
     header: 'Төлөв',
     filterType: dataType.SELECT,
-    optionItetms: [
+    optionItems: [
+      {
+        value: 'БИЕЛСЭН',
+        label: 'Биелсэн',
+      },
       {
         value: 'ИДЭВХТЭЙ',
-        label: 'ИДЭВХТЭЙ',
+        label: 'Идэвхтэй',
       },
       {
         value: 'ХҮЛЭЭГДЭЖ БУЙ',
-        label: 'ХҮЛЭЭГДЭЖ БУЙ',
+        label: 'Хүлээгдэж буй',
       },
       {
         value: 'ЦУЦАЛСАН',
-        label: 'ЦУЦАЛСАН',
-      },
-      {
-        value: 'БИЕЛСЭН',
-        label: 'БИЕЛСЭН',
+        label: 'Цуцалсан',
       },
     ],
   },

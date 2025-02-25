@@ -101,7 +101,7 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
           </b>
         </span>
 
-        <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <div className='bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-4'>
             <b>Захиалга</b>
 
@@ -117,7 +117,7 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
       </div>
 
       <div className='grid grid-cols-1 xl:grid-cols-2 gap-6'>
-        <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <div className='bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-4'>
             <b>Захиалгын дундаж</b>
 
@@ -130,7 +130,7 @@ const Order = ({ branchID, lastMonth, setLastMonth }) => {
           />
         </div>
 
-        <div className='bg-white border-2 border-dark_grey rounded-3xl p-4.5'>
+        <div className='bg-white border rounded-3xl p-4.5'>
           <span className='flex justify-between text-sm mb-4'>
             <b>Захиалгын дундаж</b>
 

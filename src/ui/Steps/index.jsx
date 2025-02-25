@@ -1,4 +1,4 @@
-import { v4 as uuid } from 'uuid';
+import { createUUID } from '@/lib/helper';
 import { CheckedOutline, ChevronArrow } from '@/utils/icons';
 import MobileHeader from './MobileHeader';
 
@@ -20,46 +20,44 @@ const Steps = ({
     }
   };
 
-  const getIcon = (index) => {
+  const generateIcon = (index) => {
     if (index === current) {
-      return steps[index].activeIcon;
+      return steps[index].icon('var(--primary-color)');
     }
 
     if (steps[index].isDone) {
       return <CheckedOutline />;
     }
 
-    return steps[index].icon;
-  };
-
-  const onStepClick = (index) => {
-    setCurrent(index);
+    return steps[index].icon(
+      enabledStepChecker(index) ? 'silver' : 'var(--dark-color)'
+    );
   };
 
   const renderHeaders = (inMobile = false) =>
     steps.map((item, idx) => [
       <button
-        key={uuid()}
+        key={createUUID()}
         className={[
-          'normal_btn flex gap-1 text-gray-400 text-sm font-medium rounded-full hover:text-gray-400',
-          item.isDone ? '!text-dark' : '',
+          'normal_btn flex gap-1 text-sm font-medium rounded-full',
+          item.isDone ? 'text-dark hover:text-gray-400' : '',
           idx === current
             ? `${
                 normal ? 'bg-primary/10' : 'bg-primary/5'
-              } !text-dark border-2 border-primary`
+              } outline outline-primary`
             : '',
         ].join(' ')}
         disabled={enabledStepChecker(idx)}
-        onClick={() => onStepClick(idx)}
+        onClick={() => setCurrent(idx)}
       >
-        {getIcon(idx)}
+        {generateIcon(idx)}
 
         {item.title}
       </button>,
       inMobile ||
         (idx < LAST_IDX && (
           <ChevronArrow
-            key={uuid()}
+            key={createUUID()}
             rotate='right'
           />
         )),
@@ -86,7 +84,7 @@ const Steps = ({
             {current === 0 || (
               <button
                 className='normal_btn text-dark rounded-full'
-                onClick={() => setCurrent(current - 1)}
+                onClick={() => setCurrent((prev) => prev - 1)}
               >
                 Өмнөх
               </button>
@@ -96,7 +94,7 @@ const Steps = ({
               <button
                 className='first_btn rounded-full'
                 disabled={current + 1 > opened}
-                onClick={nextOnClick}
+                onClick={() => setCurrent((prev) => prev + 1)}
               >
                 Дараах
               </button>

@@ -1,19 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { AiOutlineStop } from 'react-icons/ai';
 import moment from 'moment';
-import { useMainContext } from '@/context/MainContext';
-import { useAlert } from '@/context/AlertContext';
 import { dateFormats } from '@/lib/constants';
-import { Table } from '@/ui';
+import { Modal, Table } from '@/ui';
 import { vacationC } from '@/lib/TableColumns/Admin/Settings/vacationC';
 import ActionVacation from '@/components/Modals/Settings/Timetable/ActionVacation';
 import { apiList, callDelete } from '@/axios/api';
 
 const Vacation = () => {
-  const { setReload } = useMainContext();
-  const { showAlert, hideAlert } = useAlert();
-
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [actionType, setActionType] = useState('');
@@ -41,17 +37,14 @@ const Vacation = () => {
         setOpenAction(true);
         break;
 
-      case 'DELETE':
-        showAlert({
-          content: 'Устгахдаа итгэлтэй байна уу?',
-          borderColor: 'red',
-          onYes: async () => {
-            setReload(true);
-
+      case 'CANCEL':
+        Modal.warning({
+          content: 'Цуцлахдаа итгэлтэй байна уу?',
+          yesOnClick: async (id) => {
+            setIsLoading(true);
             await callDelete(`${apiList.vacation}/?id=${data.id}`);
-            hideAlert();
-
-            setReload(false);
+            Modal.hide(id);
+            setIsLoading(false);
           },
         });
         break;
@@ -74,7 +67,10 @@ const Vacation = () => {
         loading={isLoading}
         noFilter
         noPagination
-        actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
+        actions={[
+          { key: 'EDIT' },
+          { key: 'CANCEL', icon: <AiOutlineStop />, label: 'Цуцлах' },
+        ]}
         createHandler={createHandler}
         actionsHandler={actionsHandler}
       />

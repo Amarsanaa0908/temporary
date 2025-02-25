@@ -8,9 +8,10 @@ import { useMainContext } from '@/context/MainContext';
 import { BackedIcon } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import AdminLayout from '@/layouts/AdminLayout';
+import Box from '@/utils/Box';
 
 const Notification = ({ title }) => {
-  const { setReload } = useMainContext();
+  const { fecthUserInfo } = useMainContext();
 
   const [data, setData] = useState([]);
 
@@ -27,12 +28,10 @@ const Notification = ({ title }) => {
   }, [fetchData]);
 
   const readAllHandler = () => {
-    setReload(true);
-
     callPatch(`${apiList.notification}/`).then((res) => {
       if (res?.status) {
+        fecthUserInfo();
         fetchData();
-        setReload(false);
       }
     });
   };
@@ -48,101 +47,104 @@ const Notification = ({ title }) => {
     });
   };
 
+  const renderBell = (item) => (
+    <BackedIcon
+      outsideColor='#f7f4ff'
+      insideColor='#f1ecff'
+    >
+      <DollIcon
+        color='var(--primary-color)'
+        fillColor={item.isRead === 0 ? 'var(--primary-color)' : 'none'}
+      />
+    </BackedIcon>
+  );
+
   return (
     <AdminLayout>
-      <header className='w-full h-[40px] flex justify-between items-center rounded-full bg-white text-xl font-semibold px-3'>
-        {title}
-
+      <Box
+        title={title}
+        right={
+          <button
+            className='text_btn click_effect hidden sm:flex gap-1 text-primary text-sm'
+            onClick={readAllHandler}
+          >
+            <DoubleMailIcon /> Бүгдийг уншсан болгох
+          </button>
+        }
+        noBodyPadding
+      >
         <button
-          className='text_btn click_effect hidden sm:flex gap-2 text-primary text-sm'
+          className='text_btn click_effect sm:hidden gap-1 text-primary mx-auto mt-4.5'
           onClick={readAllHandler}
         >
           <DoubleMailIcon /> Бүгдийг уншсан болгох
         </button>
-      </header>
 
-      <button
-        className='text_btn click_effect sm:hidden gap-2 text-primary mx-auto my-4.5'
-        onClick={readAllHandler}
-      >
-        <DoubleMailIcon /> Бүгдийг уншсан болгох
-      </button>
-
-      <ul className='flex flex-col gap-4 mt-4.5'>
-        {data.map((item) => (
-          <li
-            key={item.id}
-            className={[
-              'relative flex items-center gap-4.5 shadow rounded-lg px-4.5 py-3',
-              item.isRead === 0 ? 'bg-[#f7f4ff]' : 'bg-white',
-            ].join(' ')}
-          >
-            {item.isRead === 0 && (
-              <div className='absolute left-0 w-1 h-full rounded-l-xl bg-primary' />
-            )}
-
-            <div className='hidden sm:block'>
-              <BackedIcon
-                outsideColor='#f7f4ff'
-                insideColor='#f1ecff'
+        <ul>
+          {data.map((item, idx) => (
+            <li
+              key={item.id}
+              className={[
+                'flex items-center gap-4.5 border-b last:border-0 px-3 py-4.5 last:rounded-b-3xl',
+                item.isRead === 0 ? 'bg-primary/5 border-b-grey' : '',
+              ].join(' ')}
+            >
+              <span
+                className={[
+                  'hidden sm:block',
+                  item.isRead === 0 ? 'animate-bell' : '',
+                ].join(' ')}
               >
-                <DollIcon
-                  color='var(--primary-color)'
-                  fillColor={
-                    item.isRead === 0 ? 'var(--primary-color)' : 'none'
-                  }
-                />
-              </BackedIcon>
-            </div>
+                {renderBell(item)}
+              </span>
 
-            <div className='flex flex-col gap-3'>
-              <div className='text-sm'>
-                <div className='flex flex-col lg:flex-row lg:gap-1 mb-3'>
-                  <b>{item.title}</b>
-                  <span className='hidden lg:block'>•</span>
+              <div className='flex flex-col gap-1 sm:gap-3'>
+                <div className='text-sm'>
+                  <div className='flex items-center gap-3 mb-3'>
+                    <div
+                      className={[
+                        'block sm:hidden',
+                        item.isRead === 0 ? 'animate-bell' : '',
+                      ].join(' ')}
+                    >
+                      {renderBell(item)}
+                    </div>
 
-                  <span className='text-primary'>
-                    {moment(item.createdAt).format(dateFormats.WITH_TIME)}
-                  </span>
+                    <div className='flex flex-col lg:flex-row lg:gap-1'>
+                      <b>{item.title}</b>
+                      <span className='hidden lg:block'>•</span>
+
+                      <span className='text-primary'>
+                        {moment(item.createdAt).format(dateFormats.WITH_TIME)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className='px-2 sm:px-0'>{item.content}</p>
                 </div>
 
-                <p>{item.content}</p>
+                {item.actionable && (
+                  <div className='flex justify-center sm:justify-start gap-3 text-sm'>
+                    <button
+                      className='normal_btn h-auto py-1'
+                      onClick={() => actionHandler(item.link, '0')}
+                    >
+                      Татгалзах
+                    </button>
+
+                    <button
+                      className='h-auto py-1'
+                      onClick={() => actionHandler(item.link, '1')}
+                    >
+                      Зөвшөөрөх
+                    </button>
+                  </div>
+                )}
               </div>
-
-              {item.actionable && (
-                <div className='flex justify-center sm:justify-start gap-3 text-sm'>
-                  <button
-                    className='normal_btn h-auto py-1'
-                    onClick={() => actionHandler(item.link, '0')}
-                  >
-                    Татгалзах
-                  </button>
-
-                  <button
-                    className='h-auto py-1'
-                    onClick={() => actionHandler(item.link, '1')}
-                  >
-                    Зөвшөөрөх
-                  </button>
-                </div>
-              )}
-
-              {/* <p
-                    className='like_btn !h-auto !text-sm !shadow-none py-1'
-                    style={{ background: '#f3473b' }}
-                  >
-                    Татгалзсан
-                  </p>
-                  <p
-                    className='like_btn !h-auto !text-sm !shadow-none py-1'
-                    style={{ background: '#52c341' }}
-                  >
-                    Зөвшөөрсөн
-                  </p> */}
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </Box>
     </AdminLayout>
   );
 };

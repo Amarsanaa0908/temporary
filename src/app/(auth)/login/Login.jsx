@@ -8,7 +8,8 @@ import { RiSmartphoneLine, RiLockPasswordLine } from 'react-icons/ri';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { sendUserRole, setToken, setUserStatus } from '@/lib/auth';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { sendUserRole, setToken } from '@/lib/auth';
 import { onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { FormElement, InputPassword, InputPrefix } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
@@ -26,7 +27,6 @@ const schema = Yup.object({
 
 const Login = ({ title }) => {
   const router = useRouter();
-
   const searchParams = useSearchParams();
   const fromAnotherPage = searchParams.get('from');
 
@@ -36,7 +36,6 @@ const Login = ({ title }) => {
   const {
     formState: { errors },
     register,
-    getValues,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema),
@@ -56,45 +55,61 @@ const Login = ({ title }) => {
     });
   }, []);
 
-  const loginHandler = () => {
+  const handleFromLogin = (token, userRole, userStatus) => {
+    if (token) {
+      let url = '/dashboard';
+
+      if (fromAnotherPage === 'welcome') {
+        url = '/payment?type=extend';
+      } else if (fromAnotherPage === 'activate_welcome') {
+        url += '?from=activate_welcome';
+      }
+
+      if (userRole === USER_ROLES.super) {
+        router.push('/admin/dashboard');
+      } else {
+        switch (userStatus) {
+          case USER_STATUS.register:
+            router.push('/register/info');
+            break;
+
+          case USER_STATUS.file:
+          case USER_STATUS.fileCheck:
+            router.push('/register/verification');
+            break;
+
+          case USER_STATUS.info:
+          case USER_STATUS.service:
+          case USER_STATUS.employee:
+          case USER_STATUS.timetable:
+          case USER_STATUS.order:
+            router.push('/settings');
+            break;
+
+          default:
+            router.push(url);
+        }
+      }
+    }
+  };
+
+  const loginHandler = (values) => {
     setIsLoading(true);
 
     callPost(apiList.login, {
-      phoneNumber: getValues('phone_number'),
-      password: btoa(getValues('password')),
+      phoneNumber: values.phone_number,
+      password: btoa(values.password),
     })
       .then((res) => {
         if (res?.status) {
-          const AUTH_STATUS = [
-            'STATUS_INACTIVE',
-            'STATUS_NORMAL',
-            'STATUS_CONTRACT',
-            'STATUS_UNPAID',
-          ];
+          const { token } = res.data;
+          const { roleCode: userRole } = res.data;
+          const { status: userStatus } = res.data;
 
           setToken(res.data.token, res.data.exp);
-          sendUserRole(res.data.roleCode);
-          setUserStatus(res.data.status);
+          sendUserRole(userRole);
 
-          if (AUTH_STATUS.includes(res.data.status)) {
-            if (res.data.roleCode === 'SUPER_ADMIN') {
-              router.push('/admin/dashboard');
-            } else {
-              let url = '/dashboard';
-
-              if (fromAnotherPage === 'welcome') {
-                url = '/payment?type=extend';
-              } else if (fromAnotherPage === 'activate_welcome') {
-                url += '?from=activate_welcome';
-              }
-
-              router.push(url);
-            }
-          } else if (res.data.status === 'STATUS_REGISTER') {
-            router.push('/register/info');
-          } else {
-            router.push('/register/verification');
-          }
+          handleFromLogin(token, userRole, userStatus);
         } else {
           setIsLoading(false);
         }

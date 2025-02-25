@@ -2,19 +2,16 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { SlDocs } from 'react-icons/sl';
+import { PiFileDoc } from 'react-icons/pi';
 import { Modal, Photo, Table } from '@/ui';
 import { userC } from '@/lib/TableColumns/Admin/User/userC';
 import { getIfEmpty } from '@/lib/helper';
-import { useAlert } from '@/context/AlertContext';
 import { apiList, callDelete } from '@/axios/api';
 import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
 
 const UserList = ({ title }) => {
   const router = useRouter();
-
-  const { showAlert, hideAlert } = useAlert();
 
   const [isLoading, setIsLoading] = useState(false);
   const [openDoc, setOpenDoc] = useState(false);
@@ -28,21 +25,19 @@ const UserList = ({ title }) => {
         break;
 
       case 'DELETE':
-        showAlert({
+        Modal.warning({
           content: (
             <p>
               Та "<b>{data.name ? data.name : data.username}</b>" харилцагчийг
               устгах гэж байна!
             </p>
           ),
-          yesText: 'Устгах',
-          noText: 'Хаах',
-          borderColor: 'red',
-          onYes: async () => {
+          yesOnClick: async (id) => {
             setIsLoading(true);
 
             await callDelete(`${apiList.admin}/?id=${data.id}`);
-            hideAlert();
+            Modal.hide(id);
+
             setIsLoading(false);
           },
         });
@@ -84,7 +79,7 @@ const UserList = ({ title }) => {
           actions={[
             {
               key: 'DOC',
-              icon: <SlDocs size={16} />,
+              icon: <PiFileDoc size={20} />,
               label: 'Бичиг баримт',
             },
             { key: 'DELETE' },
