@@ -15,8 +15,10 @@ import {
 } from '@/ui';
 import { createUUID, getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
-import { apiList, callGet, callPatch } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
+import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { SearchingIcon } from '@/utils/icons';
+
 const schema = (id) =>
   Yup.object().shape({
     phone_number: id
@@ -27,6 +29,8 @@ const schema = (id) =>
   });
 
 const Action = ({ data, type, open, setIsLoading, setOpen }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const [phone, setPhone] = useState('');
   const [employees, setEmployees] = useState([]);
   const [changeCompany, setChangeCompany] = useState(false);
