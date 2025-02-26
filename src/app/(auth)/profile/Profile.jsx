@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ImCamera } from 'react-icons/im';
-import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { getUserRole } from '@/lib/auth';
+import ConfirmNewPhone from '@/components/Modals/ConfirmNewPhone';
+import EditProfile from '@/components/Modals/EditProfile';
 import { useMainContext } from '@/context/MainContext';
+import AdminLayout from '@/layouts/AdminLayout';
+import { getUserRole } from '@/lib/auth';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { Photo } from '@/ui';
+import Box from '@/utils/Box';
 import {
   IdCardIcon,
   KeyIcon,
@@ -17,18 +19,16 @@ import {
   UserLevel_3,
   VerifyFill,
 } from '@/utils/icons';
-import { Photo } from '@/ui';
-import Box from '@/utils/Box';
-import AdminLayout from '@/layouts/AdminLayout';
-import EditProfile from '@/components/Modals/EditProfile';
-import ConfirmNewPhone from '@/components/Modals/ConfirmNewPhone';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { ImCamera } from 'react-icons/im';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Profile = ({ title }) => {
   const router = useRouter();
 
-  const { userInfo, userStatus } = useMainContext();
+  const { userInfo, userStatus, verified } = useMainContext();
 
   const [which, setWhich] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
@@ -38,6 +38,17 @@ const Profile = ({ title }) => {
   const openModalHandler = (_which) => {
     setWhich(_which);
     setOpenEdit(true);
+  };
+
+  const getUserStatus = () => {
+    console.log('verified', verified);
+    if (verified === 'PENDING') {
+      return 'Хүлээгдэж байна';
+    } else if (verified === 'APPROVED') {
+      return 'Баталгаажсан';
+    } else {
+      return 'Баталгаажуулах';
+    }
   };
 
   return (
@@ -144,29 +155,27 @@ const Profile = ({ title }) => {
               <button
                 className={[
                   'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
-                  userStatus === USER_STATUS.file ? '' : 'pointer-events-none',
+                  userStatus !== USER_STATUS.file ? '' : 'pointer-events-none',
                 ].join(' ')}
                 onClick={() =>
-                  userStatus === USER_STATUS.file &&
+                  userStatus !== USER_STATUS.file &&
                   router.push('/register/verification')
                 }
               >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />
-                  {userStatus === USER_STATUS.file && <PencilIcon />}
+                  {verified === false && <PencilIcon />}
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
                 <p
                   className={
-                    userStatus === USER_STATUS.file
-                      ? 'text-main_orange'
-                      : 'text-primary'
+                    verified === 'APPROVED'
+                      ? 'text-primary'
+                      : 'text-main_orange'
                   }
                 >
-                  {userStatus === USER_STATUS.file
-                    ? 'Баталгаажуулах'
-                    : 'Баталгаажсан'}
+                  {getUserStatus()}
                 </p>
               </button>
             </div>

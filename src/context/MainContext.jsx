@@ -1,10 +1,10 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { apiList, callGet, callPost } from '@/axios/api';
 import { getToken } from '@/lib/auth';
 import { Modal } from '@/ui';
-import { apiList, callGet, callPost } from '@/axios/api';
+import { usePathname, useRouter } from 'next/navigation';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const MainContext = createContext();
 
@@ -15,6 +15,7 @@ export const MainProvider = ({ children }) => {
   const [reload, setReload] = useState(true);
   const [userInfo, setUserInfo] = useState();
   const [userStatus, setUserStatus] = useState('');
+  const [verified, setVerified] = useState(false);
 
   const fecthUserInfo = () => {
     if (getToken()) {
@@ -31,6 +32,16 @@ export const MainProvider = ({ children }) => {
       callGet(`${apiList.user}/status`).then((res) => {
         if (res?.status) {
           setUserStatus(res.data.status);
+        }
+      });
+    }
+  };
+
+  const fetchUserVerification = () => {
+    if (getToken()) {
+      callGet(`${apiList.user}/verification`).then((res) => {
+        if (res?.status) {
+          setVerified(res?.data);
         }
       });
     }
@@ -82,6 +93,7 @@ export const MainProvider = ({ children }) => {
   useEffect(() => {
     fecthUserInfo();
     fetchUserStatus();
+    fetchUserVerification();
   }, [pathname]);
 
   return (
@@ -90,6 +102,7 @@ export const MainProvider = ({ children }) => {
         reload,
         userInfo,
         userStatus,
+        verified,
         setReload,
         fecthUserInfo,
         fetchUserStatus,
