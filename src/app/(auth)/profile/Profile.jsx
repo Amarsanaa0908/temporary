@@ -1,12 +1,13 @@
 'use client';
 
-import ConfirmNewPhone from '@/components/Modals/ConfirmNewPhone';
-import EditProfile from '@/components/Modals/EditProfile';
-import { useMainContext } from '@/context/MainContext';
-import AdminLayout from '@/layouts/AdminLayout';
-import { getUserRole } from '@/lib/auth';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { ImCamera } from 'react-icons/im';
+import { QRCodeSVG } from 'qrcode.react';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
-import { Photo } from '@/ui';
+import { getUserRole } from '@/lib/auth';
+import { useMainContext } from '@/context/MainContext';
+import { Modal, Photo } from '@/ui';
 import Box from '@/utils/Box';
 import {
   IdCardIcon,
@@ -14,14 +15,15 @@ import {
   MailIcon,
   PencilIcon,
   PhoneIcon,
+  QrCodeIcon,
   UserLevel_1,
   UserLevel_2,
   UserLevel_3,
   VerifyFill,
 } from '@/utils/icons';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { ImCamera } from 'react-icons/im';
+import AdminLayout from '@/layouts/AdminLayout';
+import ConfirmNewPhone from '@/components/Modals/ConfirmNewPhone';
+import EditProfile from '@/components/Modals/EditProfile';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -34,6 +36,7 @@ const Profile = ({ title }) => {
   const [openEdit, setOpenEdit] = useState(false);
   const [newPhoneNumber, setNewPhoneNumber] = useState('');
   const [openCofirmNew, setOpenCofirmNew] = useState(false);
+  const [openQR, setOpenQR] = useState(false);
 
   const openModalHandler = (_which) => {
     setWhich(_which);
@@ -41,7 +44,6 @@ const Profile = ({ title }) => {
   };
 
   const getUserStatus = () => {
-    console.log('verified', verified);
     if (verified === 'PENDING') {
       return 'Хүлээгдэж байна';
     } else if (verified === 'APPROVED') {
@@ -177,6 +179,33 @@ const Profile = ({ title }) => {
                 >
                   {getUserStatus()}
                 </p>
+              </button>
+
+              <Modal
+                title='QR код үүсгэх'
+                open={openQR}
+                widthFit
+                okText='Татах'
+                onClose={() => setOpenQR(false)}
+                onOK={() => setOpenQR(true)}
+              >
+                <div className='flex flex-col gap-5 items-center px-6 mt-2 -mb-4'>
+                  <QRCodeSVG
+                    size={198}
+                    value='https://reactjs.org/'
+                  />
+
+                  <p className='text-sm'>Таны QR код амжилттай үүсгэгдлээ!</p>
+                </div>
+              </Modal>
+              <button
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
+                onClick={() => setOpenQR(true)}
+              >
+                <QrCodeIcon />
+
+                <p className='text-dark font-medium mt-4'>QR код үүсгэх</p>
+                <p className='text-gray-400'>Татаж авах</p>
               </button>
             </div>
           </div>
