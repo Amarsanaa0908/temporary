@@ -250,6 +250,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                       }
                     />
                   </span>
+
                   {renderBadgeNumber()?.view}
                 </Link>
               )}

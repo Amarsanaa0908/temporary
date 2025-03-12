@@ -59,7 +59,8 @@ const MenuItem = ({
         return parentPath === parentName;
       }
 
-      return pathname === link;
+      // return pathname === link;
+      return String(pathname).includes(link);
     }
   };
 
