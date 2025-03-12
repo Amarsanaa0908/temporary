@@ -42,8 +42,9 @@ const PhotoUploader = ({
   }, [initial, noIMG_URL]);
 
   const beforeUpload = (file) => {
-    const isJpgOrPng = file.type === 'image/jpeg' || file.type === 'image/png';
-    const isSize5M = file.size / 1024 / 1024 < 5;
+    const isJpgOrPng =
+      file?.type === 'image/jpeg' || file?.type === 'image/png';
+    const isSize5M = file?.size / 1024 / 1024 < 5;
 
     if (!isJpgOrPng && !isSize5M) {
       Modal.warning({

@@ -9,13 +9,13 @@ export const getToken = () => {
   return localStorage.getItem('AUTH_TOKEN');
 };
 
-export const destroyTokens = (gotoLogin = false) => {
+export const destroyTokens = () => {
   localStorage.removeItem('AUTH_TOKEN');
   localStorage.removeItem('TOKEN_EXP');
   localStorage.removeItem('ROLE');
   localStorage.removeItem('USER_STATUS');
 
-  window.location.replace(gotoLogin ? '/login' : '/');
+  window.location.replace('/');
 };
 
 export const sendUserRole = (role) => {

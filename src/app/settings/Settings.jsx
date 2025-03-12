@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 // import { useSearchParams } from 'next/navigation';
 import { USER_STATUS } from '@/lib/constants';
-// import { fetchUserStatus } from '@/lib/helper';
 import { Steps } from '@/ui';
 import {
   CalendarIcon,

@@ -13,6 +13,7 @@ import {
   PeopleIcon,
   PeopleTeamIcon,
   PersonIcon,
+  StarOutline,
   ThunderIcon,
   TransactionIcon,
 } from '@/utils/icons';
@@ -42,8 +43,13 @@ const MyPackage = () => {
           text: `Та ${data.availableEmployeeCnt} хүртэлх ажилтан бүртгэх боломжтой`,
         },
         text2: {
-          icon: <InfinityIcon />,
-          title: 'Хязгааргүй үйлчилгээ бүртгэх',
+          icon: (
+            <StarOutline
+              size={18}
+              color='#222222'
+            />
+          ),
+          title: '8 үйлчилгээ бүртгэх',
           text: 'Бүх төрлийн үйлчилгээнүүд',
         },
         text3: {

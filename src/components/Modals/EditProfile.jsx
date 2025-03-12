@@ -5,6 +5,7 @@ import { emailRegex, onlyNumberRegex, passwordRegex } from '@/lib/regex';
 import { getIfEmpty } from '@/lib/helper';
 import { FormElement, InputPassword, Modal, PhotoUploader } from '@/ui';
 import { apiList, callPatch, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = {
   profile: Yup.object({
@@ -18,8 +19,8 @@ const schema = {
       .required('Шинэ утасны дугаараа оруулна уу')
       .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   }),
-  email: Yup.object({
-    email: Yup.string()
+  new_email: Yup.object({
+    new_email: Yup.string()
       .required('И-Мэйлээ оруулна уу')
       .matches(emailRegex.regex, emailRegex.msg),
   }),
@@ -46,13 +47,15 @@ const EditProfile = ({
   setNewPhoneNumber,
   setOpen,
 }) => {
+  const { fecthUserInfo } = useMainContext();
+
   const {
     formState: { errors },
     control,
     setValue,
     getValues,
     clearErrors,
-    resetField,
+    reset,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema[which]),
@@ -64,7 +67,7 @@ const EditProfile = ({
         return 'Профайл зураг';
       case 'phoneNumber':
         return 'Утасны дугаар';
-      case 'email':
+      case 'new_email':
         return 'И-Мэйл';
       case 'accountInfo':
         return 'Дансны мэдээлэл';
@@ -83,18 +86,18 @@ const EditProfile = ({
   };
 
   const closeHandler = () => {
-    resetField();
+    reset({});
     clearErrors();
 
     setOpen(false);
   };
 
-  const submitHandler = () => {
+  const submitHandler = async () => {
     if (which === 'profile') {
       const formData = new FormData();
       formData.append('profile', getValues('profile'));
 
-      callPatch(`${apiList.user}/info`, formData).then((res) => {
+      await callPatch(`${apiList.user}/info`, formData).then((res) => {
         if (res.status) {
           closeHandler();
         }
@@ -105,22 +108,22 @@ const EditProfile = ({
         newPhoneNumber: getValues('new_phone_number'),
       };
 
-      callPost('/phone/change/confirm', DATA).then((res) => {
+      await callPost('/phone/change/confirm', DATA).then((res) => {
         if (res?.status) {
           closeHandler();
           showCofirmNew();
         }
       });
-    } else if (which === 'email') {
-      callPost(`${apiList.user}/info/email`, {
-        email: getValues('email'),
+    } else if (which === 'new_email') {
+      await callPost(`${apiList.user}/info/email`, {
+        email: getValues('new_email'),
       }).then((res) => {
         if (res?.status) {
           closeHandler();
         }
       });
     } else if (which === 'password') {
-      callPatch(`${apiList.user}/password`, {
+      await callPatch(`${apiList.user}/password`, {
         oldPassword: btoa(getValues('old_password')),
         password: btoa(getValues('password')),
         passwordMatch: btoa(getValues('re_password')),
@@ -130,6 +133,8 @@ const EditProfile = ({
         }
       });
     }
+
+    fecthUserInfo();
   };
 
   const renderPhoneNumber = () => {
@@ -264,14 +269,21 @@ const EditProfile = ({
         </FormElement>
       )}
 
+      {which === 'new_email' && (
+        <div className='flex gap-1 text-sm'>
+          <p>Хуучин И-Мэйл:</p>
+          <b>{getIfEmpty(data?.email)}</b>
+        </div>
+      )}
+
       {which === 'phoneNumber' ? (
         renderPhoneNumber()
       ) : (
         <FormElement
-          label={which === 'password' && 'Нууц үг'}
+          label={{ password: 'Нууц үг', new_email: 'Шинэ И-Мэйл' }[which] || ''}
           message={errors[which]?.message}
-          hideAsterisk={which !== 'password'}
-          shownInputAsterrisk={which !== 'password'}
+          hideAsterisk={!['password', 'new_email'].includes(which)}
+          shownInputAsterrisk={!['password', 'new_email'].includes(which)}
         >
           <Controller
             name={which}
