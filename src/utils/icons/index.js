@@ -46,6 +46,7 @@ export { default as InfoIcon } from './Info';
 export { default as InfoCircleIcon } from './InfoCircle';
 export { default as CopyIcon } from './Copy';
 export { default as DownloadIcon } from './Download';
+export { default as QrCodeIcon } from './QrCode';
 
 export { default as PersonIcon } from './Person';
 export { default as InfinityIcon } from './Infinity';
