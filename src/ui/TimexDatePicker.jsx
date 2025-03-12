@@ -34,12 +34,12 @@ const WEEK_DAYS = [
 const TimexDatePicker = ({
   placeholder = '',
   value,
+  minDate = null,
   range = false,
   withTime = false,
   shownCleaner = false,
   alert = false,
   rounded = false,
-  disableBeforeDays = false,
   disabled = false,
   onChange,
 }) => {
@@ -202,7 +202,7 @@ const TimexDatePicker = ({
       months={MONTHS}
       weekDays={WEEK_DAYS}
       format={getFormat()}
-      minDate={disableBeforeDays && new Date().setHours(0, 0, 0, 0)}
+      minDate={minDate && new Date(minDate).setHours(0, 0, 0, 0)}
       value={tempValue}
       range={getRange()}
       rangeHover={getRange()}

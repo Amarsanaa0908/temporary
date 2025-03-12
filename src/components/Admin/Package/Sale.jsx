@@ -124,21 +124,18 @@ const Sale = ({ info, setIsLoading, setOpen }) => {
           />
         </FormElement>
       </div>
-
       {getSaledAmount() && (
         <div className='flex items-center gap-1 text-sm'>
           <b className='text-gray-700 font-medium'>Хямдралтай үнэ:</b>
           <p>{formatAmount(getSaledAmount()).formatted}</p>
         </div>
       )}
-
       <Checkbox
         checked={hasDuration}
         onChange={(e) => setHasDuration(e.target.checked)}
       >
         Хугацаатай
       </Checkbox>
-
       {hasDuration && (
         <FormElement
           label='Хугацаа'
@@ -155,11 +152,11 @@ const Sale = ({ info, setIsLoading, setOpen }) => {
               return (
                 <DatePicker
                   value={getDates(value)}
+                  minDate={new Date()}
                   alert={errors.date}
                   onChange={(date) => onChange(getDates(date))}
                   range
                   shownCleaner
-                  disableBeforeDays
                 />
               );
             }}

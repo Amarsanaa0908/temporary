@@ -30,12 +30,7 @@ const WEEK_DAYS = [
   ['Ням', 'Ня'],
 ];
 
-const TimexCalendar = ({
-  value,
-  onlyMonth = false,
-  disableBeforeDays = false,
-  onChange,
-}) => {
+const TimexCalendar = ({ value, onlyMonth = false, onChange }) => {
   const [visibleToday, setVisibleToday] = useState(false);
 
   const onChangeHandler = (date, todo) => {
@@ -69,7 +64,6 @@ const TimexCalendar = ({
         monthYearSeparator=' '
         onlyMonthPicker={onlyMonth}
         format={dateFormats.WITHOUT_TIME}
-        minDate={disableBeforeDays && new Date()}
         value={moment(value).format(dateFormats.WITHOUT_TIME)}
         onMonthChange={(date) => onChangeHandler(date, onlyMonth)}
         onYearChange={(date) => onChangeHandler(date, onlyMonth)}
