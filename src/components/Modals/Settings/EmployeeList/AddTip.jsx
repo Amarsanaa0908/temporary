@@ -128,13 +128,12 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
   return (
     step > 0 && (
       <Modal
+        title={`Алхам ${step}`}
         width={460}
         open={open}
         onClose={onClose}
       >
         <div className='flex flex-col items-center gap-4'>
-          <b>Алхам {step}</b>
-
           {renderStep()}
 
           <div className='w-full flex gap-3'>

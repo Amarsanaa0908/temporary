@@ -60,6 +60,7 @@ const Verify = ({ title }) => {
         open={openDoc}
         okText={isReject ? 'Илгээх' : 'Баталгаажуулах'}
         cancelText={isReject || 'Татгалзах'}
+        titleLeft
         widthFit
         onOK={() => checkFilesOnClick(isReject ? 'reject' : 'approve')}
         onCancel={() => setIsReject(!isReject)}

@@ -195,7 +195,9 @@ const Profile = ({ title }) => {
                     value='https://reactjs.org/'
                   />
 
-                  <p className='text-sm'>Таны QR код амжилттай үүсгэгдлээ!</p>
+                  <p className='text-sm text-center'>
+                    Таны QR код амжилттай үүсгэгдлээ!
+                  </p>
                 </div>
               </Modal>
               <button

@@ -19,6 +19,7 @@ export const RawModal = (props) => {
     warningModal,
     errorModal,
     noCloseIcon,
+    titleLeft,
     widthFit,
     noPadding,
     enableForm,
@@ -82,28 +83,27 @@ export const RawModal = (props) => {
               confirmModal || warningModal || errorModal ? 'gap-1' : 'gap-2',
             ].join(' ')}
           >
-            <div className='flex justify-between items-center gap-4.5'>
-              {title ? (
+            <div className='relative w-full md:min-h-6 flex items-center'>
+              {title && (
                 <b
                   className={[
-                    'sm:text-lg',
+                    'md:text-nowrap sm:text-lg mr-4.5 sm:mr-0',
                     confirmModal || warningModal || errorModal
                       ? 'sm:text-base'
                       : '',
+                    titleLeft ? '' : 'md:absolute right-1/2 md:translate-x-1/2',
                   ].join(' ')}
                 >
                   {title}
                 </b>
-              ) : (
-                <div />
               )}
 
               {noCloseIcon || (
                 <button
-                  className='normal_btn h-auto p-1 rounded-full outline-none'
+                  className='normal_btn group absolute right-0 h-auto p-1 rounded-full !outline-none'
                   onClick={closeHandler}
                 >
-                  <CloseIcon color='red' />
+                  <CloseIcon styles='!fill-dark group-hover:!fill-red-500' />
                 </button>
               )}
             </div>

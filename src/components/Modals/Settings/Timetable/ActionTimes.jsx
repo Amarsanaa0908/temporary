@@ -261,6 +261,7 @@ const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
     <Modal
       title='Цагийн хуваарь засах'
       open={open}
+      titleLeft
       widthFit
       onClose={onClose}
     >

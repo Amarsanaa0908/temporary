@@ -314,6 +314,7 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
       title='Ажлын газрын мэдээлэл засах'
       open={open}
       enableForm
+      titleLeft
       onOK={handleSubmit(saveOnSubmit)}
       onClose={onClose}
     >

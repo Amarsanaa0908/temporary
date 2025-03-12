@@ -21,6 +21,7 @@ const Modal = ({
   cancelText = 'Болих',
   isLoading = false,
   noCloseIcon = false,
+  titleLeft = false,
   widthFit = false,
   noPadding = false,
   enableForm = false,
@@ -38,6 +39,7 @@ const Modal = ({
     cancelText={cancelText}
     isLoading={isLoading}
     noCloseIcon={noCloseIcon}
+    titleLeft={titleLeft}
     widthFit={widthFit}
     noPadding={noPadding}
     enableForm={enableForm}
@@ -103,6 +105,7 @@ const showMessage = ({
       warningModal={warningModal}
       errorModal={errorModal}
       noCloseIcon
+      titleLeft
       widthFit={widthFit}
       onOK={() => yesOnClick(id)}
       onCancel={hideNoButton ? null : noHandler}
