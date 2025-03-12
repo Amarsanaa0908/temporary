@@ -14,6 +14,7 @@ export const webC = [
   {
     accessorKey: 'image',
     header: 'Баннер',
+    shownSort: false,
     cell: ({ getValue }) => (
       <center>
         <Photo
