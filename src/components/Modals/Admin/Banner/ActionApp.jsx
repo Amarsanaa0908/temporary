@@ -251,9 +251,9 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           render={({ field: { onChange, value } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
+              minDate={new Date()}
               alert={errors.startDate}
               shownCleaner
-              disableBeforeDays
               onChange={onChange}
             />
           )}
@@ -271,6 +271,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           render={({ field: { onChange, value } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
+              minDate={watch('startDate')}
               alert={errors.endDate}
               onChange={onChange}
               shownCleaner

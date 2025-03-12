@@ -291,7 +291,6 @@ const ActionDrawer = ({
               />
             </FormElement>
           )}
-
           <FormElement
             label='Захиалагчийн утас'
             message={errors.customerPhoneNumber?.message}
@@ -314,7 +313,6 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
-
           <FormElement
             label='Ажилтан'
             message={errors.employeeId?.message}
@@ -338,7 +336,6 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
-
           <FormElement
             label='Үйлчилгээ'
             message={errors.services?.message}
@@ -391,9 +388,9 @@ const ActionDrawer = ({
               render={({ field: { onChange, value } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
+                  minDate={new Date()}
                   alert={errors.startDate}
                   disabled={type === 'canceling'}
-                  disableBeforeDays
                   onChange={(date) =>
                     onChangeHandler('startDate', date, onChange)
                   }
@@ -401,9 +398,7 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
-
           {renderTimes()}
-
           {type === 'canceling' && (
             <FormElement
               label='Цуцалж буй шалтгаан'
