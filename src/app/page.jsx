@@ -31,8 +31,6 @@ const SLIDE_IMGs = [
   '/logos/logo_8.png',
 ];
 
-//hello
-
 export default function Home() {
   const { isUser } = useBaseContext();
 
