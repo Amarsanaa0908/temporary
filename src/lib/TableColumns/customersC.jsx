@@ -10,6 +10,7 @@ export const customersC = [
   {
     accessorKey: 'phone',
     header: 'Утас',
+    filterLabel: 'Утасны дугаар',
   },
   {
     accessorKey: 'done',

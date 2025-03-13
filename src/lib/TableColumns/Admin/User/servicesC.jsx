@@ -104,6 +104,7 @@ export const servicesC = (setIsLoading) => {
     {
       accessorKey: 'is_pre_payment',
       header: 'Урьдчилгаатай',
+      filterLabel: 'Урьдчилгаатай эсэх',
       filterType: dataType.SELECT,
       shownSort: false,
       optionItems: [
