@@ -5,19 +5,27 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { formatAmount } from '@/lib/helper';
-import { FormElement, InputAddon, Modal, Select, Textarea } from '@/ui';
+import { FormElement, InputAddon, Modal, Select, Switch, Textarea } from '@/ui';
 import { apiList, callGet, callPost, callPut } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
-const schema = Yup.object({
-  name: Yup.string().required('Үйлчилгээний нэрээ оруулна уу'),
-  category_code: Yup.string().required('Ангиллаа сонгоно уу'),
-  sub_category_code: Yup.string().required('Дэд ангиллаа сонгоно уу'),
-  type_code: Yup.string().required('Төрөлөө сонгоно уу'),
-  sub_category_name: Yup.string().required('Бусад үйлчилгээгээ оруулна уу'),
-  price: Yup.string().required('Төлбөрөө оруулна уу'),
-  duration_code: Yup.string().required('Хугацаагаа оруулна уу'),
-});
+const schema = (subCateList, typeList, isTypeOther) =>
+  Yup.object({
+    name: Yup.string().required('Үйлчилгээний нэрээ оруулна уу'),
+    category_code: Yup.string().required('Ангиллаа сонгоно уу'),
+    sub_category_code:
+      subCateList?.length > 0
+        ? Yup.string().required('Дэд ангиллаа сонгоно уу')
+        : null,
+    type_code:
+      typeList?.length > 1 ? Yup.string().required('Төрөлөө сонгоно уу') : null,
+    sub_category_name: isTypeOther
+      ? Yup.string().required('Бусад үйлчилгээгээ оруулна уу')
+      : null,
+    price: Yup.string().required('Төлбөрөө оруулна уу'),
+    duration_code: Yup.string().required('Хугацаагаа оруулна уу'),
+    is_pre_payment: Yup.boolean(),
+  });
 
 const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
   const { fetchUserStatus } = useMainContext();
@@ -25,6 +33,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [subCateList, setSubCateList] = useState([]);
   const [typeList, setTypeList] = useState([]);
+  const [isTypeOther, setIsTypeOther] = useState(false);
   const [durationList, setDurationList] = useState([]);
 
   const {
@@ -36,7 +45,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     reset,
     handleSubmit,
   } = useForm({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(schema(subCateList, typeList, isTypeOther)),
   });
 
   const fetchDataHandler = useCallback(async () => {
@@ -56,10 +65,12 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     const categoryRes = await callGet(
       `${apiList.ref}filters=["parent_code","SERVICE_CATEGORY"]`
     );
-    const _categoryList = categoryRes?.items?.map((item) => ({
-      value: item.code,
-      label: item.name,
-    }));
+    const _categoryList = categoryRes?.items
+      ?.filter((item) => item.code !== 'SERVICE_CATEGORY_0')
+      .map((item) => ({
+        value: item.code,
+        label: item.name,
+      }));
 
     const subCateRes = await callGet(
       `${apiList.ref}filters=["parent_code", "${data?.category_code}"]`
@@ -103,19 +114,42 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
   });
 
   const fetchTypeOptions = useCallback((code) => {
-    callGet(`${apiList.ref}filters=["parent_code", "${code}"]`).then((res) => {
-      if (res?.items) {
-        const { items } = res;
-        const _options = items.map((item) => ({
-          value: item.code,
-          label: item.name,
-        }));
+    // callGet(`${apiList.ref}filters=["parent_code", "${code}"]`).then((res) => {
+    //   if (res?.items) {
+    //     const { items } = res;
+    //     const _options = items.map((item) => ({
+    //       value: item.code,
+    //       label: item.name,
+    //     }));
 
-        _options.push({ value: 'TYPE_OTHER', label: 'Бусад' });
+    //     _options.push({ value: 'TYPE_OTHER', label: 'Бусад' });
 
-        setTypeList(_options);
-      }
-    });
+    //     setTypeList(_options);
+    //   }
+    // });
+
+    fetch(
+      `https://orgapi.timex.mn/api/v1/ref?filters=["parent_code", "${code}"]`
+    )
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Network res was not ok');
+        }
+        return res.json();
+      })
+      .then((res) => {
+        if (res?.items) {
+          const { items } = res;
+          const _options = items.map((item) => ({
+            value: item.code,
+            label: item.name,
+          }));
+
+          _options.push({ value: 'TYPE_OTHER', label: 'Бусад' });
+
+          setTypeList(_options);
+        }
+      });
   }, []);
 
   useEffect(() => {
@@ -131,10 +165,11 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     setTypeList([]);
 
     onChange(value);
-    setValue('sub_category_code', '');
-    setValue('type_code', '');
-
     fetchSubOptions(value);
+
+    setValue('type_code', '');
+    setValue('sub_category_code', '');
+    setValue('sub_category_name', '');
   };
 
   const subCategoryOnChange = (value, onChange) => {
@@ -151,21 +186,22 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     reset({});
   };
 
-  const saveOnSubmit = () => {
+  const saveOnSubmit = (values) => {
     setIsLoading(true);
 
     const _price = formatAmount(getValues('price')).parse;
 
     let DATA = {
-      name: getValues('name'),
-      category: getValues('category_code'),
-      subCategory: getValues('sub_category_code'),
-      subCategoryName: getValues('sub_category_name'),
-      typeCode: getValues('type_code'),
-      description: getValues('description'),
+      name: values.name,
+      category: values.category_code,
+      subCategory: values.sub_category_code,
+      subCategoryName: values.sub_category_name,
+      typeCode: values.type_code,
+      description: values.description,
       price: parseFloat(_price),
-      duration: getValues('duration_code'),
-      memo: getValues('memo'),
+      duration: values.duration_code,
+      memo: values.memo,
+      isPrePayment: values.is_pre_payment ? true : false,
     };
 
     if (data?.id) {
@@ -234,49 +270,65 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         />
       </FormElement>
 
-      <FormElement
-        label='Дэд ангилал'
-        message={errors.sub_category_code?.message}
-      >
-        <Controller
-          name='sub_category_code'
-          control={control}
-          defaultValue={watch('sub_category_code') ?? ''}
-          render={({ field: { onChange, value } }) => (
-            <Select
-              options={subCateList}
-              value={value}
-              alert={errors.sub_category_code?.message}
-              disabled={!watch('category_code')}
-              onChange={(sel) =>
-                subCategoryOnChange(sel && sel.value, onChange)
-              }
-            />
-          )}
-        />
-      </FormElement>
+      {subCateList?.length > 0 && (
+        <FormElement
+          label='Дэд ангилал'
+          message={errors.sub_category_code?.message}
+        >
+          <Controller
+            name='sub_category_code'
+            control={control}
+            defaultValue={watch('sub_category_code') ?? ''}
+            render={({ field: { onChange, value } }) => (
+              <Select
+                options={subCateList}
+                value={value}
+                alert={errors.sub_category_code?.message}
+                onChange={(sel) =>
+                  subCategoryOnChange(sel && sel.value, onChange)
+                }
+              />
+            )}
+          />
+        </FormElement>
+      )}
 
-      <FormElement
-        label='Төрөл'
-        message={errors.type_code?.message}
-      >
-        <Controller
-          name='type_code'
-          control={control}
-          defaultValue={watch('type_code') ?? ''}
-          render={({ field: { onChange, value } }) => (
-            <Select
-              options={typeList}
-              value={value}
-              alert={errors.type_code?.message}
-              disabled={!watch('sub_category_code')}
-              onChange={(sel) => onChange(sel && sel.value)}
-            />
-          )}
-        />
-      </FormElement>
+      {typeList?.length > 1 && (
+        <FormElement
+          label='Төрөл'
+          message={errors.type_code?.message}
+        >
+          <Controller
+            name='type_code'
+            control={control}
+            defaultValue={watch('type_code') ?? ''}
+            render={({ field: { onChange, value } }) => {
+              const onChangeHanlder = (val) => {
+                onChange(val);
 
-      {watch('type_code') && (
+                if (val === 'TYPE_OTHER') {
+                  setIsTypeOther(true);
+                } else {
+                  setIsTypeOther(false);
+                  setValue('sub_category_name', '');
+                }
+              };
+
+              return (
+                <Select
+                  options={typeList}
+                  value={value}
+                  alert={errors.type_code?.message}
+                  disabled={!watch('sub_category_code')}
+                  onChange={(sel) => onChangeHanlder(sel && sel.value)}
+                />
+              );
+            }}
+          />
+        </FormElement>
+      )}
+
+      {watch('type_code') === 'TYPE_OTHER' && (
         <FormElement
           label='Бусад үйлчилгээ'
           message={errors.sub_category_name?.message}
@@ -378,6 +430,14 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
           )}
         />
       </FormElement>
+
+      <label className='flex gap-2'>
+        Урьдчилгаа авах эсэх
+        <Switch
+          checked={watch('is_pre_payment')}
+          onChange={(checked) => setValue('is_pre_payment', !checked)}
+        />
+      </label>
     </Modal>
   );
 };

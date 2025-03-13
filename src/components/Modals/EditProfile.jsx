@@ -270,7 +270,7 @@ const EditProfile = ({
       )}
 
       {which === 'new_email' && (
-        <div className='flex gap-1 text-sm'>
+        <div className='flex flex-col sm:flex-row sm:gap-1 text-sm'>
           <p>Хуучин И-Мэйл:</p>
           <b>{getIfEmpty(data?.email)}</b>
         </div>
