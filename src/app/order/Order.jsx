@@ -64,7 +64,7 @@ const Order = ({ title }) => {
       employeeAPI = employeeAPI + `,["id","IN",[${checked}]]`;
     }
 
-    if (isLoading && onCalendar) {
+    if (onCalendar) {
       const allEmployees = await callGet(employeeAPI + ']').then(
         (res) => res.items
       );

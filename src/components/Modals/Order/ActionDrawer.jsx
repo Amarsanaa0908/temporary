@@ -291,6 +291,7 @@ const ActionDrawer = ({
               />
             </FormElement>
           )}
+
           <FormElement
             label='Захиалагчийн утас'
             message={errors.customerPhoneNumber?.message}
@@ -313,6 +314,7 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
+
           <FormElement
             label='Ажилтан'
             message={errors.employeeId?.message}
@@ -336,6 +338,7 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
+
           <FormElement
             label='Үйлчилгээ'
             message={errors.services?.message}
@@ -398,7 +401,9 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
+
           {renderTimes()}
+
           {type === 'canceling' && (
             <FormElement
               label='Цуцалж буй шалтгаан'

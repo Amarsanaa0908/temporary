@@ -1,5 +1,5 @@
 import { dataType } from '@/lib/constants';
-import { getIfEmpty } from '@/lib/helper';
+import { formatAmount, getIfEmpty } from '@/lib/helper';
 import { Modal, Switch, Tooltip } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
 
@@ -102,25 +102,16 @@ export const servicesC = (setIsLoading) => {
       ),
     },
     {
-      accessorKey: 'is_pre_payment',
-      header: 'Урьдчилгаатай',
-      filterLabel: 'Урьдчилгаатай эсэх',
-      filterType: dataType.SELECT,
+      accessorKey: 'pre_payment',
+      header: 'Урьдчилгаа',
+      filterLabel: 'Урьдчилгаа төлбөр',
       shownSort: false,
-      optionItems: [
-        {
-          value: 'true',
-          label: 'Тийм',
-        },
-        {
-          value: 'false',
-          label: 'Үгүй',
-        },
-      ],
       cell: ({ getValue }) => (
         <center>
-          <p className={getValue() ? '' : 'text-primary'}>
-            {getValue() ? 'Тийм' : 'Үгүй'}
+          <p className={parseInt(getValue()) > 0 ? '' : 'text-sm'}>
+            {parseInt(getValue()) > 0
+              ? formatAmount(getValue()).formatted
+              : 'Байхгүй'}
           </p>
         </center>
       ),

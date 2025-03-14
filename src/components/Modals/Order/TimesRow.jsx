@@ -54,7 +54,7 @@ const TimesRow = ({
                 key={item}
                 className={[
                   'normal_btn w-full text-dark',
-                  selectedTime === item ? 'border-primary' : '',
+                  selectedTime === item ? 'outline-primary' : '',
                 ].join(' ')}
                 type='button'
                 onClick={() => chooseTimeHandler(item)}

@@ -9,7 +9,7 @@ import { FormElement, InputAddon, Modal, Select, Switch, Textarea } from '@/ui';
 import { apiList, callGet, callPost, callPut } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
-const schema = (subCateList, typeList, isTypeOther) =>
+const schema = (subCateList, typeList, isTypeOther, isPrePayment) =>
   Yup.object({
     name: Yup.string().required('Үйлчилгээний нэрээ оруулна уу'),
     category_code: Yup.string().required('Ангиллаа сонгоно уу'),
@@ -24,7 +24,9 @@ const schema = (subCateList, typeList, isTypeOther) =>
       : null,
     price: Yup.string().required('Төлбөрөө оруулна уу'),
     duration_code: Yup.string().required('Хугацаагаа оруулна уу'),
-    is_pre_payment: Yup.boolean(),
+    pre_payment: isPrePayment
+      ? Yup.string().required('Урьдчилгаа төлбөрөө оруулна уу')
+      : null,
   });
 
 const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
@@ -35,17 +37,19 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
   const [typeList, setTypeList] = useState([]);
   const [isTypeOther, setIsTypeOther] = useState(false);
   const [durationList, setDurationList] = useState([]);
+  const [isPrePayment, setIsPrePayment] = useState(false);
 
   const {
     formState: { errors },
     control,
     watch,
-    getValues,
     setValue,
     reset,
     handleSubmit,
   } = useForm({
-    resolver: yupResolver(schema(subCateList, typeList, isTypeOther)),
+    resolver: yupResolver(
+      schema(subCateList, typeList, isTypeOther, isPrePayment)
+    ),
   });
 
   const fetchDataHandler = useCallback(async () => {
@@ -96,6 +100,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
     setCategoryList(_categoryList);
     setSubCateList(_subCateList);
     setTypeList(_typeList);
+    setIsPrePayment(parseInt(data?.pre_payment) > 0);
   }, [data]);
 
   const fetchSubOptions = useCallback((code) => {
@@ -189,7 +194,8 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
   const saveOnSubmit = (values) => {
     setIsLoading(true);
 
-    const _price = formatAmount(getValues('price')).parse;
+    const _price = formatAmount(values.price).parse;
+    const _prePayment = formatAmount(values.pre_payment ?? 0).parse;
 
     let DATA = {
       name: values.name,
@@ -201,7 +207,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
       price: parseFloat(_price),
       duration: values.duration_code,
       memo: values.memo,
-      isPrePayment: values.is_pre_payment ? true : false,
+      prePayment: parseFloat(_prePayment),
     };
 
     if (data?.id) {
@@ -434,10 +440,37 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
       <label className='flex gap-2'>
         Урьдчилгаа авах эсэх
         <Switch
-          checked={watch('is_pre_payment')}
-          onChange={(checked) => setValue('is_pre_payment', !checked)}
+          checked={isPrePayment}
+          onChange={(checked) => {
+            setIsPrePayment(!checked);
+            setValue('pre_payment', '');
+          }}
         />
       </label>
+
+      {isPrePayment && (
+        <FormElement
+          label='Урьдчилгаа төлбөр'
+          message={errors.pre_payment?.message}
+        >
+          <Controller
+            name='pre_payment'
+            control={control}
+            defaultValue={watch('pre_payment') ?? ''}
+            render={({ field: { onChange, value } }) => (
+              <InputAddon
+                after='₮'
+                value={formatAmount(value, 1).formatted}
+                alert={errors.pre_payment}
+                noArrow
+                onChange={(e) =>
+                  onChange(formatAmount(e.target.value, 1).formatted)
+                }
+              />
+            )}
+          />
+        </FormElement>
+      )}
     </Modal>
   );
 };
