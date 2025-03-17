@@ -34,6 +34,11 @@ const schema = Yup.object({
   phoneNumber: Yup.string()
     .required('Утасны дугаараа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
+  additionalPhone: Yup.lazy((value) =>
+    value
+      ? Yup.string().matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg)
+      : Yup.mixed().notRequired()
+  ),
   categoryName: Yup.string().required('Үйл ажиллагааны төрлөө оруулна уу'),
   operatingYears: Yup.string().required('Ажилласан жилээ оруулна уу'),
   fbLink: Yup.string()
@@ -266,6 +271,9 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
 
     const _cover = getValues('cover') ? getValues('cover') : cover;
     const _phone = getValues('phoneNumber') ? getValues('phoneNumber') : '';
+    const _addPhone = getValues('additionalPhone')
+      ? getValues('additionalPhone')
+      : '';
     const _web = getValues('webSite') ? getValues('webSite') : '';
     const _intro = getValues('introduction') ? getValues('introduction') : '';
     const _detail = getValues('detail') ? getValues('detail') : '';
@@ -274,6 +282,7 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
     formData.append('cover', _cover);
     formData.append('name', getValues('name'));
     formData.append('phoneNumber', _phone);
+    formData.append('additionalPhone', _addPhone);
     formData.append('categoryName', getValues('categoryName'));
     formData.append('operatingYears', getValues('operatingYears'));
     formData.append('fbLink', getValues('fbLink'));
@@ -399,7 +408,27 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
           </FormElement>
 
           <FormElement
-            label='Утасны дугаар'
+            label='Үйл ажиллагааны төрөл'
+            message={errors.categoryName?.message}
+          >
+            <Controller
+              name='categoryName'
+              control={control}
+              render={({ field: { onChange } }) => (
+                <Select
+                  options={categoryList}
+                  value={watch('categoryName')}
+                  alert={errors.categoryName}
+                  onChange={(sel) => onChange(sel && sel.value)}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Үндсэн утасны дугаар'
             message={errors.phoneNumber?.message}
           >
             <Controller
@@ -417,27 +446,30 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
               )}
             />
           </FormElement>
-        </span>
 
-        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
-            label='Үйл ажиллагааны төрөл'
-            message={errors.categoryName?.message}
+            label='Нэмэлт утасны дугаар'
+            message={errors.additionalPhone?.message}
+            hideAsterisk
           >
             <Controller
-              name='categoryName'
+              name='additionalPhone'
               control={control}
-              render={({ field: { onChange } }) => (
-                <Select
-                  options={categoryList}
-                  value={watch('categoryName')}
-                  alert={errors.categoryName}
-                  onChange={(sel) => onChange(sel && sel.value)}
+              defaultValue={watch('additionalPhone') ?? ''}
+              render={({ field }) => (
+                <input
+                  className={[
+                    'w-full',
+                    errors.additionalPhone ? 'alert_input' : '',
+                  ].join(' ')}
+                  {...field}
                 />
               )}
             />
           </FormElement>
+        </span>
 
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
             label='Ажилласан жил'
             message={errors.operatingYears?.message}
@@ -454,6 +486,26 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
                   ].join(' ')}
                   type='number'
                   {...field}
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Вебсайтын линк'
+            message={errors.webSite?.message}
+            hideAsterisk
+          >
+            <Controller
+              name='webSite'
+              control={control}
+              defaultValue={watch('webSite') ?? ''}
+              render={({ field: { onChange, value } }) => (
+                <InputAddon
+                  before={<LinkIcon size={20} />}
+                  value={value}
+                  alert={errors.webSite}
+                  onChange={onChange}
                 />
               )}
             />
@@ -505,28 +557,6 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
                   }
                   value={value}
                   alert={errors.igLink}
-                  onChange={onChange}
-                />
-              )}
-            />
-          </FormElement>
-        </span>
-
-        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
-          <FormElement
-            label='Вебсайтын линк'
-            message={errors.webSite?.message}
-            hideAsterisk
-          >
-            <Controller
-              name='webSite'
-              control={control}
-              defaultValue={watch('webSite') ?? ''}
-              render={({ field: { onChange, value } }) => (
-                <InputAddon
-                  before={<LinkIcon size={20} />}
-                  value={value}
-                  alert={errors.webSite}
                   onChange={onChange}
                 />
               )}
@@ -676,7 +706,7 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
             Газрын зургаас сонгох
           </button>
 
-          <ul className='text-sm'>
+          <ul className='text-sm mt-2'>
             <li>Өргөрөг: {getIfEmpty(watch('imap_location')?.lt)}</li>
             <li>Уртраг: {getIfEmpty(watch('imap_location')?.lng)}</li>
           </ul>

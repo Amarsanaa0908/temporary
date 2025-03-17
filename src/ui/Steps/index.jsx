@@ -1,16 +1,14 @@
+'use client';
+
+import { useState } from 'react';
 import { createUUID } from '@/lib/helper';
 import { CheckedOutline, ChevronArrow } from '@/utils/icons';
-import MobileHeader from './MobileHeader';
+import MobileMode from './MobileMode';
 
-const Steps = ({
-  steps,
-  current,
-  opened,
-  normal = false,
-  setCurrent,
-  nextOnClick,
-}) => {
+const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
   const LAST_IDX = steps?.length && steps.length - 1;
+
+  const [openDrawer, setOpenDrawer] = useState(false);
 
   const enabledStepChecker = (index) => {
     if (Number.isInteger(opened)) {
@@ -34,21 +32,34 @@ const Steps = ({
     );
   };
 
-  const renderHeaders = (inMobile = false) =>
+  const tabOnChange = (move) => {
+    if (move === 'next') {
+      setCurrent((prev) => prev + 1);
+    } else {
+      setCurrent((prev) => prev - 1);
+    }
+  };
+
+  const titleOnClick = (index) => {
+    setCurrent(index);
+    setOpenDrawer(false);
+  };
+
+  const renderTitles = (inMobile = false) =>
     steps.map((item, idx) => [
       <button
         key={createUUID()}
         className={[
-          'normal_btn flex gap-1 text-sm font-medium rounded-full',
-          item.isDone ? 'text-dark hover:text-gray-400' : '',
+          'normal_btn h-fit flex gap-1 text-sm font-medium rounded-full py-1',
+          item.isDone ? 'text-dark' : '',
           idx === current
-            ? `${
+            ? `text-primary outline outline-primary ${
                 normal ? 'bg-primary/10' : 'bg-primary/5'
-              } outline outline-primary`
+              }`
             : '',
         ].join(' ')}
         disabled={enabledStepChecker(idx)}
-        onClick={() => setCurrent(idx)}
+        onClick={() => titleOnClick(idx)}
       >
         {generateIcon(idx)}
 
@@ -66,15 +77,18 @@ const Steps = ({
   return (
     steps?.length > 0 && (
       <div className='flex flex-col gap-4.5'>
-        <MobileHeader
+        <MobileMode
           steps={steps}
           current={current}
+          openDrawer={openDrawer}
           normal={normal}
-          renderHeaders={renderHeaders}
+          renderTitles={renderTitles}
+          tabOnChange={tabOnChange}
+          setOpenDrawer={setOpenDrawer}
         />
 
         <div className='hidden md:flex justify-center items-center flex-wrap gap-3'>
-          {renderHeaders()}
+          {renderTitles()}
         </div>
 
         <div className={normal ? '' : 'bg-white rounded-3xl shadow p-4.5'}>
@@ -84,7 +98,7 @@ const Steps = ({
             {current === 0 || (
               <button
                 className='normal_btn text-dark rounded-full'
-                onClick={() => setCurrent((prev) => prev - 1)}
+                onClick={() => tabOnChange('prev')}
               >
                 Өмнөх
               </button>
@@ -94,7 +108,7 @@ const Steps = ({
               <button
                 className='first_btn rounded-full'
                 disabled={current + 1 > opened}
-                onClick={() => setCurrent((prev) => prev + 1)}
+                onClick={() => tabOnChange('next')}
               >
                 Дараах
               </button>

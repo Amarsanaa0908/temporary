@@ -108,11 +108,13 @@ export const servicesC = (setIsLoading) => {
       shownSort: false,
       cell: ({ getValue }) => (
         <center>
-          <p className={parseInt(getValue()) > 0 ? '' : 'text-sm'}>
-            {parseInt(getValue()) > 0
-              ? formatAmount(getValue()).formatted
-              : 'Байхгүй'}
-          </p>
+          {parseInt(getValue()) > 0 ? (
+            formatAmount(getValue()).formatted
+          ) : (
+            <p className='w-fit bg-black text-white text-sm rounded-full px-2'>
+              Байхгүй
+            </p>
+          )}
         </center>
       ),
     },
