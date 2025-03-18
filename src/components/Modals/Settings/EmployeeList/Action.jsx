@@ -29,6 +29,14 @@ const schema = (id) =>
   });
 
 const Action = ({ data, type, open, setIsLoading, setOpen }) => {
+  const PERMISSIONS = [
+    {
+      code: 'timetablePermission',
+      label: 'Цагийн хуваарь',
+      value: data?.timetablePermission,
+    },
+  ];
+
   const { fetchUserStatus } = useMainContext();
 
   const [phone, setPhone] = useState('');
@@ -36,6 +44,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
   const [changeCompany, setChangeCompany] = useState(false);
   const [companies, setCompanies] = useState([]);
   const [choseCompany, setChoseCompany] = useState('');
+  const [permissions, setPermissions] = useState(PERMISSIONS);
   const [services, setServices] = useState([]);
   const [servicesObj, setServicesObj] = useState({});
 
@@ -99,7 +108,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
     setValue('phone_number', e.target.value);
   };
 
-  const onSwitch = (service) => {
+  const serviceOnSwitch = (service) => {
     let tmpObj = { ...servicesObj };
 
     if (Object.keys(tmpObj).includes(service.id)) {
@@ -117,6 +126,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
 
     setPhone('');
     setEmployees([]);
+    setPermissions(PERMISSIONS.map((item) => ({ ...item, value: false })));
     setServices([]);
   };
 
@@ -128,6 +138,10 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
       phoneNumber: phone,
       service: [],
     };
+
+    permissions.map((permission) => {
+      DATA[permission.code] = permission.value;
+    });
 
     for (const id in servicesObj) {
       DATA.service.push({
@@ -205,9 +219,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
         {data?.id ? (
           <div className='flex flex-col gap-2'>
             <div className='flex justify-between'>
-              <span className='flex items-center bg-zinc-300 rounded-lg py-1 px-2'>
-                {data?.phoneNumber}
-              </span>
+              <span>Утасны дугаар: {data?.phoneNumber}</span>
 
               <span className='flex items-center gap-2'>
                 <p className='text-sm'>Компани солих</p>
@@ -269,28 +281,58 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
         )}
 
         <div className='flex flex-col sm:flex-row gap-4'>
-          <b className='font-medium whitespace-nowrap'>Үзүүлэх үйлчилгээ</b>
+          <div className='h-fit flex flex-col items-center gap-2 border rounded-xl pl-2 pr-3 pt-1 pb-2'>
+            <b className='font-medium'>Эрхийн тохиргоо</b>
 
-          <ul className='w-full flex flex-col gap-3'>
-            {services?.length > 0 &&
-              services.map((service) => (
-                <li
-                  key={createUUID()}
-                  className='w-full flex justify-between gap-4'
-                >
-                  <span className='flex items-center gap-2'>
+            <ul className='w-full flex flex-col gap-2'>
+              {permissions?.length > 0 &&
+                permissions.map((permission, idx) => (
+                  <li
+                    key={createUUID()}
+                    className='w-full flex justify-between gap-2 border-t pt-2'
+                  >
+                    {permission.label}
+
+                    <Switch
+                      checked={permission.value}
+                      onChange={() =>
+                        setPermissions((prev) =>
+                          prev.map((item, index) =>
+                            idx === index
+                              ? { ...item, value: !item.value }
+                              : item
+                          )
+                        )
+                      }
+                    />
+                  </li>
+                ))}
+            </ul>
+          </div>
+
+          <div className='flex flex-col items-center gap-2 border rounded-xl pl-2 pr-3 pt-1 pb-2'>
+            <b className='font-medium'>Үзүүлэх үйлчилгээ</b>
+
+            <ul className='w-full flex flex-col gap-2'>
+              {services?.length > 0 &&
+                services.map((service) => (
+                  <li
+                    key={createUUID()}
+                    className='w-full flex justify-between gap-2 border-t pt-2'
+                  >
+                    <span className='flex items-center gap-1'>
+                      {service.name}
+                      <p className='text-xs'>({service.duration})</p>
+                    </span>
+
                     <Switch
                       checked={servicesObj && servicesObj[service.id]}
-                      onChange={() => onSwitch(service)}
+                      onChange={() => serviceOnSwitch(service)}
                     />
-
-                    {service.name}
-                  </span>
-
-                  {service.duration}
-                </li>
-              ))}
-          </ul>
+                  </li>
+                ))}
+            </ul>
+          </div>
         </div>
       </div>
     </Modal>

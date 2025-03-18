@@ -1,7 +1,24 @@
 import { dataType } from '@/lib/constants';
-import { getIfEmpty } from '@/lib/helper';
+import { formatAmount, getIfEmpty } from '@/lib/helper';
 import { Modal, Switch, Tooltip } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
+
+const getContent = (str) => {
+  const maxLength = 24;
+
+  return String(str).length > maxLength ? (
+    <Tooltip
+      placement='top'
+      content={str}
+    >
+      <p className='w-[200px] whitespace-nowrap overflow-hidden truncate'>
+        {String(str).slice(0, maxLength)}
+      </p>
+    </Tooltip>
+  ) : (
+    str
+  );
+};
 
 export const servicesC = (setIsLoading) => {
   const handleSwitchChange = (id, name, checked) => {
@@ -43,6 +60,7 @@ export const servicesC = (setIsLoading) => {
       header: 'Ангилал',
       filterType: dataType.SELECT,
       optionAPI: 'ref?filters=[["parent_code", "SERVICE_CATEGORY"]]',
+      shownSort: false,
     },
     {
       accessorKey: 'sub_category_code',
@@ -66,32 +84,37 @@ export const servicesC = (setIsLoading) => {
     {
       accessorKey: 'memo',
       header: 'Үйлчилгээний санамж',
+      shownSort: false,
       cell: ({ getValue }) => (
         <center>
-          <Tooltip
-            placement='top'
-            content={getValue()}
-          >
-            <p className='w-[200px] whitespace-nowrap overflow-hidden truncate'>
-              {getIfEmpty(getValue(), true)}
-            </p>
-          </Tooltip>
+          {getIfEmpty(getValue(), true) && getContent(getValue())}
         </center>
       ),
     },
     {
       accessorKey: 'description',
       header: 'Тайлбар',
+      shownSort: false,
       cell: ({ getValue }) => (
         <center>
-          <Tooltip
-            placement='top'
-            content={getValue()}
-          >
-            <p className='w-[200px] whitespace-nowrap overflow-hidden truncate'>
-              {getIfEmpty(getValue(), true)}
+          {getIfEmpty(getValue(), true) && getContent(getValue())}
+        </center>
+      ),
+    },
+    {
+      accessorKey: 'pre_payment',
+      header: 'Урьдчилгаа',
+      filterLabel: 'Урьдчилгаа төлбөр',
+      shownSort: false,
+      cell: ({ getValue }) => (
+        <center>
+          {parseInt(getValue()) > 0 ? (
+            formatAmount(getValue()).formatted
+          ) : (
+            <p className='w-fit bg-black text-white text-sm rounded-full px-2'>
+              Байхгүй
             </p>
-          </Tooltip>
+          )}
         </center>
       ),
     },
@@ -99,6 +122,7 @@ export const servicesC = (setIsLoading) => {
       accessorKey: 'is_active',
       header: 'Төлөв',
       filterType: dataType.SELECT,
+      shownSort: false,
       optionItems: [
         {
           value: 'true',

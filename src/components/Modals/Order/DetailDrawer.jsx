@@ -211,8 +211,8 @@ const DetailDrawer = ({
       if (res?.status) {
         setEditingPrice(false);
 
-        const data = JSON.parse(res.data.result);
-        const { qr_image } = data;
+        const _res = JSON.parse(res.data.result);
+        const { qr_image } = _res;
 
         setOpenPayBill(noModal);
         setQrImage(qr_image);
@@ -488,7 +488,7 @@ const DetailDrawer = ({
                         key={createUUID()}
                         className={[
                           'normal_btn w-full h-auto justify-start gap-2 text-dark rounded-xl py-2',
-                          payType === item.type ? 'border-primary' : '',
+                          payType === item.type ? 'outline-primary' : '',
                         ].join(' ')}
                         disabled={item.type === 'COMING'}
                         onClick={() => setPayType(item.type)}

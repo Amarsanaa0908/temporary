@@ -81,7 +81,7 @@ const Notification = ({ title }) => {
         </button>
 
         <ul>
-          {data.map((item, idx) => (
+          {data.map((item) => (
             <li
               key={item.id}
               className={[

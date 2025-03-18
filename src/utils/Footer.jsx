@@ -45,7 +45,7 @@ const Footer = () => {
               <Link href='#'>Заавар</Link>
             </li>
             <li>
-              <Link href='/terms'>Үйчилгээний нөхцөл</Link>
+              <Link href='/terms'>Үйлчилгээний нөхцөл</Link>
             </li>
             <li>
               <Link href='/privacy'>Нууцлалын бодлого</Link>

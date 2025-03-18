@@ -29,16 +29,20 @@ const Tabs = ({ tabs }) => {
                 tab && (
                   <li
                     key={createUUID()}
-                    className='h-fit border-b-[1px] border-b-primary'
+                    className={[
+                      'border-b-[1px] border-b-primary',
+                      idx === 0 ? 'pr-1' : '',
+                      idx === tabs.length - 1 ? 'pl-1' : '',
+                    ].join(' ')}
                   >
                     <button
                       className={[
-                        'relative normal_btn rounded-b-none mx-[2px] hover:shadow-none hover:outline-none',
+                        'normal_btn relative rounded-b-none border-[1px] hover:border-b-0 hover:border-primary',
+                        'hover:shadow-none outline-none hover:outline-none',
                         idx === activeTab
                           ? 'text-primary border-primary'
-                          : 'text-dark bg-gray-100 hover:bg-gray-100 !border-0',
+                          : 'text-dark bg-gray-100 hover:bg-gray-100',
                       ].join(' ')}
-                      style={{ borderWidth: 1 }}
                       onClick={() => setActiveTab(idx)}
                     >
                       {tab.title}

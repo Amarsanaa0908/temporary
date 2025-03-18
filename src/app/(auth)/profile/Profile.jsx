@@ -185,14 +185,12 @@ const Profile = ({ title }) => {
                 title='QR код үүсгэх'
                 open={openQR}
                 widthFit
-                okText='Татах'
                 onClose={() => setOpenQR(false)}
-                onOK={() => setOpenQR(true)}
               >
-                <div className='flex flex-col gap-5 items-center px-6 mt-2 -mb-4'>
+                <div className='flex flex-col gap-5 items-center px-6 mt-2'>
                   <QRCodeSVG
                     size={198}
-                    value='https://reactjs.org/'
+                    value={`timex://profile/id=${userInfo?.userId}`}
                   />
 
                   <p className='text-sm text-center'>

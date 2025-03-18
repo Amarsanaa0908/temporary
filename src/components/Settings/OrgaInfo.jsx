@@ -79,9 +79,27 @@ const OrgaInfo = () => {
             <p>{getIfEmpty(data?.introduction)}</p>
           </li>
 
-          <li className='flex flex-col sm:flex-row gap-3 sm:gap-12'>
-            <span className='flex flex-col gap-3'>
-              <p className='flex gap-2 font-medium'>
+          <li className='flex flex-col gap-3 font-medium'>
+            <span className='flex flex-col sm:flex-row gap-3 sm:gap-12'>
+              <p className='flex items-center gap-2'>
+                <span>
+                  <CallingPhoneIcon />
+                </span>
+
+                {getIfEmpty(data?.phoneNumber)}
+              </p>
+
+              {data?.additionalPhone && (
+                <p className='flex items-center gap-2'>
+                  <span>
+                    <CallingPhoneIcon />
+                  </span>
+
+                  {data.additionalPhone}
+                </p>
+              )}
+
+              <p className='flex items-center gap-2'>
                 <span>
                   <VerifyOutline />
                 </span>
@@ -90,24 +108,17 @@ const OrgaInfo = () => {
                   ? `${data.operatingYears} жил`
                   : getIfEmpty()}
               </p>
-
-              <p className='flex gap-2 font-medium'>
-                <span>
-                  <CallingPhoneIcon />
-                </span>
-
-                {getIfEmpty(data?.phoneNumber)}
-              </p>
             </span>
 
             <span className='flex flex-col gap-3'>
-              <p className='flex gap-2 font-medium'>
+              <p className='flex items-center gap-2'>
                 <span>
                   <LinkIcon />
                 </span>
 
                 {getIfEmpty(data?.webSite, true) ? (
                   <a
+                    className='whitespace-nowrap overflow-hidden truncate'
                     href={data.webSite}
                     target='_blank'
                   >
@@ -118,8 +129,8 @@ const OrgaInfo = () => {
                 )}
               </p>
 
-              <p className='flex gap-2 font-medium'>
-                <span className='mt-1 sm:mt-0'>
+              <p className='flex lg:items-center gap-2'>
+                <span className='mt-1 lg:mt-0'>
                   <LocationIcon />
                 </span>
 
