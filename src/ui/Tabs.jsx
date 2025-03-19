@@ -31,14 +31,13 @@ const Tabs = ({ tabs }) => {
                     key={createUUID()}
                     className={[
                       'border-b-[1px] border-b-primary',
-                      idx === 0 ? 'pr-1' : '',
-                      idx === tabs.length - 1 ? 'pl-1' : '',
+                      idx === 0 ? '' : 'pl-1',
                     ].join(' ')}
                   >
                     <button
                       className={[
+                        'hover:shadow-none outline-none hover:outline-none active:!transform-none',
                         'normal_btn relative rounded-b-none border-[1px] hover:border-b-0 hover:border-primary',
-                        'hover:shadow-none outline-none hover:outline-none',
                         idx === activeTab
                           ? 'text-primary border-primary'
                           : 'text-dark bg-gray-100 hover:bg-gray-100',
