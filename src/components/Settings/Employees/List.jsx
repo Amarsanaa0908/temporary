@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { AiOutlineEye } from 'react-icons/ai';
-import { FiPlusCircle } from 'react-icons/fi';
 import { Modal, Table } from '@/ui';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
 import { apiList, callDelete } from '@/axios/api';
@@ -100,22 +99,6 @@ const List = () => {
         setOpen={setOpenInfo}
       />
 
-      <span className='flex gap-3'>
-        <button
-          className='gap-1'
-          onClick={createHandler}
-        >
-          <FiPlusCircle size={16} /> Нэмэх
-        </button>
-
-        <button
-          className='normal_btn'
-          onClick={() => showTip(false)}
-        >
-          Заавар
-        </button>
-      </span>
-
       <Table
         api='/employee/list'
         columns={employeeC(setIsLoading)}
@@ -126,6 +109,10 @@ const List = () => {
           { key: 'DELETE' },
         ]}
         actionsHandler={actionsHandler}
+        createHandler={createHandler}
+        otherButtons={[
+          { text: 'Заавар', outline: true, onClick: () => showTip(false) },
+        ]}
       />
     </>
   );

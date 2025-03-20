@@ -50,13 +50,13 @@ const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
       <button
         key={createUUID()}
         className={[
-          'normal_btn h-fit flex gap-1 text-sm font-medium rounded-full py-1',
+          'normal_btn h-fit flex gap-1 text-sm rounded-full py-1',
           item.isDone ? 'text-dark' : '',
           idx === current
-            ? `text-primary outline outline-primary ${
+            ? `text-primary font-[450] outline outline-primary ${
                 normal ? 'bg-primary/10' : 'bg-primary/5'
               }`
-            : '',
+            : 'font-medium',
         ].join(' ')}
         disabled={enabledStepChecker(idx)}
         onClick={() => titleOnClick(idx)}

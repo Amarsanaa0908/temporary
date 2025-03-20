@@ -63,7 +63,7 @@ const TimeOrder = ({ id }) => {
 
       <div className='flex justify-between items-center gap-4.5'>
         <p className='text-primary'>
-          Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'}
+          {/* Урьдчилгаа төлбөр {data?.isPrePayment ? 'авна' : 'авахгүй'} */}
         </p>
 
         {getUserRole() === USER_ROLES.super || (
@@ -95,15 +95,21 @@ const TimeOrder = ({ id }) => {
           </ul>
 
           <div>
-            <p className='font-medium mb-1'>Захиалга нээх хугацаа</p>
+            <div className='flex items-center gap-1 text-sm mb-2'>
+              <b className='text-base font-medium'>Захиалга нээх хугацаа</b>
+              /-н өмнө/
+            </div>
 
             <b className='bg-grey rounded-full px-4 py-2'>
-              {`${data?.orderOpenDay} хоногийн өмнө`}
+              {`${data?.orderOpenDay} хоног`}
             </b>
           </div>
 
           <div>
-            <p className='font-medium mb-1'>Захиалга хаах хугацаа</p>
+            <div className='flex items-center gap-1 text-sm mb-1'>
+              <b className='text-base font-medium'>Захиалга хаах хугацаа</b>
+              /-н өмнө/
+            </div>
 
             <ul className='grid grid-cols-2 xl:grid-cols-3 gap-4'>
               <li className='col-span-2 xl:col-span-1 bg-grey font-semibold rounded-full px-4 py-2'>
@@ -117,21 +123,48 @@ const TimeOrder = ({ id }) => {
               </li>
             </ul>
           </div>
+
+          <div>
+            <div className='flex items-center gap-1 text-sm mb-1'>
+              <b className='text-base font-medium'>
+                Захиалга өөрчлөх боломжит хугацаа
+              </b>
+              /-н өмнө/
+            </div>
+
+            <ul className='grid grid-cols-2 xl:grid-cols-3 gap-4'>
+              <li className='col-span-2 xl:col-span-1 bg-grey font-semibold rounded-full px-4 py-2'>
+                {`${data?.orderEditDay} хоног`}
+              </li>
+              <li className='bg-grey font-semibold rounded-full px-4 py-2'>
+                {`${data?.orderEditHour} цаг`}
+              </li>
+              <li className='bg-grey font-semibold rounded-full px-4 py-2'>
+                {`${data?.orderEditMin} минут`}
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div className='flex flex-col justify-between gap-4.5'>
           <div className='flex flex-col gap-4.5'>
             <p>
-              Цаг баталгаажуулах төлбөр: <b>{`${data?.prePayment}%`}</b>
+              Цаг баталгаажуулах төлбөр:
+              <b className='font-medium ml-1'>
+                {/* {`${data?.prePayment}%`} */}
+                Үйлчилгээ болгоноос хамаарна
+              </b>
             </p>
 
             <div>
               <p className='font-medium mb-1'>
                 Цаг баталгаажуулах урьдчилгаа төлбөрийг үйлчилгээний төлбөрөөс
-                хасаж тооцно уу! Жишээ нь
+                хасаж тооцно уу!
               </p>
 
               <ul className='flex flex-col gap-1'>
+                <li className='font-medium'>Жишээ нь:</li>
+
                 <li className='flex justify-between'>
                   <p>Үйлчилгээний төлбөр:</p>
                   <p>300’000₮</p>
@@ -148,24 +181,6 @@ const TimeOrder = ({ id }) => {
                 </li>
               </ul>
             </div>
-          </div>
-
-          <div>
-            <p className='font-medium mb-1'>
-              Захиалга өөрчлөх боломжит хугацаа
-            </p>
-
-            <ul className='grid grid-cols-2 xl:grid-cols-3 gap-4'>
-              <li className='col-span-2 xl:col-span-1 bg-grey font-semibold rounded-full px-4 py-2'>
-                {`${data?.orderEditDay} хоног`}
-              </li>
-              <li className='bg-grey font-semibold rounded-full px-4 py-2'>
-                {`${data?.orderEditHour} цаг`}
-              </li>
-              <li className='bg-grey font-semibold rounded-full px-4 py-2'>
-                {`${data?.orderEditMin} минут`}
-              </li>
-            </ul>
           </div>
         </div>
       </div>

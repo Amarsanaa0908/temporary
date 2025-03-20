@@ -12,6 +12,7 @@ const Filters = ({
   noFilter,
   createButtonText,
   downloadTitle,
+  otherButtons,
   setFilterMap,
   downloadHandler,
   createHandler,
@@ -253,6 +254,35 @@ const Filters = ({
     return INPUT;
   };
 
+  const renderButtons = () => {
+    const buttons = [];
+
+    if (createHandler) {
+      buttons.push({ text: createButtonText, onClick: createHandler });
+    }
+
+    if (downloadTitle) {
+      buttons.push({ text: 'Татах', onClick: downloadHandler });
+    }
+
+    if (otherButtons?.length > 0) {
+      buttons.push(...otherButtons);
+    }
+
+    return buttons.map((item, idx) => (
+      <button
+        key={`tableBTN__${idx + 1}`}
+        className={[
+          'h-auto gap-1 text-sm py-1 px-[6px]',
+          item?.outline ? 'normal_btn' : '',
+        ].join(' ')}
+        onClick={item.onClick}
+      >
+        {item.text}
+      </button>
+    ));
+  };
+
   if (!noFilter || createHandler || downloadTitle) {
     return (
       <div
@@ -288,25 +318,7 @@ const Filters = ({
         )}
 
         <div className='flex justify-between'>
-          <span className='flex gap-4'>
-            {createHandler && (
-              <button
-                className='h-auto gap-1 text-sm py-1 px-[6px]'
-                onClick={createHandler}
-              >
-                {createButtonText}
-              </button>
-            )}
-
-            {downloadTitle && (
-              <button
-                className='h-auto gap-1 text-sm py-1 px-[6px]'
-                onClick={downloadHandler}
-              >
-                Татах
-              </button>
-            )}
-          </span>
+          <span className='flex gap-3'>{renderButtons()}</span>
 
           {noFilter || (
             <button

@@ -327,7 +327,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   />
                 </span>
 
-                <span className='font-light'>Багцын мэдээлэл</span>
+                <span className='font-light'>Миний багц</span>
               </Link>
             )}
 

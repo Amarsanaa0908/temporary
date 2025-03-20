@@ -84,6 +84,10 @@ module.exports = {
         sidebar: '0 1px 6px rgba(0, 0, 0, 0.2)',
         footer: '0 1px 8px rgba(0, 0, 0, 0.2)',
       },
+      dropShadow: {
+        tbl_left: '-2.8px 0 1px rgba(0, 0, 0, 0.1)',
+        tbl_right: '2.8px 0 1px rgba(0, 0, 0, 0.1)',
+      },
     },
   },
   plugins: [],

@@ -25,7 +25,7 @@ const Table = ({
   customQuery = '',
   data,
   columns = [],
-  /* ===== columns =====================
+  /* ======== columns ==================
     - accessorKey !* REQUIRED *!
     - accessorFilterKey
     - header !* REQUIRED *!
@@ -35,10 +35,17 @@ const Table = ({
     - hideFromTable
     - filterType !* DEFAULT IS TEXT *!
     - optionAPI || optionItems 
-  =================================== */
+  ====================================== */
   loading,
   actionHeader = 'Үйлдэл',
   downloadTitle = null,
+  otherButtons = [],
+  /* ======== otherButtons =========================================
+    [
+      { text: any, outline: boolean (not required), onClick: func },
+       ...
+    ]
+  ================================================================== */
   createButtonText = (
     <>
       <FiPlusCircle size={16} /> Нэмэх
@@ -49,7 +56,7 @@ const Table = ({
     - key
     - icon
     - label 
-   ==================== */
+  ======================== */
   rowCount = 50,
   noParams = false,
   noFilter = false,
@@ -68,6 +75,10 @@ const Table = ({
   const [pageSize, setPageSize] = useState(rowCount);
   const [totalCount, setTotalCount] = useState(null);
   const [totalPages, setTotalPages] = useState(null);
+  const [pinnedColumns, setPinnedColumns] = useState({
+    left: [''],
+    right: [''],
+  });
 
   const fetchList = useCallback(async () => {
     if (data) {
@@ -127,6 +138,37 @@ const Table = ({
     rowOnClick,
   });
 
+  useEffect(() => {
+    const _pinnedColumns = { left: [], right: [] };
+
+    COLUMNS.map((col) => {
+      if (col?.pinningSide === 'right') {
+        _pinnedColumns.right.push(col.accessorKey);
+      }
+
+      if (col?.pinningSide === 'left') {
+        _pinnedColumns.left.push(col.accessorKey);
+      }
+    });
+
+    setPinnedColumns(_pinnedColumns);
+  }, []);
+
+  const isPinnedColumn = (cell, side = 'right') => {
+    if (
+      cell?.id &&
+      (pinnedColumns.left.length > 0 || pinnedColumns.right.length > 0)
+    ) {
+      if (side === 'left' && pinnedColumns.left.includes(cell.id)) {
+        return 'sticky left-0 drop-shadow-tbl_right';
+      }
+
+      if (side === 'right' && pinnedColumns.right.includes(cell.id)) {
+        return 'sticky right-0 drop-shadow-tbl_left';
+      }
+    }
+  };
+
   const FOR_FILTER = useReactTable({ data: DATA, columns });
 
   const TABLE = useReactTable({
@@ -135,6 +177,7 @@ const Table = ({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     state: {
+      columnPinning: pinnedColumns,
       sorting: dataSorting,
     },
     onSortingChange: setDataSorting,
@@ -219,6 +262,7 @@ const Table = ({
         noFilter={noFilter}
         createButtonText={createButtonText}
         downloadTitle={downloadTitle}
+        otherButtons={otherButtons}
         setFilterMap={setFilterMap}
         downloadHandler={downloadHandler}
         createHandler={createHandler}
@@ -238,13 +282,18 @@ const Table = ({
           ].join(' ')}
         >
           <table className='w-full border-collapse text-small'>
-            <thead className='bg-primary/10'>
+            <thead>
               {TABLE.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
                       key={createUUID()}
-                      className='font-medium border-r last-of-type:border-r-0 p-2'
+                      className={[
+                        'bg-[#e0d2fc] first-of-type:border-l-0 font-medium p-2',
+                        header.column.id === 'number' ? 'w-12 text-center' : '',
+                        isPinnedColumn(header.column, 'left'),
+                        isPinnedColumn(header.column) ?? 'border-l',
+                      ].join(' ')}
                       colSpan={header.colSpan}
                     >
                       <button
@@ -298,21 +347,26 @@ const Table = ({
                 <tr
                   key={row.id}
                   className={[
-                    'group border-b last-of-type:border-b-0',
-                    rowOnClick
-                      ? 'cursor-pointer active:text-white hover:bg-primary/10'
-                      : 'cursor-default hover:bg-gray-100/65',
+                    'group bg-white last-of-type:border-b-0',
+                    isPinnedColumn(row, 'left') ?? 'border-b',
+                    isPinnedColumn(row) ?? 'border-b',
                   ].join(' ')}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
                       className={[
-                        'text-nowrap border-r last-of-type:border-r-0 p-2',
+                        'text-nowrap first-of-type:border-l-0 p-2',
                         cell.column.id === 'number' ? 'w-12 text-center' : '',
-                        cell.column.id === 'action'
-                          ? 'group-hover:bg-gray-100/65'
+                        isPinnedColumn(cell.column, 'left')
+                          ? `${isPinnedColumn(cell.column, 'left')} bg-white`
                           : '',
+                        isPinnedColumn(cell.column)
+                          ? `${isPinnedColumn(cell.column)} bg-white`
+                          : 'border-l',
+                        rowOnClick
+                          ? 'cursor-pointer group-active:text-white group-hover:bg-[#e8e4f6]'
+                          : 'cursor-default group-hover:bg-gray-100',
                       ].join(' ')}
                       onClick={() =>
                         rowOnClickHandler(row.original, cell.column.id)
@@ -329,6 +383,7 @@ const Table = ({
             </tbody>
           </table>
         </div>
+
         {DATA?.length > 0 || (
           <center className='border rounded-b-4.5 text-sm p-2'>
             {getIfEmpty()}

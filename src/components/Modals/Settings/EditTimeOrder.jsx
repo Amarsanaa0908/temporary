@@ -14,7 +14,7 @@ import {
   Notification,
   Select,
 } from '@/ui';
-import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
+// import { CardMinusIcon, CardPlusIcon } from '@/utils/icons';
 import { apiList, callGet, callPost } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
@@ -142,7 +142,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
       }
     } else {
       const DATA = {
-        isPrePayment: false,
+        // isPrePayment: false,
         bankCode: getValues('bankCode'),
         accountNumber: getValues('accountNumber'),
         accountName: getValues('accountName'),
@@ -210,7 +210,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
       onClose={onClose}
     >
       <div className='flex flex-col gap-4.5'>
-        <div className='flex flex-col gap-2'>
+        {/* <div className='flex flex-col gap-2'>
           <FormElement
             label='Цаг баталгаажуулах уу?'
             hideAsterisk
@@ -322,7 +322,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               </ul>
             </>
           )}
-        </div>
+        </div> */}
 
         <div>
           <p className='font-medium mb-1'>Банкны мэдээлэл</p>

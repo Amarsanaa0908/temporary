@@ -178,12 +178,14 @@ export const GetColumns = ({
       {
         accessorKey: 'number',
         header: '№',
+        pinningSide: 'left',
         enableColumnFilter: false,
       },
       ..._columns,
       {
         accessorKey: 'action',
         header: actionHeader,
+        pinningSide: 'right',
         enableColumnFilter: false,
         cell: ({ row: { original: data } }) => {
           delete data?.number;
