@@ -383,7 +383,10 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         </div>
 
         <div>
-          <p className='font-medium mb-1'>Захиалга нээх хугацаа</p>
+          <div className='flex items-center gap-1 text-sm mb-1'>
+            <b className='text-base font-medium'>Захиалга нээх хугацаа</b>
+            /-н өмнө/
+          </div>
 
           <FormElement hideAsterisk>
             <Controller
@@ -394,9 +397,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 <InputPrefix
                   id='orderOpenDay'
                   placeholder='90'
-                  after={
-                    <p className='whitespace-nowrap pr-1'>хоногийн өмнө</p>
-                  }
+                  after={<p className='whitespace-nowrap pr-1'>хоног</p>}
                   type='number'
                   value={value > 0 ? value : ''}
                   rounded
@@ -408,7 +409,10 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         </div>
 
         <div>
-          <p className='font-medium mb-1'>Захиалга хаах хугацаа</p>
+          <div className='flex items-center gap-1 text-sm mb-1'>
+            <b className='text-base font-medium'>Захиалга хаах хугацаа</b>
+            /-н өмнө/
+          </div>
 
           <div className='grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2'>
             <span className='col-span-2 md:col-span-1'>
@@ -473,7 +477,12 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         </div>
 
         <div>
-          <p className='font-medium mb-1'>Захиалга өөрчлөх боломжит хугацаа</p>
+          <div className='flex flex-wrap items-center gap-1 text-sm mb-1'>
+            <b className='text-base font-medium whitespace-nowrap'>
+              Захиалга өөрчлөх боломжит хугацаа
+            </b>
+            <p className='whitespace-nowrap'>/-н өмнө/</p>
+          </div>
 
           <div className='grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2'>
             <span className='col-span-2 md:col-span-1'>

@@ -223,6 +223,7 @@ const Table = ({
             const blob = new Blob([res.data], {
               type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             });
+
             saveAs(
               blob,
               `${downloadTitle} (${moment().format(
