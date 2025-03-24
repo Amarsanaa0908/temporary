@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Epg, Layout, useEpg } from '@nessprim/planby-pro';
 import moment from 'moment';
 import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
@@ -10,7 +10,7 @@ import ProgramsItem from '../Planby/ProgramsItem';
 import CurrentTime from '../Planby/CurentTime';
 import ActionDrawer from '@/components/Modals/Order/ActionDrawer';
 
-const ITEM_WIDTH = 200;
+const CHANNEL_WIDTH = 200;
 
 const OrdersByDay = ({
   isLoading,
@@ -25,20 +25,23 @@ const OrdersByDay = ({
 
   const [openAction, setOpenAction] = useState(false);
   const [gridData, setGridData] = useState();
-  const [itemWidth, setItemWidth] = useState(ITEM_WIDTH);
+  const [channelWidth, setChannelWidth] = useState(CHANNEL_WIDTH);
 
-  useEffect(() => {
+  const calculateChannelWidth = useCallback(() => {
     if (containerRef.current) {
-      const itemMaxCount = containerRef.current.clientWidth / ITEM_WIDTH;
-      const employeesCount = employees?.length > 0 ? employees.length : 1;
-      const _width = (containerRef.current.clientWidth - 64) / employeesCount;
+      const maxCount = containerRef.current.clientWidth / CHANNEL_WIDTH;
+      const empCount = employees?.length > 0 ? employees.length : 1;
+      const _width = (containerRef.current.clientWidth - 64) / empCount;
 
-      const width =
-        employeesCount >= itemMaxCount ? ITEM_WIDTH : parseInt(_width);
+      const width = empCount >= maxCount ? CHANNEL_WIDTH : parseInt(_width);
 
-      setItemWidth(width);
+      setChannelWidth(width);
     }
   }, [containerRef, employees]);
+
+  useEffect(() => {
+    calculateChannelWidth();
+  }, [calculateChannelWidth]);
 
   const channelsData = useMemo(() => employees, [employees]);
   const epgData = useMemo(() => orders, [orders]);
@@ -49,7 +52,7 @@ const OrdersByDay = ({
     startDate: startDate
       ? moment(startDate).format('YYYY-MM-DDT00:00:00')
       : moment().format('YYYY-MM-DDT00:00:00'),
-    itemHeight: itemWidth,
+    itemHeight: channelWidth,
     dayWidth: planbySize,
     isCurrentTime: true,
     isVerticalMode: true,
