@@ -13,22 +13,22 @@ import * as SwiperModules from 'swiper/modules';
 import * as ReactSwiper from 'swiper/react';
 
 const SLIDE_IMGs = [
-  '/logos/logo_1.png',
-  '/logos/logo_2.png',
-  '/logos/logo_3.png',
-  '/logos/logo_4.png',
-  '/logos/logo_5.png',
-  '/logos/logo_6.png',
-  '/logos/logo_7.png',
-  '/logos/logo_8.png',
-  '/logos/logo_1.png',
-  '/logos/logo_2.png',
-  '/logos/logo_3.png',
-  '/logos/logo_4.png',
-  '/logos/logo_5.png',
-  '/logos/logo_6.png',
-  '/logos/logo_7.png',
-  '/logos/logo_8.png',
+  '/logos/logo_1.jpg',
+  '/logos/logo_2.jpg',
+  '/logos/logo_3.jpg',
+  '/logos/logo_4.jpg',
+  '/logos/logo_5.jpg',
+  '/logos/logo_6.jpg',
+  '/logos/logo_7.jpg',
+  '/logos/logo_8.jpg',
+  '/logos/logo_9.jpg',
+  '/logos/logo_10.jpg',
+  '/logos/logo_11.jpg',
+  '/logos/logo_1.jpg',
+  '/logos/logo_2.jpg',
+  '/logos/logo_3.jpg',
+  '/logos/logo_4.jpg',
+  '/logos/logo_5.jpg',
 ];
 
 export default function Home() {
