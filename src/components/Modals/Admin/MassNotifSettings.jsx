@@ -218,9 +218,9 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
               render={({ field: { onChange, value } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
+                  minDate={new Date()}
                   alert={errors.start_date}
                   shownCleaner
-                  disableBeforeDays
                   onChange={onChange}
                 />
               )}
@@ -238,6 +238,7 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
               render={({ field: { onChange, value } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
+                  minDate={watch('start_date')}
                   alert={errors.end_date}
                   shownCleaner
                   onChange={onChange}

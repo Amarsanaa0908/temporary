@@ -261,12 +261,13 @@ const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
     <Modal
       title='Цагийн хуваарь засах'
       open={open}
+      titleLeft
       widthFit
       onClose={onClose}
     >
       <div className='w-[260px] sm:w-[480px] lg:w-auto'>
         <div className='flex items-center gap-2 mb-4 my-auto'>
-          Долоо хоногийн бүх өдөрөөр тохируулах
+          Долоо хоногийн бүх өдрөөр тохируулах
           <Switch
             checked={allSame}
             onChange={() => setAllSame((prev) => !prev)}

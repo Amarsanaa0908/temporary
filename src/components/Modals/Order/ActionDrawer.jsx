@@ -391,9 +391,9 @@ const ActionDrawer = ({
               render={({ field: { onChange, value } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
+                  minDate={new Date()}
                   alert={errors.startDate}
                   disabled={type === 'canceling'}
-                  disableBeforeDays
                   onChange={(date) =>
                     onChangeHandler('startDate', date, onChange)
                   }

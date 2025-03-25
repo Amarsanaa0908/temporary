@@ -72,8 +72,6 @@ const getStatus = (value) => {
     case 'Татгалзсан'.toUpperCase():
     case 'Ирээгүй':
     case 'Ирээгүй'.toUpperCase():
-    case 'Ажлаас хассан':
-    case 'Ажлаас хассан'.toUpperCase():
       bgColor = 'var(--dark-color)';
       break;
 
@@ -92,6 +90,8 @@ const getStatus = (value) => {
     case 'Хүлээгдэж буй'.toUpperCase():
     case 'Холбогдож чадаагүй':
     case 'Холбогдож чадаагүй'.toUpperCase():
+    case 'Ажлаас хассан':
+    case 'Ажлаас хассан'.toUpperCase():
       bgColor = '#ffa500'; // orange
       break;
 

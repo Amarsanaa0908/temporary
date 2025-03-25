@@ -3,41 +3,54 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
+import { QRCodeSVG } from 'qrcode.react';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
+import { Modal, Photo } from '@/ui';
+import Box from '@/utils/Box';
 import {
   IdCardIcon,
   KeyIcon,
   MailIcon,
   PencilIcon,
   PhoneIcon,
+  QrCodeIcon,
   UserLevel_1,
   UserLevel_2,
   UserLevel_3,
   VerifyFill,
 } from '@/utils/icons';
-import { Photo } from '@/ui';
-import Box from '@/utils/Box';
 import AdminLayout from '@/layouts/AdminLayout';
-import EditProfile from '@/components/Modals/EditProfile';
 import ConfirmNewPhone from '@/components/Modals/ConfirmNewPhone';
+import EditProfile from '@/components/Modals/EditProfile';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Profile = ({ title }) => {
   const router = useRouter();
 
-  const { userInfo, userStatus } = useMainContext();
+  const { userInfo, userStatus, verified } = useMainContext();
 
   const [which, setWhich] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
   const [newPhoneNumber, setNewPhoneNumber] = useState('');
   const [openCofirmNew, setOpenCofirmNew] = useState(false);
+  const [openQR, setOpenQR] = useState(false);
 
   const openModalHandler = (_which) => {
     setWhich(_which);
     setOpenEdit(true);
+  };
+
+  const getUserStatus = () => {
+    if (verified === 'PENDING') {
+      return 'Хүлээгдэж байна';
+    } else if (verified === 'APPROVED') {
+      return 'Баталгаажсан';
+    } else {
+      return 'Баталгаажуулах';
+    }
   };
 
   return (
@@ -112,7 +125,7 @@ const Profile = ({ title }) => {
 
               <button
                 className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
-                onClick={() => openModalHandler('email')}
+                onClick={() => openModalHandler('new_email')}
               >
                 <div className='w-full flex justify-between'>
                   <MailIcon />
@@ -144,30 +157,55 @@ const Profile = ({ title }) => {
               <button
                 className={[
                   'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
-                  userStatus === USER_STATUS.file ? '' : 'pointer-events-none',
+                  userStatus !== USER_STATUS.file ? '' : 'pointer-events-none',
                 ].join(' ')}
                 onClick={() =>
-                  userStatus === USER_STATUS.file &&
+                  userStatus !== USER_STATUS.file &&
                   router.push('/register/verification')
                 }
               >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />
-                  <PencilIcon />
+                  {verified === false && <PencilIcon />}
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
                 <p
                   className={
-                    userStatus === USER_STATUS.file
-                      ? 'text-main_orange'
-                      : 'text-primary'
+                    verified === 'APPROVED'
+                      ? 'text-primary'
+                      : 'text-main_orange'
                   }
                 >
-                  {userStatus === USER_STATUS.file
-                    ? 'Баталгаажуулах'
-                    : 'Баталгаажсан'}
+                  {getUserStatus()}
                 </p>
+              </button>
+
+              <Modal
+                title='QR код үүсгэх'
+                open={openQR}
+                widthFit
+                onClose={() => setOpenQR(false)}
+              >
+                <div className='flex flex-col gap-5 items-center px-6 mt-2'>
+                  <QRCodeSVG
+                    size={198}
+                    value={`timex://profile/id=${userInfo?.userId}`}
+                  />
+
+                  <p className='text-sm text-center'>
+                    Таны QR код амжилттай үүсгэгдлээ!
+                  </p>
+                </div>
+              </Modal>
+              <button
+                className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
+                onClick={() => setOpenQR(true)}
+              >
+                <QrCodeIcon />
+
+                <p className='text-dark font-medium mt-4'>QR код үүсгэх</p>
+                <p className='text-gray-400'>Татаж авах</p>
               </button>
             </div>
           </div>

@@ -1,21 +1,21 @@
-'use client';
+import { useRef } from 'react';
+import { ChevronArrow, CloseIcon } from '@/utils/icons';
 
-import { useRef, useState } from 'react';
-import { ChevronArrow } from '@/utils/icons';
-
-const MobileHeader = ({ steps, current, normal, renderHeaders }) => {
+const MobileMode = ({
+  steps,
+  current,
+  openDrawer,
+  normal,
+  renderTitles,
+  tabOnChange,
+  setOpenDrawer,
+}) => {
   const drawerRef = useRef();
-
-  const [shownDrawer, setShownDrawer] = useState(false);
 
   const closeOnClick = (e) => {
     if (drawerRef.current === e.target) {
-      setShownDrawer(false);
+      setOpenDrawer(false);
     }
-  };
-
-  const visibleDrawerHandler = () => {
-    setShownDrawer((prev) => !prev);
   };
 
   return (
@@ -29,15 +29,15 @@ const MobileHeader = ({ steps, current, normal, renderHeaders }) => {
         {current === 0 || (
           <button
             className='normal_btn h-auto p-[2px]'
-            onClick={visibleDrawerHandler}
+            onClick={() => tabOnChange('prev')}
           >
             <ChevronArrow rotate='left' />
           </button>
         )}
 
         <button
-          className='text_btn cursor-pointer flex items-center gap-2'
-          onClick={visibleDrawerHandler}
+          className='normal_btn h-fit cursor-pointer flex items-center gap-2 text-dark px-[6px] py-px'
+          onClick={() => setOpenDrawer((prev) => !prev)}
         >
           {steps[current].activeIcon}
           {steps[current].title}
@@ -46,26 +46,33 @@ const MobileHeader = ({ steps, current, normal, renderHeaders }) => {
         {current < steps?.length - 1 && (
           <button
             className='normal_btn h-auto p-[2px]'
-            onClick={visibleDrawerHandler}
+            onClick={() => tabOnChange('next')}
           >
             <ChevronArrow rotate='right' />
           </button>
         )}
       </div>
 
-      {shownDrawer && (
+      {openDrawer && (
         <div
           ref={drawerRef}
-          className='bg-gray-300/60 absolute top-0 left-0 z-50 w-screen h-screen'
+          className='bg-gray-300/60 absolute top-0 left-0 z-50 w-full h-screen grid place-content-center'
           onClick={closeOnClick}
         >
-          <div className='w-2/3 h-full flex flex-col justify-center items-center gap-4 bg-white/60 shadow-md border-r'>
-            {renderHeaders(true)}
+          <div className='w-fit flex flex-col items-center gap-4 bg-white shadow-md p-4 rounded-4.5'>
+            {renderTitles(true)}
           </div>
+
+          <button
+            className='normal_btn rounded-full mx-auto mt-3'
+            onClick={() => setOpenDrawer(false)}
+          >
+            <CloseIcon styles='!fill-dark group-hover:!fill-red-500' />
+          </button>
         </div>
       )}
     </div>
   );
 };
 
-export default MobileHeader;
+export default MobileMode;

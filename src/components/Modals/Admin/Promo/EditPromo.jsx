@@ -226,9 +226,9 @@ const EditPromo = ({ open, data, setIsLoading, setOpen }) => {
           render={({ field: { onChange, value } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
+              minDate={new Date()}
               alert={errors.endDate}
               onChange={onChange}
-              disableBeforeDays
               shownCleaner
             />
           )}

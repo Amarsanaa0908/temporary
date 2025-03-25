@@ -29,6 +29,7 @@ const Info = ({ data, open, setOpen }) => {
       title='Ажилтны мэдээлэл'
       width={600}
       open={open}
+      titleLeft
       onClose={closeHandler}
     >
       <Infos>

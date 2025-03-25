@@ -3,42 +3,32 @@ import { Photo } from '@/ui';
 
 export const mobileC = [
   {
-    accessorKey: 'imagePath',
+    accessorKey: 'image',
     header: 'Баннер',
     enableColumnFilter: false,
+    shownSort: false,
     cell: ({ getValue }) => (
       <center>
         <Photo
-          className='w-28'
+          className={getValue() ? 'w-28' : 'w-14'}
           image={getValue()}
         />
       </center>
     ),
   },
   {
-    accessorKey: 'parentCategoryName',
+    accessorKey: 'parentCategory',
+    accessorFilterKey: 'parentCategoryCode',
     header: 'Ангилал',
     filterType: dataType.SELECT,
     optionAPI: 'ref?filters=["parent_code", "SERVICE_CATEGORY"]',
   },
   {
-    accessorKey: 'subCategoryName',
-    accessorFilterKey: 'subCategoryCode',
+    accessorKey: 'category',
+    accessorFilterKey: 'categoryCode',
     header: 'Дэд ангилал',
-    parentCell: 'categoryCode',
+    parentCell: 'parentCategoryCode',
     filterType: dataType.SELECT,
-  },
-  {
-    accessorKey: 'imagePath',
-    header: 'Баннер',
-    cell: ({ getValue }) => (
-      <center>
-        <Photo
-          className='w-28'
-          image={getValue()}
-        />
-      </center>
-    ),
   },
   {
     accessorKey: 'startDate',
@@ -53,36 +43,18 @@ export const mobileC = [
   {
     accessorKey: 'link',
     header: 'Линк',
+    shownSort: false,
+    cell: ({ getValue }) => <center>{getValue() ? getValue() : '---'}</center>,
   },
   {
     accessorKey: 'username',
     header: 'Хэрэглэгч',
+    shownSort: false,
+    cell: ({ getValue }) => <center>{getValue() ? getValue() : '---'}</center>,
   },
   {
     accessorKey: 'sortOrder',
     header: 'Дараалал',
-  },
-  {
-    accessorKey: 'status',
-    header: 'Төлөв',
-    filterType: dataType.SELECT,
-    optionItems: [
-      {
-        value: 'БИЕЛСЭН',
-        label: 'Биелсэн',
-      },
-      {
-        value: 'ИДЭВХТЭЙ',
-        label: 'Идэвхтэй',
-      },
-      {
-        value: 'ХҮЛЭЭГДЭЖ БУЙ',
-        label: 'Хүлээгдэж буй',
-      },
-      {
-        value: 'ЦУЦАЛСАН',
-        label: 'Цуцалсан',
-      },
-    ],
+    cell: ({ getValue }) => <center>{getValue()}</center>,
   },
 ];

@@ -64,7 +64,7 @@ const Order = ({ title }) => {
       employeeAPI = employeeAPI + `,["id","IN",[${checked}]]`;
     }
 
-    if (isLoading && onCalendar) {
+    if (onCalendar) {
       const allEmployees = await callGet(employeeAPI + ']').then(
         (res) => res.items
       );
@@ -285,11 +285,11 @@ const Order = ({ title }) => {
             </span>
 
             <div className='flex justify-between gap-4.5'>
-              <span className='flex gap-1'>
+              <span className='flex gap-2'>
                 <button
                   className={[
                     'normal_btn min-w-8 px-1',
-                    onCalendar ? 'border-primary' : '',
+                    onCalendar ? 'outline-primary/60' : '',
                   ].join(' ')}
                   onClick={() => switchModeOnClick('calendar')}
                 >
@@ -303,7 +303,7 @@ const Order = ({ title }) => {
                 <button
                   className={[
                     'normal_btn min-w-8 px-1',
-                    onCalendar ? '' : 'border-primary',
+                    onCalendar ? '' : 'outline-primary/60',
                   ].join(' ')}
                   onClick={() => switchModeOnClick('table')}
                 >

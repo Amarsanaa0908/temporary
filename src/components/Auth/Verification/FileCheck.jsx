@@ -19,7 +19,7 @@ const FileCheck = () => {
         түр хүлээгээд дахин нэвтэрнэ үү.
       </p>
 
-      <button onClick={() => destroyTokens()}>Ойлголоо</button>
+      <button onClick={destroyTokens}>Ойлголоо</button>
     </div>
   );
 };

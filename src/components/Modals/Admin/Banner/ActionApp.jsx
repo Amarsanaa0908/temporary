@@ -6,7 +6,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
-import { createUUID } from '@/lib/helper';
 import {
   PhotoUploader,
   FormElement,
@@ -19,18 +18,18 @@ import { apiList, callGet, callPost } from '@/axios/api';
 
 const schema = (linkType) =>
   Yup.object({
-    parentCategory: Yup.string().required('Ангилалаа оруулна уу'),
-    category: Yup.string().required('Дэд ангилалаа оруулна уу'),
+    parentCategoryCode: Yup.string().required('Ангилалаа оруулна уу'),
+    categoryCode: Yup.string().required('Дэд ангилалаа оруулна уу'),
     startDate: Yup.string().required('Эхлэх хугацаагаа оруулна уу'),
     endDate: Yup.string().required('Дуусах хугацаагаа оруулна уу'),
-    link_url:
+    link:
       linkType === 'url' ? Yup.string().required('Линкээ оруулна уу') : null,
-    link_user:
+    userId:
       linkType === 'user'
         ? Yup.string().required('Хэрэглэгчээ оруулна уу')
         : null,
     sortOrder: Yup.string().required('Дараалалаа оруулна уу'),
-    banner: Yup.string().required('Баннераа оруулна уу'),
+    image: Yup.string().required('Баннераа оруулна уу'),
   });
 
 const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
@@ -52,77 +51,96 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
     resolver: yupResolver(schema(linkType)),
   });
 
+  const fecthCategory = (value) => {
+    const choseParent = watch('parentCategoryCode')
+      ? watch('parentCategoryCode')
+      : value;
+
+    callGet(`${apiList.ref}filters=["parent_code", "${choseParent}"]`).then(
+      (res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+
+          const _options = items.map((item) => ({
+            value: item.code,
+            label: item.name,
+          }));
+
+          setCategories(_options);
+        }
+      }
+    );
+  };
+
   useEffect(() => {
     if (open) {
+      reset(data);
+
       setBanner(data?.image);
+
+      if (data?.link) {
+        setLinkType('url');
+      }
+      if (data?.userId) {
+        setLinkType('user');
+      }
 
       callGet(`${apiList.ref}filters=["parent_code", "SERVICE_CATEGORY"]`).then(
         (res) => {
           if (res?.items?.length > 0) {
             const { items } = res;
 
-            let _options = [];
-
-            _options.push({ value: 'HOME', label: 'Нүүр' });
-
-            items.map((item) =>
-              _options.push({
-                value: item.code,
-                label: item.name,
-              })
-            );
-
-            setMainCategories(_options);
-          }
-        }
-      );
-
-      linkType === 'user' &&
-        callGet(`${apiList.admin}/user`).then((res) => {
-          if (res?.items?.length > 0) {
-            const { items } = res;
-
-            const _options = items.map((item) => ({
-              value: `${item.id}, ${item.name}, ${item.username}`,
-              label: `${item.name}, ${item.username}`,
-            }));
-
-            setUsers(_options);
-          }
-        });
-    }
-  }, [open, linkType]);
-
-  const mainCategoryHandler = (value, onChange) => {
-    onChange(value);
-
-    if (value === 'HOME') {
-      categories.push({ value: 'HOME', label: 'Нүүр' });
-
-      setValue('category', 'HOME');
-    } else {
-      setValue('category', '');
-
-      callGet(`${apiList.ref}filters=["parent_code", "${value}"]`).then(
-        (res) => {
-          if (res?.items?.length > 0) {
-            const { items } = res;
-
-            const _options = items.map((item) => ({
+            const option = items.map((item) => ({
               value: item.code,
               label: item.name,
             }));
 
-            setCategories(_options);
+            setMainCategories(option);
           }
         }
       );
+
+      fecthCategory();
+    } else {
+      reset({});
+    }
+  }, [open, data]);
+
+  useEffect(() => {
+    if (open && linkType === 'user') {
+      callGet(`${apiList.admin}/user`).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+
+          const options = items.map((item) => ({
+            value: item.id,
+            label: `${item.name}, ${item.username}`,
+          }));
+
+          setUsers(options);
+        }
+      });
+    }
+  }, [linkType]);
+
+  const mainCategoryHandler = (value, onChange) => {
+    onChange(value);
+
+    if (value === 'SERVICE_CATEGORY_0') {
+      categories.push({ value: 'SERVICE_CATEGORY_0', label: 'Нүүр' });
+
+      setValue('categoryCode', 'SERVICE_CATEGORY_0');
+    } else {
+      setValue('categoryCode', '');
+
+      fecthCategory(value);
     }
   };
 
   const onClose = () => {
     reset({});
     setOpen(false);
+    setLinkType('');
   };
 
   const saveHandler = () => {
@@ -130,19 +148,19 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
     let _banner = banner;
 
-    if (getValues('banner')) {
-      _banner = getValues('banner');
+    if (getValues('image')) {
+      _banner = getValues('image');
     }
 
     const formData = new FormData();
 
     data?.id && formData.append('id', data.id);
 
-    watch('parentCategory') === 'HOME'
-      ? formData.append('category', 'HOME')
-      : formData.append('category', getValues('category'));
+    watch('parentCategoryCode') === 'SERVICE_CATEGORY_0'
+      ? formData.append('category', 'SERVICE_CATEGORY_0')
+      : formData.append('category', getValues('categoryCode'));
 
-    formData.append('parentCategory', getValues('parentCategory'));
+    formData.append('parentCategory', getValues('parentCategoryCode'));
     formData.append(
       'startDate',
       moment(getValues('startDate')).format(dateFormats.WITHOUT_TIME)
@@ -153,6 +171,12 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
     );
     formData.append('sortOrder', getValues('sortOrder'));
     formData.append('image', _banner);
+
+    if (linkType === 'url') {
+      formData.append('link', getValues('link'));
+    } else if (linkType === 'user') {
+      formData.append('userId', getValues('userId'));
+    }
 
     callPost(`${apiList.banner}/`, formData).then((res) => {
       if (res?.status) {
@@ -165,7 +189,6 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
-      key={createUUID()}
       title={`Баннер ${type}`}
       open={open}
       enableForm
@@ -174,18 +197,18 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
     >
       <FormElement
         label='Ангилал'
-        message={errors.parentCategory?.message}
+        message={errors.parentCategoryCode?.message}
       >
         <Controller
-          name='parentCategory'
+          name='parentCategoryCode'
           control={control}
-          defaultValue={watch('parentCategory') ?? ''}
+          defaultValue={watch('parentCategoryCode') ?? ''}
           render={({ field: { onChange, value } }) => (
             <span className='w-full'>
               <Select
                 options={mainCatetories}
                 value={value}
-                alert={errors.parentCategory}
+                alert={errors.parentCategoryCode}
                 onChange={(sel) =>
                   mainCategoryHandler(sel && sel.value, onChange)
                 }
@@ -197,19 +220,19 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
       <FormElement
         label='Дэд ангилал'
-        message={errors.category?.message}
+        message={errors.categoryCode?.message}
       >
         <Controller
-          name='category'
+          name='categoryCode'
           control={control}
-          defaultValue={watch('category') ?? ''}
+          defaultValue={watch('categoryCode') ?? ''}
           render={({ field: { onChange, value } }) => (
             <span className='w-full'>
               <Select
                 options={categories}
                 value={value}
-                alert={errors.category}
-                disabled={watch('parentCategory') === 'HOME'}
+                alert={errors.categoryCode}
+                disabled={watch('parentCategoryCode') === 'SERVICE_CATEGORY_0'}
                 onChange={(sel) => onChange(sel && sel.value)}
               />
             </span>
@@ -228,9 +251,9 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           render={({ field: { onChange, value } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
+              minDate={new Date()}
               alert={errors.startDate}
               shownCleaner
-              disableBeforeDays
               onChange={onChange}
             />
           )}
@@ -248,6 +271,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           render={({ field: { onChange, value } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
+              minDate={watch('startDate')}
               alert={errors.endDate}
               onChange={onChange}
               shownCleaner
@@ -283,14 +307,14 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
       {linkType === 'url' && (
         <FormElement
-          message={errors.link_url?.message}
+          message={errors.link?.message}
           hideAsterisk
           shownInputAsterrisk
         >
           <Controller
-            name='link_url'
+            name='link'
             control={control}
-            defaultValue={watch('link_url') ?? ''}
+            defaultValue={watch('link') ?? ''}
             render={({ field }) => (
               <input
                 className={['w-full', errors.name ? 'alert_input' : ''].join(
@@ -306,21 +330,21 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
 
       {linkType === 'user' && (
         <FormElement
-          message={errors.link_user?.message}
+          message={errors.userId?.message}
           hideAsterisk
           shownInputAsterrisk
         >
           <Controller
-            name='link_user'
+            name='userId'
             control={control}
-            defaultValue={watch('link_user') ?? ''}
+            defaultValue={watch('userId') ?? ''}
             render={({ field: { onChange, value } }) => (
               <span className='w-full'>
                 <Select
                   placeholder='Харилцагч сонгох/хайх'
                   options={users}
                   value={value}
-                  alert={errors.link_user}
+                  alert={errors.userId}
                   onChange={(sel) => onChange(sel && sel.value)}
                 />
               </span>
@@ -337,33 +361,34 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           name='sortOrder'
           control={control}
           defaultValue={watch('sortOrder')}
-          render={({ field }) => (
+          render={({ field: { onChange, value } }) => (
             <input
               className={['w-full', errors.number ? 'alert_input' : ''].join(
                 ' '
               )}
               type='number'
-              {...field}
+              value={value ?? ''}
+              onChange={onChange}
             />
           )}
         />
       </FormElement>
 
       <FormElement
-        message={errors.banner?.message}
+        message={errors.image?.message}
         hideAsterisk
         shownInputAsterrisk
       >
         <Controller
-          name='banner'
+          name='image'
           control={control}
-          defaultValue={watch('banner')}
+          defaultValue={watch('image') ?? ''}
           render={({ field: { onChange } }) => (
             <PhotoUploader
               initial={banner}
               aspect={24 / 10}
               center
-              getUploadedIMG={(val) => onChange(val)}
+              getUploadedIMG={(file) => onChange(file)}
             />
           )}
         />

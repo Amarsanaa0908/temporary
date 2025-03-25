@@ -67,7 +67,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => destroyTokens(),
+      yesOnClick: destroyTokens,
     });
   };
 
@@ -84,7 +84,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
       return {
         count,
         view: (
-          <p className='absolute -top-[6px] -right-[10px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
+          <p className='absolute -top-1 -right-[6px] h-[14px] grid place-content-center bg-red-500 text-white text-[10px] rounded-[100px] px-1 py-px'>
             <span
               className={
                 smallMenu && userInfo?.cnt > 0 ? 'sm:animate-bell' : ''
@@ -250,6 +250,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                       }
                     />
                   </span>
+
                   {renderBadgeNumber()?.view}
                 </Link>
               )}

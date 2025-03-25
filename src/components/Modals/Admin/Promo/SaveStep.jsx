@@ -380,11 +380,11 @@ const SaveStep = ({
             return (
               <DatePicker
                 value={getDates(value)}
+                minDate={new Date()}
                 alert={errors.date}
                 onChange={(date) => onChange(getDates(date))}
                 range
                 shownCleaner
-                disableBeforeDays
               />
             );
           }}
