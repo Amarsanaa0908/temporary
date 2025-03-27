@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "mn.timex.timex",
+      "sha256_cert_fingerprints": [
+        "37:6C:6C:46:1E:53:C7:DD:24:6E:AC:AB:48:3F:DE:65:F0:AC:38:BA:6D:6B:14:C2:16:E7:01:12:65:AE:F0:5E",
+        "9E:9E:9D:6A:92:AE:0B:5A:58:2C:E6:17:95:0D:E8:89:26:C9:67:BC:F3:10:66:68:4E:FE:B6:FF:E3:77:F1:AD"
+      ]
+    }
+  }
+]

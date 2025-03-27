@@ -1,16 +1,16 @@
 'use client';
 
-import Link from 'next/link';
-import Image from 'next/image';
-import * as ReactSwiper from 'swiper/react';
-import * as SwiperModules from 'swiper/modules';
+import FeaturesOfferedBusiness from '@/components/Home/FeaturesOfferedBusiness';
+import FeaturesOfferedUser from '@/components/Home/FeaturesOfferedUser';
+import { useBaseContext } from '@/context/BaseContext';
+import BaseLayout from '@/layouts/BaseLayout';
 import { createUUID } from '@/lib/helper';
 import { BackedIcon } from '@/ui';
-import { useBaseContext } from '@/context/BaseContext';
 import { Picon1, Picon2, Picon3, Picon4 } from '@/utils/icons';
-import BaseLayout from '@/layouts/BaseLayout';
-import FeaturesOfferedUser from '@/components/Home/FeaturesOfferedUser';
-import FeaturesOfferedBusiness from '@/components/Home/FeaturesOfferedBusiness';
+import Image from 'next/image';
+import Link from 'next/link';
+import * as SwiperModules from 'swiper/modules';
+import * as ReactSwiper from 'swiper/react';
 
 const SLIDE_IMGs = [
   '/logos/logo_1.jpg',
@@ -57,8 +57,8 @@ export default function Home() {
                   className='w-[100px] h-[100px] object-contain'
                   src='/images/app_qr_code.png'
                   alt='Logo'
-                  width={600}
-                  height={600}
+                  width={2000}
+                  height={2000}
                   priority
                 />
 
@@ -161,10 +161,7 @@ export default function Home() {
 
           <ul className='grid md:grid-cols-2 xl:grid-cols-4 gap-[28px] mt-10'>
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon
-                outsideColor='#f7f4ff'
-                insideColor='#f1ecff'
-              >
+              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
                 <Picon1 />
               </BackedIcon>
 
@@ -179,10 +176,7 @@ export default function Home() {
             </li>
 
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon
-                outsideColor='#f7f4ff'
-                insideColor='#f1ecff'
-              >
+              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
                 <Picon2 />
               </BackedIcon>
 
@@ -196,10 +190,7 @@ export default function Home() {
               </p>
             </li>
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon
-                outsideColor='#f7f4ff'
-                insideColor='#f1ecff'
-              >
+              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
                 <Picon3 />
               </BackedIcon>
 
@@ -212,10 +203,7 @@ export default function Home() {
               </p>
             </li>
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon
-                outsideColor='#f7f4ff'
-                insideColor='#f1ecff'
-              >
+              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
                 <Picon4 />
               </BackedIcon>
 

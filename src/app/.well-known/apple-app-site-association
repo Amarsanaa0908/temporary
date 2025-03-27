@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "77GFHY25S6.mn.timex.app",
+        "paths": [
+          "/profile/*"
+        ]
+      }
+    ]
+  }
+}
