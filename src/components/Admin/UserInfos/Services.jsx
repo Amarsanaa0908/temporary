@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Table } from '@/ui';
-import { servicesC } from '@/lib/TableColumns/Admin/User/servicesC';
+import { listC } from '@/lib/TableColumns/Admin/User/services/listC';
 
 const Services = ({ userID }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -11,7 +11,7 @@ const Services = ({ userID }) => {
     <Table
       api='/service/list'
       customQuery={`&id=${userID}`}
-      columns={servicesC(setIsLoading)}
+      columns={listC(setIsLoading)}
       loading={isLoading}
     />
   );

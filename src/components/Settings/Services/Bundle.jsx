@@ -1,6 +1,8 @@
 'use cleint';
 
 import { useState } from 'react';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
 import { Modal, Table } from '@/ui';
 import { bundleC } from '@/lib/TableColumns/Admin/User/services/bundleC';
 import { apiList, callDelete } from '@/axios/api';
@@ -19,10 +21,26 @@ const Bundle = () => {
   };
 
   const actionsHandler = (key, data) => {
+    let _data;
+
+    if (
+      moment(data?.endDate).format(dateFormats.WITHOUT_TIME) === '0001-01-01'
+    ) {
+      _data = { ...data, endDate: null };
+    } else {
+      const _month = String(moment(data.endDate).get('month') + 1);
+      const _day = moment(data.endDate).get('days');
+
+      _data = {
+        ...data,
+        endDate: `${new Date().getFullYear()}-${_month}-${_day}`,
+      };
+    }
+
     switch (key) {
       case 'EDIT':
         setType('засах');
-        setData(data);
+        setData(_data);
         setOpenEdit(true);
         break;
 
@@ -30,13 +48,13 @@ const Bundle = () => {
         Modal.warning({
           content: (
             <p>
-              Та "<b>{data.name}</b>" үйлчилгээг устгах гэж байна!
+              Та "<b>{_data.name}</b>" үйлчилгээг устгах гэж байна!
             </p>
           ),
           yesOnClick: async (id) => {
             setIsLoading(true);
 
-            await callDelete(`${apiList.service}/bundle?id=${data.id}`);
+            await callDelete(`${apiList.service}/bundle?id=${_data.id}`);
             Modal.hide(id);
 
             setIsLoading(false);

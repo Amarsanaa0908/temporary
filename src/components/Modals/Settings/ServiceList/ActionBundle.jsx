@@ -30,7 +30,7 @@ const schema = (isEndDate) =>
             .min(1, 'Үйлчилгээгээ оруулна уу')
         : Yup.string().required('Үйлчилгээгээ оруулна уу')
     ),
-    dateTime: isEndDate
+    endDate: isEndDate
       ? Yup.string().required('Дуусах хугацаагаа оруулна уу')
       : null,
     comparePrice: Yup.string().required('Үнээ оруулна уу'),
@@ -115,6 +115,16 @@ const ActionBundle = ({
               services: formatServicesForDrag(updatedServices),
             };
 
+            if (_data.endDate) {
+              const _month = String(new Date(_data.endDate).getMonth() + 1);
+              const _day = new Date(_data.endDate).getDate();
+
+              setChoseMonth(_month);
+              setChoseDay(_day);
+
+              setIsEndDate(true);
+            }
+
             reset(_data);
           } else {
             setServicesList(allServices);
@@ -195,6 +205,9 @@ const ActionBundle = ({
 
   const onClose = () => {
     setOpen(false);
+
+    setChoseMonth('');
+    setChoseDay('');
     reset({});
   };
 
@@ -347,7 +360,7 @@ const ActionBundle = ({
           checked={isEndDate}
           onChange={(checked) => {
             setIsEndDate(!checked);
-            setValue('dateTime', '');
+            setValue('endDate', '');
           }}
         />
       </label>
@@ -355,10 +368,10 @@ const ActionBundle = ({
       {isEndDate && (
         <FormElement
           label='Багцын дуусах хугацаа'
-          message={errors.dateTime?.message}
+          message={errors.endDate?.message}
         >
           <Controller
-            name='dateTime'
+            name='endDate'
             control={control}
             render={({ field: { onChange } }) => (
               <span className='w-full flex gap-2'>
@@ -366,7 +379,7 @@ const ActionBundle = ({
                   placeholder='Сар сонгох...'
                   options={monthsList}
                   value={choseMonth}
-                  alert={errors.dateTime?.message}
+                  alert={errors.endDate?.message}
                   menuFull
                   onChange={(sel) => monthOnChange(sel && sel.value, onChange)}
                 />
@@ -377,7 +390,7 @@ const ActionBundle = ({
                   options={daysList}
                   value={choseDay}
                   disabled={!choseMonth}
-                  alert={errors.dateTime?.message}
+                  alert={errors.endDate?.message}
                   menuFull
                   onChange={(sel) => dayOnChange(sel && sel.value, onChange)}
                 />

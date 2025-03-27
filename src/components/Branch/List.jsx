@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Modal, Table } from '@/ui';
-import { listC } from '@/lib/TableColumns/branch/listC';
+import { listC } from '@/lib/TableColumns/Branch/listC';
 import { apiList, callDelete } from '@/axios/api';
 import CreateBranch from '../Modals/CreateBranch';
 
