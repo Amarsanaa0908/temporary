@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
-import { QRCodeSVG } from 'qrcode.react';
+import { QRCodeCanvas } from 'qrcode.react';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
@@ -28,9 +28,10 @@ import EditProfile from '@/components/Modals/EditProfile';
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const Profile = ({ title }) => {
+  const qrRef = useRef(null);
   const router = useRouter();
 
-  const { userInfo, userStatus, verified } = useMainContext();
+  const { userInfo, verified } = useMainContext();
 
   const [which, setWhich] = useState('');
   const [openEdit, setOpenEdit] = useState(false);
@@ -43,13 +44,34 @@ const Profile = ({ title }) => {
     setOpenEdit(true);
   };
 
-  const getUserStatus = () => {
+  const getUserStatus = (bool) => {
+    if (bool) {
+      return verified === 'APPROVED';
+    }
+
     if (verified === 'PENDING') {
       return 'Хүлээгдэж байна';
     } else if (verified === 'APPROVED') {
       return 'Баталгаажсан';
     } else {
       return 'Баталгаажуулах';
+    }
+  };
+
+  const downloadQR = () => {
+    const canvas = qrRef.current?.querySelector('canvas');
+
+    if (canvas) {
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'my_profile_qr.png';
+
+      document.body.appendChild(link);
+      link.click();
+
+      document.body.removeChild(link);
     }
   };
 
@@ -157,24 +179,19 @@ const Profile = ({ title }) => {
               <button
                 className={[
                   'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
-                  userStatus !== USER_STATUS.file ? '' : 'pointer-events-none',
+                  getUserStatus(true) ? 'pointer-events-none' : '',
                 ].join(' ')}
-                onClick={() =>
-                  userStatus !== USER_STATUS.file &&
-                  router.push('/register/verification')
-                }
+                onClick={() => router.push('/register/verification')}
               >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />
-                  {verified === false && <PencilIcon />}
+                  {getUserStatus(true) || <PencilIcon />}
                 </div>
 
                 <p className='text-dark font-medium mt-4'>Бичиг баримт</p>
                 <p
                   className={
-                    verified === 'APPROVED'
-                      ? 'text-primary'
-                      : 'text-main_orange'
+                    getUserStatus(true) ? 'text-primary' : 'text-main_orange'
                   }
                 >
                   {getUserStatus()}
@@ -185,13 +202,17 @@ const Profile = ({ title }) => {
                 title='QR код үүсгэх'
                 open={openQR}
                 widthFit
+                okText='Татах'
+                onOK={downloadQR}
                 onClose={() => setOpenQR(false)}
               >
                 <div className='flex flex-col gap-5 items-center px-6 mt-2'>
-                  <QRCodeSVG
-                    size={198}
-                    value={`timex://profile/id=${userInfo?.userId}`}
-                  />
+                  <div ref={qrRef}>
+                    <QRCodeCanvas
+                      size={198}
+                      value={`timex://profile/id=${userInfo?.userId}`}
+                    />
+                  </div>
 
                   <p className='text-sm text-center'>
                     Таны QR код амжилттай үүсгэгдлээ!

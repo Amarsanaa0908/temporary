@@ -1,8 +1,34 @@
-import Link from 'next/link';
-import { Modal, Photo } from '@/ui';
-import { DownloadIcon } from '@/utils/icons';
+'use client';
 
-const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import {
+  disableTipAddEmployee,
+  enableTipAddEmployee,
+  getTipAddEmployee,
+} from '@/lib/helper';
+import { DownloadIcon } from '@/utils/icons';
+import { Checkbox, Modal, Photo } from '@/ui';
+
+const AddTip = ({
+  step,
+  open,
+  shownAction,
+  setIsLoading,
+  setOpen,
+  setStep,
+  showActionHandler,
+}) => {
+  const [neverSee, setNeverSee] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      if (getTipAddEmployee() === 'YES') {
+        setNeverSee(true);
+      }
+    }
+  }, [open]);
+
   const onClose = () => {
     setOpen(false);
     setStep(0);
@@ -17,10 +43,24 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
   const nextOnClick = () => {
     if (step === 4) {
       onClose();
-      showAction();
+      showActionHandler();
     } else {
       setStep(parseInt(step) + 1);
     }
+  };
+
+  const neverSeeOnChange = (e) => {
+    const { checked } = e.target;
+
+    if (checked) {
+      enableTipAddEmployee();
+      setIsLoading(true);
+    } else {
+      disableTipAddEmployee();
+      setIsLoading(true);
+    }
+
+    setNeverSee(checked);
   };
 
   const renderStep = () => {
@@ -135,6 +175,15 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
       >
         <div className='flex flex-col items-center gap-4'>
           {renderStep()}
+
+          {step === 4 && shownAction && (
+            <Checkbox
+              checked={neverSee}
+              onChange={neverSeeOnChange}
+            >
+              Дахиж харахгүй
+            </Checkbox>
+          )}
 
           <div className='w-full flex gap-3'>
             {step > 1 ? (

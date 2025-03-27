@@ -29,7 +29,7 @@ const schema = (subCateList, typeList, isTypeOther, isPrePayment) =>
       : null,
   });
 
-const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
+const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
   const { fetchUserStatus } = useMainContext();
 
   const [categoryList, setCategoryList] = useState([]);
@@ -437,7 +437,7 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
         />
       </FormElement>
 
-      <label className='flex gap-2'>
+      <label className='flex justify-between gap-2'>
         Урьдчилгаа авах эсэх
         <Switch
           checked={isPrePayment}
@@ -475,4 +475,4 @@ const ActionService = ({ type, data, open, setIsLoading, setOpen }) => {
   );
 };
 
-export default ActionService;
+export default ActionList;

@@ -1,4 +1,12 @@
-const Checkbox = ({ children, name = '', value, checked, onChange }) => {
+const Checkbox = ({
+  children,
+  name = '',
+  value,
+  checked,
+  labelFull = false,
+  paddingY = false,
+  onChange,
+}) => {
   const HTML_FOR = 'checkbox__' + name;
 
   return (
@@ -14,7 +22,11 @@ const Checkbox = ({ children, name = '', value, checked, onChange }) => {
       />
 
       <label
-        className='cursor-pointer select-none text-sm -mb-[2px]'
+        className={[
+          'cursor-pointer select-none text-sm -mb-[2px]',
+          labelFull ? 'w-full' : '',
+        ].join(' ')}
+        style={{ paddingBlock: paddingY }}
         htmlFor={HTML_FOR}
       >
         {children}

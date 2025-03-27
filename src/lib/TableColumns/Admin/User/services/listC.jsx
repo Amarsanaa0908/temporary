@@ -20,7 +20,7 @@ const getContent = (str) => {
   );
 };
 
-export const servicesC = (setIsLoading) => {
+export const listC = (setIsLoading) => {
   const handleSwitchChange = (id, name, checked) => {
     let type = 'идэвхгүй';
 
@@ -38,10 +38,10 @@ export const servicesC = (setIsLoading) => {
       yesOnClick: async (_id) => {
         setIsLoading(true);
 
-        await callPatch(`${apiList.service}/`, {
-          id,
-          isActive: checked,
-        });
+        // await callPatch(`${apiList.service}/`, {
+        //   id,
+        //   isActive: checked,
+        // });
         Modal.hide(_id);
 
         setIsLoading(false);
@@ -70,11 +70,6 @@ export const servicesC = (setIsLoading) => {
       filterType: dataType.SELECT,
     },
     {
-      accessorKey: 'price',
-      header: 'Төлбөр',
-      filterType: dataType.AMOUNT,
-    },
-    {
       accessorKey: 'duration',
       accessorFilterKey: 'duration_code',
       header: 'Хугацаа',
@@ -100,6 +95,11 @@ export const servicesC = (setIsLoading) => {
           {getIfEmpty(getValue(), true) && getContent(getValue())}
         </center>
       ),
+    },
+    {
+      accessorKey: 'price',
+      header: 'Төлбөр',
+      filterType: dataType.AMOUNT,
     },
     {
       accessorKey: 'pre_payment',

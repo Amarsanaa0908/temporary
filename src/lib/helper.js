@@ -4,6 +4,7 @@ import { getToken } from './auth';
 import { Notification } from '@/ui';
 
 const SMALL_MENU_KEY = 'SMALL_MENU';
+const TIP_EMPLOYEE_KEY = 'SEE_TIP_ADD_EMPLOYEE';
 
 export const unauthPages = [
   '/',
@@ -87,6 +88,18 @@ export const enableSmallMenu = () => {
 
 export const disableSmallMenu = () => {
   localStorage.removeItem(SMALL_MENU_KEY);
+};
+
+export const getTipAddEmployee = () => {
+  return localStorage.getItem(TIP_EMPLOYEE_KEY);
+};
+
+export const enableTipAddEmployee = () => {
+  localStorage.setItem(TIP_EMPLOYEE_KEY, 'YES');
+};
+
+export const disableTipAddEmployee = () => {
+  localStorage.removeItem(TIP_EMPLOYEE_KEY);
 };
 
 export const fetchMenu = async (setMenu) => {

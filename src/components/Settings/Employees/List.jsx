@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AiOutlineEye } from 'react-icons/ai';
 import { Modal, Table } from '@/ui';
+import { getTipAddEmployee } from '@/lib/helper';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
 import { apiList, callDelete } from '@/axios/api';
 import Info from '@/components/Modals/Settings/EmployeeList/Info';
@@ -15,9 +16,17 @@ const List = () => {
   const [openInfo, setOpenInfo] = useState(false);
   const [actionType, setActionType] = useState('');
   const [shownAction, setShownAction] = useState(false);
+  const [neverTip, setNeverTip] = useState(false);
   const [tipStep, setTipStep] = useState(0);
   const [openTip, setOpenTip] = useState(false);
   const [openAction, setOpenAction] = useState(false);
+
+  useEffect(() => {
+    if (getTipAddEmployee() === 'YES') {
+      setNeverTip(true);
+      setIsLoading(false);
+    }
+  }, [isLoading]);
 
   const showTip = (action) => {
     setShownAction(action);
@@ -30,7 +39,11 @@ const List = () => {
     setData('');
     setActionType('нэмэх');
 
-    showTip(true);
+    if (neverTip) {
+      setOpenAction(true);
+    } else {
+      showTip(true);
+    }
   };
 
   const actionsHandler = (key, data) => {
@@ -80,9 +93,10 @@ const List = () => {
         step={tipStep}
         open={openTip}
         shownAction={shownAction}
+        setIsLoading={setIsLoading}
         setOpen={setOpenTip}
         setStep={setTipStep}
-        showAction={() => setOpenAction(true)}
+        showActionHandler={() => setOpenAction(true)}
       />
 
       <Action

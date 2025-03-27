@@ -158,7 +158,9 @@ export const GetColumns = ({
           ...col,
           shownSort: true,
           cell: ({ getValue }) =>
-            getIfEmpty(getValue(), true) && formatAmount(getValue()).formatted,
+            getIfEmpty(getValue(), true) && (
+              <center>{formatAmount(getValue()).formatted}</center>
+            ),
         };
       } else if (String(col.accessorKey).includes('status')) {
         return {

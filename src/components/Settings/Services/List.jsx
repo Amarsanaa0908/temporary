@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import { Modal, Table } from '@/ui';
-import { servicesC } from '@/lib/TableColumns/Admin/User/servicesC';
+import { listC } from '@/lib/TableColumns/Admin/User/services/listC';
 import { apiList, callDelete } from '@/axios/api';
-import ActionService from '../Modals/Settings/ActionService';
+import ActionList from '@/components/Modals/Settings/ServiceList/ActionList';
 
-const Services = () => {
+const List = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState();
   const [type, setType] = useState('');
@@ -48,7 +48,7 @@ const Services = () => {
 
   return (
     <>
-      <ActionService
+      <ActionList
         type={type}
         data={data}
         open={openEdit}
@@ -58,7 +58,7 @@ const Services = () => {
 
       <Table
         api='/service/list'
-        columns={servicesC(setIsLoading)}
+        columns={listC(setIsLoading)}
         loading={isLoading}
         actions={[{ key: 'EDIT' }, { key: 'DELETE' }]}
         createHandler={createHandler}
@@ -68,4 +68,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default List;

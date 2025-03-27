@@ -11,6 +11,7 @@ const Select = ({
   defaultValue,
   alert = false,
   widthFit = false,
+  menuFull = false,
   rounded = false,
   searchable = false,
   shownClear = false,
@@ -68,7 +69,14 @@ const Select = ({
     </div>
   ) : (
     <RctSelect
-      styles={CUSTOM_STYLES(multiple, widthFit, round, searchable, alert)}
+      styles={CUSTOM_STYLES(
+        multiple,
+        widthFit,
+        menuFull,
+        round,
+        searchable,
+        alert
+      )}
       components={{
         DropdownIndicator: ({ selectProps }) => (
           <div className='w-[36px] grid place-content-center text-gray-400 text-lg'>
@@ -101,7 +109,14 @@ const Select = ({
   );
 };
 
-const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
+const CUSTOM_STYLES = (
+  multiple,
+  widthFit,
+  menuFull,
+  round,
+  searchable,
+  alert
+) => {
   function getBorderOutline(_menuIsOpen) {
     if (alert) {
       return {
@@ -164,7 +179,7 @@ const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
     menu: (base) => ({
       ...base,
       zIndex: 20,
-      width: 'max-content',
+      width: menuFull ? '100%' : 'max-content',
       marginTop: 4,
       padding: 0,
     }),
