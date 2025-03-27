@@ -21,13 +21,11 @@ const Bundle = () => {
   };
 
   const actionsHandler = (key, data) => {
-    let _data;
+    let _data = data;
 
-    if (
-      moment(data?.endDate).format(dateFormats.WITHOUT_TIME) === '0001-01-01'
-    ) {
+    if (moment(data?.endDate).format(dateFormats.WITHOUT_TIME) === '0001-01-01')
       _data = { ...data, endDate: null };
-    } else {
+    else {
       const _month = String(moment(data.endDate).get('month') + 1);
       const _day = moment(data.endDate).get('days');
 

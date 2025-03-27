@@ -5,6 +5,8 @@ import { LuIterationCw } from 'react-icons/lu';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
 import { formatAmount } from '@/lib/helper';
 import { SettingsIcon } from '@/utils/icons';
 import {
@@ -77,14 +79,14 @@ const ActionBundle = ({
     resolver: yupResolver(schema(isEndDate)),
   });
 
-  const year = new Date().getFullYear();
+  const year = moment().year();
   const monthsList = Array.from({ length: 12 }, (_, idx) => ({
     value: `${idx + 1}`,
     label: `${idx + 1}-р сар`,
   }));
 
   // Сонгогдсон сар, жилд тохируулж хоногийн тоог тодорхойлох
-  const daysInMonth = new Date(year, choseMonth, 0).getDate();
+  const daysInMonth = moment(`${year}-${choseMonth}`, 'YYYY-MM').daysInMonth();
   const daysList = Array.from({ length: daysInMonth }, (_, idx) => ({
     value: idx + 1,
     label: idx + 1,
@@ -116,8 +118,8 @@ const ActionBundle = ({
             };
 
             if (_data.endDate) {
-              const _month = String(new Date(_data.endDate).getMonth() + 1);
-              const _day = new Date(_data.endDate).getDate();
+              const _month = String(moment(_data.endDate).month() + 1);
+              const _day = moment(_data.endDate).day();
 
               setChoseMonth(_month);
               setChoseDay(_day);
@@ -182,9 +184,7 @@ const ActionBundle = ({
 
     if (val && choseDay) {
       const _val =
-        new Date().getFullYear() +
-        `-${formatDate(val)}-` +
-        formatDate(choseDay);
+        moment().year() + `-${formatDate(val)}-` + formatDate(choseDay);
 
       onChange(_val);
     }
@@ -195,9 +195,7 @@ const ActionBundle = ({
       setChoseDay(val);
 
       const _val =
-        new Date().getFullYear() +
-        `-${formatDate(choseMonth)}-` +
-        formatDate(val);
+        moment().year() + `-${formatDate(choseMonth)}-` + formatDate(val);
 
       onChange(_val);
     }
@@ -216,6 +214,9 @@ const ActionBundle = ({
 
     const _values = await {
       ...values,
+      endDate: values.endDate
+        ? moment(values.endDate).format(dateFormats.WITHOUT_TIME)
+        : '0001-01-01',
       comparePrice: values.comparePrice
         ? parseInt(formatAmount(values.comparePrice).parse)
         : 0,
