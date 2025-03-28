@@ -25,6 +25,9 @@ const List = () => {
     if (getTipAddEmployee() === 'YES') {
       setNeverTip(true);
       setIsLoading(false);
+    } else {
+      setNeverTip(false);
+      setIsLoading(false);
     }
   }, [isLoading]);
 

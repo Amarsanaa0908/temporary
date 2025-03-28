@@ -169,7 +169,7 @@ const Footer = () => {
                 background:
                   'radial-gradient(92.18% 99.11% at 26.56% 107.7%,#fd5 0%,#fd5 10%,#ff543e 50%,#c837ab 100%),#fff',
               }}
-              href='https://www.instagram.com/timex.mn'
+              href='https://www.instagram.com/timex.platform'
               target='_blank'
             >
               <SiInstagram
