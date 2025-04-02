@@ -4,21 +4,41 @@ import { useCallback, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
+import { TbAlertTriangleFilled, TbCircleCheckFilled } from 'react-icons/tb';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
-import { DatePicker, Drawer, FormElement, Photo, Select } from '@/ui';
+import {
+  Collapse,
+  DatePicker,
+  Drawer,
+  FormElement,
+  InputPrefix,
+  Photo,
+  Select,
+} from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import TimesRow from './TimesRow';
 
-const schema = (type) =>
+const schema = (type, serviceType) =>
   Yup.object().shape({
     customerPhoneNumber: Yup.string()
       .required('Захиалагчийн утасаа оруулна уу')
       .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
-    employeeId: Yup.string().required('Ажилтнаа сонгоно уу'),
-    services: Yup.array().required('Үйлчилгээгээ сонгоно уу'),
+    serviceType: Yup.string().required('Үйлчилгээний төрөлөө сонгоно уу'),
+    employeeId:
+      serviceType === 'bundle'
+        ? null
+        : Yup.string().required('Ажилтнаа сонгоно уу'),
+    services:
+      serviceType === 'bundle'
+        ? null
+        : Yup.array().required('Үйлчилгээгээ сонгоно уу'),
+    bundle:
+      serviceType === 'bundle'
+        ? Yup.array().required('Багцаа сонгоно уу')
+        : null,
     startDate: Yup.string().required('Захиалгын огноогоо сонгоно уу'),
     orderTime: Yup.string().required('Эхлэх цагаа сонгоно уу'),
     reason:
@@ -38,8 +58,11 @@ const ActionDrawer = ({
   onClose,
 }) => {
   const [reasons, setReasons] = useState([]);
+  const [serviceType, setServiceType] = useState('');
   const [services, setServices] = useState([]);
   const [selectedEmployee, setSelectedEmployee] = useState('');
+  const [bundles, setBundles] = useState([]);
+  const [bundleServices, setBundleServices] = useState([]);
 
   const {
     formState: { errors },
@@ -51,7 +74,7 @@ const ActionDrawer = ({
     setError,
     handleSubmit,
   } = useForm({
-    resolver: yupResolver(schema(type)),
+    resolver: yupResolver(schema(type, serviceType)),
   });
 
   const getDatas = useCallback(() => {
@@ -105,22 +128,60 @@ const ActionDrawer = ({
   }, [getDatas, open, type]);
 
   useEffect(() => {
-    if (open && selectedEmployee) {
-      callGet(
-        `${apiList.service}/employee?filters=[["employeeId","${selectedEmployee}"]]`
-      ).then((res) => {
-        if (res?.items?.length > 0) {
-          const { items } = res;
-          const _options = items.map((item) => ({
-            value: item.id,
-            label: item.name,
-          }));
+    if (open) {
+      if (serviceType === 'normal' && selectedEmployee) {
+        callGet(
+          `${apiList.service}/employee?filters=[["employeeId","${selectedEmployee}"]]`
+        ).then((res) => {
+          if (res?.items?.length > 0) {
+            const { items } = res;
+            const _options = items.map((item) => ({
+              value: item.id,
+              label: item.name,
+            }));
 
-          setServices(_options);
+            setServices(_options);
+          }
+        });
+      }
+
+      if (serviceType === 'bundle') {
+        function settingBundleServices(services) {
+          let _services = [];
+
+          if (services?.length > 0) {
+            _services = services.map((service) => {
+              return {
+                ...service,
+                employeeList: [],
+                chosenEmployee: '',
+                chosenTime: '',
+              };
+            });
+          }
+
+          return _services;
         }
-      });
+
+        callGet(`${apiList.service}/bundle`).then((res) => {
+          if (res?.items?.length > 0) {
+            const { items } = res;
+            const _options = items.map((item) => ({
+              value: item.id,
+              label: item.name,
+              services: settingBundleServices(item.services),
+            }));
+
+            setBundles(_options);
+          }
+        });
+
+        // callGet(`${apiList.employee}/service`).then(() =>
+        //   console.log('empSer', res)
+        // );
+      }
     }
-  }, [open, selectedEmployee]);
+  }, [open, serviceType, selectedEmployee]);
 
   const getTitle = () => {
     let title = 'Захиалга ';
@@ -179,7 +240,9 @@ const ActionDrawer = ({
   };
 
   const onCloseHandler = () => {
+    setServiceType('');
     reset({});
+
     onClose();
   };
 
@@ -273,7 +336,7 @@ const ActionDrawer = ({
     <Drawer
       title={getTitle()}
       open={open}
-      onClose={onClose}
+      onClose={onCloseHandler}
     >
       <form
         className='sm:w-[480px]'
@@ -316,69 +379,136 @@ const ActionDrawer = ({
           </FormElement>
 
           <FormElement
-            label='Ажилтан'
-            message={errors.employeeId?.message}
+            label='Үйлчилгээний төрөл'
+            message={errors.serviceType?.message}
           >
             <Controller
-              name='employeeId'
+              name='serviceType'
               control={control}
-              defaultValue={watch('employeeId')}
+              defaultValue={watch('serviceType')}
               render={({ field: { onChange, value } }) => (
                 <span className='w-full'>
                   <Select
-                    options={getEmployeeOptions()}
+                    options={[
+                      { value: 'normal', label: 'Үйлчилгээ' },
+                      { value: 'bundle', label: 'Багц үйлчилгээ' },
+                    ]}
                     value={value}
-                    alert={errors.employeeId}
-                    disabled={type === 'canceling'}
-                    onChange={(sel) =>
-                      onChangeHandler('employeeId', sel && sel.value, onChange)
-                    }
+                    alert={errors.serviceType}
+                    onChange={(sel) => {
+                      onChange(sel.value);
+                      setServiceType(sel.value);
+                    }}
                   />
                 </span>
               )}
             />
           </FormElement>
 
-          <FormElement
-            label='Үйлчилгээ'
-            message={errors.services?.message}
-          >
-            <Controller
-              name='services'
-              control={control}
-              defaultValue={watch('services')}
-              render={({ field: { onChange, value } }) => {
-                const getValue = (values) =>
-                  values?.length > 0
-                    ? services.filter((service) =>
-                        values.includes(service.value)
-                      )
-                    : [];
+          {serviceType === 'normal' && (
+            <>
+              <FormElement
+                label='Ажилтан'
+                message={errors.employeeId?.message}
+              >
+                <Controller
+                  name='employeeId'
+                  control={control}
+                  defaultValue={watch('employeeId')}
+                  render={({ field: { onChange, value } }) => (
+                    <span className='w-full'>
+                      <Select
+                        options={getEmployeeOptions()}
+                        value={value}
+                        alert={errors.employeeId}
+                        disabled={type === 'canceling'}
+                        onChange={(sel) =>
+                          onChangeHandler(
+                            'employeeId',
+                            sel && sel.value,
+                            onChange
+                          )
+                        }
+                      />
+                    </span>
+                  )}
+                />
+              </FormElement>
 
-                const getObjValue = (selected) =>
-                  selected.map((item) => item.value);
+              <FormElement
+                label='Үйлчилгээ'
+                message={errors.services?.message}
+              >
+                <Controller
+                  name='services'
+                  control={control}
+                  defaultValue={watch('services')}
+                  render={({ field: { onChange, value } }) => {
+                    const getValue = (values) =>
+                      values?.length > 0
+                        ? services.filter((service) =>
+                            values.includes(service.value)
+                          )
+                        : [];
 
-                return (
+                    const getObjValue = (selected) =>
+                      selected.map((item) => item.value);
+
+                    return (
+                      <span className='w-full'>
+                        <Select
+                          options={services}
+                          value={getValue(value)}
+                          alert={errors.services}
+                          disabled={
+                            type === 'canceling' || !watch('employeeId')
+                          }
+                          multiple
+                          onChange={(selected) =>
+                            onChangeHandler(
+                              'services',
+                              getObjValue(selected),
+                              onChange
+                            )
+                          }
+                        />
+                      </span>
+                    );
+                  }}
+                />
+              </FormElement>
+            </>
+          )}
+
+          {serviceType === 'bundle' && (
+            <FormElement
+              label='Багц'
+              message={errors.bundle?.message}
+            >
+              <Controller
+                name='bundle'
+                control={control}
+                defaultValue={watch('bundle')}
+                render={({ field: { onChange, value } }) => (
                   <span className='w-full'>
                     <Select
-                      options={services}
-                      value={getValue(value)}
-                      alert={errors.services}
-                      disabled={type === 'canceling' || !watch('employeeId')}
-                      multiple
-                      onChange={(selected) =>
-                        onChangeHandler(
-                          'services',
-                          getObjValue(selected),
-                          onChange
-                        )
-                      }
+                      options={bundles}
+                      value={value}
+                      alert={errors.bundle}
+                      onChange={(sel) => {
+                        onChange(sel && sel.value);
+                        setBundleServices(sel ? sel.services : []);
+
+                        console.log('SELECTED BUNDLE', sel.services);
+
+                        // getEmployeesPerBundleService();
+                      }}
                     />
                   </span>
-                );
-              }}
-            />
-          </FormElement>
+                )}
+              />
+            </FormElement>
+          )}
 
           <FormElement
             label='Захиалгын огноо'
@@ -401,6 +531,86 @@ const ActionDrawer = ({
               )}
             />
           </FormElement>
+
+          {bundleServices?.length > 0 && (
+            <FormElement label='Багцад дагалдах үйлчилгээнүүд'>
+              <ul className='w-full flex flex-col gap-2'>
+                {bundleServices.map((service, idx) => (
+                  <li key={service.id}>
+                    <Collapse
+                      title={
+                        <div className='w-full flex justify-between'>
+                          <p>
+                            {idx + 1}. {service.name}
+                          </p>
+
+                          <span className='flex items-center gap-1'>
+                            {idx === 0 ? (
+                              <p className='text-sm text-primary'>
+                                Амарсанаа (05:00)
+                              </p>
+                            ) : (
+                              <TbAlertTriangleFilled
+                                color='gray'
+                                size={18}
+                              />
+                            )}
+                          </span>
+                        </div>
+                      }
+                      enableBorder
+                    >
+                      <div className='flex flex-col gap-3'>
+                        <FormElement
+                          label='Ажилтан'
+                          message={errors.employeeId?.message}
+                        >
+                          <Controller
+                            name='employeeId'
+                            control={control}
+                            defaultValue={watch('employeeId')}
+                            render={({ field: { onChange, value } }) => (
+                              <span className='w-full'>
+                                <Select
+                                  options={getEmployeeOptions()}
+                                  value={value}
+                                  alert={errors.employeeId}
+                                  disabled={type === 'canceling'}
+                                  onChange={(sel) =>
+                                    onChangeHandler(
+                                      'employeeId',
+                                      sel && sel.value,
+                                      onChange
+                                    )
+                                  }
+                                />
+                              </span>
+                            )}
+                          />
+                        </FormElement>
+
+                        <FormElement label='Эхлэх цаг'>
+                          <div className='w-full grid grid-cols-3 gap-3 mt-1'>
+                            {[...Array(8)].map((_, idx) => (
+                              <button
+                                key={idx}
+                                className={['normal_btn w-full text-dark'].join(
+                                  ' '
+                                )}
+                                type='button'
+                              >
+                                {String(idx).padStart(2, '0')}:00
+                              </button>
+                            ))}
+                          </div>
+                        </FormElement>
+                      </div>
+                    </Collapse>
+                  </li>
+                ))}
+              </ul>
+            </FormElement>
+          )}
 
           {renderTimes()}
 

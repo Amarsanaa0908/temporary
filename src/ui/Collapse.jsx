@@ -10,6 +10,7 @@ const Collapse = ({ children, title, opened = false }) => {
     <div>
       <button
         className='text_btn group w-full justify-between py-1'
+        type='button'
         onClick={() => setIsOpen((prev) => !prev)}
       >
         {title}

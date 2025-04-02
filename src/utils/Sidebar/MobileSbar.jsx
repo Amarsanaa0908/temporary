@@ -82,7 +82,7 @@ const MobileSbar = ({
               <div className='sticky top-0 flex justify-between items-center bg-white border-b px-2 py-3'>
                 <Link
                   className='flex items-center gap-2'
-                  href='/profile'
+                  href='/my-info'
                 >
                   <div className='relative'>
                     <Photo

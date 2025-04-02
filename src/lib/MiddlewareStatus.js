@@ -55,7 +55,7 @@ const MiddlewareStatus = ({ children }) => {
           if (
             getUserRole() !== USER_ROLES.company &&
             pathname !== '/payment' &&
-            pathname !== '/profile'
+            pathname !== '/my-info'
           ) {
             Modal.error({
               id: 'UNPAID_ERROR_MODAL',

@@ -13,7 +13,7 @@ const GridCell = ({
 }) => {
   const router = useRouter();
 
-  const { onItemClick, ...dividerProps } = gridDividerProps.props;
+  const { onItemClick, onItemDrop, ...dividerProps } = gridDividerProps.props;
   const { left, ...styles } = gridDividerProps.styles;
 
   const navigationHandler = () => {
@@ -111,6 +111,7 @@ const GridCell = ({
               onClick={
                 checkWorkingTime(index) ? onItemClick(item, index) : () => {}
               }
+              onDrop={onItemDrop(item, index)}
             />
           ))
         ))}

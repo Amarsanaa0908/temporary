@@ -332,69 +332,49 @@ const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
             <table className='mt-4'>
               <thead className='border'>
                 <tr>
-                  <th
-                    className={[
-                      'min-w-36 h-10 border-r border-b',
-                      'relative border-b-0',
-                    ].join(' ')}
-                  >
+                  <th className='relative min-w-36 h-10 border-r'>
                     <span className='absolute top-full -translate-x-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium'>
                       Гараг
                     </span>
                   </th>
 
-                  <th
-                    className={[
-                      'min-w-36 h-10 border-r border-b',
-                      'relative border-b-0',
-                    ].join(' ')}
-                  >
+                  <th className='relative min-w-36 h-10'>
                     <span className='absolute top-full -translate-x-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium whitespace-nowrap'>
                       Амрах эсэх
                     </span>
                   </th>
 
-                  <th
-                    className={[
-                      'w-36 h-10 bg-gray-300/30 border-b',
-                      'relative border-b-0',
-                    ].join(' ')}
-                  >
+                  <th className='relative w-36 h-10 bg-gray-300/30 border-y border-l border-gray-300/80'>
                     <span className='absolute left-full -translate-x-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium whitespace-nowrap'>
                       Ажлын цаг
                     </span>
                   </th>
-                  <th className='w-36 h-10 bg-gray-300/30 border-r border-b' />
+                  <th className='w-36 h-10 bg-gray-300/30 border-y border-gray-300/80' />
 
-                  <th
-                    className={[
-                      'w-36 h-10 bg-gray-300/30 border-b',
-                      'relative border-b-0',
-                    ].join(' ')}
-                  >
+                  <th className='relative w-36 h-10 bg-gray-300/30 border border-gray-300/80 border-r-0'>
                     <span className='absolute left-full -translate-x-1/2 -translate-y-1/2 text-gray-500 text-sm font-medium whitespace-nowrap'>
                       Цайны цаг
                     </span>
                   </th>
-                  <th className='w-36 h-10 bg-gray-300/30 border-r border-b' />
+                  <th className='w-36 h-10 bg-gray-300/30 border border-gray-300/80 border-l-0' />
                 </tr>
 
                 <tr>
-                  <th className='w-36 h-10 border-r border-b' />
+                  <th className='w-36 h-10 border-x' />
 
-                  <th className='w-36 h-10 border-r border-b' />
+                  <th className='w-36 h-10' />
 
-                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border-r border-t text-sm font-medium'>
+                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border border-gray-300/80 text-sm font-medium'>
                     Эхлэх
                   </th>
-                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border-r border-b text-sm font-medium'>
+                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border border-gray-300/80 text-sm font-medium'>
                     Дуусах
                   </th>
 
-                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border-r border-t text-sm font-medium'>
+                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border border-gray-300/80 text-sm font-medium'>
                     Эхлэх
                   </th>
-                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border-r border-b text-sm font-medium'>
+                  <th className='w-36 h-10 bg-gray-300/30 text-gray-500 border border-gray-300/80 text-sm font-medium'>
                     Дуусах
                   </th>
                 </tr>

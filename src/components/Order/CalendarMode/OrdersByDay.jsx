@@ -78,14 +78,17 @@ const OrdersByDay = ({
       onDnDMouseUp: async (event) => {
         // Event object contains new since and till values of the dragged program
         // event = { id, since, till, targetChannelUuid, data }
-        console.log('onDnDMouseUp', event);
+        // console.log('onDnDMouseUp', event);
+        console.log('Order ID:', event.id);
+        console.log('Shine ajiltanID:', event.targetChannelUuid);
+        console.log('Order start time:', moment(event.since).format('HH:mm'));
 
         return true; // true or false
       },
-      onDnDSuccess: (event) => {
-        // event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition }
-        console.log('onDnDSuccess', event);
-      },
+      // onDnDSuccess: (event) => {
+      //   // event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition }
+      //   console.log('onDnDSuccess', event);
+      // },
     },
     theme: {
       primary: {

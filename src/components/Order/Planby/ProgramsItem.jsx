@@ -80,7 +80,7 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
       >
         <ProgramContent
           className={[
-            '!border-2 !border-primary/20 !transition-none !p-2',
+            'relative !border-2 !border-primary/20 !transition-none !p-2',
             employeeID ? '' : '!cursor-default !bg-light_grey !rounded-lg',
           ].join(' ')}
           style={{
@@ -102,7 +102,7 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
               </ProgramText>
 
               {employeeID && (
-                <div className='flex items-center gap-2 mt-3'>
+                <div className='top-0 flex items-center gap-2 mt-3'>
                   {services?.map((item) => (
                     <ProgramText
                       key={item.id}
@@ -116,7 +116,7 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
             </ProgramStack>
           </ProgramFlex>
 
-          <div className='w-[72px] h-fit flex justify-between items-center'>
+          <div className='absolute right-2 flex items-center gap-2'>
             {note && (
               <button
                 className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1'

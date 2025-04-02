@@ -352,7 +352,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
             <Link
               className='flex justify-between items-center text-nowrap overflow-hidden mt-1'
-              href='/profile'
+              href='/my-info'
             >
               <div className='flex items-center gap-2 text-sm rounded-lg hover:bg-white'>
                 <span

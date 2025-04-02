@@ -21,6 +21,8 @@ export { default as CalendarIcon } from './Calendar';
 export { default as TimeSettingsIcon } from './TimeSettings';
 export { default as SearchingIcon } from './Searching';
 export { default as PencilIcon } from './Pencil';
+export { default as PencilEditIcon } from './PencilEdit';
+
 export { default as DollIcon } from './Doll';
 export { default as BinIcon } from './Bin';
 export { default as CleanIcon } from './Clean';

@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ImCamera } from 'react-icons/im';
 import { QRCodeCanvas } from 'qrcode.react';
-import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo } from '@/ui';
@@ -27,7 +27,7 @@ import EditProfile from '@/components/Modals/EditProfile';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
-const Profile = ({ title }) => {
+const MyInfo = ({ title }) => {
   const qrRef = useRef(null);
   const router = useRouter();
 
@@ -322,4 +322,4 @@ const Profile = ({ title }) => {
   );
 };
 
-export default Profile;
+export default MyInfo;
