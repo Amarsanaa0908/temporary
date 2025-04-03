@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Select } from '@/ui';
+import { Photo, Select } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 
 const BServiceEmpSelect = ({ serviceID, value, alert, onChange }) => {
@@ -15,9 +15,19 @@ const BServiceEmpSelect = ({ serviceID, value, alert, onChange }) => {
         const { items } = res;
 
         const _options = items.map((item) => ({
-          value: item.employeeId,
-          label: item.name ? item.name : 'Угаасаа хоосон бнадаг',
           data: item,
+          value: item.employeeId,
+          label: (
+            <div className='flex items-center gap-2'>
+              <Photo
+                className='w-5 h-5'
+                image={item?.image}
+                avatar
+              />
+
+              <p>{item?.name}</p>
+            </div>
+          ),
         }));
 
         setEmployees(_options);

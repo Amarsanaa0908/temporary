@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Link from 'next/link';
 import { RiSmartphoneLine, RiLockPasswordLine } from 'react-icons/ri';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -151,12 +152,22 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
         </Checkbox>
 
         <button
-          className='w-full rounded-full mt-4.5'
+          className='w-full rounded-full mt-4.5 mb-2'
           type='submit'
           disabled={isLoading}
         >
           {isLoading ? <span className='load_spinner w-4' /> : 'Бүртгүүлэх'}
         </button>
+
+        <div className='flex justify-center gap-1 text-sm'>
+          Бүртгэлтэй юу?
+          <Link
+            className='flex items-center text-primary hover:opacity-60'
+            href='/login'
+          >
+            Нэвтрэх
+          </Link>
+        </div>
       </form>
     </>
   );

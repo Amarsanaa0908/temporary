@@ -157,10 +157,10 @@ const Login = ({ title }) => {
           <Link href='/reset-password'>Нууц үгээ сэргээх үү?</Link>
 
           <Link
-            className='flex items-center text-primary hover:opacity-60'
+            className='flex items-center'
             href='/register'
           >
-            Бүртгүүлэх <HiChevronRight className='mt-[3.2px]' />
+            Бүртгүүлэх <HiChevronRight className='mt-[2px]' />
           </Link>
         </div>
 

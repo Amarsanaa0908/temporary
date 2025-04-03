@@ -11,37 +11,38 @@ import { getIfEmpty } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
 import { Collapse, DatePicker, Drawer, FormElement, Photo, Select } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
-import TimesRow from './TimesRow';
 import BServiceEmpSelect from './BServiceEmpSelect';
+import TimesRow from './TimesRow';
 
-const schema = (type, serviceType) =>
-  Yup.object().shape({
+const schema = (type, serviceType) => {
+  let shape = {
     customerPhoneNumber: Yup.string()
       .required('Захиалагчийн утасаа оруулна уу')
       .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
     serviceType: Yup.string().required('Үйлчилгээний төрөлөө сонгоно уу'),
-    employeeId:
-      serviceType === 'bundle'
-        ? null
-        : Yup.string().required('Ажилтнаа сонгоно уу'),
-    services:
-      serviceType === 'bundle'
-        ? null
-        : Yup.array().required('Үйлчилгээгээ сонгоно уу'),
-    bundle:
-      serviceType === 'bundle'
-        ? Yup.string().required('Багцаа сонгоно уу')
-        : null,
     startDate: Yup.string().required('Захиалгын огноогоо сонгоно уу'),
-    orderTime:
-      serviceType === 'bundle'
-        ? null
-        : Yup.string().required('Эхлэх цагаа сонгоно уу'),
-    reason:
-      type === 'canceling'
-        ? Yup.string().required('Цуцлах шалтгаанаа оруулна уу')
-        : null,
-  });
+  };
+
+  if (serviceType === 'bundle') {
+    shape.bundle = Yup.string().required('Багцаа сонгоно уу');
+  } else {
+    shape.employeeId = Yup.string().required('Ажилтнаа сонгоно уу');
+    shape.services = Yup.lazy((value) =>
+      Array.isArray(value)
+        ? Yup.array()
+            .min(1, 'Ядаж нэг үйлчилгээг сонгоно уу')
+            .required('Үйлчилгээгээ сонгоно уу')
+        : Yup.string().required('Үйлчилгээгээ сонгоно уу')
+    );
+    shape.orderTime = Yup.string().required('Эхлэх цагаа сонгоно уу');
+  }
+
+  if (type === 'canceling') {
+    shape.reason = Yup.string().required('Цуцлах шалтгаанаа оруулна уу');
+  }
+
+  return Yup.object().shape(shape);
+};
 
 const ActionDrawer = ({
   open,
@@ -81,10 +82,12 @@ const ActionDrawer = ({
             if (res?.items) {
               const _data = res.items[0];
 
+              setServiceType(_data?.bundles ? 'bundle' : 'single');
               setSelectedEmployee(_data.employeeId);
 
               reset({
                 ..._data,
+                serviceType: _data?.bundles ? 'bundle' : 'single',
                 services: _data.services.map((item) => item.id),
                 startDate: moment(_data.since),
                 orderTime: moment(_data.since),
@@ -95,13 +98,18 @@ const ActionDrawer = ({
       }
 
       if (gridData) {
+        reset({ ...gridData, serviceType: 'single' });
+
+        setServiceType('single');
         setSelectedEmployee(gridData.employeeId);
-        reset(gridData);
       }
     } else {
       reset({});
+
+      setServiceType('');
+      setBundleServices([]);
     }
-  }, [orderID, gridData, open]);
+  }, [open, orderID, gridData]);
 
   useEffect(() => {
     getDatas();
@@ -125,7 +133,7 @@ const ActionDrawer = ({
 
   useEffect(() => {
     if (open) {
-      if (serviceType === 'normal' && selectedEmployee) {
+      if (serviceType === 'single' && selectedEmployee) {
         callGet(
           `${apiList.service}/employee?filters=[["employeeId","${selectedEmployee}"]]`
         ).then((res) => {
@@ -221,7 +229,7 @@ const ActionDrawer = ({
       setValue('orderTime', '');
     }
 
-    if (value === 'normal') {
+    if (value === 'single') {
       setValue('bundle', '');
       setBundleServices([]);
     }
@@ -302,21 +310,20 @@ const ActionDrawer = ({
   };
 
   const saveHandler = () => {
-    const savingDate =
-      moment(getValues('startDate')).format(dateFormats.WITHOUT_TIME) +
-      ' ' +
-      getValues('orderTime');
+    let savingDate = moment(getValues('startDate')).format(
+      dateFormats.WITHOUT_TIME
+    );
+
+    if (serviceType === 'single') {
+      savingDate = savingDate + ' ' + getValues('orderTime');
+    }
 
     const DATA = {
-      employeeId: getValues('employeeId'),
       phoneNumber: getValues('customerPhoneNumber'),
-      serviceIds: getValues('services'),
       startDate: getValues('startDate')
         ? savingDate
         : moment(getValues('startDate')).format(dateFormats.WITH_TIME),
     };
-
-    orderID && (DATA.id = orderID);
 
     if (serviceType === 'bundle') {
       const servicesFilled = bundleServices.every(
@@ -324,7 +331,22 @@ const ActionDrawer = ({
       );
 
       if (servicesFilled) {
-        alert('DONE');
+        setIsLoading(true);
+
+        DATA.bundleId = getValues('bundle');
+        DATA.services = bundleServices.map((service) => ({
+          employeeId: service.chosenEmployee.employeeId,
+          serviceId: service.id,
+          startTime: service.chosenTime,
+        }));
+
+        callPost(`${apiList.order}/bundle`, DATA).then((res) => {
+          if (res?.status) {
+            onCloseHandler();
+          }
+
+          setIsLoading(false);
+        });
       } else {
         setBundleServices((prev) =>
           prev.map((item) => ({
@@ -338,8 +360,13 @@ const ActionDrawer = ({
       }
     }
 
-    if (serviceType === 'normal') {
+    if (serviceType === 'single') {
       setIsLoading(true);
+
+      DATA.employeeId = getValues('employeeId');
+      DATA.serviceIds = getValues('services');
+
+      orderID && (DATA.id = orderID);
 
       callPost(`${apiList.order}/`, DATA).then((res) => {
         if (res?.status) {
@@ -467,10 +494,11 @@ const ActionDrawer = ({
                 <span className='w-full'>
                   <Select
                     options={[
-                      { value: 'normal', label: 'Үйлчилгээ' },
+                      { value: 'single', label: 'Дан үйлчилгээ' },
                       { value: 'bundle', label: 'Багц үйлчилгээ' },
                     ]}
                     value={value}
+                    disabled={type === 'canceling'}
                     alert={errors.serviceType}
                     onChange={(sel) =>
                       serviceTypeOnChange(sel && sel.value, onChange)
@@ -481,7 +509,7 @@ const ActionDrawer = ({
             />
           </FormElement>
 
-          {serviceType === 'normal' && (
+          {serviceType === 'single' && (
             <>
               <FormElement
                 label='Ажилтан'
@@ -659,32 +687,23 @@ const ActionDrawer = ({
                             </span>
                           </FormElement>
 
-                          <FormElement label='Эхлэх цаг'>
-                            <div className='w-full grid grid-cols-3 gap-3 mt-1'>
-                              {[...Array(8)].map((_, idx) => (
-                                <button
-                                  key={idx}
-                                  className={[
-                                    'normal_btn w-full text-dark',
-                                    service.chosenTime ===
-                                    `${String(idx).padStart(2, '0')}:00`
-                                      ? '!bg-primary !text-white'
-                                      : '',
-                                  ].join(' ')}
-                                  type='button'
-                                  onClick={() =>
-                                    bundleServicesOnChange(
-                                      'time',
-                                      service,
-                                      `${String(idx).padStart(2, '0')}:00`
-                                    )
-                                  }
-                                >
-                                  {String(idx).padStart(2, '0')}:00
-                                </button>
-                              ))}
-                            </div>
-                          </FormElement>
+                          {service.chosenEmployee.employeeId && (
+                            <TimesRow
+                              orderID={orderID}
+                              employeeID={service.chosenEmployee.employeeId}
+                              services={[service.id]}
+                              startDate={getValues('startDate')}
+                              selectedTime={service.chosenTime}
+                              isBundle
+                              control={control}
+                              watch={watch}
+                              errors={errors}
+                              setError={setError}
+                              chooseTimeHandler={(val) =>
+                                bundleServicesOnChange('time', service, val)
+                              }
+                            />
+                          )}
                         </div>
                       </Collapse>
                     </div>
@@ -726,7 +745,7 @@ const ActionDrawer = ({
           )}
         </div>
 
-        <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 my-4.5'>
+        <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 mt-8 mb-4.5'>
           <b className='text-red-500'>Анхааруулга</b>
 
           <span>

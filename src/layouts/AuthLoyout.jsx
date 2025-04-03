@@ -61,7 +61,7 @@ const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
         )}
       </div>
 
-      <div className='relative flex flex-col justify-center bg-white px-8 md:px-48 lg:px-8'>
+      <div className='relative flex flex-col justify-center bg-white px-4.5 md:px-48 lg:px-8'>
         <Link
           className='absolute top-8 lef-8'
           href='/'
