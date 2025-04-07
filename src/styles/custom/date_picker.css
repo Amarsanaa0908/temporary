@@ -8,19 +8,12 @@
   width: 100%;
 }
 
-.rmdp-disabled,
-.rmdp-day-hidden {
+.rmdp-disabled {
   cursor: not-allowed !important;
 }
 
 .rmdp-week-day {
   color: var(--primary-color) !important;
-}
-
-.rmdp-day:not(.rmdp-disabled, .rmdp-day-hidden) .weekend-day,
-.rmdp-week-day:nth-child(6),
-.rmdp-week-day:nth-child(7) {
-  color: #ff8787 !important;
 }
 
 .rmdp-day.rmdp-today span {
@@ -39,7 +32,6 @@
 
 .rmdp-day.rmdp-selected span:not(.highlight) {
   background-color: var(--primary-color) !important;
-  color: white !important;
 }
 
 .rmdp-arrow-container {
@@ -81,7 +73,32 @@
   margin-block: 6px;
 }
 
-/* ================================================================= */
+/* ======== WEEKEND STYLES [start]================================= */
+.rmdp-week *:nth-child(6),
+.rmdp-week *:nth-child(7) {
+  background-color: rgba(108, 48, 237, 0.038) !important;
+}
+
+.rmdp-week:first-child *:nth-child(6) {
+  border-top-left-radius: 8px !important;
+}
+.rmdp-week:first-child *:nth-child(7) {
+  border-top-right-radius: 8px !important;
+}
+
+.rmdp-week:last-child *:nth-child(6) {
+  border-bottom-left-radius: 8px !important;
+}
+.rmdp-week:last-child *:nth-child(7) {
+  border-bottom-right-radius: 8px !important;
+}
+/* ======== WEEKEND STYLES [end]=================================== */
+
+/* ======== ONLY CALENDAR STYLES [start]=========================== */
+.only_calendar .rmdp-day-picker {
+  margin-top: 6px;
+}
+
 .only_calendar .rmdp-day-picker div {
   width: 300px;
 }
@@ -121,3 +138,4 @@
   width: 28px;
   margin-inline: auto;
 }
+/* ======== ONLY CALENDAR STYLES [end]============================= */
