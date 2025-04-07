@@ -9,7 +9,7 @@ const ChannelsItem = ({ channel, ...rest }) => {
     <ChannelBox
       {...rest}
       {...position}
-      className='flex flex-col gap-1 !bg-white border-b border-r'
+      className='flex flex-col gap-1 !bg-white border-b border-r transition-all'
     >
       <ChannelLogo
         className='min-w-12 min-h-12 object-cover rounded-full'

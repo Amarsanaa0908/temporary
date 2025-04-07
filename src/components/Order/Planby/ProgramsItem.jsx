@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { HiChevronDoubleLeft } from 'react-icons/hi';
 import {
   ProgramBox,
   ProgramContent,
@@ -10,7 +11,7 @@ import {
   ProgramText,
   useProgram,
 } from '@nessprim/planby-pro';
-import { InfoCircleIcon, MailDotIcon } from '@/utils/icons';
+import { MailDotIcon } from '@/utils/icons';
 import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 
 const ProgramsItem = ({ employees, program, ...rest }) => {
@@ -33,8 +34,16 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
   const dragTime = getMouseEventTempTime();
   const employeeID = program.data?.employeeId;
 
-  const { id, customerName, customerPhoneNumber, services, since, till, note } =
-    program.data;
+  const {
+    id,
+    customerName,
+    customerPhoneNumber,
+    bundles,
+    services,
+    since,
+    till,
+    note,
+  } = program.data;
 
   const sinceTime = formatTime(
     getRTLSinceTime(since),
@@ -80,7 +89,10 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
       >
         <ProgramContent
           className={[
-            'relative !border-2 !border-primary/20 !transition-none !p-2',
+            'relative !border-2 !transition-none !p-2',
+            bundles
+              ? '!background_img_2 !border-primary/60'
+              : '!border-primary/40',
             employeeID ? '' : '!cursor-default !bg-light_grey !rounded-lg',
           ].join(' ')}
           style={{
@@ -119,18 +131,21 @@ const ProgramsItem = ({ employees, program, ...rest }) => {
           <div className='absolute right-2 flex items-center gap-2'>
             {note && (
               <button
-                className='normal_btn h-fit bg-transparent border-transparent rounded-full p-1'
+                className='normal_btn h-fit bg-transparent outline-transparent rounded-full p-1'
                 onClick={() => showMemoModal('order')}
               >
-                <MailDotIcon />
+                <MailDotIcon size={16} />
               </button>
             )}
 
             <button
-              className='normal_btn h-auto rounded-full p-[6px] ml-auto'
+              className='normal_btn h-auto outline-gray-300 p-[2px] ml-auto'
               onClick={showDetailHandler}
             >
-              <InfoCircleIcon color='var(--primary-color)' />
+              <HiChevronDoubleLeft
+                color='var(--primary-color)'
+                size={18}
+              />
             </button>
           </div>
         </ProgramContent>

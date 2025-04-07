@@ -29,18 +29,31 @@ const OrdersByDay = ({
 
   const calculateChannelWidth = useCallback(() => {
     if (containerRef.current) {
-      const maxCount = containerRef.current.clientWidth / CHANNEL_WIDTH;
+      const containerWidth = containerRef.current.clientWidth;
+
+      const maxCount = containerWidth / CHANNEL_WIDTH;
       const empCount = employees?.length > 0 ? employees.length : 1;
-      const _width = (containerRef.current.clientWidth - 64) / empCount;
+      const _width = (containerWidth - 64) / empCount;
 
       const width = empCount >= maxCount ? CHANNEL_WIDTH : parseInt(_width);
 
       setChannelWidth(width);
     }
-  }, [containerRef, employees]);
+  }, [employees]);
 
   useEffect(() => {
-    calculateChannelWidth();
+    calculateChannelWidth(); // Эхний тооцоолол
+
+    if (!containerRef.current) return;
+
+    // **ResizeObserver** ашиглан контейнерийн хэмжээг ажиглах
+    const observer = new ResizeObserver(() => {
+      calculateChannelWidth();
+    });
+
+    observer.observe(containerRef.current);
+
+    return () => observer.disconnect(); // Цэвэрлэх
   }, [calculateChannelWidth]);
 
   const channelsData = useMemo(() => employees, [employees]);
@@ -76,17 +89,23 @@ const OrdersByDay = ({
       enabled: true,
       mode: 'multi-rows',
       onDnDMouseUp: async (event) => {
-        // event = { id, since, till, targetChannelUuid, data }
+        /* event = { id, since, till, targetChannelUuid, data } */
 
         // console.log('onDnDMouseUp', event);
-        console.log('Order ID:', event.id);
-        console.log('Shine ajiltanID:', event.targetChannelUuid);
-        console.log('Order start time:', moment(event.since).format('HH:mm'));
+        console.log(
+          `\x1b[1m Order ID: \x1b[0m ${event.id}\n` +
+            `\x1b[1m Shine ajiltanID: \x1b[0m ${event.targetChannelUuid}\n` +
+            `\x1b[1m Order start time: \x1b[0m ${moment(event.since).format(
+              'HH:mm'
+            )}`
+        );
+        // console.log('Shine ajiltanID:', event.targetChannelUuid);
+        // console.log('Order start time:', moment(event.since).format('HH:mm'));
 
         return true; /* Boolean */
       },
       // onDnDSuccess: (event) => {
-      //   // event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition }
+      /* event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition } */
       //   console.log('onDnDSuccess', event);
       // },
     },

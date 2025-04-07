@@ -5,7 +5,7 @@ import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { dateFormats, PLANBY_DEFAULT_SIZE, USER_STATUS } from '@/lib/constants';
 import { getOrderCalenderAPI, weekToMGL } from '@/lib/helper';
-import { Calendar, Modal, Photo, Popover, Select } from '@/ui';
+import { Calendar, Modal, Photo, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { apiList, callGet } from '@/axios/api';
@@ -192,7 +192,7 @@ const Order = ({ title }) => {
         <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5 px-4.5 my-4.5'>
           <div className='flex gap-3 mx-auto lg:mx-0'>
             <button
-              className='normal_btn group rounded-xl px-1'
+              className='normal_btn group rounded-xl px-[6px]'
               onClick={prevDateOnClick}
             >
               <ChevronArrow
@@ -201,38 +201,23 @@ const Order = ({ title }) => {
               />
             </button>
 
-            <Popover
-              content={
-                <button
-                  className={[
-                    'normal_btn text-dark rounded-xl',
-                    timeFilter === TIME_FILTER_MONTH ? 'w-36' : 'w-52',
-                  ].join(' ')}
-                >
-                  {timeFilter === TIME_FILTER_MONTH
-                    ? moment(selectMonth).format('YYYY, M-р сар')
-                    : moment(startDate).format('M-р сарын D') +
-                      ` (${weekToMGL({
-                        day: moment(startDate).format('dddd'),
-                      })})`}
-                </button>
+            <Calendar
+              label={
+                timeFilter === TIME_FILTER_MONTH
+                  ? moment(selectMonth).format('YYYY, M-р сар')
+                  : moment(startDate).format('M-р сарын D') +
+                    ` (${weekToMGL({
+                      day: moment(startDate).format('dddd'),
+                    })})`
               }
-              contentDirection='left'
-              topSpace={8}
-            >
-              <div className='p-4'>
-                <Calendar
-                  value={
-                    timeFilter === TIME_FILTER_MONTH ? selectMonth : startDate
-                  }
-                  onlyMonth={timeFilter === TIME_FILTER_MONTH}
-                  onChange={calendarOnChange}
-                />
-              </div>
-            </Popover>
+              value={timeFilter === TIME_FILTER_MONTH ? selectMonth : startDate}
+              onlyMonth={timeFilter === TIME_FILTER_MONTH}
+              labelWidth={timeFilter === TIME_FILTER_MONTH && 142}
+              onChange={calendarOnChange}
+            />
 
             <button
-              className='normal_btn group rounded-xl px-1'
+              className='normal_btn group rounded-xl px-[6px]'
               onClick={nextDateOnClick}
             >
               <ChevronArrow styles='stroke-dark group-hover:stroke-primary' />

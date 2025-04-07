@@ -398,18 +398,13 @@ const ActionDrawer = ({
   const renderTimes = () => {
     if (gridData) {
       return (
-        <div>
-          <span className='flex gap-[2px]'>
-            <p className='text-sm'>Эхлэх цаг</p>
-            <span className='text-red-500 leading-snug mr-[2px]'>*</span>
-          </span>
-
+        <FormElement label='Эхлэх цаг'>
           <div className='w-full grid grid-cols-3'>
-            <p className='h-[34px] grid place-content-center border border-primary rounded-lg'>
+            <p className='cursor-pointer h-[34px] grid place-content-center bg-primary text-white rounded-lg'>
               {gridData.orderTime}
             </p>
           </div>
-        </div>
+        </FormElement>
       );
     }
 
@@ -449,7 +444,7 @@ const ActionDrawer = ({
         )}
       >
         <div className='flex flex-col gap-3 '>
-          {orderID && (
+          {watch('customerName') && (
             <FormElement label='Захиалагчийн нэр'>
               <input
                 className='w-full'
@@ -745,36 +740,38 @@ const ActionDrawer = ({
           )}
         </div>
 
-        <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 mt-8 mb-4.5'>
-          <b className='text-red-500'>Анхааруулга</b>
+        {orderID && type !== 'canceling' && (
+          <div className='bg-red-100 border border-red-400 rounded-xl p-4.5 mt-8'>
+            <b className='text-red-500'>Анхааруулга</b>
 
-          <span>
-            <p>Та захиалгыг өөрчлөхдөө итгэлтэй байна уу?</p>
+            <span>
+              <p>Та захиалгыг өөрчлөхдөө итгэлтэй байна уу?</p>
 
-            <ul className='flex flex-col gap-2 text-sm mt-2'>
-              <li>
-                Захиалагчийн хүсэлтээр эсвэл захиалагч зөвшөөрсний үндсэн дээр
-                захиалгыг өөрчилнө үү.
-              </li>
+              <ul className='flex flex-col gap-2 text-sm mt-2'>
+                <li>
+                  Захиалагчийн хүсэлтээр эсвэл захиалагч зөвшөөрсний үндсэн дээр
+                  захиалгыг өөрчилнө үү.
+                </li>
 
-              <li>
-                Захиалга өөрчилснөөс үүдэн гарах аливаа эрсдэлийг манай
-                байгууллага болон платформ хариуцахгүй болохыг анхаарна уу.
-              </li>
-            </ul>
-          </span>
-        </div>
+                <li>
+                  Захиалга өөрчилснөөс үүдэн гарах аливаа эрсдэлийг манай
+                  байгууллага болон платформ хариуцахгүй болохыг анхаарна уу.
+                </li>
+              </ul>
+            </span>
+          </div>
+        )}
 
         {type === 'canceling' ? (
           <button
-            className='normal_btn w-full bg-red-500 border-red-500 text-white hover:bg-red-500 hover:border-red-600 hover:text-white'
+            className='normal_btn w-full bg-red-500 border-red-500 text-white mt-4.5 hover:bg-red-500 hover:border-red-600 hover:text-white'
             type='submit'
           >
             Захиалга цуцлах
           </button>
         ) : (
           <button
-            className='w-full'
+            className='w-full mt-4.5'
             disabled={isLoading}
             type='submit'
           >

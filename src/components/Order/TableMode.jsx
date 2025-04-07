@@ -32,7 +32,7 @@ const TableMode = ({
   const actionsHandler = (type, data) => {
     switch (type) {
       case 'MEMO':
-        showMemoModal(data.id);
+        showMemoModal(data.id, 'order');
         break;
       case 'EDIT':
         showActionDrawer(data.id);

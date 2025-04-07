@@ -85,6 +85,7 @@ const GridCell = ({
 
   return (
     <GridItem
+      className='transition-all'
       style={{ border: 'none' }}
       isDayMode={isDayMode}
       {...item.position}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Calendar } from 'react-multi-date-picker';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
@@ -21,17 +21,37 @@ const MONTHS = [
   '12-р сар',
 ];
 const WEEK_DAYS = [
+  ['Ням', 'Ня'],
   ['Даваа', 'Да'],
   ['Мягмар', 'Мя'],
   ['Лхягва', 'Лх'],
   ['Пүрэв', 'Пү'],
   ['Баасан', 'Ба'],
   ['Бямба', 'Бя'],
-  ['Ням', 'Ня'],
 ];
 
-const TimexCalendar = ({ value, onlyMonth = false, onChange }) => {
+const TimexCalendar = ({
+  label,
+  value,
+  onlyMonth = false,
+  labelWidth,
+  onChange,
+}) => {
+  const containerRef = useRef(null);
+
+  const [openCalendar, setOpenCalendar] = useState(false);
   const [visibleToday, setVisibleToday] = useState(false);
+
+  const hangleClickOutside = useCallback((e) => {
+    if (containerRef.current && !containerRef.current.contains(e.target)) {
+      setOpenCalendar(false);
+    } else {
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('click', hangleClickOutside);
+  }, [hangleClickOutside]);
 
   const onChangeHandler = (date, todo) => {
     if (todo) {
@@ -39,73 +59,100 @@ const TimexCalendar = ({ value, onlyMonth = false, onChange }) => {
       const today = moment().format(dateFormats.WITHOUT_TIME);
 
       setVisibleToday(_date !== today);
-
       onChange(_date);
+
+      setOpenCalendar(false);
     }
   };
 
   return (
-    <div>
+    <div
+      ref={containerRef}
+      className='relative z-[11]'
+    >
       <button
-        className={[
-          'h-auto mx-auto mb-2',
-          visibleToday ? 'flex' : 'hidden',
-        ].join(' ')}
-        onClick={() => onChangeHandler(moment(), true)}
+        className='normal_btn w-52 text-dark rounded-xl'
+        style={{ width: labelWidth }}
+        onClick={() => setOpenCalendar(true)}
       >
-        Өнөөдөр
+        {label}
       </button>
 
-      <Calendar
-        className='only_calendar'
-        headerOrder={['YEAR_MONTH', 'LEFT_BUTTON', 'RIGHT_BUTTON']}
-        months={MONTHS}
-        weekDays={WEEK_DAYS}
-        monthYearSeparator=' '
-        onlyMonthPicker={onlyMonth}
-        format={dateFormats.WITHOUT_TIME}
-        value={moment(value).format(dateFormats.WITHOUT_TIME)}
-        onMonthChange={(date) => onChangeHandler(date, onlyMonth)}
-        onYearChange={(date) => onChangeHandler(date, onlyMonth)}
-        onChange={(date) => onChangeHandler(date, true)}
-        formatYear={(year) => (
-          <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
-            {year}
-            <span className='mt-[2px]'>
-              <ChevronArrow
-                styles='stroke-white'
-                rotate='down'
-              />
-            </span>
-          </div>
-        )}
-        formatMonth={(month) => (
-          <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
-            {month}
-            <span className='mt-[2px]'>
-              <ChevronArrow
-                styles='stroke-white'
-                rotate='down'
-              />
-            </span>
-          </div>
-        )}
-        renderButton={(direction, handleClick) => (
-          <button
-            className='normal_btn group rounded-xl px-1 ml-2'
-            onClick={handleClick}
-          >
-            {direction === 'right' ? (
-              <ChevronArrow styles='stroke-dark group-hover:stroke-primary' />
-            ) : (
-              <ChevronArrow
-                styles='stroke-dark group-hover:stroke-primary'
-                rotate='left'
-              />
+      <div
+        className={[
+          'absolute left-1/2  -translate-x-1/2 bg-white rounded-lg shadow-tooltip p-4 pb-1 mt-3',
+          openCalendar ? '' : 'hidden',
+        ].join(' ')}
+      >
+        <button
+          className={[
+            'h-auto mx-auto mb-2',
+            visibleToday ? 'flex' : 'hidden',
+          ].join(' ')}
+          onClick={() => onChangeHandler(moment(), true)}
+        >
+          Өнөөдөр
+        </button>
+
+        <span>
+          <Calendar
+            className='only_calendar'
+            headerOrder={['YEAR_MONTH', 'LEFT_BUTTON', 'RIGHT_BUTTON']}
+            months={MONTHS}
+            weekDays={WEEK_DAYS}
+            weekStartDayIndex={1}
+            monthYearSeparator=' '
+            onlyMonthPicker={onlyMonth}
+            format={dateFormats.WITHOUT_TIME}
+            value={moment(value).format(dateFormats.WITHOUT_TIME)}
+            onMonthChange={(date) => onChangeHandler(date, onlyMonth)}
+            onYearChange={(date) => onChangeHandler(date, onlyMonth)}
+            onChange={(date) => onChangeHandler(date, true)}
+            mapDays={({ date }) => {
+              const isWeekend = [0, 6].includes(date.weekDay.index);
+
+              return isWeekend && { className: 'weekend-day' };
+            }}
+            formatYear={(year) => (
+              <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
+                {year}
+                <span className='mt-[2px]'>
+                  <ChevronArrow
+                    styles='stroke-white'
+                    rotate='down'
+                  />
+                </span>
+              </div>
             )}
-          </button>
-        )}
-      />
+            formatMonth={(month) => (
+              <div className='click_effect w-fit flex bg-primary/75 text-white rounded-full px-2 py-1 hover:opacity-60'>
+                {month}
+                <span className='mt-[2px]'>
+                  <ChevronArrow
+                    styles='stroke-white'
+                    rotate='down'
+                  />
+                </span>
+              </div>
+            )}
+            renderButton={(direction, handleClick) => (
+              <button
+                className='normal_btn group rounded-xl px-[6px] ml-3'
+                onClick={handleClick}
+              >
+                {direction === 'right' ? (
+                  <ChevronArrow styles='stroke-dark group-hover:stroke-primary' />
+                ) : (
+                  <ChevronArrow
+                    styles='stroke-dark group-hover:stroke-primary'
+                    rotate='left'
+                  />
+                )}
+              </button>
+            )}
+          />
+        </span>
+      </div>
     </div>
   );
 };

@@ -1,4 +1,5 @@
 .rmdp-container {
+  user-select: none;
   width: 100%;
 }
 
@@ -7,8 +8,19 @@
   width: 100%;
 }
 
+.rmdp-disabled,
+.rmdp-day-hidden {
+  cursor: not-allowed !important;
+}
+
 .rmdp-week-day {
   color: var(--primary-color) !important;
+}
+
+.rmdp-day:not(.rmdp-disabled, .rmdp-day-hidden) .weekend-day,
+.rmdp-week-day:nth-child(6),
+.rmdp-week-day:nth-child(7) {
+  color: #ff8787 !important;
 }
 
 .rmdp-day.rmdp-today span {
@@ -27,6 +39,7 @@
 
 .rmdp-day.rmdp-selected span:not(.highlight) {
   background-color: var(--primary-color) !important;
+  color: white !important;
 }
 
 .rmdp-arrow-container {

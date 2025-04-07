@@ -201,6 +201,7 @@ const TimexDatePicker = ({
       onOpenPickNewDate={false}
       months={MONTHS}
       weekDays={WEEK_DAYS}
+      weekStartDayIndex={1}
       format={getFormat()}
       minDate={minDate && new Date(minDate).setHours(0, 0, 0, 0)}
       value={tempValue}
@@ -213,6 +214,11 @@ const TimexDatePicker = ({
       onChange={onChangeHandler}
       onOpen={() => setShouldCloseCalendar(false)}
       onClose={() => (withTime ? shouldCloseCalendar : true)}
+      mapDays={({ date }) => {
+        const isWeekend = [0, 6].includes(date.weekDay.index);
+
+        return isWeekend && { className: 'weekend-day' };
+      }}
       render={(renValue, openCalendar) => renderInput(renValue, openCalendar)}
       renderButton={(direction, handleClick) => (
         <button
