@@ -181,7 +181,9 @@ const MyInfo = ({ title }) => {
                   'normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md',
                   getUserStatus(true) ? 'pointer-events-none' : '',
                 ].join(' ')}
-                onClick={() => router.push('/register/verification')}
+                onClick={() =>
+                  router.push('/register/verification?from=my_info')
+                }
               >
                 <div className='w-full flex justify-between'>
                   <IdCardIcon />

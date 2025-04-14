@@ -10,22 +10,23 @@ export const USER_ROLES = {
 
 export const USER_STATUS = {
   register: 'STATUS_REGISTER',
+  file: 'STATUS_FILE',
+  fileCheck: 'STATUS_FILE_CHECK',
+  orgConfirm: 'STATUS_ORG_CONFIRM',
+
   firstLogin: 'STATUS_FIRST_LOGIN',
   contract: 'STATUS_CONTRACT',
   inactive: 'STATUS_INACTIVE',
   pending: 'STATUS_PENDING',
-  file: 'STATUS_FILE',
-  fileCheck: 'STATUS_FILE_CHECK',
-  orgConfirm: 'STATUS_ORG_CONFIRM',
   unpaid: 'STATUS_UNPAID',
 
-  /* ======== SETTINGS ======== */
+  /* ==== SETTINGS(start) ======== */
   info: 'STATUS_INFO',
   service: 'STATUS_SERVICE',
   employee: 'STATUS_EMPLOYEE',
   timetable: 'STATUS_TIMETABLE',
   order: 'STATUS_ORDER',
-  /* ======== SETTINGS ======== */
+  /* ==== SETTINGS(end) ========== */
 
   normal: 'STATUS_NORMAL',
 };

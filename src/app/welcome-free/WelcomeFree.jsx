@@ -35,7 +35,7 @@ const WelcomeFree = ({ title }) => {
 
       <div className='font-second w-full text-white'>
         <div className='h-screen md:h-auto flex items-end bg-[url("/images/welcome_promo_cover.svg")] md:bg-none bg-center bg-cover'>
-          <h1 className='w-[810px] xl:w-[1120px] bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text text-transparent text-5xl xl:text-[80px] leading-tight p-4.5 lg:p-12'>
+          <h1 className='w-[810px] xl:w-[1120px] bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text !text-transparent text-5xl xl:text-[80px] leading-tight p-4.5 lg:p-12'>
             {title}
           </h1>
         </div>

@@ -76,21 +76,21 @@
 /* ======== WEEKEND STYLES [start]================================= */
 .rmdp-week *:nth-child(6),
 .rmdp-week *:nth-child(7) {
-  background-color: rgba(108, 48, 237, 0.038) !important;
+  background-color: rgba(108, 48, 237, 0.038);
 }
 
 .rmdp-week:first-child *:nth-child(6) {
-  border-top-left-radius: 8px !important;
+  border-top-left-radius: 8px;
 }
 .rmdp-week:first-child *:nth-child(7) {
-  border-top-right-radius: 8px !important;
+  border-top-right-radius: 8px;
 }
 
 .rmdp-week:last-child *:nth-child(6) {
-  border-bottom-left-radius: 8px !important;
+  border-bottom-left-radius: 8px;
 }
 .rmdp-week:last-child *:nth-child(7) {
-  border-bottom-right-radius: 8px !important;
+  border-bottom-right-radius: 8px;
 }
 /* ======== WEEKEND STYLES [end]=================================== */
 

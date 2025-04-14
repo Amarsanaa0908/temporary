@@ -54,7 +54,7 @@ const OrgaInfo = ({ data, changeStep }) => {
       hasBranch,
     }).then((res) => {
       if (res.status) {
-        router.push('/register/verification');
+        router.replace('/register/verification');
         fetchUserStatus();
       } else {
         setIsLoading(false);

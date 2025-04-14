@@ -6,7 +6,7 @@ import { Notification } from '@/ui';
 const SMALL_MENU_KEY = 'SMALL_MENU';
 const TIP_EMPLOYEE_KEY = 'SEE_TIP_ADD_EMPLOYEE';
 
-export const unauthPages = [
+export const UNAUTH_PAGES = [
   '/',
   '/login',
   '/register',
@@ -27,14 +27,12 @@ export const createUUID = () => {
 
     return res.toString(16);
   });
-
-  // return crypto.randomUUID();
 };
 
 export const checkAuthPage = () => {
   const pathname = window.location.pathname;
 
-  if (getToken() || unauthPages.includes(pathname)) {
+  if (getToken() || UNAUTH_PAGES.includes(pathname)) {
     return true;
   } else {
     return false;

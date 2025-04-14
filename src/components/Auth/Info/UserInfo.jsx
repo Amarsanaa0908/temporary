@@ -57,7 +57,7 @@ const UserInfo = ({ changeStep }) => {
       hasBranch: false,
     }).then((res) => {
       if (res.status) {
-        router.push('/register/verification');
+        router.replace('/register/verification');
         fetchUserStatus();
       } else {
         setIsLoading(false);

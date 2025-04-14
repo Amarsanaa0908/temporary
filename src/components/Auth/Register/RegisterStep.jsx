@@ -91,7 +91,7 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
 
         <button
           className='w-full mt-4'
-          disabled={termsPer < 94}
+          disabled={termsPer < 99.9}
           onClick={allowTerms}
         >
           Зөвшөөрч байна
@@ -164,6 +164,7 @@ const RegisterStep = ({ setUserID, setPhone, changeStep }) => {
           <Link
             className='flex items-center text-primary hover:opacity-60'
             href='/login'
+            replace
           >
             Нэвтрэх
           </Link>

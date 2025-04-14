@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { USER_STATUS } from '@/lib/constants';
 import { apiList, callGet } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
@@ -8,22 +9,30 @@ import FileCheck from '@/components/Auth/Verification/FileCheck';
 import Documents from '@/components/Auth/Verification/Documents';
 
 const Verification = () => {
+  const searchParams = useSearchParams();
+  const fromAnotherPage = searchParams.get('from');
+
   const [status, setStatus] = useState('');
   const [isOrga, setIsOrga] = useState([]);
 
   useEffect(() => {
-    callGet(`${apiList.user}/status`).then((res) => {
-      const userStatus = res.data.status;
-      let newOrga = res.data.isOrg;
+    if (fromAnotherPage === 'my_info') {
+      setStatus(USER_STATUS.file);
+      setIsOrga(false);
+    } else {
+      callGet(`${apiList.user}/status`).then((res) => {
+        const userStatus = res.data.status;
+        let newOrga = res.data.isOrg;
 
-      if (newOrga === undefined) {
-        newOrga = false;
-      }
+        if (newOrga === undefined) {
+          newOrga = false;
+        }
 
-      setStatus(userStatus);
-      setIsOrga(newOrga);
-    });
-  }, []);
+        setStatus(userStatus);
+        setIsOrga(newOrga);
+      });
+    }
+  }, [fromAnotherPage]);
 
   const renderContent = () => {
     switch (status) {

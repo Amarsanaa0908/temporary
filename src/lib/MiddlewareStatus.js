@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMainContext } from '@/context/MainContext';
 import { USER_ROLES, USER_STATUS } from './constants';
-import { getToken, getUserRole } from './auth';
-import { checkAuthPage, unauthPages } from './helper';
+import { getUserRole } from './auth';
+import { checkAuthPage, UNAUTH_PAGES } from './helper';
 import { Modal } from '@/ui';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
@@ -18,27 +18,16 @@ const MiddlewareStatus = ({ children }) => {
 
   useEffect(() => {
     const isAuthPage = checkAuthPage();
-    const token = getToken();
-    const userRole = getUserRole();
 
     if (!isAuthPage) {
       router.push('/login');
-    } else if (
-      token &&
-      (pathname === '/login' ||
-        pathname === '/register' ||
-        pathname === '/reset-password')
-    ) {
-      router.push(
-        (userRole === USER_ROLES.super ? '/admin' : '') + '/dashboard'
-      );
     } else {
       setReload(false);
     }
   }, [userStatus, pathname]);
 
   const handleStatusActions = () => {
-    if (!unauthPages.includes(pathname)) {
+    if (!UNAUTH_PAGES.includes(pathname)) {
       switch (userStatus) {
         case USER_STATUS.firstLogin:
           Modal.warning({
@@ -54,6 +43,7 @@ const MiddlewareStatus = ({ children }) => {
         case USER_STATUS.unpaid:
           if (
             getUserRole() !== USER_ROLES.company &&
+            pathname !== '/register/verification' &&
             pathname !== '/payment' &&
             pathname !== '/my-info'
           ) {

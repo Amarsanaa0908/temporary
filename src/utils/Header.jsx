@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
+  PiFingerprint,
   PiPowerBold,
   PiSortAscendingBold,
   PiUserListBold,
 } from 'react-icons/pi';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getToken } from '@/lib/auth';
+import { UNAUTH_PAGES } from '@/lib/helper';
 import { PersonIcon } from './icons';
 import { useBaseContext } from '@/context/BaseContext';
 import { useMainContext } from '@/context/MainContext';
@@ -45,6 +47,74 @@ const Header = ({ onFreePromo }) => {
       widthFit: true,
       yesOnClick: destroyTokens,
     });
+  };
+
+  const renderAuthIcon = () => {
+    let nextURL = '';
+
+    switch (userStatus) {
+      case USER_STATUS.register:
+        nextURL = '/register/info';
+        break;
+
+      case USER_STATUS.file:
+      case USER_STATUS.fileCheck:
+        nextURL = '/register/verification';
+        break;
+
+      default:
+        nextURL = `${role === USER_ROLES.super ? '/admin' : ''}/dashboard`;
+    }
+
+    let authIcon = (
+      <Link
+        className='first_btn click_effect h-auto rounded-full p-1 hover:bg-primary hover:text-gray-300'
+        href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
+      >
+        <PersonIcon
+          size={26}
+          color='white'
+        />
+      </Link>
+    );
+
+    if (
+      userStatus === USER_STATUS.register ||
+      userStatus === USER_STATUS.file ||
+      userStatus === USER_STATUS.fileCheck
+    ) {
+      if (UNAUTH_PAGES.includes(pathname)) {
+        authIcon = (
+          <Tooltip
+            content='Бүртгэлээ үргэлжлүүлэх'
+            placement='right'
+          >
+            <button
+              className='first_btn h-auto rounded-full p-2 hover:bg-primary hover:text-gray-300'
+              onClick={() => router.push(nextURL)}
+            >
+              <PiFingerprint size={20} />
+            </button>
+          </Tooltip>
+        );
+      } else {
+        authIcon = (
+          <Tooltip
+            content='Системээс гарах'
+            placement='right'
+          >
+            <button
+              className='first_btn h-auto rounded-full p-[10px] hover:bg-primary hover:text-gray-300'
+              onClick={logoutHandler}
+            >
+              <PiPowerBold />
+            </button>
+          </Tooltip>
+        );
+      }
+    }
+
+    return authIcon;
   };
 
   return (
@@ -129,33 +199,7 @@ const Header = ({ onFreePromo }) => {
       </div>
 
       {token ? (
-        <>
-          {userStatus === USER_STATUS.register ||
-          userStatus === USER_STATUS.file ||
-          userStatus === USER_STATUS.fileCheck ? (
-            <Tooltip
-              content='Системээс гарах'
-              placement='right'
-            >
-              <button
-                className='first_btn h-auto rounded-full p-[10px] hover:bg-primary hover:text-gray-300'
-                onClick={logoutHandler}
-              >
-                <PiPowerBold />
-              </button>
-            </Tooltip>
-          ) : (
-            <Link
-              className='first_btn click_effect h-auto rounded-full p-1 hover:bg-primary hover:text-gray-300'
-              href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
-            >
-              <PersonIcon
-                size={26}
-                color='white'
-              />
-            </Link>
-          )}
-        </>
+        renderAuthIcon()
       ) : (
         <>
           {onFreePromo ? (

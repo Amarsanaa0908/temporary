@@ -87,7 +87,7 @@ const ConfirmPhone = ({ userID, phone }) => {
       code: values.code,
     }).then((res) => {
       if (res?.status) {
-        router.push('/login');
+        router.replace('/login');
       } else {
         setValue('code', '');
         setIsLoading(false);
