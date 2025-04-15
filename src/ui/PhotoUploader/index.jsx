@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createUUID } from '@/lib/helper';
 import { Modal, Photo } from '..';
 import CropperModal from './CropperModal';
-import { createUUID } from '@/lib/helper';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
@@ -114,6 +114,7 @@ const PhotoUploader = ({
 
   return (
     <div
+      key={createUUID()}
       id={id}
       className={[
         'w-fit flex flex-col items-center',

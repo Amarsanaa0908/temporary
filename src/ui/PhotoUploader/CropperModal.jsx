@@ -89,12 +89,12 @@ const CropperModal = ({
         const blob = dataURLToBlob(dataUrl);
 
         // Create a File from the Blob (you can specify the file name and type)
-        const file = new File([blob], 'cropped-image.png', {
+        const _file = new File([blob], 'cropped-image.png', {
           type: 'image/png',
         });
 
         setCropped(canvas.toDataURL());
-        getUploadedIMG(file);
+        getUploadedIMG(_file);
 
         onCancelHandler();
       }

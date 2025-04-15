@@ -41,7 +41,7 @@ export const RawModal = (props) => {
   const Wrapper = enableForm ? 'form' : 'div';
 
   const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
+    if (!isLoading && e.target === e.currentTarget) {
       closeHandler();
     }
   };

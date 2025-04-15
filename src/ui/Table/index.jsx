@@ -14,7 +14,6 @@ import Pagination from 'react-responsive-pagination';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { createUUID, getIfEmpty, getParamsTable } from '@/lib/helper';
-// import { ChevronArrow } from '@/utils/icons';
 import { callGetExcelInstance, callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
 import Filters from './Filters';
@@ -271,7 +270,7 @@ const Table = ({
 
       <div className='relative rounded-4.5'>
         {loading && (
-          <div className='absolute w-full h-full flex justify-center items-center rounded-4.5 bg-gray-400/20 backdrop-blur-[1px]'>
+          <div className='absolute z-10 w-full h-full flex justify-center items-center rounded-4.5 bg-gray-400/20 backdrop-blur-[1px]'>
             <span className='load_spinner w-6' />
           </div>
         )}
@@ -403,8 +402,6 @@ const Table = ({
                 total={totalPages}
                 onPageChange={setCurrentPage}
                 maxWidth={100}
-                // previousLabel={<ChevronArrow rotate='left' />}
-                // nextLabel={<ChevronArrow />}
                 previousLabel='Өмнөх'
                 nextLabel='Дараах'
               />
