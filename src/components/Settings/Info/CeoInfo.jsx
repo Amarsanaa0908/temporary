@@ -6,6 +6,8 @@ import { FiPlusCircle } from 'react-icons/fi';
 import { Photo } from '@/ui';
 import {
   CallingPhoneIcon,
+  DarkFacebookIcon,
+  DarkInstagramIcon,
   LinkIcon,
   LocationIcon,
   OfficeIcon,
@@ -14,11 +16,11 @@ import {
 } from '@/utils/icons';
 import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
-import EditOrgaInfo from '../Modals/Settings/EditOrgaInfo';
+import EditCeo from '../../Modals/Settings/Info/EditCeo';
 
-const SavedLocation = dynamic(() => import('../iMap/SavedLocation'));
+const SavedLocation = dynamic(() => import('../../iMap/SavedLocation'));
 
-const OrgaInfo = () => {
+const CeoInfo = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
@@ -62,7 +64,7 @@ const OrgaInfo = () => {
 
               <span>
                 <b>{getIfEmpty(data?.name)}</b>
-                <p>{getIfEmpty(data?.categoryName)}</p>
+                <p>{getIfEmpty(data?.position)}</p>
               </span>
             </div>
 
@@ -119,8 +121,13 @@ const OrgaInfo = () => {
                 {getIfEmpty(data?.webSite, true) ? (
                   <a
                     className='whitespace-nowrap overflow-hidden truncate'
-                    href={data.webSite}
+                    href={
+                      String(data.webSite).includes('http')
+                        ? data.webSite
+                        : `https://${data.webSite}`
+                    }
                     target='_blank'
+                    rel='noopener noreferrer'
                   >
                     {data.webSite}
                   </a>
@@ -138,6 +145,32 @@ const OrgaInfo = () => {
               </p>
             </span>
           </li>
+
+          {(data?.fbLink || data?.igLink) && (
+            <li className='flex gap-3'>
+              {data.fbLink && (
+                <a
+                  className='hover:opacity-60'
+                  href={data.fbLink}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  <DarkFacebookIcon size={38} />
+                </a>
+              )}
+
+              {data.igLink && (
+                <a
+                  className='hover:opacity-60'
+                  href={data.igLink}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  <DarkInstagramIcon size={38} />
+                </a>
+              )}
+            </li>
+          )}
 
           {data?.images?.length > 0 && (
             <li className='flex flex-col gap-3'>
@@ -191,7 +224,7 @@ const OrgaInfo = () => {
 
   return (
     <>
-      <EditOrgaInfo
+      <EditCeo
         data={data}
         open={openEdit}
         setOpen={setOpenEdit}
@@ -202,4 +235,4 @@ const OrgaInfo = () => {
   );
 };
 
-export default OrgaInfo;
+export default CeoInfo;

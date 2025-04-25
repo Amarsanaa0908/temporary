@@ -188,19 +188,19 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-20 h-screen py-5 pl-5',
+          'linear_effect hidden sm:block fixed top-0 z-20 h-screen py-5 pl-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >
         <nav className='relative h-full rounded-3xl shadow-[0_0_24px_0_#0E0E0E1F]'>
-          <div className='my_effect h-[50px] flex justify-between px-4 pt-3'>
+          <div className='linear_effect h-[50px] flex justify-between px-4 pt-3'>
             <Link
               className='flex items-center text-nowrap overflow-hidden hover:text-dark'
               href='/'
             >
               <span
                 className={[
-                  'my_effect flex justify-center mr-2',
+                  'linear_effect flex justify-center mr-2',
                   smallMenu ? ICON_MIN_WIDTH : '',
                 ].join(' ')}
               >
@@ -276,7 +276,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'group/menu my_effect w-full overflow-auto bg-white py-2 mt-1',
+              'group/menu linear_effect w-full overflow-auto bg-white py-2 mt-1',
               smallMenu
                 ? 'hover:w-[280px] rounded-r-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
                 : '',
@@ -293,7 +293,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'group/footer my_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
+              'group/footer linear_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
               showPackageChecker() ? 'h-[160px]' : 'h-[120px]',
               smallMenu
                 ? 'px-4 hover:w-[280px] hover:shadow-[0_0_24px_0_#0E0E0E1F] hover:rounded-tr-2xl'
@@ -314,7 +314,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               >
                 <span
                   className={[
-                    'my_effect flex justify-center',
+                    'linear_effect flex justify-center',
                     ICON_MIN_WIDTH,
                     smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                   ].join(' ')}
@@ -337,7 +337,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             >
               <span
                 className={[
-                  'my_effect flex justify-center',
+                  'linear_effect flex justify-center',
                   ICON_MIN_WIDTH,
                   smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                 ].join(' ')}
@@ -357,7 +357,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               <div className='flex items-center gap-2 text-sm rounded-lg hover:bg-white'>
                 <span
                   className={[
-                    'my_effect flex justify-center hover:opacity-65',
+                    'linear_effect flex justify-center hover:opacity-65',
                     smallMenu ? 'mr-4 group-hover/footer:mr-2' : '',
                   ].join(' ')}
                 >

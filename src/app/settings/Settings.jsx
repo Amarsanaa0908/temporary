@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 // import { useSearchParams } from 'next/navigation';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 import { Steps } from '@/ui';
 import {
   CalendarIcon,
@@ -10,11 +11,14 @@ import {
   TimeSettingsIcon,
   InfoIcon,
   ListOutline,
+  WorkBagIcon,
 } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { useMainContext } from '@/context/MainContext';
 import AdminLayout from '@/layouts/AdminLayout';
-import OrgaInfo from '@/components/Settings/OrgaInfo';
+import CeoInfo from '@/components/Settings/Info/CeoInfo';
+import OrgaInfo from '@/components/Settings/Info/OrgaInfo';
+import Career from '@/components/Settings/Career';
 import Services from '@/components/Settings/Services';
 import Employees from '@/components/Settings/Employees';
 import Timetable from '@/components/Settings/Timetable';
@@ -22,17 +26,18 @@ import TimeOrder from '@/components/Settings/TimeOrder';
 
 const Settings = ({ title }) => {
   const { userStatus } = useMainContext();
+  const IS_CEO = getUserRole() === USER_ROLES.individual;
 
   // const searchParams = useSearchParams();
   // const fromAnotherPage = searchParams.get('from');
 
   const [currentStep, setCurrentStep] = useState(0);
 
-  const initialSteps = [
+  let initialSteps = [
     {
       icon: (color) => <InfoIcon color={color} />,
-      title: 'Ажлын газар',
-      content: <OrgaInfo />,
+      title: IS_CEO ? 'Танилцуулга' : 'Ажлын газар',
+      content: IS_CEO ? <CeoInfo /> : <OrgaInfo />,
       isDone: false,
     },
     {
@@ -60,6 +65,22 @@ const Settings = ({ title }) => {
       isDone: false,
     },
   ];
+
+  if (IS_CEO) {
+    initialSteps.splice(2, 1);
+
+    initialSteps.splice(1, 0, {
+      icon: (color) => (
+        <WorkBagIcon
+          color={color}
+          size={22}
+        />
+      ),
+      title: 'Карьер мэдээлэл',
+      content: <Career />,
+      isDone: false,
+    });
+  }
 
   const [steps, setSteps] = useState(initialSteps);
   const [openedStep, setOpenedStep] = useState(0);

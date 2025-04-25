@@ -153,18 +153,13 @@ const Table = ({
     setPinnedColumns(_pinnedColumns);
   }, []);
 
-  const isPinnedColumn = (cell, side = 'right') => {
-    if (
-      cell?.id &&
-      (pinnedColumns.left.length > 0 || pinnedColumns.right.length > 0)
-    ) {
-      if (side === 'left' && pinnedColumns.left.includes(cell.id)) {
-        return 'sticky left-0 drop-shadow-tbl_right';
-      }
+  const isPinnedColumn = (cell) => {
+    if (cell?.id && pinnedColumns.left?.includes(cell.id)) {
+      return 'sticky left-0 drop-shadow-tbl_right border-l-0';
+    }
 
-      if (side === 'right' && pinnedColumns.right.includes(cell.id)) {
-        return 'sticky right-0 drop-shadow-tbl_left';
-      }
+    if (cell?.id && pinnedColumns.right?.includes(cell.id)) {
+      return 'sticky right-0 drop-shadow-tbl_left border-l-0';
     }
   };
 
@@ -289,10 +284,9 @@ const Table = ({
                     <th
                       key={createUUID()}
                       className={[
-                        'bg-[#e0d2fc] first-of-type:border-l-0 font-medium p-2',
-                        header.column.id === 'number' ? 'w-12 text-center' : '',
-                        isPinnedColumn(header.column, 'left'),
-                        isPinnedColumn(header.column) ?? 'border-l',
+                        'bg-[#e0d2fc] border-l first-of-type:border-l-0 font-medium p-2',
+                        `min-w-[${header.getSize()}px] w-[${header.getSize()}px]`,
+                        isPinnedColumn(header.column),
                       ].join(' ')}
                       colSpan={header.colSpan}
                     >
@@ -346,24 +340,14 @@ const Table = ({
               {TABLE.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
-                  className={[
-                    'group bg-white last-of-type:border-b-0',
-                    isPinnedColumn(row, 'left') ?? 'border-b',
-                    isPinnedColumn(row) ?? 'border-b',
-                  ].join(' ')}
+                  className='group bg-white border-b last-of-type:border-b-0'
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
                       className={[
-                        'text-nowrap first-of-type:border-l-0 p-2',
-                        cell.column.id === 'number' ? 'w-12 text-center' : '',
-                        isPinnedColumn(cell.column, 'left')
-                          ? `${isPinnedColumn(cell.column, 'left')} bg-white`
-                          : '',
-                        isPinnedColumn(cell.column)
-                          ? `${isPinnedColumn(cell.column)} bg-white`
-                          : 'border-l',
+                        'bg-white first:text-nowrap border-l first-of-type:border-l-0 p-2',
+                        isPinnedColumn(cell.column),
                         rowOnClick
                           ? 'cursor-pointer group-active:text-white group-hover:bg-[#e8e4f6]'
                           : 'cursor-default group-hover:bg-gray-100',

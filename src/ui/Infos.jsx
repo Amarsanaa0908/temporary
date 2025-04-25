@@ -25,8 +25,8 @@ export const InfoLabel = ({ label = '', noDot = false }) => {
 
 export const InfoData = ({ data, children }) => {
   return (
-    <p className='min-h-6 flex items-center bg-grey rounded-2xl px-[10px] py-1'>
+    <div className='min-h-6 flex items-center bg-grey rounded-2xl px-[10px] py-1'>
       {children ? children : getIfEmpty(data)}
-    </p>
+    </div>
   );
 };

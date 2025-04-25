@@ -75,7 +75,7 @@ const MobileSbar = ({
         {shownDrawer && (
           <div
             ref={drawerRef}
-            className='fixed top-0 z-20 w-screen h-screen bg-gray-300/60'
+            className='absolute top-0 z-20 w-screen h-screen bg-gray-300/60'
             onClick={closeOnClick}
           >
             <aside className='w-3/4 h-full overflow-auto bg-white shadow-md border-r'>

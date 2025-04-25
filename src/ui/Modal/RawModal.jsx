@@ -101,6 +101,7 @@ export const RawModal = (props) => {
               {noCloseIcon || (
                 <button
                   className='normal_btn group absolute right-0 h-auto p-1 rounded-full !outline-none'
+                  type='button'
                   onClick={closeHandler}
                 >
                   <CloseIcon styles='!fill-dark group-hover:!fill-red-500' />

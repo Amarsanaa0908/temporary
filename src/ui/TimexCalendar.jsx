@@ -33,9 +33,12 @@ const WEEK_DAYS = [
 const TimexCalendar = ({
   label,
   value,
+  leftPlacement = false,
   onlyMonth = false,
   labelWidth,
+  labelRound = 12,
   onChange,
+  nowOnClick,
 }) => {
   const containerRef = useRef(null);
 
@@ -53,6 +56,12 @@ const TimexCalendar = ({
     document.addEventListener('click', hangleClickOutside);
   }, [hangleClickOutside]);
 
+  useEffect(() => {
+    const today = moment().format(dateFormats.WITHOUT_TIME);
+
+    setVisibleToday(value !== today);
+  }, [value]);
+
   const onChangeHandler = (date, todo) => {
     if (todo) {
       const _date = date.format(dateFormats.WITHOUT_TIME);
@@ -65,14 +74,20 @@ const TimexCalendar = ({
     }
   };
 
+  const gotoNowOnClick = () => {
+    onChangeHandler(moment(), true);
+
+    nowOnClick && nowOnClick();
+  };
+
   return (
     <div
       ref={containerRef}
       className='relative z-[11]'
     >
       <button
-        className='normal_btn w-52 text-dark rounded-xl'
-        style={{ width: labelWidth }}
+        className='normal_btn w-52 h-auto text-dark py-1'
+        style={{ width: labelWidth, borderRadius: labelRound }}
         onClick={() => setOpenCalendar(true)}
       >
         {label}
@@ -80,7 +95,8 @@ const TimexCalendar = ({
 
       <div
         className={[
-          'absolute left-1/2  -translate-x-1/2 bg-white rounded-lg shadow-tooltip p-4 pb-1 mt-3',
+          'absolute bg-white rounded-lg shadow-tooltip p-4 pb-1 mt-3',
+          leftPlacement ? '' : 'left-1/2  -translate-x-1/2',
           openCalendar ? '' : 'hidden',
         ].join(' ')}
       >
@@ -89,9 +105,9 @@ const TimexCalendar = ({
             'h-auto mx-auto mb-2',
             visibleToday ? 'flex' : 'hidden',
           ].join(' ')}
-          onClick={() => onChangeHandler(moment(), true)}
+          onClick={gotoNowOnClick}
         >
-          Өнөөдөр
+          Одоогийн
         </button>
 
         <span>
@@ -105,8 +121,6 @@ const TimexCalendar = ({
             onlyMonthPicker={onlyMonth}
             format={dateFormats.WITHOUT_TIME}
             value={moment(value).format(dateFormats.WITHOUT_TIME)}
-            onMonthChange={(date) => onChangeHandler(date, onlyMonth)}
-            onYearChange={(date) => onChangeHandler(date, onlyMonth)}
             onChange={(date) => onChangeHandler(date, true)}
             mapDays={({ date }) => {
               const isWeekend = [0, 6].includes(date.weekDay.index);

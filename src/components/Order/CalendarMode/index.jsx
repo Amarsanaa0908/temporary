@@ -1,37 +1,28 @@
+import { useOrderContext } from '@/context/OrderContext';
 import OrdersByDay from './OrdersByDay';
 import OrdersByMonth from './OrdersByMonth';
 
-const CalendarMode = ({
-  planbySize,
-  isLoading,
-  employees,
-  orders,
-  startDate,
-  selectMonth,
-  timeFilter,
-  filterEmployees,
-  setIsLoading,
-  showMemoModal,
-}) => {
-  return timeFilter === '1month' ? (
-    <div className='px-4.5 pb-4.5'>
-      <OrdersByMonth
-        isLoading={isLoading}
-        selectMonth={selectMonth}
-        timeFilter={timeFilter}
-        filterEmployees={filterEmployees}
-      />
-    </div>
-  ) : (
+const CalendarMode = ({ isByWeek, ceoSelectedWeek, showMemoModal }) => {
+  const { isCEO, timeFilter } = useOrderContext();
+
+  const calendarMode = (
     <OrdersByDay
-      isLoading={isLoading}
-      planbySize={planbySize}
-      employees={employees}
-      orders={orders}
-      startDate={startDate}
-      setIsLoading={setIsLoading}
+      isByWeek={isByWeek}
+      ceoSelectedWeek={ceoSelectedWeek}
       showMemoModal={showMemoModal}
     />
+  );
+
+  if (isCEO) {
+    return calendarMode;
+  }
+
+  return timeFilter === '1month' ? (
+    <div className='px-4.5 pb-4.5'>
+      <OrdersByMonth />
+    </div>
+  ) : (
+    calendarMode
   );
 };
 

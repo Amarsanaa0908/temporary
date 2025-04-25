@@ -6,6 +6,7 @@ import { Tooltip } from '@/ui';
 import { dataType, dateFormats } from '@/lib/constants';
 import { createUUID, formatAmount, getIfEmpty } from '@/lib/helper';
 import { BinIcon, SettingsIcon } from '@/utils/icons';
+import { get } from 'react-hook-form';
 
 const getStatus = (value) => {
   let _status = value;
@@ -180,13 +181,16 @@ export const GetColumns = ({
       {
         accessorKey: 'number',
         header: '№',
+        size: 48,
         pinningSide: 'left',
         enableColumnFilter: false,
+        cell: ({ getValue }) => <center>{getValue()}</center>,
       },
       ..._columns,
       {
         accessorKey: 'action',
         header: actionHeader,
+        size: 100,
         pinningSide: 'right',
         enableColumnFilter: false,
         cell: ({ row: { original: data } }) => {

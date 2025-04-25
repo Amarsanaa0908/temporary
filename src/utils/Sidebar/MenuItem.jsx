@@ -100,7 +100,7 @@ const MenuItem = ({
           ) : (
             <span
               className={[
-                'my_effect flex justify-center',
+                'linear_effect flex justify-center',
                 ICON_MIN_WIDTH,
                 smallMenu ? 'mr-4 group-hover/menu:mr-0' : '',
               ].join(' ')}
@@ -129,7 +129,7 @@ const MenuItem = ({
       {subMenu.length > 0 && (
         <div
           className={[
-            'my_effect w-full flex-col gap-1 rounded-b-xl bg-zinc-100/60 pt-1 pb-2 pl-8',
+            'linear_effect w-full flex-col gap-1 rounded-b-xl bg-zinc-100/60 pt-1 pb-2 pl-8',
             isOpenMenu
               ? `${smallMenu ? 'hidden group-hover/menu:flex' : 'flex'}`
               : 'hidden',

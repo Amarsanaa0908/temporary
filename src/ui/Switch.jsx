@@ -17,7 +17,7 @@ const Switch = ({ checked, onChange }) => {
   return (
     <div
       className={[
-        'my_effect cursor-pointer min-w-[52px] w-[52px] h-[26px] flex items-center rounded-full px-1',
+        'linear_effect cursor-pointer min-w-[52px] w-[52px] h-[26px] flex items-center rounded-full px-1',
         isON ? 'justify-end bg-primary' : 'justify-start bg-gray-300',
       ].join(' ')}
       onClick={onChangeHandler}

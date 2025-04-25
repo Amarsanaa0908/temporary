@@ -62,7 +62,7 @@ const schema = Yup.object({
   imap_location: Yup.object().required('Байршилаа оруулна уу'),
 });
 
-const EditOrgaInfo = ({ data, open, setOpen }) => {
+const EditOrga = ({ data, open, setOpen }) => {
   const { setReload, fetchUserStatus } = useMainContext();
 
   const [logo, setLogo] = useState('');
@@ -716,4 +716,4 @@ const EditOrgaInfo = ({ data, open, setOpen }) => {
   );
 };
 
-export default EditOrgaInfo;
+export default EditOrga;

@@ -1,3 +1,4 @@
+import moment from 'moment';
 import { apiList, callGet } from '@/axios/api';
 import { filterActions } from './constants';
 import { getToken } from './auth';
@@ -11,6 +12,7 @@ export const UNAUTH_PAGES = [
   '/login',
   '/register',
   '/reset-password',
+  '/profile',
   '/dan',
   '/welcome-free',
   '/welcome-free/info',
@@ -219,6 +221,37 @@ export const weekToMGL = ({ day, isShort = false }) => {
     default:
       return '';
   }
+};
+
+export const generatePlanbyWeeks = (date) => {
+  const _date = moment(date);
+  const daysInMonth = moment(date).daysInMonth();
+
+  const weeks = {};
+  const intervals = {};
+
+  let weekIndex = 1;
+
+  /* daysInMonth хүртэл явж, 7 хоногийн дараалал бүрдүүлнэ */
+  for (let day = 0; day < daysInMonth; day += 7) {
+    const weekDays = []; // 7 хоногийн өдөр (дугаар) хадгалах массив
+
+    /* 7 хоногт байх өдөр бүрийг нэмж, "day + i" нь тухайн 7 хоногийн өдөр */
+    for (let i = 0; i < 7 && day + i < daysInMonth; i++) {
+      weekDays.push(String(day + i + 1).padStart(2, '0')); // хоногийн дугаар
+    }
+
+    const weekStart = _date.clone().set({ date: 1 }).add(day, 'days');
+    const weekEnd = weekStart.clone().add(weekDays.length - 1, 'days');
+
+    weeks[weekIndex] = weekDays;
+    intervals[weekIndex] =
+      weekStart.format('MM/DD') + ' ~ ' + weekEnd.format('MM/DD');
+
+    weekIndex++;
+  }
+
+  return { weeks, intervals };
 };
 
 const getCalendarNormalAPI = (mainAPI, defaultFilter, onTable) => {

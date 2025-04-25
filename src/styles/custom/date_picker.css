@@ -1,3 +1,10 @@
+.rmdp_only_month .rmdp-day {
+  height: unset !important;
+}
+.rmdp_only_month .rmdp-day span {
+  position: unset !important;
+}
+
 .rmdp-container {
   user-select: none;
   width: 100%;

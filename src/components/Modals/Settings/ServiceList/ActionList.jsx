@@ -8,6 +8,8 @@ import { formatAmount } from '@/lib/helper';
 import { FormElement, InputAddon, Modal, Select, Switch, Textarea } from '@/ui';
 import { apiList, callGet, callPost, callPut } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
+import { USER_ROLES } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 
 const schema = (subCateList, typeList, isTypeOther, isPrePayment) =>
   Yup.object({
@@ -31,6 +33,8 @@ const schema = (subCateList, typeList, isTypeOther, isPrePayment) =>
 
 const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
   const { fetchUserStatus } = useMainContext();
+
+  const IS_CEO = getUserRole() === USER_ROLES.individual;
 
   const [categoryList, setCategoryList] = useState([]);
   const [subCateList, setSubCateList] = useState([]);
@@ -221,14 +225,25 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
         setIsLoading(false);
       });
     } else {
-      callPost(`${apiList.service}/`, DATA).then((res) => {
-        if (res?.status) {
-          fetchUserStatus();
-          onClose();
-        }
+      if (IS_CEO) {
+        callPost(`${apiList.ceo}/service`, DATA).then((res) => {
+          if (res?.status) {
+            fetchUserStatus();
+            onClose();
+          }
 
-        setIsLoading(false);
-      });
+          setIsLoading(false);
+        });
+      } else {
+        callPost(`${apiList.service}/`, DATA).then((res) => {
+          if (res?.status) {
+            fetchUserStatus();
+            onClose();
+          }
+
+          setIsLoading(false);
+        });
+      }
     }
   };
 
