@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { USER_STATUS } from '@/lib/constants';
 import { createUUID } from '@/lib/helper';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
-const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
+const ActionTimes = ({ isCEO, employeeID, open, setIsLoading, setOpen }) => {
   const { fetchUserStatus } = useMainContext();
 
   const [weekdays, setWeekdays] = useState([]);
@@ -243,10 +244,16 @@ const ActionTimes = ({ employeeID, open, setIsLoading, setOpen }) => {
             endTime,
             lunchStartTime,
             lunchEndTime,
+            isCeo: isCEO ? true : false,
           },
           idx !== 0
         ).then((res) => {
           if (res?.status) {
+            if (isCEO) {
+              localStorage.setItem('CEO_STATUS', USER_STATUS.order);
+              window.location.reload();
+            }
+
             fetchUserStatus();
             onClose();
           }

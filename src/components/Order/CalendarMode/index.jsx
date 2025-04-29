@@ -2,7 +2,12 @@ import { useOrderContext } from '@/context/OrderContext';
 import OrdersByDay from './OrdersByDay';
 import OrdersByMonth from './OrdersByMonth';
 
-const CalendarMode = ({ isByWeek, ceoSelectedWeek, showMemoModal }) => {
+const CalendarMode = ({
+  isByWeek,
+  ceoSelectedWeek,
+  showMemoModal,
+  showAddCeoMeet,
+}) => {
   const { isCEO, timeFilter } = useOrderContext();
 
   const calendarMode = (
@@ -10,6 +15,7 @@ const CalendarMode = ({ isByWeek, ceoSelectedWeek, showMemoModal }) => {
       isByWeek={isByWeek}
       ceoSelectedWeek={ceoSelectedWeek}
       showMemoModal={showMemoModal}
+      showAddCeoMeet={showAddCeoMeet}
     />
   );
 

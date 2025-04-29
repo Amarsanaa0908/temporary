@@ -53,6 +53,8 @@ export { default as DownloadIcon } from './Download';
 export { default as QrCodeIcon } from './QrCode';
 export { default as DarkFacebookIcon } from './DarkFacebook';
 export { default as DarkInstagramIcon } from './DarkInstagram';
+export { default as DarkTwitterIcon } from './DarkTwitter';
+export { default as DarkLinkedinIcon } from './DarkLinkedin';
 
 export { default as PersonIcon } from './Person';
 export { default as InfinityIcon } from './Infinity';

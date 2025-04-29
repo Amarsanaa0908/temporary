@@ -6,13 +6,14 @@ import { SiFacebook, SiInstagram, SiLinkedin, SiX } from 'react-icons/si';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { createUUID, getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty, phoneOnChange } from '@/lib/helper';
 import {
   facebookRegex,
   instagramRegex,
   onlyNumberRegex,
   webRegex,
 } from '@/lib/regex';
+
 import {
   FormElement,
   InputAddon,
@@ -21,38 +22,37 @@ import {
   Select,
   Textarea,
 } from '@/ui';
+import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
+import { LinkIcon } from '@/utils/icons';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
-import { LinkIcon } from '@/utils/icons';
 
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
   profile: Yup.string().required('Зурагаа оруулна уу'),
-  firstname: Yup.string().required('Овогоо оруулна уу'),
-  lastname: Yup.string().required('Нэрээ оруулна уу'),
   phoneNumber: Yup.string()
     .required('Ажлын утсаа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
-  position: Yup.string().required('Мэргэжилээ оруулна уу'),
+  profession: Yup.string().required('Мэргэжилээ оруулна уу'),
   introduction: Yup.string(),
   webSite: Yup.string()
     .notRequired()
     .transform((val) => val || null)
     .matches(webRegex.regex, webRegex.msg),
-  lnLink: Yup.string()
+  linkedIn: Yup.string()
     .notRequired()
     .transform((val) => val || null)
     .matches(webRegex.regex, webRegex.msg),
-  trLink: Yup.string()
+  twitter: Yup.string()
     .notRequired()
     .transform((val) => val || null)
     .matches(webRegex.regex, webRegex.msg),
-  fbLink: Yup.string()
+  facebook: Yup.string()
     .notRequired()
     .transform((val) => val || null)
     .matches(facebookRegex.regex, facebookRegex.msg),
-  igLink: Yup.string()
+  instagram: Yup.string()
     .notRequired()
     .transform((val) => val || null)
     .matches(instagramRegex.regex, instagramRegex.msg),
@@ -65,9 +65,11 @@ const schema = Yup.object({
 });
 
 const EditCeo = ({ data, open, setOpen }) => {
-  const { setReload, fetchUserStatus } = useMainContext();
+  const { userInfo, setReload, fetchUserStatus } = useMainContext();
 
   const [profile, setProfile] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [aimagList, setAimagList] = useState([]);
   const [changedAimag, setChangedAimag] = useState(false);
   const [duuregList, setDuuregList] = useState([]);
@@ -107,7 +109,7 @@ const EditCeo = ({ data, open, setOpen }) => {
   const getDataHandler = useCallback(async () => {
     const getListValue = (value, list) => {
       if (value && list?.length > 0) {
-        const find = list.find((item) => item.label === value);
+        const find = list.find((item) => item.value === value);
 
         return find ? find.value : null;
       }
@@ -185,6 +187,9 @@ const EditCeo = ({ data, open, setOpen }) => {
 
   useEffect(() => {
     if (open) {
+      setFirstName(userInfo?.firstName);
+      setLastName(userInfo?.lastName);
+
       getDataHandler();
     }
   }, [open, getDataHandler]);
@@ -249,8 +254,6 @@ const EditCeo = ({ data, open, setOpen }) => {
   };
 
   const saveOnSubmit = () => {
-    // setReload(true);
-
     const formData = new FormData();
 
     const _phone = getValues('phoneNumber') ? getValues('phoneNumber') : '';
@@ -259,16 +262,14 @@ const EditCeo = ({ data, open, setOpen }) => {
     const _detail = getValues('detail') ? getValues('detail') : '';
 
     formData.append('profile', getValues('profile'));
-    formData.append('firstname', getValues('firstname'));
-    formData.append('lastname', getValues('lastname'));
     formData.append('phoneNumber', _phone);
-    formData.append('position', getValues('position'));
+    formData.append('profession', getValues('profession'));
     formData.append('introduction', _intro);
     formData.append('webSite', _web);
-    formData.append('lnLink', getValues('lnLink'));
-    formData.append('trLink', getValues('trLink'));
-    formData.append('fbLink', getValues('fbLink'));
-    formData.append('igLink', getValues('igLink'));
+    formData.append('linkedIn', getValues('linkedIn'));
+    formData.append('twitter', getValues('twitter'));
+    formData.append('facebook', getValues('facebook'));
+    formData.append('instagram', getValues('instagram'));
     formData.append('aimag', getValues('aimag'));
     formData.append('soumDuureg', getValues('soumDuureg'));
     formData.append('bagKhoroo', getValues('bagKhoroo'));
@@ -277,24 +278,31 @@ const EditCeo = ({ data, open, setOpen }) => {
     formData.append('latitude', getValues('imap_location').lt);
     formData.append('longitude', getValues('imap_location').lng);
 
-    // if (data) {
-    //   callPatch(`${apiList.info}/`, formData).then((res) => {
-    //     if (res?.status) {
-    //       onClose();
-    //     }
+    setReload(true);
 
-    //     setReload(false);
-    //   });
-    // } else {
-    //   callPost(`${apiList.info}/`, formData).then((res) => {
-    //     if (res?.status) {
-    //       fetchUserStatus();
-    //       onClose();
-    //     }
+    if (data) {
+      callPatch(`${apiList.ceo}/info`, formData).then((res) => {
+        if (res?.status) {
+          localStorage.setItem('CEO_STATUS', 'CAREER');
 
-    //     setReload(false);
-    //   });
-    // }
+          fetchUserStatus();
+          onClose();
+        }
+
+        setReload(false);
+      });
+    } else {
+      callPost(`${apiList.ceo}/info`, formData).then((res) => {
+        if (res?.status) {
+          localStorage.setItem('CEO_STATUS', 'CAREER');
+
+          fetchUserStatus();
+          onClose();
+        }
+
+        setReload(false);
+      });
+    }
   };
 
   return (
@@ -346,47 +354,19 @@ const EditCeo = ({ data, open, setOpen }) => {
       <div className='flex flex-col gap-3'>
         <b className='text-primary -mb-2'>Үндсэн мэдээлэл</b>
 
-        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
-          <FormElement
-            label='Овог'
-            message={errors.lastname?.message}
-          >
-            <Controller
-              name='lastname'
-              control={control}
-              defaultValue={watch('lastname') ?? ''}
-              render={({ field }) => (
-                <input
-                  className={[
-                    'w-full',
-                    errors.lastname ? 'alert_input' : '',
-                  ].join(' ')}
-                  {...field}
-                />
-              )}
-            />
-          </FormElement>
+        <Infos>
+          <InfoRow>
+            <InfoCol>
+              <InfoLabel label='Овог' />
+              <InfoData data={lastName} />
+            </InfoCol>
 
-          <FormElement
-            label='Нэр'
-            message={errors.firstname?.message}
-          >
-            <Controller
-              name='firstname'
-              control={control}
-              defaultValue={watch('firstname') ?? ''}
-              render={({ field }) => (
-                <input
-                  className={[
-                    'w-full',
-                    errors.firstname ? 'alert_input' : '',
-                  ].join(' ')}
-                  {...field}
-                />
-              )}
-            />
-          </FormElement>
-        </span>
+            <InfoCol>
+              <InfoLabel label='Нэр' />
+              <InfoData data={firstName} />
+            </InfoCol>
+          </InfoRow>
+        </Infos>
 
         <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
@@ -397,13 +377,14 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='phoneNumber'
               control={control}
               defaultValue={watch('phoneNumber') ?? ''}
-              render={({ field }) => (
+              render={({ field: { onChange, value } }) => (
                 <input
                   className={[
                     'w-full',
                     errors.phoneNumber ? 'alert_input' : '',
                   ].join(' ')}
-                  {...field}
+                  value={value}
+                  onChange={(e) => phoneOnChange(e, onChange)}
                 />
               )}
             />
@@ -411,19 +392,18 @@ const EditCeo = ({ data, open, setOpen }) => {
 
           <FormElement
             label='Мэргэжил'
-            message={errors.position?.message}
+            message={errors.profession?.message}
           >
             <Controller
-              name='position'
+              name='profession'
               control={control}
-              defaultValue={watch('position') ?? ''}
+              defaultValue={watch('profession') ?? ''}
               render={({ field }) => (
                 <input
                   className={[
                     'w-full',
-                    errors.position ? 'alert_input' : '',
+                    errors.profession ? 'alert_input' : '',
                   ].join(' ')}
-                  type='number'
                   {...field}
                 />
               )}
@@ -476,13 +456,13 @@ const EditCeo = ({ data, open, setOpen }) => {
 
           <FormElement
             label='Linkedin линк'
-            message={errors.lnLink?.message}
+            message={errors.linkedIn?.message}
             hideAsterisk
           >
             <Controller
-              name='lnLink'
+              name='linkedIn'
               control={control}
-              defaultValue={watch('lnLink') ?? ''}
+              defaultValue={watch('linkedIn') ?? ''}
               render={({ field: { onChange, value } }) => (
                 <InputAddon
                   before={
@@ -492,7 +472,7 @@ const EditCeo = ({ data, open, setOpen }) => {
                     />
                   }
                   value={value}
-                  alert={errors.fbLink}
+                  alert={errors.facebook}
                   onChange={onChange}
                 />
               )}
@@ -503,18 +483,18 @@ const EditCeo = ({ data, open, setOpen }) => {
         <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
             label='Twitter линк'
-            message={errors.trLink?.message}
+            message={errors.twitter?.message}
             hideAsterisk
           >
             <Controller
-              name='trLink'
+              name='twitter'
               control={control}
-              defaultValue={watch('trLink') ?? ''}
+              defaultValue={watch('twitter') ?? ''}
               render={({ field: { onChange, value } }) => (
                 <InputAddon
                   before={<SiX size={16} />}
                   value={value}
-                  alert={errors.trLink}
+                  alert={errors.twitter}
                   onChange={onChange}
                 />
               )}
@@ -523,13 +503,13 @@ const EditCeo = ({ data, open, setOpen }) => {
 
           <FormElement
             label='Facebook линк'
-            message={errors.fbLink?.message}
+            message={errors.facebook?.message}
             hideAsterisk
           >
             <Controller
-              name='fbLink'
+              name='facebook'
               control={control}
-              defaultValue={watch('fbLink') ?? ''}
+              defaultValue={watch('facebook') ?? ''}
               render={({ field: { onChange, value } }) => (
                 <InputAddon
                   before={
@@ -539,7 +519,7 @@ const EditCeo = ({ data, open, setOpen }) => {
                     />
                   }
                   value={value}
-                  alert={errors.fbLink}
+                  alert={errors.facebook}
                   onChange={onChange}
                 />
               )}
@@ -550,13 +530,13 @@ const EditCeo = ({ data, open, setOpen }) => {
         <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
             label='Instagram линк'
-            message={errors.igLink?.message}
+            message={errors.instagram?.message}
             hideAsterisk
           >
             <Controller
-              name='igLink'
+              name='instagram'
               control={control}
-              defaultValue={watch('igLink') ?? ''}
+              defaultValue={watch('instagram') ?? ''}
               render={({ field: { onChange, value } }) => (
                 <InputAddon
                   before={
@@ -566,7 +546,7 @@ const EditCeo = ({ data, open, setOpen }) => {
                     />
                   }
                   value={value}
-                  alert={errors.igLink}
+                  alert={errors.instagram}
                   onChange={onChange}
                 />
               )}

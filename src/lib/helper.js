@@ -41,6 +41,18 @@ export const checkAuthPage = () => {
   }
 };
 
+export const phoneOnChange = (e, onChange) => {
+  let newValue = e.target.value;
+
+  newValue = newValue.replace(/\D/g, '');
+
+  if (String(newValue).length <= 8) {
+    e.target.value = newValue;
+
+    onChange(e);
+  }
+};
+
 export const copyClipboard = (value) => {
   navigator.clipboard.writeText(value);
   Notification.success({ title: 'Амжилттай хуулагдлаа' });

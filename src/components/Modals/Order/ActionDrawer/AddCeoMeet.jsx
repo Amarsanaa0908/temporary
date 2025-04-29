@@ -5,32 +5,30 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import moment from 'moment';
-import { dateFormats } from '@/lib/constants';
 import { onlyNumberRegex } from '@/lib/regex';
-import { DatePicker, Drawer, FormElement, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
+import { DatePicker, Drawer, FormElement, Notification, Select } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import { apiList, callGet, callPost } from '@/axios/api';
-import TimesRow from './ActionDrawer/TimesRow';
+import TimesRow from './TimesRow';
 
 const schema = Yup.object({
   phoneNumber: Yup.string()
     .required('Захиалагчийн утасаа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
-  // services: Yup.lazy((value) =>
-  //   Array.isArray(value)
-  //     ? Yup.array()
-  //         .min(1, 'Ядаж нэг үйлчилгээг сонгоно уу')
-  //         .required('Үйлчилгээгээ сонгоно уу')
-  //     : Yup.string().required('Үйлчилгээгээ сонгоно уу')
-  // ),
+  serviceId: Yup.lazy((value) =>
+    Array.isArray(value)
+      ? Yup.array()
+          .min(1, 'Ядаж нэг үйлчилгээг сонгоно уу')
+          .required('Үйлчилгээгээ сонгоно уу')
+      : Yup.string().required('Үйлчилгээгээ сонгоно уу')
+  ),
   startDate: Yup.string().required('Захиалгын огноогоо сонгоно уу'),
-  // orderTime: Yup.string().required('Эхлэх цагаа сонгоно уу'),
+  orderTime: Yup.string().required('Эхлэх цагаа сонгоно уу'),
 });
 
-const AddCeoOrder = ({ open, onClose }) => {
-  const { userInfo } = useMainContext();
-  const { isLoading, orderID, setIsLoading } = useOrderContext();
+const AddCeoMeet = ({ open, onClose }) => {
+  const { isLoading, orderID, planbyCellData, setIsLoading } =
+    useOrderContext();
 
   const [userID, setUserID] = useState('');
   const [services, setServices] = useState([]);
@@ -50,25 +48,37 @@ const AddCeoOrder = ({ open, onClose }) => {
 
   useEffect(() => {
     if (open) {
-      const { userId } = userInfo;
+      callGet(`${apiList.ceo}/employee`).then((res) => {
+        if (res?.status) {
+          const user_id = res.data;
+          setUserID(user_id);
 
-      setUserID(userId);
+          callGet(
+            `${apiList.service}/employee?filters=[["employeeId","${user_id}"]]`
+          ).then((res) => {
+            if (res?.items?.length > 0) {
+              const { items } = res;
+              const _options = items.map((item) => ({
+                value: item.id,
+                label: item.name,
+              }));
 
-      callGet(
-        `${apiList.service}/employee?filters=[["employeeId","${userId}"]]`
-      ).then((res) => {
-        if (res?.items?.length > 0) {
-          const { items } = res;
-          const _options = items.map((item) => ({
-            value: item.id,
-            label: item.name,
-          }));
+              setServices(_options);
+            }
+          });
+        } else {
+          console.error('User not found');
 
-          setServices(_options);
+          Notification.error({ desc: 'Та дахин оролдоно уу!' });
+          onCloseHandler();
         }
       });
+
+      if (planbyCellData) {
+        reset(planbyCellData);
+      }
     }
-  }, [open, userInfo]);
+  }, [open, planbyCellData]);
 
   const chooseTimeHandler = (value) => {
     setValue('orderTime', value);
@@ -84,7 +94,7 @@ const AddCeoOrder = ({ open, onClose }) => {
     const DATA = {
       ...values,
       startDate: moment(new Date(values.startDate)).format(
-        dateFormats.WITHOUT_TIME
+        `YYYY-MM-DD ${values.orderTime}`
       ),
     };
 
@@ -97,6 +107,37 @@ const AddCeoOrder = ({ open, onClose }) => {
 
       setIsLoading(false);
     });
+  };
+
+  const renderTimes = () => {
+    if (planbyCellData) {
+      return (
+        <FormElement label='Эхлэх цаг'>
+          <div className='w-full grid grid-cols-3'>
+            <p className='cursor-pointer h-[34px] grid place-content-center bg-primary text-white rounded-lg'>
+              {planbyCellData.orderTime}
+            </p>
+          </div>
+        </FormElement>
+      );
+    }
+
+    if (userID && watch('serviceId') && watch('startDate')) {
+      return (
+        <TimesRow
+          orderID={orderID}
+          employeeID={userID}
+          services={[getValues('serviceId')]}
+          startDate={getValues('startDate')}
+          selectedTime={getValues('orderTime')}
+          control={control}
+          watch={watch}
+          errors={errors}
+          setError={setError}
+          chooseTimeHandler={chooseTimeHandler}
+        />
+      );
+    }
   };
 
   return (
@@ -133,33 +174,22 @@ const AddCeoOrder = ({ open, onClose }) => {
 
         <FormElement
           label='Үйлчилгээ'
-          message={errors.services?.message}
+          message={errors.serviceId?.message}
         >
           <Controller
-            name='services'
+            name='serviceId'
             control={control}
-            defaultValue={watch('services')}
-            render={({ field: { onChange, value } }) => {
-              const getValue = (values) =>
-                values?.length > 0
-                  ? services.filter((service) => values.includes(service.value))
-                  : [];
-
-              const getObjValue = (selected) =>
-                selected.map((item) => item.value);
-
-              return (
-                <span className='w-full'>
-                  <Select
-                    options={services}
-                    value={getValue(value)}
-                    alert={errors.services}
-                    multiple
-                    onChange={(sel) => onChange(getObjValue(sel))}
-                  />
-                </span>
-              );
-            }}
+            defaultValue={watch('serviceId')}
+            render={({ field: { onChange, value } }) => (
+              <span className='w-full'>
+                <Select
+                  options={services}
+                  value={value}
+                  alert={errors.serviceId}
+                  onChange={(sel) => onChange(sel && sel.value)}
+                />
+              </span>
+            )}
           />
         </FormElement>
 
@@ -182,20 +212,7 @@ const AddCeoOrder = ({ open, onClose }) => {
           />
         </FormElement>
 
-        {userID && watch('services') && watch('startDate') && (
-          <TimesRow
-            orderID={orderID}
-            employeeID={userID}
-            services={getValues('services')}
-            startDate={getValues('startDate')}
-            selectedTime={getValues('orderTime')}
-            control={control}
-            watch={watch}
-            errors={errors}
-            setError={setError}
-            chooseTimeHandler={chooseTimeHandler}
-          />
-        )}
+        {renderTimes()}
 
         <button
           className='w-full mt-2'
@@ -215,4 +232,4 @@ const AddCeoOrder = ({ open, onClose }) => {
   );
 };
 
-export default AddCeoOrder;
+export default AddCeoMeet;

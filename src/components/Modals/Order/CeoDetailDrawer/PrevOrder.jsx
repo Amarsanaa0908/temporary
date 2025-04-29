@@ -1,11 +1,13 @@
-import { formatAmount } from '@/lib/helper';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
+import { formatAmount, getIfEmpty } from '@/lib/helper';
 import { CalendarIcon, TimeIcon, WalletPackageIcon } from '@/utils/icons';
 import Box from '@/utils/Box';
 
-const PrevOrder = () => {
+const PrevOrder = ({ data }) => {
   return (
     <div className='flex flex-col gap-2 text-gray-500'>
-      <b>Хууль зүйн зөвлөгөө</b>
+      <b>{getIfEmpty(data?.lastServiceName, true)}</b>
 
       <Box noDivider>
         <ul className='flex flex-col gap-4.5'>
@@ -15,7 +17,11 @@ const PrevOrder = () => {
             </span>
 
             <span className='flex flex-col'>
-              Үйлчилгээний огноо <b>2025/04/06</b>
+              Үйлчилгээний огноо
+              <b>
+                {data?.lastOrderStart &&
+                  moment(data.lastOrderStart).format(dateFormats.WITHOUT_TIME)}
+              </b>
             </span>
           </li>
 
@@ -25,7 +31,14 @@ const PrevOrder = () => {
             </span>
 
             <span className='flex flex-col'>
-              Цаг <b>10:00 ~ 11:00</b>
+              Цаг
+              <b>
+                {data?.lastOrderStart &&
+                  data?.lastOrderEnd &&
+                  moment(data.lastOrderStart).format('HH:mm') +
+                    ' ~ ' +
+                    moment(data.lastOrderEnd).format('HH:mm')}
+              </b>
             </span>
           </li>
 
@@ -35,7 +48,7 @@ const PrevOrder = () => {
             </span>
 
             <span className='flex flex-col'>
-              Төлбөр <b>{formatAmount(100000).formatted}</b>
+              Төлбөр <b>{formatAmount(data?.lastPayment).formatted}</b>
             </span>
           </li>
         </ul>

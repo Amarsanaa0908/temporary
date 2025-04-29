@@ -4,17 +4,19 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { formatAmount } from '@/lib/helper';
-import { apiList, callPatch } from '@/axios/api';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
+import { formatAmount, getIfEmpty } from '@/lib/helper';
 import { CalendarIcon, TimeIcon, WalletPackageIcon } from '@/utils/icons';
-import { FormElement, Modal } from '@/ui';
 import Box from '@/utils/Box';
+import { FormElement, Modal } from '@/ui';
+import { apiList, callPatch } from '@/axios/api';
 
 const schema = Yup.object({
   note: Yup.string().required('Хүсэлтээ оруулна уу'),
 });
 
-const CurrentOrder = ({ id, setIsLoading }) => {
+const CurrentOrder = ({ id, data, setIsLoading }) => {
   const [openRequest, setOpenRequest] = useState(false);
 
   const {
@@ -65,7 +67,7 @@ const CurrentOrder = ({ id, setIsLoading }) => {
       </Modal>
 
       <div className='flex flex-col gap-2'>
-        <b>Хууль зүйн зөвлөгөө</b>
+        <b>{getIfEmpty(data?.serviceName, true)}</b>
 
         <Box noDivider>
           <ul className='flex flex-col gap-4.5'>
@@ -75,7 +77,11 @@ const CurrentOrder = ({ id, setIsLoading }) => {
               </span>
 
               <span className='flex flex-col'>
-                Үйлчилгээний огноо <b>2025/04/06</b>
+                Үйлчилгээний огноо
+                <b>
+                  {data?.startAt &&
+                    moment(data.startAt).format(dateFormats.WITHOUT_TIME)}
+                </b>
               </span>
             </li>
 
@@ -85,7 +91,14 @@ const CurrentOrder = ({ id, setIsLoading }) => {
               </span>
 
               <span className='flex flex-col'>
-                Цаг <b>10:00 ~ 11:00</b>
+                Цаг
+                <b>
+                  {data?.startAt &&
+                    data?.endAt &&
+                    moment(data.startAt).format('HH:mm') +
+                      ' ~ ' +
+                      moment(data.endAt).format('HH:mm')}
+                </b>
               </span>
             </li>
 
@@ -95,7 +108,7 @@ const CurrentOrder = ({ id, setIsLoading }) => {
               </span>
 
               <span className='flex flex-col'>
-                Төлбөр <b>{formatAmount(100000).formatted}</b>
+                Төлбөр <b>{formatAmount(data?.payment).formatted}</b>
               </span>
             </li>
           </ul>
@@ -110,18 +123,18 @@ const CurrentOrder = ({ id, setIsLoading }) => {
             <li className='flex justify-between'>
               <span className='text-gray-500'>Нийт төлбөр</span>
 
-              <b>{formatAmount(100000).formatted}</b>
+              <b>{formatAmount(data?.payment).formatted}</b>
             </li>
 
             <li className='flex justify-between border-y py-3'>
               <span className='text-gray-500'>Төлсөн</span>
 
-              <b>{formatAmount(100000).formatted}</b>
+              <b>{formatAmount(data?.prePayment).formatted}</b>
             </li>
 
             <li className='flex justify-between text-primary'>
               Үлдэгдэл төлбөр
-              <b>{formatAmount('0').formatted}</b>
+              <b>{formatAmount(data?.amount).formatted}</b>
             </li>
           </ul>
         </Box>

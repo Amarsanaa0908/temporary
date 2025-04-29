@@ -8,26 +8,32 @@ import {
   CallingPhoneIcon,
   DarkFacebookIcon,
   DarkInstagramIcon,
+  DarkLinkedinIcon,
+  DarkTwitterIcon,
   LinkIcon,
   LocationIcon,
   OfficeIcon,
   PencilIcon,
-  VerifyOutline,
 } from '@/utils/icons';
 import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 import EditCeo from '../../Modals/Settings/Info/EditCeo';
 
 const SavedLocation = dynamic(() => import('../../iMap/SavedLocation'));
 
 const CeoInfo = () => {
+  const { userInfo } = useMainContext();
+
   const [isLoading, setIsLoading] = useState(true);
+  const [name, setName] = useState('');
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
-    callGet(`${apiList.info}/`).then((res) => {
+    callGet(`${apiList.ceo}/info`).then((res) => {
       if (res?.status) {
+        setName(`${userInfo?.lastName} ${userInfo?.firstName}`);
         setData(res?.data);
       }
 
@@ -63,8 +69,8 @@ const CeoInfo = () => {
               />
 
               <span>
-                <b>{getIfEmpty(data?.name)}</b>
-                <p>{getIfEmpty(data?.position)}</p>
+                <b>{getIfEmpty(name)}</b>
+                <p>{getIfEmpty(data?.profession)}</p>
               </span>
             </div>
 
@@ -100,16 +106,6 @@ const CeoInfo = () => {
                   {data.additionalPhone}
                 </p>
               )}
-
-              <p className='flex items-center gap-2'>
-                <span>
-                  <VerifyOutline />
-                </span>
-
-                {getIfEmpty(data?.operatingYears, true)
-                  ? `${data.operatingYears} жил`
-                  : getIfEmpty()}
-              </p>
             </span>
 
             <span className='flex flex-col gap-3'>
@@ -146,31 +142,51 @@ const CeoInfo = () => {
             </span>
           </li>
 
-          {(data?.fbLink || data?.igLink) && (
-            <li className='flex gap-3'>
-              {data.fbLink && (
-                <a
-                  className='hover:opacity-60'
-                  href={data.fbLink}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <DarkFacebookIcon size={38} />
-                </a>
-              )}
+          <li className='flex gap-3'>
+            {data?.facebook && (
+              <a
+                className='hover:opacity-60'
+                href={data.facebook}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                <DarkFacebookIcon size={38} />
+              </a>
+            )}
 
-              {data.igLink && (
-                <a
-                  className='hover:opacity-60'
-                  href={data.igLink}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <DarkInstagramIcon size={38} />
-                </a>
-              )}
-            </li>
-          )}
+            {data?.instagram && (
+              <a
+                className='hover:opacity-60'
+                href={data.instagram}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                <DarkInstagramIcon size={38} />
+              </a>
+            )}
+
+            {data?.twitter && (
+              <a
+                className='hover:opacity-60'
+                href={data.twitter}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                <DarkTwitterIcon size={38} />
+              </a>
+            )}
+
+            {data?.linkedIn && (
+              <a
+                className='hover:opacity-60'
+                href={data.linkedIn}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                <DarkLinkedinIcon size={38} />
+              </a>
+            )}
+          </li>
 
           {data?.images?.length > 0 && (
             <li className='flex flex-col gap-3'>

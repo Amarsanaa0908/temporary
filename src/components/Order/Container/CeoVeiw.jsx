@@ -8,7 +8,7 @@ import { Calendar, Select } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import CalendarMode from '@/components/Order/CalendarMode';
 import FilterPopover from '@/components/Order/FilterPopover';
-import AddCeoOrder from '@/components/Modals/Order/AddCeoOrder';
+import AddCeoMeet from '@/components/Modals/Order/ActionDrawer/AddCeoMeet';
 import CeoDetailDrawer from '@/components/Modals/Order/CeoDetailDrawer';
 
 const CeoVeiw = ({ calendarOnChange, timeFilterOnChange }) => {
@@ -55,7 +55,7 @@ const CeoVeiw = ({ calendarOnChange, timeFilterOnChange }) => {
 
   return (
     <>
-      <AddCeoOrder
+      <AddCeoMeet
         open={openAdd}
         onClose={() => setOpenAdd(false)}
       />
@@ -130,6 +130,7 @@ const CeoVeiw = ({ calendarOnChange, timeFilterOnChange }) => {
       <CalendarMode
         isByWeek={timeFilter === timeDayLabel}
         ceoSelectedWeek={selectedWeek}
+        showAddCeoMeet={() => setOpenAdd(true)}
       />
     </>
   );

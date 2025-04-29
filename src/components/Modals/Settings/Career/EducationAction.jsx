@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import moment from 'moment';
+import { USER_STATUS } from '@/lib/constants';
 import { DatePicker, FormElement, Modal } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
@@ -27,7 +28,6 @@ const EducationAction = ({ open, data, setOpen, setIsLoading }) => {
     formState: { errors },
     control,
     watch,
-    setValue,
     reset,
     handleSubmit,
   } = useForm({
@@ -59,6 +59,9 @@ const EducationAction = ({ open, data, setOpen, setIsLoading }) => {
     callPost(`${apiList.ceo}/education`, DATA)
       .then((res) => {
         if (res?.status) {
+          localStorage.setItem('CEO_STATUS', USER_STATUS.service);
+          window.location.reload();
+
           onClose();
         }
       })

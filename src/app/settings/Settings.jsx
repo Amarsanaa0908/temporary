@@ -86,21 +86,34 @@ const Settings = ({ title }) => {
   const [openedStep, setOpenedStep] = useState(0);
 
   useEffect(() => {
+    const ceoStatus = localStorage.getItem('CEO_STATUS');
+    let _userStatus = userStatus;
+
+    console.log('ceoStatus', ceoStatus);
+
+    if (IS_CEO) {
+      _userStatus = ceoStatus;
+    }
+
     if (
-      userStatus === USER_STATUS.info ||
-      userStatus === USER_STATUS.service ||
-      userStatus === USER_STATUS.employee ||
-      userStatus === USER_STATUS.timetable ||
-      userStatus === USER_STATUS.order
+      _userStatus === USER_STATUS.info ||
+      _userStatus === USER_STATUS.service ||
+      _userStatus === USER_STATUS.employee ||
+      _userStatus === 'CAREER' ||
+      _userStatus === USER_STATUS.timetable ||
+      _userStatus === USER_STATUS.order
     ) {
       let stepIdx = 0;
 
-      switch (userStatus) {
+      switch (_userStatus) {
         case USER_STATUS.info:
           stepIdx = 0;
           break;
-        case USER_STATUS.service:
+        case 'CAREER':
           stepIdx = 1;
+          break;
+        case USER_STATUS.service:
+          stepIdx = IS_CEO ? 2 : 1;
           break;
         case USER_STATUS.employee:
           stepIdx = 2;
@@ -112,6 +125,11 @@ const Settings = ({ title }) => {
           stepIdx = 4;
           break;
       }
+
+      IS_CEO &&
+        _userStatus === USER_STATUS.order &&
+        userStatus === USER_STATUS.normal &&
+        (stepIdx = 0);
 
       // if (fromAnotherPage === 'order') {
       //   stepIdx = Math.max(stepIdx, 2);
@@ -131,7 +149,7 @@ const Settings = ({ title }) => {
       setSteps((prev) => prev.map((step) => ({ ...step, isDone: true })));
       setOpenedStep(5);
     }
-  }, [userStatus]);
+  }, [IS_CEO, userStatus]);
 
   return (
     <AdminLayout>

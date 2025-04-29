@@ -154,6 +154,7 @@ export const OrderProvider = ({ children }) => {
         employees,
         orders,
         orderID,
+        planbyCellData,
         openDetail,
         openAction,
         openCancel,

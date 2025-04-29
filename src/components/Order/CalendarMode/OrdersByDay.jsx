@@ -13,7 +13,12 @@ import GridCell from '../Planby/GridCell';
 import ProgramsItem from '../Planby/ProgramsItem';
 import CurrentTime from '../Planby/CurentTime';
 
-const OrdersByDay = ({ isByWeek, ceoSelectedWeek, showMemoModal }) => {
+const OrdersByDay = ({
+  isByWeek,
+  ceoSelectedWeek,
+  showMemoModal,
+  showAddCeoMeet,
+}) => {
   const containerRef = useRef();
 
   const [timetable, setTimetable] = useState([]);
@@ -85,6 +90,14 @@ const OrdersByDay = ({ isByWeek, ceoSelectedWeek, showMemoModal }) => {
     return contents;
   }, [isCEO, orders]);
 
+  const openAddDrawer = () => {
+    if (isCEO) {
+      showAddCeoMeet();
+    } else {
+      handleVisibleActionDrawer('add');
+    }
+  };
+
   const { getEpgProps, getLayoutProps } = usePlanbyOptions({
     isCEO,
     isByWeek,
@@ -94,7 +107,7 @@ const OrdersByDay = ({ isByWeek, ceoSelectedWeek, showMemoModal }) => {
     channels,
     contents,
     setPlanbyCellData,
-    shownAction: () => handleVisibleActionDrawer('add'),
+    shownAction: openAddDrawer,
   });
 
   useEffect(() => {

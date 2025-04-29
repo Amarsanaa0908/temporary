@@ -1,17 +1,56 @@
 'use client';
 
-import { useState } from 'react';
-import { Drawer, Photo } from '@/ui';
+import { useEffect, useState } from 'react';
+import moment from 'moment';
+import { dateFormats } from '@/lib/constants';
+import { getIfEmpty } from '@/lib/helper';
 import Box from '@/utils/Box';
+import { Drawer, Photo } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import CurrentOrder from './CurrentOrder';
 import PrevOrder from './PrevOrder';
+import { apiList, callGet } from '@/axios/api';
 
 const CeoDetailDrawer = () => {
   const { orderID, openDetail, setIsLoading, handleVisibleDetailDrawer } =
     useOrderContext();
 
+  const [infos, setInfos] = useState({});
   const [prevOrder, setPrevOrder] = useState(false);
+  const [nullCustomer, setNullCustomer] = useState(false);
+
+  useEffect(() => {
+    if (openDetail) {
+      setInfos({});
+      setNullCustomer(false);
+
+      callGet(`${apiList.ceo}/order?id=${orderID}`).then((res) => {
+        if (res?.status) {
+          const { data } = res;
+          let amount = data.payment;
+
+          if (parseInt(data?.prePayment) > 0) {
+            amount = amount - data.prePayment;
+          }
+
+          setInfos({ ...data, amount });
+
+          const checkHasDate = (date) =>
+            moment(date).format('YYYY-MM-DD') !== '0001-01-01';
+
+          if (
+            !data?.image &&
+            !data?.name &&
+            !data?.phone &&
+            !checkHasDate(data?.lastAt) &&
+            !checkHasDate(data?.createdAt)
+          ) {
+            setNullCustomer(true);
+          }
+        }
+      });
+    }
+  }, [openDetail, orderID]);
 
   return (
     <Drawer
@@ -20,35 +59,48 @@ const CeoDetailDrawer = () => {
       onClose={() => handleVisibleDetailDrawer()}
     >
       <div className='sm:w-[540px] flex flex-col gap-4.5'>
-        <Box noDivider>
-          <div className='flex items-center gap-4'>
-            <Photo
-              className='w-12 h-12'
-              image='https://i.pinimg.com/736x/ce/0d/02/ce0d02abe73cf1bb54bb7afd17d01caa.jpg'
-              avatar
-              noIMG_URL
-            />
+        {nullCustomer ? (
+          <Box noDivider>
+            <center>Хэрэглэгчийн мэдээлэл байхгүй байна</center>
+          </Box>
+        ) : (
+          <Box noDivider>
+            <div className='flex items-center gap-4'>
+              <Photo
+                className='w-12 h-12'
+                image={infos.image}
+                avatar
+              />
 
-            <span className='flex flex-col'>
-              <p>Bae Suzy</p>
-              <b className='font-medium'>12345678</b>
-            </span>
-          </div>
+              <span className='flex flex-col font-medium'>
+                <p>{getIfEmpty(infos.name)}</p>
+                <p>{getIfEmpty(infos.phone, true)}</p>
+              </span>
+            </div>
 
-          <ul className='grid grid-cols-3 gap-4.5 text-gray-500 mt-4.5'>
-            <li className='flex flex-col justify-between text-center'>
-              Бүртгүүлж байсан удаа <b className='text-dark'>1</b>
-            </li>
+            <ul className='grid grid-cols-3 gap-4.5 text-gray-500 mt-4.5'>
+              <li className='flex flex-col justify-between text-center'>
+                Бүртгүүлж байсан удаа <b className='text-dark'>{infos.total}</b>
+              </li>
 
-            <li className='flex flex-col justify-between text-center'>
-              Сүүлд бүртгүүлсэн <b className='text-dark'>2024-01-09</b>
-            </li>
+              <li className='flex flex-col justify-between text-center'>
+                Сүүлд бүртгүүлсэн
+                <b className='text-dark'>
+                  {infos.lastAt &&
+                    moment(infos.lastAt).format(dateFormats.WITHOUT_TIME)}
+                </b>
+              </li>
 
-            <li className='flex flex-col justify-between text-center'>
-              Анх бүртгүүлсэн <b className='text-dark'>2024-01-09</b>
-            </li>
-          </ul>
-        </Box>
+              <li className='flex flex-col justify-between text-center'>
+                Анх бүртгүүлсэн
+                <b className='text-dark'>
+                  {infos.createdAt &&
+                    moment(infos.createdAt).format(dateFormats.WITHOUT_TIME)}
+                </b>
+              </li>
+            </ul>
+          </Box>
+        )}
 
         <div>
           <div className='grid grid-cols-2 mb-2'>
@@ -82,10 +134,11 @@ const CeoDetailDrawer = () => {
           </div>
 
           {prevOrder ? (
-            <PrevOrder />
+            <PrevOrder data={infos} />
           ) : (
             <CurrentOrder
               id={orderID}
+              data={infos}
               setIsLoading={setIsLoading}
             />
           )}

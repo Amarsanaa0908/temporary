@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { USER_ROLES } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 import { Photo, Select, Table } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { timetableC } from '@/lib/TableColumns/Admin/User/timetableC';
@@ -9,6 +11,7 @@ import ActionTimes from '@/components/Modals/Settings/Timetable/ActionTimes';
 
 const TimetableTab = () => {
   const { userInfo } = useMainContext();
+  const IS_CEO = getUserRole() === USER_ROLES.individual;
 
   const [isLoading, setIsLoading] = useState(false);
   const [openEdit, setEditOpen] = useState(false);
@@ -17,28 +20,34 @@ const TimetableTab = () => {
   const [hasTimetable, setHasTimetable] = useState(false);
 
   useEffect(() => {
-    callGet(
-      `${apiList.employee}/list?sort=nickname&filters=[["active","true"]`
-    ).then((res) => {
-      if (res?.items?.length > 0) {
-        setEmployees(res.items);
-      }
-    });
-  }, []);
+    if (!IS_CEO) {
+      callGet(
+        `${apiList.employee}/list?sort=nickname&filters=[["active","true"]`
+      ).then((res) => {
+        if (res?.items?.length > 0) {
+          setEmployees(res.items);
+        }
+      });
+    }
+  }, [IS_CEO]);
 
   useEffect(() => {
     setIsLoading(true);
 
-    callGet('/timetable' + (choseEmployee && `?id=${choseEmployee}`)).then(
-      (res) => {
-        if (res?.items?.length > 0) {
-          setHasTimetable(true);
-        }
+    let idEndPoint = '';
 
-        setIsLoading(false);
+    if (!IS_CEO || choseEmployee) {
+      idEndPoint = `?id=${choseEmployee}`;
+    }
+
+    callGet(`/timetable${idEndPoint}`).then((res) => {
+      if (res?.items?.length > 0) {
+        setHasTimetable(true);
       }
-    );
-  }, [choseEmployee]);
+
+      setIsLoading(false);
+    });
+  }, [IS_CEO, choseEmployee]);
 
   const getEmployeeOptions = () => {
     const options = [];
@@ -83,6 +92,7 @@ const TimetableTab = () => {
   return (
     <div>
       <ActionTimes
+        isCEO={IS_CEO}
         employeeID={choseEmployee}
         open={openEdit}
         setIsLoading={setIsLoading}
@@ -90,12 +100,16 @@ const TimetableTab = () => {
       />
 
       <div className='flex justify-between mb-4.5'>
-        <Select
-          options={getEmployeeOptions()}
-          value={choseEmployee}
-          widthFit
-          onChange={(sel) => setChoseEmployee(sel && sel.value)}
-        />
+        {IS_CEO ? (
+          <div />
+        ) : (
+          <Select
+            options={getEmployeeOptions()}
+            value={choseEmployee}
+            widthFit
+            onChange={(sel) => setChoseEmployee(sel && sel.value)}
+          />
+        )}
 
         {isLoading || (
           <button onClick={() => setEditOpen(true)}>

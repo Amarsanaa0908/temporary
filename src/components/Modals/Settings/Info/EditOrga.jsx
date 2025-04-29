@@ -6,7 +6,7 @@ import { SiFacebook, SiInstagram } from 'react-icons/si';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { createUUID, getIfEmpty } from '@/lib/helper';
+import { createUUID, getIfEmpty, phoneOnChange } from '@/lib/helper';
 import {
   facebookRegex,
   instagramRegex,
@@ -435,13 +435,14 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='phoneNumber'
               control={control}
               defaultValue={watch('phoneNumber') ?? ''}
-              render={({ field }) => (
+              render={({ field: { onChange, value } }) => (
                 <input
                   className={[
                     'w-full',
                     errors.phoneNumber ? 'alert_input' : '',
                   ].join(' ')}
-                  {...field}
+                  value={value}
+                  onChange={(e) => phoneOnChange(e, onChange)}
                 />
               )}
             />
@@ -456,13 +457,14 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='additionalPhone'
               control={control}
               defaultValue={watch('additionalPhone') ?? ''}
-              render={({ field }) => (
+              render={({ field: { onChange, value } }) => (
                 <input
                   className={[
                     'w-full',
-                    errors.additionalPhone ? 'alert_input' : '',
+                    errors.phoneNumber ? 'alert_input' : '',
                   ].join(' ')}
-                  {...field}
+                  value={value}
+                  onChange={(e) => phoneOnChange(e, onChange)}
                 />
               )}
             />
