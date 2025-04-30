@@ -27,8 +27,13 @@ const schema = Yup.object({
 });
 
 const AddCeoMeet = ({ open, onClose }) => {
-  const { isLoading, orderID, planbyCellData, setIsLoading } =
-    useOrderContext();
+  const {
+    isLoading,
+    orderID,
+    planbyCellData,
+    setIsLoading,
+    setPlanbyCellData,
+  } = useOrderContext();
 
   const [userID, setUserID] = useState('');
   const [services, setServices] = useState([]);
@@ -77,6 +82,9 @@ const AddCeoMeet = ({ open, onClose }) => {
       if (planbyCellData) {
         reset(planbyCellData);
       }
+    } else {
+      setPlanbyCellData();
+      reset({});
     }
   }, [open, planbyCellData]);
 
@@ -87,6 +95,7 @@ const AddCeoMeet = ({ open, onClose }) => {
 
   const onCloseHandler = () => {
     reset({});
+
     onClose();
   };
 
