@@ -126,10 +126,7 @@ const Settings = ({ title }) => {
           break;
       }
 
-      IS_CEO &&
-        _userStatus === USER_STATUS.order &&
-        userStatus === USER_STATUS.normal &&
-        (stepIdx = 0);
+      IS_CEO && userStatus === USER_STATUS.normal && (stepIdx = 0);
 
       // if (fromAnotherPage === 'order') {
       //   stepIdx = Math.max(stepIdx, 2);

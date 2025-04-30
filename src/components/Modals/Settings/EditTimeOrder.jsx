@@ -42,7 +42,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
     formState: { errors },
     control,
     watch,
-    setValue,
+    // setValue,
     reset,
     getValues,
     handleSubmit,
@@ -70,19 +70,19 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
     }
   }, [open, data, userInfo, reset]);
 
-  const calculateQpAmount = () => {
-    if (watch('prePayment')) {
-      const prePayment = watch('prePayment');
+  // const calculateQpAmount = () => {
+  //   if (watch('prePayment')) {
+  //     const prePayment = watch('prePayment');
 
-      const qp = prePayment / 100;
-      const acc = prePayment - qp;
+  //     const qp = prePayment / 100;
+  //     const acc = prePayment - qp;
 
-      return {
-        qp: formatAmount(qp).formatted,
-        acc: formatAmount(acc).formatted,
-      };
-    }
-  };
+  //     return {
+  //       qp: formatAmount(qp).formatted,
+  //       acc: formatAmount(acc).formatted,
+  //     };
+  //   }
+  // };
 
   const onClose = () => {
     setOpen(false);
@@ -172,6 +172,8 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
     ) {
       fetchUserStatus();
     }
+
+    localStorage.removeItem('CEO_STATUS');
   };
 
   const onSubmit = () => {

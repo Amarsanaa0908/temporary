@@ -209,7 +209,7 @@ const EmployeeRate = ({ title }) => {
               </li>
             ))
           ) : (
-            <center className='font-semibold'>Хоосон байна</center>
+            <center className='font-semibold mb-2'>Хоосон байна</center>
           )}
         </ul>
       </Box>
