@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -49,6 +52,8 @@ const EditProfile = ({
 }) => {
   const { fecthUserInfo } = useMainContext();
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const {
     formState: { errors },
     control,
@@ -94,14 +99,18 @@ const EditProfile = ({
 
   const submitHandler = async () => {
     if (which === 'profile') {
+      setIsLoading(true);
+
       const formData = new FormData();
       formData.append('profile', getValues('profile'));
 
-      await callPatch(`${apiList.user}/info`, formData).then((res) => {
-        if (res.status) {
-          closeHandler();
-        }
-      });
+      await callPatch(`${apiList.user}/info`, formData)
+        .then((res) => {
+          if (res.status) {
+            closeHandler();
+          }
+        })
+        .finally(() => setIsLoading(false));
     } else if (which === 'phoneNumber') {
       const DATA = {
         code: getValues('confirm_code'),
@@ -212,7 +221,7 @@ const EditProfile = ({
             className='w-20'
             initial={data?.profileImage}
             center
-            rounded
+            avatar
             getUploadedIMG={(val) => setValue('profile', val)}
           />
         );
@@ -244,6 +253,7 @@ const EditProfile = ({
       title={`${getTitle()} солих`}
       open={open}
       okText='Солих'
+      isLoading={isLoading}
       enableForm
       onOK={handleSubmit(submitHandler)}
       onCancel={closeHandler}

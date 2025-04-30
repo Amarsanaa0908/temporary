@@ -143,6 +143,7 @@ export const RawModal = (props) => {
                           : '',
                       ].join(' ')}
                       type='button'
+                      disabled={isLoading}
                       onClick={onCancel}
                     >
                       {cancelText}

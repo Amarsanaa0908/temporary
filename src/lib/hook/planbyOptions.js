@@ -76,6 +76,7 @@ export const usePlanbyOptions = ({
     ),
     itemHeight: channelWidth,
     dayWidth: size,
+    sidebarWidth: isCEO ? 68 : 100,
     isCurrentTime: true,
     isVerticalMode: true,
     grid: {
