@@ -22,6 +22,7 @@ const CeoDetailDrawer = () => {
   useEffect(() => {
     if (openDetail) {
       setInfos({});
+      setPrevOrder(false);
       setNullCustomer(false);
 
       callGet(`${apiList.ceo}/order?id=${orderID}`).then((res) => {
@@ -32,8 +33,6 @@ const CeoDetailDrawer = () => {
           if (parseInt(data?.prePayment) > 0) {
             amount = amount - data.prePayment;
           }
-
-          setInfos({ ...data, amount });
 
           const checkHasDate = (date) =>
             moment(date).format('YYYY-MM-DD') !== '0001-01-01';
@@ -47,6 +46,18 @@ const CeoDetailDrawer = () => {
           ) {
             setNullCustomer(true);
           }
+
+          setInfos({
+            ...data,
+            lastAt: checkHasDate(data?.lastAt) && data.lastAt,
+            createdAt: checkHasDate(data?.createdAt) && data.createdAt,
+            startAt: checkHasDate(data?.startAt) && data.startAt,
+            endAt: checkHasDate(data?.endAt) && data.endAt,
+            lastOrderStart:
+              checkHasDate(data?.lastOrderStart) && data.lastOrderStart,
+            lastOrderEnd: checkHasDate(data?.lastOrderEnd) && data.lastOrderEnd,
+            amount,
+          });
         }
       });
     }

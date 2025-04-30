@@ -76,25 +76,20 @@ const Profile = () => {
   const searchParams = useSearchParams();
   const userID = searchParams.get('id');
 
-  const [hasID, setHasID] = useState(false);
-  const [pc, setPC] = useState(true);
+  const [onPC, setOnPC] = useState(true);
 
   useEffect(() => {
-    const width = window.innerWidth;
+    setOnPC(true);
 
-    if (width < 800) {
-      setHasID(true);
-      setPC(false);
+    if (window.innerWidth < 800) {
+      setOnPC(false);
 
-      window.location.replace(`timex://profile/id=${userID}`);
-    } else {
-      setHasID(false);
-      setPC(true);
+      userID && window.location.replace(`timex://profile/id=${userID}`);
     }
   }, [userID]);
 
   const renderContent = () => {
-    const wrapper = (content) => (
+    const alertWrapper = (content) => (
       <div className='flex gap-3 border-orange-500 bg-white border rounded-xl px-4 py-3'>
         <TbAlertTriangleFilled
           color='orange'
@@ -105,27 +100,27 @@ const Profile = () => {
       </div>
     );
 
-    if (pc) {
-      return wrapper(
-        <div className='flex flex-col gap-1'>
-          <b>Анхааруулга</b>
-          <p>Та утас эсвэл таблетаар орно уу</p>
-        </div>
-      );
-    } else {
-      return hasID ? (
+    if (userID) {
+      return onPC ? (
+        alertWrapper(
+          <div className='flex flex-col gap-1'>
+            <b>Анхааруулга</b>
+            <p>Та утас эсвэл таблетаар орно уу</p>
+          </div>
+        )
+      ) : (
         <Photo
           className='w-40'
           image='/images/logo_loader.gif'
           noIMG_URL
         />
-      ) : (
-        wrapper(
-          <div className='flex flex-col gap-1'>
-            <b>Ямар нэгэн алдаа гарлаа</b>
-            <p>Та дахин оролдоно уу</p>
-          </div>
-        )
+      );
+    } else {
+      return alertWrapper(
+        <div className='flex flex-col gap-1'>
+          <b>Ямар нэгэн алдаа гарлаа</b>
+          <p>Та дахин оролдоно уу</p>
+        </div>
       );
     }
   };

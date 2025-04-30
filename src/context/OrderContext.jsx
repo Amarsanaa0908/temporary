@@ -41,7 +41,6 @@ const PLANBY_SIZE_OPTIONS = [
 
 export const OrderProvider = ({ children }) => {
   const IS_CEO = getUserRole() === USER_ROLES.individual;
-  // const IS_CEO = false;
 
   const [isLoading, setIsLoading] = useState(true);
   const [employees, setEmployees] = useState([]);
@@ -87,7 +86,7 @@ export const OrderProvider = ({ children }) => {
 
       if (IS_CEO) {
         orderAPI = getOrderCalenderAPI({
-          defaultFilter: `["sinceMonth","LIKE","${formattedDate}"],["statusCode","IN",["ORDER_STATUS_ACTIVE","ORDER_STATUS_DONE"]]`,
+          defaultFilter: `["sinceMonth","LIKE","${formattedDate}"],["statusCode","IN",["ORDER_STATUS_WAITING","ORDER_STATUS_ACTIVE","ORDER_STATUS_DONE"]]`,
           subFilter: `&isCalendar=1`,
           filterService,
         });
