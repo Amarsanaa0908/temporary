@@ -21,11 +21,17 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
 
   const {
     formState: { errors },
+    setValue,
     register,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema),
   });
+
+  const onClose = () => {
+    setValue('note', '');
+    setOpenRequest(false);
+  };
 
   const saveOnSubmit = (values) => {
     const DATA = {
@@ -37,7 +43,11 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
     setIsLoading(true);
 
     callPatch(`${apiList.ceo}/respond`, DATA)
-      .then((res) => {})
+      .then((res) => {
+        if (res?.status) {
+          onClose();
+        }
+      })
       .finally(() => setIsLoading(false));
   };
 
@@ -51,8 +61,8 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
         okText='Зөвшөөрөх'
         cancelText='Татгалзах'
         onOK={handleSubmit(saveOnSubmit)}
-        onCancel={() => setOpenRequest(false)}
-        onClose={() => setOpenRequest(false)}
+        onCancel={onClose}
+        onClose={onClose}
       >
         <FormElement
           label='Та надаас ямар зөвлөгөө авах хүсэлтэй байна вэ?'
