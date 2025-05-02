@@ -11,6 +11,7 @@ const TimesRow = ({
   services,
   startDate,
   selectedTime,
+  bundlePrevTime,
   isBundle = false,
   control,
   watch,
@@ -82,13 +83,17 @@ const TimesRow = ({
       label='Эхлэх цаг'
       message={!isBundle && times?.length > 0 && errors.orderTime?.message}
     >
-      {times?.length > 0 ? (
-        renderTimes()
-      ) : (
-        <center className='text-red-500 font-medium'>
-          Боломжит цаг дууссан байна.
-        </center>
-      )}
+      <div className='w-full'>
+        <div>Previous time: {bundlePrevTime && bundlePrevTime}</div>
+
+        {times?.length > 0 ? (
+          renderTimes()
+        ) : (
+          <center className='text-red-500 font-medium'>
+            Боломжит цаг дууссан байна.
+          </center>
+        )}
+      </div>
     </FormElement>
   );
 };

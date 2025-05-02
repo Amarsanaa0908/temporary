@@ -5,17 +5,17 @@ import { useSearchParams } from 'next/navigation';
 import { TbAlertTriangleFilled } from 'react-icons/tb';
 import { Photo } from '@/ui';
 
-// const getDeviceType = () => {
-//   const ua = navigator.userAgent;
+const getDeviceType = () => {
+  const ua = navigator.userAgent;
 
-//   if (/android/i.test(ua)) {
-//     return 'android';
-//   } else if (/iPad|iPhone|iPod/.test(ua)) {
-//     return 'ios';
-//   } else {
-//     return 'computer';
-//   }
-// };
+  if (/android/i.test(ua)) {
+    return 'android';
+  } else if (/iPad|iPhone|iPod/.test(ua)) {
+    return 'ios';
+  } else {
+    return 'computer';
+  }
+};
 
 // const Profile = () => {
 //   const router = useRouter();
@@ -84,7 +84,25 @@ const Profile = () => {
     if (window.innerWidth < 800) {
       setOnPC(false);
 
-      userID && window.location.replace(`timex://profile/id=${userID}`);
+      if (userID) {
+        switch (getDeviceType()) {
+          case 'android':
+            setTimeout(() => {
+              window.location.href =
+                'https://play.google.com/store/apps/details?id=mn.timex.timex&pcampaignid=web_share';
+            }, 2000);
+            break;
+
+          case 'ios':
+            setTimeout(() => {
+              window.location.href =
+                'https://apps.apple.com/us/app/timex-mn/id6470434425';
+            }, 2000);
+            break;
+        }
+
+        window.location.href = `timex://profile/id=${userID}`;
+      }
     }
   }, [userID]);
 

@@ -200,6 +200,21 @@ const ActionDrawer = ({
     setServiceType(value);
   };
 
+  const bundleOnChange = (sel, onChange) => {
+    onChange(sel && sel.value);
+
+    let services = sel?.services ? sel.services : [];
+
+    if (services.length > 0) {
+      services = services.map((service) => ({
+        ...service,
+        opened: false,
+      }));
+    }
+
+    setBundleServices(services);
+  };
+
   const onChangeHandler = (name, value, onChange) => {
     onChange(value);
 
@@ -215,7 +230,15 @@ const ActionDrawer = ({
 
   const getBServiceAlert = (name) => `"${name}" үйлчилгээг бүрэн бөглөнө үү`;
 
-  const bundleServicesOnChange = (changeType, service, value) => {
+  const bundleOpenCollapseOnChange = (service) => {
+    setBundleServices((prev) =>
+      prev.map((item) =>
+        item.id === service.id ? { ...item, opened: !item.opened } : item
+      )
+    );
+  };
+
+  const bundleServicesOnChange = (changeType, service, value, index = 0) => {
     if (changeType === 'employee') {
       setBundleServices((prev) =>
         prev.map((item) => {
@@ -242,9 +265,20 @@ const ActionDrawer = ({
       setBundleServices((prev) =>
         prev.map((item) => {
           if (item.id === service.id) {
+            const nextIdx = index + 1;
+
+            if (prev[nextIdx]) {
+              prev[nextIdx] = {
+                ...prev[nextIdx],
+                prevChosenTime: value,
+                filling: true,
+              };
+            }
+
             return {
               ...item,
               chosenTime: value,
+              opened: false,
               alert:
                 value && service.chosenEmployee?.id
                   ? ''
@@ -302,6 +336,8 @@ const ActionDrawer = ({
           serviceId: service.id,
           startTime: service.chosenTime,
         }));
+
+        console.log('DATA', DATA);
 
         callPost(`${apiList.order}/bundle`, DATA).then((res) => {
           if (res?.status) {
@@ -527,10 +563,7 @@ const ActionDrawer = ({
                     options={bundles}
                     value={value}
                     alert={errors.bundle}
-                    onChange={(sel) => {
-                      onChange(sel && sel.value);
-                      setBundleServices(sel ? sel.services : []);
-                    }}
+                    onChange={(sel) => bundleOnChange(sel, onChange)}
                   />
                 </span>
               )}
@@ -559,7 +592,7 @@ const ActionDrawer = ({
           />
         </FormElement>
 
-        {bundleServices?.length > 0 && (
+        {watch('startDate') && bundleServices?.length > 0 && (
           <FormElement label='Багцад дагалдах үйлчилгээнүүд'>
             <ul className='w-full flex flex-col gap-2'>
               {bundleServices?.map((service, idx) => (
@@ -571,6 +604,7 @@ const ActionDrawer = ({
                     className={[
                       'w-full border rounded-md px-2 py-[2px]',
                       service.alert ? 'border-red-500/60' : '',
+                      idx > 0 && !service?.filling ? 'bg-gray-100' : '',
                     ].join(' ')}
                   >
                     <Collapse
@@ -581,21 +615,34 @@ const ActionDrawer = ({
                           </p>
 
                           <span className='flex items-center gap-1'>
-                            {service.chosenEmployee?.name &&
-                            service.chosenTime ? (
-                              <p className='text-sm text-primary'>
-                                {service.chosenEmployee.name} (
-                                {service.chosenTime})
-                              </p>
-                            ) : (
-                              <TbAlertTriangleFilled
-                                color={service?.alert ? 'IndianRed' : 'gray'}
-                                size={18}
-                              />
-                            )}
+                            {(() => {
+                              if (idx > 0 && !service?.filling) {
+                                return (
+                                  <p className='text-sm'>
+                                    Өмнөх үйлчилгээг бөглөнө үү
+                                  </p>
+                                );
+                              }
+
+                              return service.chosenEmployee?.name &&
+                                service.chosenTime ? (
+                                <p className='text-sm text-primary'>
+                                  {service.chosenEmployee.name} (
+                                  {service.chosenTime})
+                                </p>
+                              ) : (
+                                <TbAlertTriangleFilled
+                                  color={service?.alert ? 'indianred' : 'gray'}
+                                  size={18}
+                                />
+                              );
+                            })()}
                           </span>
                         </div>
                       }
+                      disabled={idx > 0 && !service?.filling}
+                      customOpened={service.opened}
+                      onChange={() => bundleOpenCollapseOnChange(service)}
                     >
                       <div className='flex flex-col gap-3'>
                         <FormElement label='Ажилтан'>
@@ -621,13 +668,14 @@ const ActionDrawer = ({
                             services={[service.id]}
                             startDate={getValues('startDate')}
                             selectedTime={service.chosenTime}
+                            bundlePrevTime={service?.prevChosenTime}
                             isBundle
                             control={control}
                             watch={watch}
                             errors={errors}
                             setError={setError}
                             chooseTimeHandler={(val) =>
-                              bundleServicesOnChange('time', service, val)
+                              bundleServicesOnChange('time', service, val, idx)
                             }
                           />
                         )}

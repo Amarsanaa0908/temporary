@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AiOutlineEye } from 'react-icons/ai';
+import { PiIdentificationCardLight } from 'react-icons/pi';
 import { Modal, Table } from '@/ui';
 import { getTipAddEmployee } from '@/lib/helper';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
@@ -40,7 +40,7 @@ const List = () => {
 
   const createHandler = () => {
     setData('');
-    setActionType('нэмэх');
+    setActionType('add');
 
     if (neverTip) {
       setOpenAction(true);
@@ -66,7 +66,7 @@ const List = () => {
         const DATA = { ...data, services };
         setData(DATA);
 
-        setActionType('засах');
+        setActionType('settings');
         setOpenAction(true);
         break;
 
@@ -121,8 +121,12 @@ const List = () => {
         columns={employeeC(setIsLoading)}
         loading={isLoading}
         actions={[
-          { key: 'INFO', icon: <AiOutlineEye />, label: 'Ажилтны мэдээлэл' },
-          { key: 'EDIT' },
+          {
+            key: 'INFO',
+            icon: <PiIdentificationCardLight size={22} />,
+            label: 'Мэдээлэл харах',
+          },
+          { key: 'EDIT', label: 'Тохиргоо' },
           { key: 'DELETE' },
         ]}
         actionsHandler={actionsHandler}

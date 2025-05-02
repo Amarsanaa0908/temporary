@@ -12,7 +12,7 @@ import { useMainContext } from '@/context/MainContext';
 
 const schema = {
   profile: Yup.object({
-    profile: Yup.string().required('Профайл зурагаа оруулна уу'),
+    profile: Yup.string().required('Профайл зургаа оруулна уу'),
   }),
   phoneNumber: Yup.object({
     confirm_code: Yup.string()

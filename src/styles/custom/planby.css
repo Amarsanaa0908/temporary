@@ -37,6 +37,19 @@
   bottom: 0;
 }
 
+/* .planby-timeline-time {
+  top: 8% !important;
+}
+.planby-timeline-divider:nth-child(2) {
+  top: 40%;
+}
+.planby-timeline-divider:nth-child(3) {
+  top: 65%;
+}
+.planby-timeline-divider:nth-child(4) {
+  top: 90%;
+} */
+
 .planby-timeline-divider:nth-child(2)::after {
   content: "15'";
 }

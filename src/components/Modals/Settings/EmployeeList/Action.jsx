@@ -191,7 +191,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
-      title={`Ажилтан ${type}`}
+      title={type === 'add' ? 'Ажилтан нэмэх' : 'Тохиргоо'}
       open={open}
       enableForm
       widthFit

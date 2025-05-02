@@ -30,7 +30,7 @@ import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
-  profile: Yup.string().required('Зурагаа оруулна уу'),
+  profile: Yup.string().required('Зургаа оруулна уу'),
   phoneNumber: Yup.string()
     .required('Ажлын утсаа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),

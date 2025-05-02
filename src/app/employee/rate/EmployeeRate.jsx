@@ -128,37 +128,37 @@ const EmployeeRate = ({ title }) => {
         noBodyPadding
       >
         <div className='flex flex-col lg:flex-row gap-x-8 gap-y-3 px-4.5 my-4.5'>
-          <div className='flex flex-col lg:flex-row gap-x-2 gap-y-3'>
-            <span className='min-w-[260px] w-full lg:w-auto'>
-              <Select
-                options={getEmployeeOptions()}
-                placeholder='Ажилтан'
-                value={employeeID}
-                onChange={(sel) => setEmployeeID(sel && sel.value)}
-              />
-            </span>
+          <div className='w-full flex flex-col lg:flex-row justify-between lg:items-center gap-3'>
+            <div className='flex flex-col lg:flex-row gap-x-2 gap-y-3'>
+              <span className='min-w-[260px] w-full lg:w-auto'>
+                <Select
+                  options={getEmployeeOptions()}
+                  placeholder='Ажилтан'
+                  value={employeeID}
+                  onChange={(sel) => setEmployeeID(sel && sel.value)}
+                />
+              </span>
 
-            <span className='min-w-[120px] w-full lg:w-auto'>
-              <Select
-                options={getRateOptions()}
-                placeholder='Үнэлгээ'
-                value={rate}
-                onChange={(sel) => setRate(sel && sel.value)}
-              />
-            </span>
-          </div>
+              <span className='min-w-[120px] w-full lg:w-auto'>
+                <Select
+                  options={getRateOptions()}
+                  placeholder='Үнэлгээ'
+                  value={rate}
+                  onChange={(sel) => setRate(sel && sel.value)}
+                />
+              </span>
 
-          <div className='flex flex-col lg:flex-row gap-x-2 gap-y-5'>
-            <InputAddon
-              placeholder='Хайх...'
-              after={<SearchingIcon />}
-              value={searchVal}
-              widthFit
-              onChange={(e) => setSearchVal(e.target.value)}
-            />
+              <InputAddon
+                placeholder='Хайх...'
+                after={<SearchingIcon />}
+                value={searchVal}
+                widthFit
+                onChange={(e) => setSearchVal(e.target.value)}
+              />
+            </div>
 
             <button
-              className='normal_btn gap-1 p-2 mx-auto lg:mx-0'
+              className='normal_btn h-fit gap-1 p-1 mx-auto lg:mx-0'
               onClick={resetOnClick}
             >
               <p className='block lg:hidden'>Цэвэрлэх</p>

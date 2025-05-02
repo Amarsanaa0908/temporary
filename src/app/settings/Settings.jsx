@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-// import { useSearchParams } from 'next/navigation';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { Steps } from '@/ui';
@@ -27,9 +26,6 @@ import TimeOrder from '@/components/Settings/TimeOrder';
 const Settings = ({ title }) => {
   const { userStatus } = useMainContext();
   const IS_CEO = getUserRole() === USER_ROLES.individual;
-
-  // const searchParams = useSearchParams();
-  // const fromAnotherPage = searchParams.get('from');
 
   const [currentStep, setCurrentStep] = useState(0);
 
@@ -127,12 +123,6 @@ const Settings = ({ title }) => {
       }
 
       IS_CEO && userStatus === USER_STATUS.normal && (stepIdx = 0);
-
-      // if (fromAnotherPage === 'order') {
-      //   stepIdx = Math.max(stepIdx, 2);
-      // } else if (fromAnotherPage === 'finish') {
-      //   stepIdx = Math.max(stepIdx, 4);
-      // }
 
       setSteps((prev) =>
         prev.map((step, idx) => ({ ...step, isDone: idx < stepIdx }))

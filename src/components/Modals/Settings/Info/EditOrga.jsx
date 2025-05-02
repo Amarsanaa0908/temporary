@@ -28,7 +28,7 @@ import { LinkIcon } from '@/utils/icons';
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
-  cover: Yup.string().required('Ковер зурагаа оруулна уу'),
+  cover: Yup.string().required('Ковер зургаа оруулна уу'),
   profile: Yup.string().required('Логогоо оруулна уу'),
   name: Yup.string().required('Салбарын нэрээ оруулна уу'),
   phoneNumber: Yup.string()
