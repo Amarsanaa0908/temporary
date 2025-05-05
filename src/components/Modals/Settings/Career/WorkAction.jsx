@@ -21,12 +21,11 @@ const schema = Yup.object({
   name: Yup.string().required('Байгууллагын нэрээ оруулна уу'),
 });
 
-const WorkAction = ({ open, data, setOpen, setIsLoading }) => {
+const WorkAction = ({ open, data, setOpen, setData, setIsLoading }) => {
   const {
     formState: { errors },
     control,
     watch,
-    setValue,
     reset,
     handleSubmit,
   } = useForm({
@@ -34,6 +33,8 @@ const WorkAction = ({ open, data, setOpen, setIsLoading }) => {
   });
 
   useEffect(() => {
+    reset({});
+
     if (data) {
       reset(data);
     } else {
@@ -43,6 +44,8 @@ const WorkAction = ({ open, data, setOpen, setIsLoading }) => {
 
   const onClose = () => {
     setOpen(false);
+    setData();
+
     reset({});
   };
 

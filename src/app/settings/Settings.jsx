@@ -51,7 +51,7 @@ const Settings = ({ title }) => {
     {
       icon: (color) => <CalendarIcon color={color} />,
       title: 'Цагийн хуваарь',
-      content: <Timetable />,
+      content: <Timetable isCEO={IS_CEO} />,
       isDone: false,
     },
     {
@@ -79,13 +79,11 @@ const Settings = ({ title }) => {
   }
 
   const [steps, setSteps] = useState(initialSteps);
-  const [openedStep, setOpenedStep] = useState(0);
+  const [enableStep, setEnableStep] = useState(0);
 
   useEffect(() => {
     const ceoStatus = localStorage.getItem('CEO_STATUS');
     let _userStatus = userStatus;
-
-    console.log('ceoStatus', ceoStatus);
 
     if (IS_CEO) {
       _userStatus = ceoStatus;
@@ -128,13 +126,14 @@ const Settings = ({ title }) => {
         prev.map((step, idx) => ({ ...step, isDone: idx < stepIdx }))
       );
 
-      setCurrentStep(stepIdx);
-      setOpenedStep(stepIdx + (steps[stepIdx].isDone ? 1 : 0));
+      // setCurrentStep(stepIdx);
+      setCurrentStep(stepIdx > 0 ? stepIdx - 1 : 0);
+      setEnableStep(stepIdx + (steps[stepIdx].isDone ? 1 : 0));
     }
 
     if (userStatus === USER_STATUS.normal) {
       setSteps((prev) => prev.map((step) => ({ ...step, isDone: true })));
-      setOpenedStep(5);
+      setEnableStep(5);
     }
   }, [IS_CEO, userStatus]);
 
@@ -144,7 +143,7 @@ const Settings = ({ title }) => {
         <Steps
           steps={steps}
           current={currentStep}
-          opened={openedStep}
+          enableStep={enableStep}
           normal
           setCurrent={setCurrentStep}
         />

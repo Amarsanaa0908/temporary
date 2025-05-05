@@ -23,7 +23,7 @@ const schema = Yup.object({
   field: Yup.string().required('Мэргэжилээ оруулна уу'),
 });
 
-const EducationAction = ({ open, data, setOpen, setIsLoading }) => {
+const EducationAction = ({ open, data, setOpen, setData, setIsLoading }) => {
   const {
     formState: { errors },
     control,
@@ -35,6 +35,8 @@ const EducationAction = ({ open, data, setOpen, setIsLoading }) => {
   });
 
   useEffect(() => {
+    reset({});
+
     if (data) {
       reset(data);
     } else {
@@ -44,6 +46,8 @@ const EducationAction = ({ open, data, setOpen, setIsLoading }) => {
 
   const onClose = () => {
     setOpen(false);
+
+    setData();
     reset({});
   };
 
@@ -59,10 +63,12 @@ const EducationAction = ({ open, data, setOpen, setIsLoading }) => {
     callPost(`${apiList.ceo}/education`, DATA)
       .then((res) => {
         if (res?.status) {
-          localStorage.setItem('CEO_STATUS', USER_STATUS.service);
-          window.location.reload();
-
-          onClose();
+          if (!values?.id) {
+            localStorage.setItem('CEO_STATUS', USER_STATUS.service);
+            window.location.reload();
+          } else {
+            onClose();
+          }
         }
       })
       .finally(() => setIsLoading(false));

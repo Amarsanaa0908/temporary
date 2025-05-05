@@ -98,6 +98,7 @@ const Career = () => {
         open={openEdu}
         data={data}
         setOpen={setOpenEdu}
+        setData={setData}
         setIsLoading={setLoadingEdu}
       />
 
@@ -105,6 +106,7 @@ const Career = () => {
         open={openWork}
         data={data}
         setOpen={setOpenWork}
+        setData={setData}
         setIsLoading={setLoadingWork}
       />
 
@@ -112,6 +114,7 @@ const Career = () => {
         open={openPrize}
         data={data}
         setOpen={setOpenPrize}
+        setData={setData}
         setIsLoading={setLoadingPrize}
       />
 

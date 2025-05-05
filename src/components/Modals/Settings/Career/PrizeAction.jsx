@@ -13,12 +13,11 @@ const schema = Yup.object({
   name: Yup.string().required('Шагнал урамшууллын нэрээ оруулна уу'),
 });
 
-const PrizeAction = ({ open, data, setOpen, setIsLoading }) => {
+const PrizeAction = ({ open, data, setOpen, setData, setIsLoading }) => {
   const {
     formState: { errors },
     control,
     watch,
-    setValue,
     reset,
     handleSubmit,
   } = useForm({
@@ -26,6 +25,8 @@ const PrizeAction = ({ open, data, setOpen, setIsLoading }) => {
   });
 
   useEffect(() => {
+    reset({});
+
     if (data) {
       reset(data);
     } else {
@@ -35,6 +36,8 @@ const PrizeAction = ({ open, data, setOpen, setIsLoading }) => {
 
   const onClose = () => {
     setOpen(false);
+    setData();
+
     reset({});
   };
 
