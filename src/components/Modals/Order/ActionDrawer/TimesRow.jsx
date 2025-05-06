@@ -29,6 +29,8 @@ const TimesRow = ({
         startDate: moment(startDate).format(dateFormats.WITHOUT_TIME),
       };
 
+      console.log('bundlePrevTime', bundlePrevTime);
+
       orderID && (DATA.id = orderID);
 
       callPost(`${apiList.order}/time`, DATA, { hideMsg: true }).then((res) => {
@@ -84,8 +86,6 @@ const TimesRow = ({
       message={!isBundle && times?.length > 0 && errors.orderTime?.message}
     >
       <div className='w-full'>
-        <div>Previous time: {bundlePrevTime && bundlePrevTime}</div>
-
         {times?.length > 0 ? (
           renderTimes()
         ) : (

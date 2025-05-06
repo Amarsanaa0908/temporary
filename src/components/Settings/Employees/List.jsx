@@ -105,6 +105,7 @@ const List = () => {
       <Action
         data={data}
         type={actionType}
+        isLoading={isLoading}
         open={openAction}
         setIsLoading={setIsLoading}
         setOpen={setOpenAction}
@@ -123,7 +124,12 @@ const List = () => {
         actions={[
           {
             key: 'INFO',
-            icon: <PiIdentificationCardLight size={22} />,
+            icon: (
+              <PiIdentificationCardLight
+                className='-m-[2px]'
+                size={22}
+              />
+            ),
             label: 'Мэдээлэл харах',
           },
           { key: 'EDIT', label: 'Тохиргоо' },
