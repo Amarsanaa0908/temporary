@@ -8,6 +8,8 @@ import CropperModal from './CropperModal';
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
 
+let IMGKEY = createUUID();
+
 const PhotoUploader = ({
   id,
   className = '',
@@ -114,7 +116,7 @@ const PhotoUploader = ({
 
   return (
     <div
-      key={createUUID()}
+      key={IMGKEY}
       id={id}
       className={[
         'w-fit flex flex-col items-center',
@@ -148,6 +150,7 @@ const PhotoUploader = ({
         id={INPUT_ID}
         accept='image/jpeg, image/png'
         onChange={onChange}
+        onClick={() => (IMGKEY = createUUID())}
       />
       <label
         className='first_btn click_effect rounded-lg py-[2px] px-2 mt-2'
