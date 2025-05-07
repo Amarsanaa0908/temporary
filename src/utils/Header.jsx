@@ -12,14 +12,13 @@ import {
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getToken } from '@/lib/auth';
 import { UNAUTH_PAGES } from '@/lib/helper';
-import { PersonIcon } from './icons';
 import { useBaseContext } from '@/context/BaseContext';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
 const Header = ({ onFreePromo }) => {
   const { isUser, setIsUser } = useBaseContext();
-  const { userStatus } = useMainContext();
+  const { userInfo, userStatus } = useMainContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -68,13 +67,20 @@ const Header = ({ onFreePromo }) => {
 
     let authIcon = (
       <Link
-        className='first_btn click_effect h-auto rounded-full p-1 hover:bg-primary hover:text-gray-300'
+        className='group click_effect relative h-auto flex items-center bg-primary rounded-full'
         href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
       >
-        <PersonIcon
-          size={26}
-          color='white'
-        />
+        <figure className='lg:absolute bg-primary rounded-full p-[2px] group-hover:bg-primary group-hover:p-1'>
+          <Photo
+            className='w-8 h-8'
+            image={userInfo?.profileImage}
+            avatar
+          />
+        </figure>
+
+        <p className='hidden lg:block text-white text-sm pl-[38px] pr-2 py-1 rounded-full group-hover:border group-hover:border-primary'>
+          Хяналтын самбар
+        </p>
       </Link>
     );
 
