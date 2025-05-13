@@ -20,21 +20,17 @@ const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 const StaffView = ({ calendarOnChange, timeFilterOnChange }) => {
   const { userStatus } = useMainContext();
   const {
-    timeDayLabel,
-    timeMonthLabel,
-    planbySizeOptions,
-    orderID,
-    selectedMonth,
-    timeFilter,
-    planbySize,
-    onCalendar,
-    setIsLoading,
-    setOrderID,
-    setSelectedMonth,
-    setTimeFilter,
-    setPlanbySize,
-    setOnCalendar,
-    handleVisibleActionDrawer,
+    constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
+    states: { orderID, selectedMonth, timeFilter, planbySize, onCalendar },
+    setters: {
+      setIsLoading,
+      setOrderID,
+      setSelectedMonth,
+      setTimeFilter,
+      setPlanbySize,
+      setOnCalendar,
+    },
+    handlers: { handleVisibleActionDrawer },
   } = useOrderContext();
 
   const [memoType, setMemoType] = useState('');

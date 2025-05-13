@@ -8,7 +8,9 @@ const CalendarMode = ({
   showMemoModal,
   showAddCeoMeet,
 }) => {
-  const { isCEO, timeFilter } = useOrderContext();
+  const {
+    states: { isCEO, timeFilter },
+  } = useOrderContext();
 
   const calendarMode = (
     <OrdersByDay

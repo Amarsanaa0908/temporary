@@ -61,7 +61,7 @@ export const OrderProvider = ({ children }) => {
   const [filterEmployees, setFilterEmployees] = useState([]);
   const [filterService, setFilterService] = useState('');
 
-  const fetchEmployees = useCallback(async () => {
+  const fetchEmployees = async () => {
     if (IS_CEO || onCalendar) {
       let employeeAPI = `${apiList.employee}/list?sort=nickname&filters=[["active","true"]`;
 
@@ -77,9 +77,11 @@ export const OrderProvider = ({ children }) => {
 
       setEmployees(allEmployees);
     }
-  }, [IS_CEO, onCalendar, filterService]);
+  };
 
   const fetchOrders = useCallback(async () => {
+    await fetchEmployees();
+
     if (onCalendar) {
       let formattedDate = moment(selectedMonth).format('YYYY-MM');
       let orderAPI;
@@ -103,15 +105,21 @@ export const OrderProvider = ({ children }) => {
 
       const allOrders = await callGet(orderAPI).then((res) => res?.items);
       setOrders(allOrders);
+
+      setIsLoading(false);
     }
-  }, [IS_CEO, onCalendar, selectedMonth, filterEmployees, filterService]);
+  }, [
+    isLoading,
+    IS_CEO,
+    onCalendar,
+    selectedMonth,
+    filterEmployees,
+    filterService,
+  ]);
 
   useEffect(() => {
-    fetchEmployees();
     fetchOrders();
-
-    setIsLoading(false);
-  }, [isLoading, fetchEmployees, fetchOrders]);
+  }, [fetchOrders]);
 
   function handleVisibleActionDrawer(id) {
     if (id) {
@@ -145,36 +153,44 @@ export const OrderProvider = ({ children }) => {
   return (
     <OrderContext.Provider
       value={{
-        isCEO: IS_CEO,
-        timeDayLabel: TIME_FILTER_DAY,
-        timeMonthLabel: TIME_FILTER_MONTH,
-        planbySizeOptions: PLANBY_SIZE_OPTIONS,
-        isLoading,
-        employees,
-        orders,
-        orderID,
-        planbyCellData,
-        openDetail,
-        openAction,
-        openCancel,
-        selectedMonth,
-        timeFilter,
-        planbySize,
-        onCalendar,
-        filterEmployees,
-        filterService,
-        setIsLoading,
-        setOrderID,
-        setPlanbyCellData,
-        setSelectedMonth,
-        setTimeFilter,
-        setPlanbySize,
-        setOnCalendar,
-        setFilterEmployees,
-        setFilterService,
-        handleVisibleActionDrawer,
-        handleVisibleDetailDrawer,
-        handleVisibleCancelDrawer,
+        constants: {
+          timeDayLabel: TIME_FILTER_DAY,
+          timeMonthLabel: TIME_FILTER_MONTH,
+          planbySizeOptions: PLANBY_SIZE_OPTIONS,
+        },
+        states: {
+          isCEO: IS_CEO,
+          isLoading,
+          employees,
+          orders,
+          orderID,
+          planbyCellData,
+          openDetail,
+          openAction,
+          openCancel,
+          selectedMonth,
+          timeFilter,
+          planbySize,
+          onCalendar,
+          filterEmployees,
+          filterService,
+        },
+        setters: {
+          setIsLoading,
+          setOrderID,
+          setPlanbyCellData,
+          setSelectedMonth,
+          setTimeFilter,
+          setPlanbySize,
+          setOnCalendar,
+          setFilterEmployees,
+          setFilterService,
+        },
+        handlers: {
+          handleVisibleActionDrawer,
+          handleVisibleDetailDrawer,
+          handleVisibleCancelDrawer,
+        },
       }}
     >
       {children}

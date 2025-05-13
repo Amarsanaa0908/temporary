@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { USER_STATUS } from '@/lib/constants';
 import { createUUID } from '@/lib/helper';
 import { Modal, SelectTimes, Switch } from '@/ui';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
@@ -249,11 +248,6 @@ const ActionTimes = ({ isCEO, employeeID, open, setIsLoading, setOpen }) => {
           idx !== 0
         ).then((res) => {
           if (res?.status) {
-            if (isCEO) {
-              localStorage.setItem('CEO_STATUS', USER_STATUS.order);
-              window.location.reload();
-            }
-
             fetchUserStatus();
             onClose();
           }

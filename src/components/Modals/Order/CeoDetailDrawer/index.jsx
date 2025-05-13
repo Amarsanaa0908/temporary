@@ -12,8 +12,10 @@ import PrevOrder from './PrevOrder';
 import { apiList, callGet } from '@/axios/api';
 
 const CeoDetailDrawer = () => {
-  const { orderID, openDetail, setIsLoading, handleVisibleDetailDrawer } =
-    useOrderContext();
+  const {
+    states: { orderID, openDetail, setIsLoading },
+    handlers: { handleVisibleDetailDrawer },
+  } = useOrderContext();
 
   const [infos, setInfos] = useState({});
   const [prevOrder, setPrevOrder] = useState(false);

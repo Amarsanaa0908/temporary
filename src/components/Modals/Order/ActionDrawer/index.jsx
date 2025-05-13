@@ -337,14 +337,10 @@ const ActionDrawer = ({
           startTime: service.chosenTime,
         }));
 
-        console.log('DATA', DATA);
-
         callPost(`${apiList.order}/bundle`, DATA).then((res) => {
           if (res?.status) {
             onCloseHandler();
           }
-
-          setIsLoading(false);
         });
       } else {
         setBundleServices((prev) =>
@@ -371,8 +367,6 @@ const ActionDrawer = ({
         if (res?.status) {
           onCloseHandler();
         }
-
-        setIsLoading(false);
       });
     }
   };

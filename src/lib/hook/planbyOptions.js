@@ -9,7 +9,6 @@ const CHANNEL_WIDTH = 200;
 
 export const usePlanbyOptions = ({
   isCEO,
-  // isByWeek,
   ref,
   size,
   startDate,
@@ -24,22 +23,8 @@ export const usePlanbyOptions = ({
     if (!ref.current) return;
 
     const containerWidth = ref.current.clientWidth;
-    // let width = 0;
 
-    // if (isCEO) {
-    //   let channelCount = 7;
-    //   isByWeek && (channelCount = channels?.length > 0 ? channels.length : 1);
-
-    //   width = parseInt((containerWidth - 64) / channelCount);
-    // } else {
-    //   const maxCount = containerWidth / CHANNEL_WIDTH;
-    //   const channelCount = channels?.length > 0 ? channels.length : 1;
-    //   const dynamicWidth = (containerWidth - 64) / channelCount;
-
-    //   width = channelCount >= maxCount ? CHANNEL_WIDTH : parseInt(dynamicWidth);
-    // }
-
-    const maxCount = containerWidth / CHANNEL_WIDTH;
+    const maxCount = containerWidth / (isCEO ? 100 : CHANNEL_WIDTH);
     const channelCount = channels?.length > 0 ? channels.length : 1;
     const dynamicWidth = (containerWidth - 64) / channelCount;
 
@@ -47,12 +32,7 @@ export const usePlanbyOptions = ({
       channelCount >= maxCount ? CHANNEL_WIDTH : parseInt(dynamicWidth);
 
     setChannelWidth(width);
-  }, [
-    // isCEO,
-    // isByWeek,
-    ref,
-    channels,
-  ]);
+  }, [ref, channels]);
 
   useEffect(() => {
     calculateChannelWidth(); // Эхний тооцоолол

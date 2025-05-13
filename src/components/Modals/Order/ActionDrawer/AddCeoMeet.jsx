@@ -28,11 +28,8 @@ const schema = Yup.object({
 
 const AddCeoMeet = ({ open, onClose }) => {
   const {
-    isLoading,
-    orderID,
-    planbyCellData,
-    setIsLoading,
-    setPlanbyCellData,
+    states: { isLoading, orderID, planbyCellData },
+    setters: { setIsLoading, setPlanbyCellData },
   } = useOrderContext();
 
   const [userID, setUserID] = useState('');

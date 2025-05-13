@@ -12,7 +12,10 @@ import { MailDotIcon } from '@/utils/icons';
 import { useOrderContext } from '@/context/OrderContext';
 
 const ProgramsItem = ({ program, ...rest }) => {
-  const { isCEO, handleVisibleDetailDrawer } = useOrderContext();
+  const {
+    states: { isCEO },
+    handlers: { handleVisibleDetailDrawer },
+  } = useOrderContext();
 
   const {
     styles,

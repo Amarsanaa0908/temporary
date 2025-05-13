@@ -6,8 +6,9 @@ import { apiList, callGet } from '@/axios/api';
 import { useOrderContext } from '@/context/OrderContext';
 
 const OrdersByMonth = () => {
-  const { isLoading, selectedMonth, timeFilter, filterEmployees } =
-    useOrderContext();
+  const {
+    states: { isLoading, selectedMonth, timeFilter, filterEmployees },
+  } = useOrderContext();
 
   const [dataByMonth, setDataByMonth] = useState([]);
 

@@ -7,6 +7,7 @@ import * as Yup from 'yup';
 import moment from 'moment';
 import { DatePicker, FormElement, Modal, Textarea } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   startDate: Yup.string().required('Авсан оноо оруулна уу'),
@@ -14,6 +15,8 @@ const schema = Yup.object({
 });
 
 const PrizeAction = ({ open, data, setOpen, setData, setIsLoading }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const {
     formState: { errors },
     control,
@@ -52,6 +55,8 @@ const PrizeAction = ({ open, data, setOpen, setData, setIsLoading }) => {
     callPost(`${apiList.ceo}/prize`, DATA)
       .then((res) => {
         if (res?.status) {
+          DATA?.id || fetchUserStatus();
+
           onClose();
         }
       })

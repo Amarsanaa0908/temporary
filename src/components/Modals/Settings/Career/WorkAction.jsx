@@ -7,6 +7,7 @@ import * as Yup from 'yup';
 import moment from 'moment';
 import { DatePicker, FormElement, Modal, Textarea } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   date: Yup.lazy((value) =>
@@ -22,6 +23,8 @@ const schema = Yup.object({
 });
 
 const WorkAction = ({ open, data, setOpen, setData, setIsLoading }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const {
     formState: { errors },
     control,
@@ -61,6 +64,8 @@ const WorkAction = ({ open, data, setOpen, setData, setIsLoading }) => {
     callPost(`${apiList.ceo}/experience`, DATA)
       .then((res) => {
         if (res?.status) {
+          DATA?.id || fetchUserStatus();
+
           onClose();
         }
       })

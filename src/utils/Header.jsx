@@ -160,13 +160,14 @@ const Header = ({ onFreePromo }) => {
             Урамшуулал
           </Link>
 
-          <Link
+          <a
             className='text-gray-500 px-2 py-[2px]'
             href='https://onelink.to/5ttqsq'
             target='_blank'
+            rel='noopener noreferrer'
           >
             Апп татах
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -193,13 +194,14 @@ const Header = ({ onFreePromo }) => {
               Урамшуулал
             </Link>
 
-            <Link
+            <a
               className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
               href='https://onelink.to/5ttqsq'
               target='_blank'
+              rel='noopener noreferrer'
             >
               Апп татах
-            </Link>
+            </a>
           </div>
         </Popover>
       </div>

@@ -35,6 +35,7 @@ const MenuItem = ({
 
     if (
       userStatus === USER_STATUS.info ||
+      userStatus === USER_STATUS.career ||
       userStatus === USER_STATUS.service ||
       userStatus === USER_STATUS.employee ||
       userStatus === USER_STATUS.timetable ||

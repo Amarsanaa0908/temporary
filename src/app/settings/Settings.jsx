@@ -72,7 +72,7 @@ const Settings = ({ title }) => {
           size={22}
         />
       ),
-      title: 'Карьер мэдээлэл',
+      title: 'Карьер',
       content: <Career />,
       isDone: false,
     });
@@ -82,28 +82,21 @@ const Settings = ({ title }) => {
   const [enableStep, setEnableStep] = useState(0);
 
   useEffect(() => {
-    const ceoStatus = localStorage.getItem('CEO_STATUS');
-    let _userStatus = userStatus;
-
-    if (IS_CEO) {
-      _userStatus = ceoStatus;
-    }
-
     if (
-      _userStatus === USER_STATUS.info ||
-      _userStatus === USER_STATUS.service ||
-      _userStatus === USER_STATUS.employee ||
-      _userStatus === 'CAREER' ||
-      _userStatus === USER_STATUS.timetable ||
-      _userStatus === USER_STATUS.order
+      userStatus === USER_STATUS.info ||
+      userStatus === USER_STATUS.career ||
+      userStatus === USER_STATUS.service ||
+      userStatus === USER_STATUS.employee ||
+      userStatus === USER_STATUS.timetable ||
+      userStatus === USER_STATUS.order
     ) {
       let stepIdx = 0;
 
-      switch (_userStatus) {
+      switch (userStatus) {
         case USER_STATUS.info:
           stepIdx = 0;
           break;
-        case 'CAREER':
+        case USER_STATUS.career:
           stepIdx = 1;
           break;
         case USER_STATUS.service:
@@ -120,14 +113,11 @@ const Settings = ({ title }) => {
           break;
       }
 
-      IS_CEO && userStatus === USER_STATUS.normal && (stepIdx = 0);
-
       setSteps((prev) =>
         prev.map((step, idx) => ({ ...step, isDone: idx < stepIdx }))
       );
 
-      // setCurrentStep(stepIdx);
-      setCurrentStep(stepIdx > 0 ? stepIdx - 1 : 0);
+      setCurrentStep(stepIdx);
       setEnableStep(stepIdx + (steps[stepIdx].isDone ? 1 : 0));
     }
 

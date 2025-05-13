@@ -42,7 +42,13 @@ const Footer = () => {
               <Link href='/about'>Системийн танилцуулга</Link>
             </li>
             <li>
-              <Link href='#'>Заавар</Link>
+              <a
+                href='https://www.youtube.com/@timex.mn-Booking'
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                Заавар
+              </a>
             </li>
             <li>
               <Link href='/terms'>Үйлчилгээний нөхцөл</Link>
@@ -114,9 +120,10 @@ const Footer = () => {
             />
 
             <div className='flex flex-col justify-between'>
-              <Link
+              <a
                 href='https://play.google.com/store/apps/details?id=mn.timex.timex'
                 target='_blank'
+                rel='noopener noreferrer'
               >
                 <Image
                   className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px] object-contain'
@@ -126,11 +133,12 @@ const Footer = () => {
                   height={500}
                   priority
                 />
-              </Link>
+              </a>
 
-              <Link
+              <a
                 href='https://apps.apple.com/mn/app/timex-mn/id6470434425'
                 target='_blank'
+                rel='noopener noreferrer'
               >
                 <Image
                   className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px] object-contain'
@@ -140,7 +148,7 @@ const Footer = () => {
                   height={500}
                   priority
                 />
-              </Link>
+              </a>
             </div>
           </div>
         </li>
@@ -155,15 +163,16 @@ const Footer = () => {
           <p className='text-zinc-600 text-sm'>Биднийг дагаарай</p>
 
           <div className='flex gap-4 md:gap-2'>
-            <Link
+            <a
               className='w-[34px] h-[34px] grid place-content-center bg-[#1877F2] text-white rounded-full hover:text-white hover:opacity-80'
               href='https://www.facebook.com/timex.mn'
               target='_blank'
+              rel='noopener noreferrer'
             >
               <SiFacebook size={20} />
-            </Link>
+            </a>
 
-            <Link
+            <a
               className='w-[34px] h-[34px] grid place-content-center text-white rounded-full hover:text-white hover:opacity-80'
               style={{
                 background:
@@ -171,12 +180,13 @@ const Footer = () => {
               }}
               href='https://www.instagram.com/timex.platform'
               target='_blank'
+              rel='noopener noreferrer'
             >
               <SiInstagram
                 className='mt-[2px]'
                 size={20}
               />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

@@ -292,8 +292,6 @@ const EditCeo = ({ data, open, setOpen }) => {
     } else {
       callPost(`${apiList.ceo}/info`, formData).then((res) => {
         if (res?.status) {
-          localStorage.setItem('CEO_STATUS', 'CAREER');
-
           fetchUserStatus();
           onClose();
         }

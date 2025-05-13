@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   disableTipAddEmployee,
   enableTipAddEmployee,
@@ -89,27 +88,29 @@ const AddTip = ({
               />
 
               <div className='flex flex-col gap-4'>
-                <Link
+                <a
                   href='https://play.google.com/store/apps/details?id=mn.timex.timex'
                   target='_blank'
+                  rel='noopener noreferrer'
                 >
                   <Photo
                     className='w-32 sm:w-36'
                     image='/images/store_apple.svg'
                     noIMG_URL
                   />
-                </Link>
+                </a>
 
-                <Link
+                <a
                   href='https://apps.apple.com/mn/app/timex-mn/id6470434425'
                   target='_blank'
+                  rel='noopener noreferrer'
                 >
                   <Photo
                     className='w-32 sm:w-36'
                     image='/images/store_google.svg'
                     noIMG_URL
                   />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -194,13 +195,14 @@ const AddTip = ({
                 Өмнөх
               </button>
             ) : (
-              <Link
+              <a
                 className='normal_btn w-full flex justify-center items-center gap-1 text-dark rounded-lg'
                 href='https://onelink.to/5ttqsq'
                 target='_blank'
+                rel='noopener noreferrer'
               >
                 <DownloadIcon /> Апп татах
-              </Link>
+              </a>
             )}
 
             {(step < 4 || shownAction) && (

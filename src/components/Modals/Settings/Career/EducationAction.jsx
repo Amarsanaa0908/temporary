@@ -5,9 +5,9 @@ import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import moment from 'moment';
-import { USER_STATUS } from '@/lib/constants';
 import { DatePicker, FormElement, Modal } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
+import { useMainContext } from '@/context/MainContext';
 
 const schema = Yup.object({
   date: Yup.lazy((value) =>
@@ -24,6 +24,8 @@ const schema = Yup.object({
 });
 
 const EducationAction = ({ open, data, setOpen, setData, setIsLoading }) => {
+  const { fetchUserStatus } = useMainContext();
+
   const {
     formState: { errors },
     control,
@@ -63,12 +65,9 @@ const EducationAction = ({ open, data, setOpen, setData, setIsLoading }) => {
     callPost(`${apiList.ceo}/education`, DATA)
       .then((res) => {
         if (res?.status) {
-          if (!values?.id) {
-            localStorage.setItem('CEO_STATUS', USER_STATUS.service);
-            window.location.reload();
-          } else {
-            onClose();
-          }
+          DATA?.id || fetchUserStatus();
+
+          onClose();
         }
       })
       .finally(() => setIsLoading(false));

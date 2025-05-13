@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { formatAmount } from '@/lib/helper';
+// import { formatAmount } from '@/lib/helper';
 import {
-  Checkbox,
+  // Checkbox,
   FormElement,
-  InputAddon,
+  // InputAddon,
   InputPrefix,
   Modal,
   Notification,
@@ -112,6 +112,8 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         callPost(`${apiList.order}/conf/`, DATA, true).then((res) => {
           if (res?.status) {
             onClose();
+
+            fetchUserStatus();
             fecthUserInfo();
           } else if (res.msg[0] === 'CONTRACT_ERROR') {
             Modal.warning({
@@ -158,6 +160,8 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
       callPost(`${apiList.order}/conf/`, DATA).then((res) => {
         if (res?.status) {
           onClose();
+
+          fetchUserStatus();
           fecthUserInfo();
         }
 
@@ -165,15 +169,13 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
       });
     }
 
-    if (
-      !userInfo?.bankCode &&
-      !userInfo?.accountNumber &&
-      !userInfo?.accountName
-    ) {
-      fetchUserStatus();
-    }
-
-    localStorage.removeItem('CEO_STATUS');
+    // if (
+    //   !userInfo?.bankCode &&
+    //   !userInfo?.accountNumber &&
+    //   !userInfo?.accountName
+    // ) {
+    //   fetchUserStatus();
+    // }
   };
 
   const onSubmit = () => {

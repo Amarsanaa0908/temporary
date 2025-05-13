@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
-import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { formatAmount } from '@/lib/helper';
 import { FormElement, InputAddon, Modal, Select, Switch, Textarea } from '@/ui';
@@ -228,11 +228,6 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
       if (IS_CEO) {
         callPost(`${apiList.ceo}/service`, DATA).then((res) => {
           if (res?.status) {
-            if (IS_CEO) {
-              localStorage.setItem('CEO_STATUS', USER_STATUS.timetable);
-              window.location.reload();
-            }
-
             fetchUserStatus();
             onClose();
           }

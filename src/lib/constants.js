@@ -22,6 +22,7 @@ export const USER_STATUS = {
 
   /* ==== SETTINGS(start) ======== */
   info: 'STATUS_INFO',
+  career: 'STATUS_CAREER',
   service: 'STATUS_SERVICE',
   employee: 'STATUS_EMPLOYEE',
   timetable: 'STATUS_TIMETABLE',

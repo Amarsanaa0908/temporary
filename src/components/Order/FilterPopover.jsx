@@ -6,11 +6,8 @@ import { useOrderContext } from '@/context/OrderContext';
 
 const FilterPopover = ({ hideService }) => {
   const {
-    isCEO,
-    filterService,
-    setIsLoading,
-    setFilterEmployees,
-    setFilterService,
+    states: { isCEO, filterService },
+    setters: { setIsLoading, setFilterEmployees, setFilterService },
   } = useOrderContext();
 
   const [employees, setEmployees] = useState([]);

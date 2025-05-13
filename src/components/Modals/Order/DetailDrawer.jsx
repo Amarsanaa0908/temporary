@@ -27,12 +27,13 @@ const payTypes = [
 
 const DetailDrawer = ({ showMemoModal }) => {
   const {
-    orderID,
-    openDetail,
-    setIsLoading,
-    handleVisibleActionDrawer,
-    handleVisibleDetailDrawer,
-    handleVisibleCancelDrawer,
+    states: { orderID, openDetail },
+    setters: { setIsLoading },
+    handlers: {
+      handleVisibleActionDrawer,
+      handleVisibleDetailDrawer,
+      handleVisibleCancelDrawer,
+    },
   } = useOrderContext();
 
   const [canEdit, setCanEdit] = useState(false);

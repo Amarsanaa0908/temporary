@@ -12,12 +12,8 @@ import { useOrderContext } from '@/context/OrderContext';
 
 const TableMode = ({ showMemoModal }) => {
   const {
-    isLoading,
-    selectedMonth,
-    filterEmployees,
-    filterService,
-    handleVisibleDetailDrawer,
-    handleVisibleCancelDrawer,
+    states: { isLoading, selectedMonth, filterEmployees, filterService },
+    handlers: { handleVisibleDetailDrawer, handleVisibleCancelDrawer },
   } = useOrderContext();
 
   const getApiURL = () => {

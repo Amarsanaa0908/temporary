@@ -13,13 +13,9 @@ import CeoDetailDrawer from '@/components/Modals/Order/CeoDetailDrawer';
 
 const CeoVeiw = ({ calendarOnChange, timeFilterOnChange }) => {
   const {
-    timeDayLabel,
-    timeMonthLabel,
-    planbySizeOptions,
-    selectedMonth,
-    timeFilter,
-    planbySize,
-    setPlanbySize,
+    constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
+    states: { selectedMonth, timeFilter, planbySize },
+    setters: { setPlanbySize },
   } = useOrderContext();
 
   const [openAdd, setOpenAdd] = useState(false);

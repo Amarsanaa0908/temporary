@@ -24,15 +24,9 @@ const OrdersByDay = ({
   const [timetable, setTimetable] = useState([]);
 
   const {
-    isCEO,
-    isLoading,
-    employees,
-    orders,
-    selectedMonth,
-    planbySize,
-    setIsLoading,
-    setPlanbyCellData,
-    handleVisibleActionDrawer,
+    states: { isCEO, isLoading, employees, orders, selectedMonth, planbySize },
+    setters: { setIsLoading, setPlanbyCellData },
+    handlers: { handleVisibleActionDrawer },
   } = useOrderContext();
 
   const getTempDate = (date, fallbackTime = '00:00:00') => {

@@ -8,11 +8,9 @@ import StaffView from './StaffView';
 
 const OrderContainer = ({ title }) => {
   const {
-    isCEO,
-    timeMonthLabel,
-    setIsLoading,
-    setSelectedMonth,
-    setTimeFilter,
+    constants: { timeMonthLabel },
+    states: { isCEO },
+    setters: { setIsLoading, setSelectedMonth, setTimeFilter },
   } = useOrderContext();
 
   const calendarOnChange = (date) => {
