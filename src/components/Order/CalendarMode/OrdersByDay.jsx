@@ -104,8 +104,29 @@ const OrdersByDay = ({
     shownAction: openAddDrawer,
   });
 
+  const ceoGenerateNowPosition = () => {
+    const layout = document.querySelector('.planby-layout'); // className-ээр элемент олох
+    const times = document.querySelectorAll('.planby-timeline-box'); // Тухайн className-тэй бүх элементүүдийг олох
+
+    let topPosition = 0;
+
+    const nowTime = moment().format('HH:00');
+
+    Array.from(times).forEach((time) => {
+      if (time.innerText === nowTime) {
+        const rect = time.getBoundingClientRect(); // Элементийн байрлалыг авах
+
+        topPosition = rect.top - 260;
+      }
+    });
+
+    layout && (layout.scrollTop = topPosition);
+  };
+
   useEffect(() => {
     if (isCEO) {
+      ceoGenerateNowPosition();
+
       callGet('/timetable').then((res) => {
         if (res?.items?.length > 0) {
           setTimetable(res.items);
@@ -118,10 +139,9 @@ const OrdersByDay = ({
     <div
       ref={containerRef}
       className={[
-        'border-t',
+        'h-[calc(100vh-196px)] border-t',
         planbySize < PLANBY_DEFAULT_SIZE ? 'small_planby' : '',
       ].join(' ')}
-      style={{ height: 'calc(100vh - 196px)' }}
     >
       <Epg
         {...getEpgProps()}

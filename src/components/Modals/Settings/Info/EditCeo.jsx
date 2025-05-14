@@ -13,7 +13,6 @@ import {
   onlyNumberRegex,
   webRegex,
 } from '@/lib/regex';
-
 import {
   FormElement,
   InputAddon,
@@ -22,7 +21,6 @@ import {
   Select,
   Textarea,
 } from '@/ui';
-import { InfoCol, InfoData, InfoLabel, InfoRow, Infos } from '@/ui/Infos';
 import { LinkIcon } from '@/utils/icons';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
@@ -31,6 +29,7 @@ const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
 
 const schema = Yup.object({
   profile: Yup.string().required('Зургаа оруулна уу'),
+  name: Yup.string().required('Нэрээ оруулна уу'),
   phoneNumber: Yup.string()
     .required('Ажлын утсаа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
@@ -65,11 +64,9 @@ const schema = Yup.object({
 });
 
 const EditCeo = ({ data, open, setOpen }) => {
-  const { userInfo, setReload, fetchUserStatus } = useMainContext();
+  const { setReload, fetchUserStatus } = useMainContext();
 
   const [profile, setProfile] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
   const [aimagList, setAimagList] = useState([]);
   const [changedAimag, setChangedAimag] = useState(false);
   const [duuregList, setDuuregList] = useState([]);
@@ -187,9 +184,6 @@ const EditCeo = ({ data, open, setOpen }) => {
 
   useEffect(() => {
     if (open) {
-      setFirstName(userInfo?.firstName);
-      setLastName(userInfo?.lastName);
-
       getDataHandler();
     }
   }, [open, getDataHandler]);
@@ -262,6 +256,7 @@ const EditCeo = ({ data, open, setOpen }) => {
     const _detail = getValues('detail') ? getValues('detail') : '';
 
     formData.append('profile', getValues('profile'));
+    formData.append('name', getValues('name'));
     formData.append('phoneNumber', _phone);
     formData.append('profession', getValues('profession'));
     formData.append('introduction', _intro);
@@ -350,21 +345,26 @@ const EditCeo = ({ data, open, setOpen }) => {
       <div className='flex flex-col gap-3'>
         <b className='text-primary -mb-2'>Үндсэн мэдээлэл</b>
 
-        <Infos>
-          <InfoRow>
-            <InfoCol>
-              <InfoLabel label='Овог' />
-              <InfoData data={lastName} />
-            </InfoCol>
-
-            <InfoCol>
-              <InfoLabel label='Нэр' />
-              <InfoData data={firstName} />
-            </InfoCol>
-          </InfoRow>
-        </Infos>
-
         <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Нэр'
+            message={errors.name?.message}
+          >
+            <Controller
+              name='name'
+              control={control}
+              defaultValue={watch('name') ?? ''}
+              render={({ field }) => (
+                <input
+                  className={['w-full', errors.name ? 'alert_input' : ''].join(
+                    ' '
+                  )}
+                  {...field}
+                />
+              )}
+            />
+          </FormElement>
+
           <FormElement
             label='Ажлын утас'
             message={errors.phoneNumber?.message}
@@ -385,7 +385,9 @@ const EditCeo = ({ data, open, setOpen }) => {
               )}
             />
           </FormElement>
+        </span>
 
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
             label='Мэргэжил'
             message={errors.profession?.message}

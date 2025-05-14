@@ -17,23 +17,18 @@ import {
 } from '@/utils/icons';
 import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
-import { useMainContext } from '@/context/MainContext';
 import EditCeo from '../../Modals/Settings/Info/EditCeo';
 
 const SavedLocation = dynamic(() => import('../../iMap/SavedLocation'));
 
 const CeoInfo = () => {
-  const { userInfo } = useMainContext();
-
   const [isLoading, setIsLoading] = useState(true);
-  const [name, setName] = useState('');
   const [data, setData] = useState();
   const [openEdit, setOpenEdit] = useState(false);
 
   useEffect(() => {
     callGet(`${apiList.ceo}/info`).then((res) => {
       if (res?.status) {
-        setName(`${userInfo?.lastName} ${userInfo?.firstName}`);
         setData(res?.data);
       }
 
@@ -69,7 +64,7 @@ const CeoInfo = () => {
               />
 
               <span>
-                <b>{getIfEmpty(name)}</b>
+                <b>{getIfEmpty(data?.name)}</b>
                 <p>{getIfEmpty(data?.profession)}</p>
               </span>
             </div>

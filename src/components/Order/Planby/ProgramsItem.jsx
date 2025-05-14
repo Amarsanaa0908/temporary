@@ -36,6 +36,7 @@ const ProgramsItem = ({ program, ...rest }) => {
 
   const {
     id,
+    statusCode,
     customerName,
     customerPhoneNumber,
     bundles,
@@ -105,17 +106,21 @@ const ProgramsItem = ({ program, ...rest }) => {
                 : `${sinceTime} - ${tillTime}`}
             </ProgramText>
 
-            {employeeID && (
-              <div className='top-0 flex items-center gap-2 mt-3'>
-                {services?.map((item) => (
-                  <ProgramText
-                    key={item.id}
-                    className='w-fit bg-cyan-500/10 !text-cyan-500 rounded-2xl px-2'
-                  >
-                    {item.name}
-                  </ProgramText>
-                ))}
-              </div>
+            {isCEO && statusCode === 'ORDER_STATUS_WAITING' ? (
+              <b className='block text-orange-400 mt-2'>Цаг баталгаажаагүй</b>
+            ) : (
+              employeeID && (
+                <div className='top-0 flex items-center gap-2 mt-2'>
+                  {services?.map((item) => (
+                    <ProgramText
+                      key={item.id}
+                      className='w-fit bg-cyan-500/10 !text-cyan-500 rounded-2xl px-2'
+                    >
+                      {item.name}
+                    </ProgramText>
+                  ))}
+                </div>
+              )
             )}
           </ProgramStack>
         </ProgramFlex>
