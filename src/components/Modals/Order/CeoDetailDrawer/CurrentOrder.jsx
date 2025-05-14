@@ -47,6 +47,7 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
       .then((res) => {
         if (res?.status) {
           setOpenRespond(false);
+          deniedOnClose();
         }
       })
       .finally(() => setIsLoading(false));
