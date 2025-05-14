@@ -13,31 +13,32 @@ import { FormElement, Modal } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
 
 const schema = Yup.object({
-  note: Yup.string().required('Хүсэлтээ оруулна уу'),
+  note: Yup.string().required('Шалтгаанаа оруулна уу'),
 });
 
 const CurrentOrder = ({ id, data, setIsLoading }) => {
-  const [openRequest, setOpenRequest] = useState(false);
+  const [openRespond, setOpenRespond] = useState(false);
+  const [openDenied, setOpenDenied] = useState(false);
 
   const {
     formState: { errors },
-    setValue,
+    reset,
     register,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema),
   });
 
-  const onClose = () => {
-    setValue('note', '');
-    setOpenRequest(false);
+  const deniedOnClose = () => {
+    reset({});
+    setOpenDenied(false);
   };
 
-  const saveOnSubmit = (values) => {
+  const respondOnClick = (values) => {
     const DATA = {
       id,
-      note: values.note,
-      accepted: true,
+      note: values?.note ? values.note : '',
+      accepted: !values?.note,
     };
 
     setIsLoading(true);
@@ -45,7 +46,7 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
     callPatch(`${apiList.ceo}/respond`, DATA)
       .then((res) => {
         if (res?.status) {
-          onClose();
+          setOpenRespond(false);
         }
       })
       .finally(() => setIsLoading(false));
@@ -55,18 +56,30 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
     <div className='flex flex-col gap-4.5'>
       <Modal
         title='Хэрэглэгчийн хүсэлт'
-        widthFit
-        enableForm
-        open={openRequest}
+        open={openRespond}
         okText='Зөвшөөрөх'
         cancelText='Татгалзах'
-        onOK={handleSubmit(saveOnSubmit)}
-        onCancel={onClose}
-        onClose={onClose}
+        onOK={respondOnClick}
+        onCancel={() => setOpenDenied(true)}
+        onClose={() => setOpenRespond(false)}
+      >
+        {getIfEmpty(data?.purpose, true)}
+      </Modal>
+
+      <Modal
+        title='Татгалзсан шалтгаан'
+        enableForm
+        open={openDenied}
+        okText='Татгалзах'
+        cancelText='Буцах'
+        onOK={handleSubmit(respondOnClick)}
+        onCancel={deniedOnClose}
+        onClose={deniedOnClose}
       >
         <FormElement
-          label='Та надаас ямар зөвлөгөө авах хүсэлтэй байна вэ?'
           message={errors.note?.message}
+          hideAsterisk
+          shownInputAsterrisk
         >
           <textarea
             className={['w-full', errors.note ? 'alert_input' : ''].join(' ')}
@@ -150,12 +163,14 @@ const CurrentOrder = ({ id, data, setIsLoading }) => {
         </Box>
       </div>
 
-      <button
-        className='group w-full'
-        onClick={() => setOpenRequest(true)}
-      >
-        Хүсэлтэд хариулах
-      </button>
+      {data?.statusCode === 'ORDER_STATUS_ACTIVE' || (
+        <button
+          className='group w-full'
+          onClick={() => setOpenRespond(true)}
+        >
+          Хүсэлтэд хариулах
+        </button>
+      )}
     </div>
   );
 };

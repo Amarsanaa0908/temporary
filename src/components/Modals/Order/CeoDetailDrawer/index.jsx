@@ -13,7 +13,8 @@ import { apiList, callGet } from '@/axios/api';
 
 const CeoDetailDrawer = () => {
   const {
-    states: { orderID, openDetail, setIsLoading },
+    states: { orderID, openDetail },
+    setters: { setIsLoading },
     handlers: { handleVisibleDetailDrawer },
   } = useOrderContext();
 

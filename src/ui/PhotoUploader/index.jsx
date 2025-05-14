@@ -8,7 +8,12 @@ import CropperModal from './CropperModal';
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
 
-let IMGKEY = createUUID();
+let IMGKEY = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+  const random = (Math.random() * 16) | 0;
+  const res = char === 'x' ? random : (random & 0x3) | 0x8;
+
+  return res.toString(16);
+});
 
 const PhotoUploader = ({
   id,

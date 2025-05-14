@@ -153,7 +153,7 @@ export default function Home() {
 
       <ul className='grid md:grid-cols-2 gap-20 background_img_2 p-10 lg:px-[120px] lg:py-20'>
         <li className='w-full md:aspect-video'>
-          <center className='text-lg font-medium -mt-4 mb-1'>
+          <center className='text-lg font-medium -mt-4 mb-4'>
             Байгууллагад
           </center>
 
@@ -168,7 +168,7 @@ export default function Home() {
         </li>
 
         <li className='w-full md:aspect-video'>
-          <center className='text-lg font-medium -mt-4 mb-1'>Хувь хүнд</center>
+          <center className='text-lg font-medium -mt-4 mb-4'>Хувь хүнд</center>
 
           <iframe
             className='w-full h-full rounded-xl'
