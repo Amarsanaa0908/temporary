@@ -16,7 +16,7 @@ export const UNAUTH_PAGES = [
   '/dan',
   '/welcome-free',
   '/welcome-free/info',
-  '/about',
+  '/introduction',
   '/terms',
   '/privacy',
   '/TATAX',

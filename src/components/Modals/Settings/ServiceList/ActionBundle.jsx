@@ -206,6 +206,7 @@ const ActionBundle = ({
 
     setChoseMonth('');
     setChoseDay('');
+    setIsEndDate(false);
     reset({});
   };
 

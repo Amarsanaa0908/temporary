@@ -39,7 +39,7 @@ const Settings = ({ title }) => {
     {
       icon: (color) => <ListOutline color={color} />,
       title: 'Үйлчилгээнүүд',
-      content: <Services />,
+      content: <Services isCEO={IS_CEO} />,
       isDone: false,
     },
     {

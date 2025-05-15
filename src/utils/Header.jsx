@@ -7,7 +7,9 @@ import {
   PiFingerprint,
   PiPowerBold,
   PiSortAscendingBold,
+  PiUserBold,
   PiUserListBold,
+  PiWalletBold,
 } from 'react-icons/pi';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getToken } from '@/lib/auth';
@@ -66,22 +68,72 @@ const Header = ({ onFreePromo }) => {
     }
 
     let authIcon = (
-      <Link
-        className='group click_effect relative h-auto flex items-center bg-primary rounded-full'
-        href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
-      >
-        <figure className='lg:absolute bg-primary rounded-full p-[2px] group-hover:bg-primary group-hover:p-1'>
-          <Photo
-            className='w-8 h-8'
-            image={userInfo?.profileImage}
-            avatar
-          />
-        </figure>
+      <div className='relative group/wrapper'>
+        <Link
+          className='group/link click_effect relative h-auto flex items-center bg-primary rounded-full'
+          href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
+        >
+          <figure className='lg:absolute bg-primary rounded-full p-[2px]'>
+            <Photo
+              className='w-8 h-8'
+              image={userInfo?.profileImage}
+              avatar
+            />
+          </figure>
 
-        <p className='hidden lg:block text-white text-sm pl-[38px] pr-2 py-1 rounded-full group-hover:border group-hover:border-primary'>
-          Хяналтын самбар
-        </p>
-      </Link>
+          <p className='hidden lg:block text-white text-sm pl-[38px] pr-2 py-1 rounded-full'>
+            Хяналтын самбар
+          </p>
+        </Link>
+
+        <div
+          className={[
+            'absolute -left-full -translate-x-1/2 w-fit invisible group-hover/wrapper:visible pt-[6px]',
+            'lg:left-0 lg:translate-x-0 lg:w-full lg:pt-[10px]',
+          ].join(' ')}
+        >
+          <div className='flex flex-col gap-1 bg-white rounded-xl shadow text-nowrap p-2'>
+            <Link
+              className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
+              href='/package-info'
+            >
+              <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
+                <PiWalletBold
+                  color='white'
+                  size={18}
+                />
+              </span>
+              Миний багц
+            </Link>
+
+            <Link
+              className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
+              href='/my-info'
+            >
+              <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
+                <PiUserBold
+                  color='white'
+                  size={18}
+                />
+              </span>
+              Профайл
+            </Link>
+
+            <button
+              className='text_btn click_effect w-full justify-start gap-2 px-2 py-1 mt-[6px] hover:bg-orange-400 hover:text-white'
+              onClick={logoutHandler}
+            >
+              <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
+                <PiPowerBold
+                  color='white'
+                  size={18}
+                />
+              </span>
+              Гарах
+            </button>
+          </div>
+        </div>
+      </div>
     );
 
     if (

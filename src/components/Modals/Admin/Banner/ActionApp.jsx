@@ -254,7 +254,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
               minDate={new Date()}
               alert={errors.startDate}
               shownCleaner
-              onChange={onChange}
+              onChange={(date) => onChange(new Date(date))}
             />
           )}
         />
@@ -273,8 +273,8 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
               value={value ? new Date(value) : null}
               minDate={watch('startDate')}
               alert={errors.endDate}
-              onChange={onChange}
               shownCleaner
+              onChange={(date) => onChange(new Date(date))}
             />
           )}
         />

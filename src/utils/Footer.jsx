@@ -39,7 +39,7 @@ const Footer = () => {
 
           <ul className='flex flex-col gap-1 text-nowrap mt-2'>
             <li>
-              <Link href='/about'>Системийн танилцуулга</Link>
+              <Link href='/introduction'>Системийн танилцуулга</Link>
             </li>
             <li>
               <a

@@ -2,7 +2,7 @@ import { Tabs } from '@/ui';
 import List from './List';
 import Bundle from './Bundle';
 
-const Services = () => {
+const Services = ({ isCEO }) => {
   const TAB_DATAS = [
     {
       title: 'Үйлчилгээнүүд',
@@ -14,7 +14,7 @@ const Services = () => {
     },
   ];
 
-  return <Tabs tabs={TAB_DATAS} />;
+  return isCEO ? <List /> : <Tabs tabs={TAB_DATAS} />;
 };
 
 export default Services;
