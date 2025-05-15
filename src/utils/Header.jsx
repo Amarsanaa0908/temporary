@@ -93,18 +93,20 @@ const Header = ({ onFreePromo }) => {
           ].join(' ')}
         >
           <div className='flex flex-col gap-1 bg-white rounded-xl shadow text-nowrap p-2'>
-            <Link
-              className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
-              href='/package-info'
-            >
-              <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
-                <PiWalletBold
-                  color='white'
-                  size={18}
-                />
-              </span>
-              Миний багц
-            </Link>
+            {role === USER_ROLES.super || (
+              <Link
+                className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
+                href='/package-info'
+              >
+                <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
+                  <PiWalletBold
+                    color='white'
+                    size={18}
+                  />
+                </span>
+                Миний багц
+              </Link>
+            )}
 
             <Link
               className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
