@@ -199,7 +199,7 @@ const Header = ({ onFreePromo }) => {
             className={[
               'rounded-full px-2 py-[2px]',
               pathname === '/welcome-free/info'
-                ? 'bg-gray-200 text-dark'
+                ? 'bg-primary/40 text-white hover:text-white'
                 : 'text-gray-500',
             ].join(' ')}
             href='/welcome-free/info'

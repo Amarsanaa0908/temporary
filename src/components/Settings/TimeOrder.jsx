@@ -54,10 +54,10 @@ const TimeOrder = ({ id }) => {
   return (
     <div className='flex flex-col gap-4.5'>
       <EditTimeOrder
-        setIsLoading={setIsLoading}
         data={data}
-        qpAmount={calculateQpAmount()}
         open={openEdit}
+        setIsLoading={setIsLoading}
+        // qpAmount={calculateQpAmount()}
         setOpen={setOpenEdit}
       />
 

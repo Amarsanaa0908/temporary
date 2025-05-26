@@ -10,11 +10,11 @@ import { dateFormats } from '@/lib/constants';
 import { formatAmount } from '@/lib/helper';
 import { SettingsIcon } from '@/utils/icons';
 import {
+  DatePicker,
   DragAndDrop,
   FormElement,
   InputAddon,
   Modal,
-  Select,
   Switch,
   Textarea,
 } from '@/ui';
@@ -64,8 +64,6 @@ const ActionBundle = ({
   const [servicesList, setServicesList] = useState([]);
   const [chosenServices, setChosenServices] = useState([]);
   const [isEndDate, setIsEndDate] = useState(false);
-  const [choseMonth, setChoseMonth] = useState();
-  const [choseDay, setChoseDay] = useState();
 
   const {
     formState: { errors },
@@ -78,19 +76,6 @@ const ActionBundle = ({
   } = useForm({
     resolver: yupResolver(schema(isEndDate)),
   });
-
-  const year = moment().year();
-  const monthsList = Array.from({ length: 12 }, (_, idx) => ({
-    value: `${idx + 1}`,
-    label: `${idx + 1}-р сар`,
-  }));
-
-  // Сонгогдсон сар, жилд тохируулж хоногийн тоог тодорхойлох
-  const daysInMonth = moment(`${year}-${choseMonth}`, 'YYYY-MM').daysInMonth();
-  const daysList = Array.from({ length: daysInMonth }, (_, idx) => ({
-    value: idx + 1,
-    label: idx + 1,
-  }));
 
   async function getInitailData() {
     await callGet('/service/list?filters=[["is_active","=","true"]]').then(
@@ -118,12 +103,6 @@ const ActionBundle = ({
             };
 
             if (_data.endDate) {
-              const _month = String(moment(_data.endDate).month() + 1);
-              const _day = moment(_data.endDate).day();
-
-              setChoseMonth(_month);
-              setChoseDay(_day);
-
               setIsEndDate(true);
             }
 
@@ -177,35 +156,9 @@ const ActionBundle = ({
     }
   }, [chosenServices]);
 
-  const formatDate = (val) => String(val).padStart(2, '0');
-
-  const monthOnChange = (val, onChange) => {
-    val && setChoseMonth(val);
-
-    if (val && choseDay) {
-      const _val =
-        moment().year() + `-${formatDate(val)}-` + formatDate(choseDay);
-
-      onChange(_val);
-    }
-  };
-
-  const dayOnChange = (val, onChange) => {
-    if (val) {
-      setChoseDay(val);
-
-      const _val =
-        moment().year() + `-${formatDate(choseMonth)}-` + formatDate(val);
-
-      onChange(_val);
-    }
-  };
-
   const onClose = () => {
     setOpen(false);
 
-    setChoseMonth('');
-    setChoseDay('');
     setIsEndDate(false);
     reset({});
   };
@@ -375,28 +328,14 @@ const ActionBundle = ({
           <Controller
             name='endDate'
             control={control}
-            render={({ field: { onChange } }) => (
-              <span className='w-full flex gap-2'>
-                <Select
-                  placeholder='Сар сонгох...'
-                  options={monthsList}
-                  value={choseMonth}
-                  alert={errors.endDate?.message}
-                  menuFull
-                  onChange={(sel) => monthOnChange(sel && sel.value, onChange)}
-                />
-                <Select
-                  placeholder={
-                    choseMonth ? 'Өдөр сонгох...' : 'Сараа оруулна уу!'
-                  }
-                  options={daysList}
-                  value={choseDay}
-                  disabled={!choseMonth}
-                  alert={errors.endDate?.message}
-                  menuFull
-                  onChange={(sel) => dayOnChange(sel && sel.value, onChange)}
-                />
-              </span>
+            render={({ field: { onChange, value } }) => (
+              <DatePicker
+                value={value ? new Date(value) : null}
+                alert={errors.endDate}
+                minDate={new Date()}
+                shownCleaner
+                onChange={onChange}
+              />
             )}
           />
         </FormElement>

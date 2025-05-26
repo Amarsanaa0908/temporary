@@ -298,7 +298,7 @@ const GenerateStep = ({
         type='submit'
         disabled={generating}
       >
-        {generating ? <span className='load_spinner w-4' /> : 'Дараах'}
+        {generating ? <span className='load_spinner w-4' /> : 'Үргэлжлүүлэх'}
       </button>
     </form>
   );
