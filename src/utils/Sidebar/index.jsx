@@ -24,7 +24,7 @@ const ICON_MIN_WIDTH = 'min-w-[48px]';
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const pathname = usePathname();
 
-  const { userInfo, userStatus } = useMainContext();
+  const { userInfo, userStatus, verified } = useMainContext();
 
   const [menu, setMenu] = useState([]);
 
@@ -113,25 +113,17 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   };
 
   const renderUserLevel = (size = 32) => {
-    const level = '1';
+    let level;
+
+    if (userStatus !== USER_STATUS.normal) {
+      level = '2';
+    } else if (userStatus === USER_STATUS.normal && verified !== 'APPROVED') {
+      level = '3';
+    } else if (userStatus === USER_STATUS.normal && verified === 'APPROVED') {
+      level = 'ok';
+    }
 
     switch (level) {
-      case '1':
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_1 size={size} />
-
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              1
-            </b>
-          </div>
-        );
-
       case '2':
         return (
           <div className='relative w-fit h-fit'>
@@ -167,7 +159,23 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
       case 'ok':
         return (
           <div className=' w-fit h-fit'>
-            <VerifyFill size={size >= 32 ? 24 : size} />
+            <VerifyFill size={size >= 32 ? 28 : size} />
+          </div>
+        );
+
+      default:
+        return (
+          <div className='relative w-fit h-fit'>
+            <UserLevel_1 size={size} />
+
+            <b
+              className={[
+                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
+                size < 32 ? 'text-xs' : '',
+              ].join(' ')}
+            >
+              1
+            </b>
           </div>
         );
     }
