@@ -99,7 +99,7 @@ const Sale = ({ info, setIsLoading, setOpen }) => {
             name='discount'
             control={control}
             defaultValue={watch('discount') ?? ''}
-            render={({ field: { onChange, value } }) => {
+            render={({ field: { value, onChange } }) => {
               const handleChange = (e) => {
                 const { value } = e.target;
 
@@ -145,7 +145,7 @@ const Sale = ({ info, setIsLoading, setOpen }) => {
             name='date'
             control={control}
             defaultValue={watch('date')}
-            render={({ field: { onChange, value } }) => {
+            render={({ field: { value, onChange } }) => {
               const getDates = (dates) =>
                 dates?.length > 0 ? dates.map((date) => new Date(date)) : [];
 

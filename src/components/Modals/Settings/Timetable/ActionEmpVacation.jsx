@@ -175,7 +175,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
           name='employeeId'
           control={control}
           defaultValue={watch('employeeId')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={getEmployeeOptions()}
@@ -196,7 +196,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
           name='toDate'
           control={control}
           defaultValue={watch('toDate')}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const getDates = (dates) =>
               dates?.length > 0 ? dates.map((date) => new Date(date)) : [];
 
@@ -221,7 +221,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
           name='dayCode'
           control={control}
           defaultValue={watch('dayCode')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={dayList}
@@ -242,7 +242,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
           name='typeCode'
           control={control}
           defaultValue={watch('typeCode')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={vacationTypes}
@@ -265,7 +265,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
               name='startTime'
               control={control}
               defaultValue={watch('startTime')}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <span className='w-full'>
                   <SelectTimes
                     value={value}
@@ -285,7 +285,7 @@ const ActionEmpVacation = ({ data, type, open, setIsLoading, setOpen }) => {
               name='endTime'
               control={control}
               defaultValue={watch('endTime')}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <span className='w-full'>
                   <SelectTimes
                     value={value}

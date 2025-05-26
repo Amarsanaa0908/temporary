@@ -79,7 +79,7 @@ const PrizeAction = ({ open, data, setOpen, setData, setIsLoading }) => {
           name='startDate'
           control={control}
           defaultValue={watch('startDate') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <DatePicker
               placeholder=' '
               value={value ? new Date(value) : null}
@@ -116,7 +116,7 @@ const PrizeAction = ({ open, data, setOpen, setData, setIsLoading }) => {
           name='description'
           control={control}
           defaultValue={watch('description') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <Textarea
               className='w-full'
               rows={4}

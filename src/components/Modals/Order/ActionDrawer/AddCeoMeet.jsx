@@ -186,7 +186,7 @@ const AddCeoMeet = ({ open, onClose }) => {
             name='serviceId'
             control={control}
             defaultValue={watch('serviceId')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <span className='w-full'>
                 <Select
                   options={services}
@@ -207,7 +207,7 @@ const AddCeoMeet = ({ open, onClose }) => {
             name='startDate'
             control={control}
             defaultValue={watch('startDate')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <DatePicker
                 value={value ? new Date(value) : null}
                 minDate={new Date()}

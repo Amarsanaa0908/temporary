@@ -373,7 +373,7 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='phoneNumber'
               control={control}
               defaultValue={watch('phoneNumber') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <input
                   className={[
                     'w-full',
@@ -418,7 +418,7 @@ const EditCeo = ({ data, open, setOpen }) => {
             name='introduction'
             control={control}
             defaultValue={watch('introduction')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <Textarea
                 className='w-full'
                 rows={6}
@@ -441,7 +441,7 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='webSite'
               control={control}
               defaultValue={watch('webSite') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={<LinkIcon size={20} />}
                   value={value}
@@ -461,7 +461,7 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='linkedIn'
               control={control}
               defaultValue={watch('linkedIn') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={
                     <SiLinkedin
@@ -488,7 +488,7 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='twitter'
               control={control}
               defaultValue={watch('twitter') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={<SiX size={16} />}
                   value={value}
@@ -508,7 +508,7 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='facebook'
               control={control}
               defaultValue={watch('facebook') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={
                     <SiFacebook
@@ -535,7 +535,7 @@ const EditCeo = ({ data, open, setOpen }) => {
               name='instagram'
               control={control}
               defaultValue={watch('instagram') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={
                     <SiInstagram

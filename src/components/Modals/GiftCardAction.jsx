@@ -87,7 +87,7 @@ const GiftCardAction = ({ type, data, open, setIsLoading, setOpen }) => {
           name='amount'
           control={control}
           defaultValue={watch('amount') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <InputAddon
               after='₮'
               value={formatAmount(value, 1).formatted}
@@ -109,7 +109,7 @@ const GiftCardAction = ({ type, data, open, setIsLoading, setOpen }) => {
           name='date'
           control={control}
           defaultValue={watch('date')}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const getDates = (dates) =>
               dates?.length > 0 ? dates.map((date) => new Date(date)) : [];
 

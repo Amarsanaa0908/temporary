@@ -435,7 +435,7 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='phoneNumber'
               control={control}
               defaultValue={watch('phoneNumber') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <input
                   className={[
                     'w-full',
@@ -457,7 +457,7 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='additionalPhone'
               control={control}
               defaultValue={watch('additionalPhone') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <input
                   className={[
                     'w-full',
@@ -502,7 +502,7 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='webSite'
               control={control}
               defaultValue={watch('webSite') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={<LinkIcon size={20} />}
                   value={value}
@@ -524,7 +524,7 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='fbLink'
               control={control}
               defaultValue={watch('fbLink') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={
                     <SiFacebook
@@ -549,7 +549,7 @@ const EditOrga = ({ data, open, setOpen }) => {
               name='igLink'
               control={control}
               defaultValue={watch('igLink') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputAddon
                   before={
                     <SiInstagram
@@ -575,7 +575,7 @@ const EditOrga = ({ data, open, setOpen }) => {
             name='introduction'
             control={control}
             defaultValue={watch('introduction')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <Textarea
                 className='w-full'
                 rows={6}

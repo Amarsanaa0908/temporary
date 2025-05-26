@@ -452,7 +452,7 @@ const ActionDrawer = ({
             name='serviceType'
             control={control}
             defaultValue={watch('serviceType')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <span className='w-full'>
                 <Select
                   options={[
@@ -480,7 +480,7 @@ const ActionDrawer = ({
                 name='employeeId'
                 control={control}
                 defaultValue={watch('employeeId')}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <span className='w-full'>
                     <Select
                       options={getEmployeeOptions()}
@@ -507,7 +507,7 @@ const ActionDrawer = ({
                 name='services'
                 control={control}
                 defaultValue={watch('services')}
-                render={({ field: { onChange, value } }) => {
+                render={({ field: { value, onChange } }) => {
                   const getValue = (values) =>
                     values?.length > 0
                       ? services.filter((service) =>
@@ -551,7 +551,7 @@ const ActionDrawer = ({
               name='bundle'
               control={control}
               defaultValue={watch('bundle')}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <span className='w-full'>
                   <Select
                     options={bundles}
@@ -573,7 +573,7 @@ const ActionDrawer = ({
             name='startDate'
             control={control}
             defaultValue={watch('startDate')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <DatePicker
                 value={value ? new Date(value) : null}
                 minDate={new Date()}

@@ -203,7 +203,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           name='parentCategoryCode'
           control={control}
           defaultValue={watch('parentCategoryCode') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={mainCatetories}
@@ -226,7 +226,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           name='categoryCode'
           control={control}
           defaultValue={watch('categoryCode') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={categories}
@@ -248,7 +248,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           name='startDate'
           control={control}
           defaultValue={watch('startDate')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
               minDate={new Date()}
@@ -268,7 +268,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           name='endDate'
           control={control}
           defaultValue={watch('endDate')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
               minDate={watch('startDate')}
@@ -338,7 +338,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
             name='userId'
             control={control}
             defaultValue={watch('userId') ?? ''}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <span className='w-full'>
                 <Select
                   placeholder='Харилцагч сонгох/хайх'
@@ -361,7 +361,7 @@ const ActionApp = ({ type, data, open, setIsLoading, setOpen }) => {
           name='sortOrder'
           control={control}
           defaultValue={watch('sortOrder')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <input
               className={['w-full', errors.number ? 'alert_input' : ''].join(
                 ' '

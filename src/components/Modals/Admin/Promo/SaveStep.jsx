@@ -185,7 +185,7 @@ const SaveStep = ({
           name='packageType'
           control={control}
           defaultValue={watch('packageType') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <div className='flex gap-4'>
               <RadioButton
                 id='all_package'
@@ -235,7 +235,7 @@ const SaveStep = ({
           name='percent'
           control={control}
           defaultValue={watch('percent') ?? ''}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const handleChange = (e) => {
               const { value } = e.target;
 
@@ -288,7 +288,7 @@ const SaveStep = ({
           name='available'
           control={control}
           defaultValue={watch('available') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <div className='flex gap-4'>
               <RadioButton
                 id='all_users'
@@ -373,7 +373,7 @@ const SaveStep = ({
           name='date'
           control={control}
           defaultValue={watch('date')}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const getDates = (dates) =>
               dates?.length > 0 ? dates.map((date) => new Date(date)) : [];
 

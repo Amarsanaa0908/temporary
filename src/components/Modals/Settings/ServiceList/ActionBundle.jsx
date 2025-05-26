@@ -238,7 +238,7 @@ const ActionBundle = ({
           name='memo'
           control={control}
           defaultValue={watch('memo') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <Textarea
               className='w-full'
               rows={4}
@@ -261,7 +261,7 @@ const ActionBundle = ({
             name='services'
             control={control}
             defaultValue={watch('services') ?? []}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <div
                 className={[
                   'flex w-full min-h-32 max-h-[246px] overflow-scroll border  rounded-xl',
@@ -328,7 +328,7 @@ const ActionBundle = ({
           <Controller
             name='endDate'
             control={control}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <DatePicker
                 value={value ? new Date(value) : null}
                 alert={errors.endDate}
@@ -349,7 +349,7 @@ const ActionBundle = ({
           name='comparePrice'
           control={control}
           defaultValue={watch('comparePrice') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <InputAddon
               after='₮'
               value={formatAmount(value, 1).formatted}
@@ -371,7 +371,7 @@ const ActionBundle = ({
           name='price'
           control={control}
           defaultValue={watch('price') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <InputAddon
               after='₮'
               value={formatAmount(value, 1).formatted}

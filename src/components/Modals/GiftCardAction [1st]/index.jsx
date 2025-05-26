@@ -140,7 +140,7 @@ const GiftCardAction = ({ type, data, open, setIsLoading, setOpen }) => {
               name='generateType'
               control={control}
               defaultValue={watch('generateType') ?? ''}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <div className='flex gap-4'>
                   <RadioButton
                     id='system'
@@ -229,7 +229,7 @@ const GiftCardAction = ({ type, data, open, setIsLoading, setOpen }) => {
                 name='numbers'
                 control={control}
                 defaultValue={watch('numbers') ?? ''}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <input
                     className={[
                       'w-full',
@@ -250,7 +250,7 @@ const GiftCardAction = ({ type, data, open, setIsLoading, setOpen }) => {
                 name='amount'
                 control={control}
                 defaultValue={watch('amount') ?? ''}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <InputAddon
                     after='₮'
                     value={formatAmount(value, 1).formatted}
@@ -272,7 +272,7 @@ const GiftCardAction = ({ type, data, open, setIsLoading, setOpen }) => {
                 name='date'
                 control={control}
                 defaultValue={watch('date')}
-                render={({ field: { onChange, value } }) => {
+                render={({ field: { value, onChange } }) => {
                   const getDates = (dates) =>
                     dates?.length > 0
                       ? dates.map((date) => new Date(date))

@@ -280,7 +280,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
           name='category_code'
           control={control}
           defaultValue={watch('category_code') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <Select
               options={categoryList}
               value={value}
@@ -300,7 +300,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
             name='sub_category_code'
             control={control}
             defaultValue={watch('sub_category_code') ?? ''}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <Select
                 options={subCateList}
                 value={value}
@@ -323,7 +323,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
             name='type_code'
             control={control}
             defaultValue={watch('type_code') ?? ''}
-            render={({ field: { onChange, value } }) => {
+            render={({ field: { value, onChange } }) => {
               const onChangeHanlder = (val) => {
                 onChange(val);
 
@@ -378,7 +378,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
           name='description'
           control={control}
           defaultValue={watch('description') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <Textarea
               className='w-full'
               rows={4}
@@ -399,7 +399,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
           name='price'
           control={control}
           defaultValue={watch('price') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <InputAddon
               after='₮'
               value={formatAmount(value, 1).formatted}
@@ -439,7 +439,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
           name='memo'
           control={control}
           defaultValue={watch('memo') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <Textarea
               className='w-full'
               rows={6}
@@ -472,7 +472,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
             name='pre_payment'
             control={control}
             defaultValue={watch('pre_payment') ?? ''}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <InputAddon
                 after='₮'
                 value={formatAmount(value, 1).formatted}

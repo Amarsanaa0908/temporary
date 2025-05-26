@@ -59,7 +59,7 @@ const Amount = ({ info, setIsLoading, setOpen }) => {
           name='amt'
           control={control}
           defaultValue={watch('amt')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <InputAddon
               after='₮'
               value={formatAmount(value, 1).formatted}

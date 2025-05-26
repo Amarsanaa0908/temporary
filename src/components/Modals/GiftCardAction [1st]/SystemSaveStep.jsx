@@ -32,7 +32,7 @@ const SystemSaveStep = ({ codes, errors, control, watch }) => {
           name='amount'
           control={control}
           defaultValue={watch('amount') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <InputAddon
               after='₮'
               value={formatAmount(value, 1).formatted}
@@ -54,7 +54,7 @@ const SystemSaveStep = ({ codes, errors, control, watch }) => {
           name='date'
           control={control}
           defaultValue={watch('date')}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const getDates = (dates) =>
               dates?.length > 0 ? dates.map((date) => new Date(date)) : [];
 

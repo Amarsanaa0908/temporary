@@ -88,7 +88,7 @@ const WorkAction = ({ open, data, setOpen, setData, setIsLoading }) => {
           name='date'
           control={control}
           defaultValue={watch('date') ?? ''}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const _value =
               value?.length > 0 ? value.map((item) => new Date(item)) : [];
 
@@ -173,7 +173,7 @@ const WorkAction = ({ open, data, setOpen, setData, setIsLoading }) => {
           name='description'
           control={control}
           defaultValue={watch('description') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <Textarea
               className='w-full'
               rows={4}

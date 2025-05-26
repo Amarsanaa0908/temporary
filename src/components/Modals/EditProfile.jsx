@@ -196,7 +196,7 @@ const EditProfile = ({
           <Controller
             name='new_phone_number'
             control={control}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <input
                 className={[
                   'w-full',

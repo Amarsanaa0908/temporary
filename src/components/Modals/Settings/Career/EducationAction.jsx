@@ -89,7 +89,7 @@ const EducationAction = ({ open, data, setOpen, setData, setIsLoading }) => {
           name='date'
           control={control}
           defaultValue={watch('date') ?? ''}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const _value =
               value?.length > 0 ? value.map((item) => new Date(item)) : [];
 

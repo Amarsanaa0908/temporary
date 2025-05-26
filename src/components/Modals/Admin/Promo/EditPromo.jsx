@@ -194,7 +194,7 @@ const EditPromo = ({ open, data, setIsLoading, setOpen }) => {
           name='promoCode'
           control={control}
           defaultValue={watch('promoCode') ?? ''}
-          render={({ field: { onChange, value } }) => {
+          render={({ field: { value, onChange } }) => {
             const handleChange = (e) => {
               const { value } = e.target;
               const uppercase = String(value).toUpperCase();
@@ -223,7 +223,7 @@ const EditPromo = ({ open, data, setIsLoading, setOpen }) => {
           name='endDate'
           control={control}
           defaultValue={watch('endDate')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
               minDate={new Date()}

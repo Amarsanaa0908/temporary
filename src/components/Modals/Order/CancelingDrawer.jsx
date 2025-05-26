@@ -153,7 +153,7 @@ const CancelingDrawer = ({ orderID, open, setIsLoading, onClose }) => {
             name='reason'
             control={control}
             defaultValue={watch('reason')}
-            render={({ field: { onChange, value } }) => (
+            render={({ field: { value, onChange } }) => (
               <span className='w-full'>
                 <Select
                   options={reasons}

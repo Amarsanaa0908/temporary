@@ -246,7 +246,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                   name='prePayment'
                   control={control}
                   defaultValue={watch('prePayment')}
-                  render={({ field: { onChange, value } }) => {
+                  render={({ field: {value, onChange} }) => {
                     const handleChange = (e) => {
                       const { value } = e.target;
 
@@ -340,7 +340,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 name='bankCode'
                 control={control}
                 defaultValue={watch('bankCode')}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <Select
                     options={bankList}
                     value={value > 0 ? value : ''}
@@ -397,7 +397,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
               name='orderOpenDay'
               control={control}
               defaultValue={watch('orderOpenDay')}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <InputPrefix
                   id='orderOpenDay'
                   placeholder='90'
@@ -425,7 +425,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                   name='orderCloseDay'
                   control={control}
                   defaultValue={watch('orderCloseDay')}
-                  render={({ field: { onChange, value } }) => (
+                  render={({ field: { value, onChange } }) => (
                     <InputPrefix
                       id='orderCloseDay'
                       placeholder='---'
@@ -445,7 +445,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 name='orderCloseHour'
                 control={control}
                 defaultValue={watch('orderCloseHour')}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <InputPrefix
                     id='orderCloseHour'
                     placeholder='---'
@@ -464,7 +464,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 name='orderCloseMin'
                 control={control}
                 defaultValue={watch('orderCloseMin')}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <InputPrefix
                     id='orderCloseMin'
                     placeholder='30'
@@ -495,7 +495,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                   name='orderEditDay'
                   control={control}
                   defaultValue={watch('orderEditDay')}
-                  render={({ field: { onChange, value } }) => (
+                  render={({ field: { value, onChange } }) => (
                     <InputPrefix
                       id='orderEditDay'
                       placeholder='---'
@@ -515,7 +515,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 name='orderEditHour'
                 control={control}
                 defaultValue={watch('orderEditHour')}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <InputPrefix
                     id='orderEditHour'
                     placeholder='3'
@@ -534,7 +534,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
                 name='orderEditMin'
                 control={control}
                 defaultValue={watch('orderEditMin')}
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value, onChange } }) => (
                   <InputPrefix
                     id='orderEditMin'
                     placeholder='---'
