@@ -95,15 +95,15 @@ const MyInfo = ({ title }) => {
         className={
           getUserRole() === USER_ROLES.super
             ? ''
-            : 'grid lg:grid-cols-[5fr_2fr] gap-4'
+            : 'grid lg:grid-cols-[4fr_3fr] xl:grid-cols-[5fr_2fr] gap-4'
         }
       >
         <Box
           title={title}
           subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
         >
-          <div className='flex flex-col gap-4'>
-            <div className='flex flex-col items-center gap-2 border rounded-xl p-12'>
+          <div className='flex flex-col gap-4.5'>
+            <div className='flex flex-col items-center gap-2 border rounded-xl py-10'>
               <Photo
                 className='w-16 h-16'
                 image={userInfo?.profileImage}
@@ -121,7 +121,7 @@ const MyInfo = ({ title }) => {
               </b>
             </div>
 
-            <div className='grid sm:grid-cols-2 gap-4'>
+            <div className='grid sm:grid-cols-2 gap-4.5'>
               <button
                 className='normal_btn w-full h-auto flex-col items-start rounded-xl p-4 hover:border-0 hover:shadow-md'
                 onClick={() => openModalHandler('phoneNumber')}

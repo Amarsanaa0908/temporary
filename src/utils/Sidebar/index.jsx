@@ -120,64 +120,47 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     } else if (userStatus === USER_STATUS.normal && verified !== 'APPROVED') {
       level = '3';
     } else if (userStatus === USER_STATUS.normal && verified === 'APPROVED') {
-      level = 'ok';
+      level = '1';
     }
 
-    switch (level) {
-      case '2':
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_2 size={size} />
-
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              2
-            </b>
-          </div>
-        );
-
-      case '3':
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_3 size={size} />
-
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              3
-            </b>
-          </div>
-        );
-
-      case 'ok':
-        return (
-          <div className=' w-fit h-fit'>
+    if (level === 'ok') {
+      return (
+        <div className='relative w-fit h-fit'>
+          <div className='relative z-[2]'>
             <VerifyFill size={size >= 32 ? 28 : size} />
           </div>
-        );
+          <span className='absolute z-[1] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white' />
+        </div>
+      );
+    } else {
+      return (
+        <div
+          className={[
+            'relative rounded-full',
+            size < 32 ? 'bg-slate-300' : 'drop-shadow shadow',
+          ].join(' ')}
+        >
+          {(() => {
+            switch (level) {
+              case '2':
+                return <UserLevel_2 size={size} />;
+              case '3':
+                return <UserLevel_3 size={size} />;
+              default:
+                return <UserLevel_1 size={size} />;
+            }
+          })()}
 
-      default:
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_1 size={size} />
-
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              1
-            </b>
-          </div>
-        );
+          <b
+            className={[
+              'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
+              size < 32 ? 'text-xs' : '',
+            ].join(' ')}
+          >
+            {level}
+          </b>
+        </div>
+      );
     }
   };
 
@@ -377,8 +360,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                     />
 
                     {smallMenu && (
-                      <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
-                        {renderUserLevel(18)}
+                      <div className='absolute -bottom-1 -right-1'>
+                        {renderUserLevel(20)}
                       </div>
                     )}
                   </div>
