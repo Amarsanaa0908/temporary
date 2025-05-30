@@ -19,7 +19,10 @@ import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import EditCeo from '../../Modals/Settings/Info/EditCeo';
 
-const SavedLocation = dynamic(() => import('../../iMap/SavedLocation'));
+// SSR-с зайлсхийхийн тулд dynamic import ашиглана
+const SavedLocation = dynamic(() => import('@/components/iMap/SavedLocation'), {
+  ssr: false,
+});
 
 const CeoInfo = () => {
   const [isLoading, setIsLoading] = useState(true);

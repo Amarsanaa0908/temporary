@@ -11,7 +11,7 @@ import FilterPopover from '@/components/Order/FilterPopover';
 import AddCeoMeet from '@/components/Modals/Order/ActionDrawer/AddCeoMeet';
 import CeoDetailDrawer from '@/components/Modals/Order/CeoDetailDrawer';
 
-const CeoVeiw = ({ calendarOnChange, timeFilterOnChange }) => {
+const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
   const {
     constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
     states: { selectedMonth, timeFilter, planbySize },
@@ -132,4 +132,4 @@ const CeoVeiw = ({ calendarOnChange, timeFilterOnChange }) => {
   );
 };
 
-export default CeoVeiw;
+export default ContentCeo;

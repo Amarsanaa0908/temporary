@@ -10,14 +10,14 @@ import { Calendar, Modal, Photo, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { useOrderContext } from '@/context/OrderContext';
 import AddMemo from '@/components/Modals/Order/AddMemo';
-import FilterPopover from '../FilterPopover';
-import CalendarMode from '../CalendarMode';
-import TableMode from '../TableMode';
+import FilterPopover from './FilterPopover';
+import CalendarMode from './CalendarMode';
+import TableMode from './TableMode';
 import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
-const StaffView = ({ calendarOnChange, timeFilterOnChange }) => {
+const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
   const { userStatus } = useMainContext();
   const {
     constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
@@ -218,4 +218,4 @@ const StaffView = ({ calendarOnChange, timeFilterOnChange }) => {
   );
 };
 
-export default StaffView;
+export default ContentStaff;

@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FiArrowLeft } from 'react-icons/fi';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import {
@@ -12,10 +12,12 @@ import {
   nameUppercaseRegex,
   registerRegex,
 } from '@/lib/regex';
-import { FormElement } from '@/ui';
+import { FormElement, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
-import { apiList, callPost } from '@/axios/api';
+import { apiList, callGet, callPost } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
+import { sendUserRole } from '@/lib/auth';
+import { USER_ROLES } from '@/lib/constants';
 
 const schema = Yup.object({
   firstName: Yup.string()
@@ -32,6 +34,7 @@ const schema = Yup.object({
   email: Yup.string()
     .required('И-Мэйлээ оруулна уу')
     .matches(emailRegex.regex, emailRegex.msg),
+  serviceType: Yup.string().required('Үйл ажиллагааны төрөлөө сонгоно уу'),
 });
 
 const UserInfo = ({ changeStep }) => {
@@ -39,15 +42,34 @@ const UserInfo = ({ changeStep }) => {
   const { fetchUserStatus } = useMainContext();
 
   const [isLoading, setIsLoading] = useState(false);
+  const [workTypes, setWorkTypes] = useState([]);
 
   const {
     formState: { errors },
-    register,
+    control,
+    watch,
     getValues,
     handleSubmit,
   } = useForm({
     resolver: yupResolver(schema),
   });
+
+  useEffect(() => {
+    callGet(
+      `${apiList.ref}filters=[["parentCode","IN",["SERVICE_CATEGORY","CEO_CATEGORY"]]]`
+    ).then((res) => {
+      if (res?.items?.length > 0) {
+        const { items } = res;
+
+        const _options = items.map((item) => ({
+          value: item.code,
+          label: item.name,
+        }));
+
+        setWorkTypes(_options);
+      }
+    });
+  }, []);
 
   const continueOnClick = () => {
     setIsLoading(true);
@@ -59,6 +81,8 @@ const UserInfo = ({ changeStep }) => {
       if (res.status) {
         router.replace('/register/verification');
         fetchUserStatus();
+
+        sendUserRole(USER_ROLES.organization);
       } else {
         setIsLoading(false);
       }
@@ -87,12 +111,18 @@ const UserInfo = ({ changeStep }) => {
               label='Овог'
               message={errors.lastName?.message}
             >
-              <input
-                className={[
-                  'rounded_input w-full',
-                  errors.lastName ? 'alert_input' : '',
-                ].join(' ')}
-                {...register('lastName')}
+              <Controller
+                name='lastName'
+                control={control}
+                render={({ field }) => (
+                  <input
+                    className={[
+                      'w-full',
+                      errors.lastName?.message ? 'alert_input' : '',
+                    ].join(' ')}
+                    {...field}
+                  />
+                )}
               />
             </FormElement>
 
@@ -100,12 +130,18 @@ const UserInfo = ({ changeStep }) => {
               label='Нэр'
               message={errors.firstName?.message}
             >
-              <input
-                className={[
-                  'rounded_input w-full',
-                  errors.firstName ? 'alert_input' : '',
-                ].join(' ')}
-                {...register('firstName')}
+              <Controller
+                name='firstName'
+                control={control}
+                render={({ field }) => (
+                  <input
+                    className={[
+                      'w-full',
+                      errors.firstName?.message ? 'alert_input' : '',
+                    ].join(' ')}
+                    {...field}
+                  />
+                )}
               />
             </FormElement>
 
@@ -113,12 +149,18 @@ const UserInfo = ({ changeStep }) => {
               label='Регистрийн дугаар'
               message={errors.registerNo?.message}
             >
-              <input
-                className={[
-                  'rounded_input w-full',
-                  errors.registerNo ? 'alert_input' : '',
-                ].join(' ')}
-                {...register('registerNo')}
+              <Controller
+                name='registerNo'
+                control={control}
+                render={({ field }) => (
+                  <input
+                    className={[
+                      'w-full',
+                      errors.registerNo?.message ? 'alert_input' : '',
+                    ].join(' ')}
+                    {...field}
+                  />
+                )}
               />
             </FormElement>
 
@@ -126,12 +168,39 @@ const UserInfo = ({ changeStep }) => {
               label='И-Мэйл'
               message={errors.email?.message}
             >
-              <input
-                className={[
-                  'rounded_input w-full',
-                  errors.email ? 'alert_input' : '',
-                ].join(' ')}
-                {...register('email')}
+              <Controller
+                name='email'
+                control={control}
+                render={({ field }) => (
+                  <input
+                    className={[
+                      'w-full',
+                      errors.email?.message ? 'alert_input' : '',
+                    ].join(' ')}
+                    {...field}
+                  />
+                )}
+              />
+            </FormElement>
+
+            <FormElement
+              label='Үйл ажиллагааны төрөл'
+              message={errors.serviceType?.message}
+            >
+              <Controller
+                name='serviceType'
+                control={control}
+                defaultValue={watch('serviceType')}
+                render={({ field: { value, onChange } }) => (
+                  <span className='w-full'>
+                    <Select
+                      options={workTypes}
+                      value={value}
+                      alert={errors.serviceType}
+                      onChange={(sel) => onChange(sel && sel.value)}
+                    />
+                  </span>
+                )}
               />
             </FormElement>
 

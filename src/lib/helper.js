@@ -20,6 +20,7 @@ export const UNAUTH_PAGES = [
   '/terms',
   '/privacy',
   '/TATAX',
+  '/zzz',
 ];
 
 export const createUUID = () => {

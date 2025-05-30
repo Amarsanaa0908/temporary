@@ -25,7 +25,10 @@ import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 import { LinkIcon } from '@/utils/icons';
 
-const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'));
+// SSR-с зайлсхийхийн тулд dynamic import ашиглана
+const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'), {
+  ssr: false,
+});
 
 const schema = Yup.object({
   cover: Yup.string().required('Ковер зургаа оруулна уу'),

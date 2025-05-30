@@ -156,7 +156,7 @@ const Footer = () => {
 
       <div className='flex flex-col md:flex-row justify-between items-center border-t mt-4.5 py-4.5'>
         <p className='text-zinc-600 text-sm mb-4 md:mb-0'>
-          &copy; {1900 + new Date().getYear()} Timex from Digital Finex
+          &copy;{1900 + new Date().getYear()} Timex from Digital Finex
         </p>
 
         <div className='flex flex-col md:flex-row items-center gap-1 md:gap-2'>

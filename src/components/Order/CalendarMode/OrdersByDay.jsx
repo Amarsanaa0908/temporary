@@ -110,13 +110,14 @@ const OrdersByDay = ({
 
     let topPosition = 0;
 
+    const wrapperH = containerRef?.current.clientHeight;
     const nowTime = moment().format('HH:00');
 
     Array.from(times).forEach((time) => {
       if (time.innerText === nowTime) {
         const rect = time.getBoundingClientRect(); // Элементийн байрлалыг авах
 
-        topPosition = rect.top - 260;
+        topPosition = rect.top - wrapperH;
       }
     });
 

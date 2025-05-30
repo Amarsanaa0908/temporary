@@ -120,7 +120,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
     } else if (userStatus === USER_STATUS.normal && verified !== 'APPROVED') {
       level = '3';
     } else if (userStatus === USER_STATUS.normal && verified === 'APPROVED') {
-      level = '1';
+      level = 'ok';
     }
 
     if (level === 'ok') {

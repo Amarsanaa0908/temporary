@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 import { apiList, callGet } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
 import FileCheck from '@/components/Auth/Verification/FileCheck';
@@ -26,6 +27,10 @@ const Verification = () => {
 
         if (newOrga === undefined) {
           newOrga = false;
+        }
+
+        if (getUserRole() === USER_ROLES.organization) {
+          newOrga = true;
         }
 
         setStatus(userStatus);

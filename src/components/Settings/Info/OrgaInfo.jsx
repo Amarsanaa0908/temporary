@@ -18,7 +18,10 @@ import { createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import EditOrga from '../../Modals/Settings/Info/EditOrga';
 
-const SavedLocation = dynamic(() => import('../../iMap/SavedLocation'));
+// SSR-с зайлсхийхийн тулд dynamic import ашиглана
+const SavedLocation = dynamic(() => import('@/components/iMap/SavedLocation'), {
+  ssr: false,
+});
 
 const OrgaInfo = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -101,7 +104,7 @@ const OrgaInfo = () => {
                 </p>
               )}
 
-              <p className='flex items-center gap-2'>
+              <p className='flex items-center gap-[6px]'>
                 <span>
                   <VerifyOutline />
                 </span>

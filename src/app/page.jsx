@@ -30,7 +30,6 @@ const SLIDE_IMGs = [
   '/logos/logo_16.jpg',
   '/logos/logo_17.jpg',
   '/logos/logo_18.jpg',
-  '/logos/logo_19.jpg',
 ];
 
 export default function Home() {
