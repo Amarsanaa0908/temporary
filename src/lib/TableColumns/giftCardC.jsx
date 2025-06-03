@@ -1,6 +1,6 @@
 import { dataType } from '../constants';
 import { formatAmount } from '../helper';
-import { Modal, Switch } from '@/ui';
+import { Modal, Photo, Switch } from '@/ui';
 import { apiList, callPatch } from '@/axios/api';
 
 export const giftCardC = (setIsLoading) => {
@@ -31,6 +31,19 @@ export const giftCardC = (setIsLoading) => {
   };
 
   return [
+    {
+      accessorKey: 'image',
+      header: 'Дизайн',
+      shownSort: false,
+      cell: ({ getValue }) => (
+        <center>
+          <Photo
+            className='h-[104px]'
+            image={getValue()}
+          />
+        </center>
+      ),
+    },
     {
       accessorKey: 'value',
       header: 'Төлбөр',

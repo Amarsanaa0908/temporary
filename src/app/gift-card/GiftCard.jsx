@@ -6,7 +6,7 @@ import { Modal, Table } from '@/ui';
 import { giftCardC } from '@/lib/TableColumns/giftCardC';
 import { formatAmount } from '@/lib/helper';
 import AdminLayout from '@/layouts/AdminLayout';
-import GiftCardAction from '@/components/Modals/GiftCardAction';
+import GiftCardAction from '@/components/Modals/GiftCard/GiftCardAction';
 import { apiList, callDelete } from '@/axios/api';
 
 const GiftCard = ({ title }) => {
