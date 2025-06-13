@@ -35,6 +35,7 @@ const TimexCalendar = ({
   value,
   leftPlacement = false,
   onlyMonth = false,
+  hideBorder = false,
   labelWidth,
   labelRound = 12,
   onChange,
@@ -86,7 +87,10 @@ const TimexCalendar = ({
       className='relative z-[11]'
     >
       <button
-        className='normal_btn w-52 h-auto text-dark py-1'
+        className={[
+          'w-52 h-auto text-dark',
+          hideBorder ? 'text_btn' : 'normal_btn py-1',
+        ].join(' ')}
         style={{ width: labelWidth, borderRadius: labelRound }}
         onClick={() => setOpenCalendar(true)}
       >

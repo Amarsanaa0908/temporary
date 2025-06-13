@@ -3,12 +3,16 @@ import Footer from '@/utils/Footer';
 
 const BaseLayout = ({
   children,
+  onBooking = false,
   onFreePromo = false,
   shownBackground = false,
 }) => {
   return (
     <main className='base_layout'>
-      <Header onFreePromo={onFreePromo} />
+      <Header
+        onBooking={onBooking}
+        onFreePromo={onFreePromo}
+      />
 
       <div
         className={[

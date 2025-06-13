@@ -18,7 +18,7 @@ import { useBaseContext } from '@/context/BaseContext';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
-const Header = ({ onFreePromo }) => {
+const Header = ({ onBooking, onFreePromo }) => {
   const { isUser, setIsUser } = useBaseContext();
   const { userInfo, userStatus } = useMainContext();
 
@@ -36,7 +36,6 @@ const Header = ({ onFreePromo }) => {
   const modeHandler = (mode) => {
     if (mode === 'user') {
       setIsUser(true);
-      pathname === '/' || router.push('/');
     } else {
       setIsUser(false);
     }
@@ -46,7 +45,7 @@ const Header = ({ onFreePromo }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: destroyTokens,
+      yesOnClick: () => destroyTokens(onBooking || onFreePromo),
     });
   };
 
@@ -264,12 +263,18 @@ const Header = ({ onFreePromo }) => {
         renderAuthIcon()
       ) : (
         <>
-          {onFreePromo ? (
+          {onBooking || onFreePromo ? (
             <Link
-              className='click_effect text-sm font-medium border whitespace-nowrap rounded-full px-3 py-1'
-              href='/login'
+              className={[
+                'click_effect text-sm rounded-full outline outline-2 px-3 py-1 hover:outline-primary',
+                onBooking
+                  ? 'bg-[linear-gradient(136deg,_#b947ff_-14.36%,_#4a19d6_52.52%,_#33b3ca_122.64%)] text-white outline-transparent hover:bg-[linear-gradient(0deg,_#fff,_#fff,_#fff)]'
+                  : '',
+                onFreePromo ? 'outline-gray-200' : '',
+              ].join(' ')}
+              href='/register'
             >
-              Бизнес эрхлэгч
+              Бүртгүүлэх
             </Link>
           ) : (
             <div className='hidden lg:flex gap-6'>
