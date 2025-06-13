@@ -12,6 +12,9 @@ const schema = Yup.object({
   bankCode: Yup.string().required('Банкны нэрээ оруулна уу'),
   accountNumber: Yup.string().required('Дансны дугаараа оруулна уу'),
   accountName: Yup.string().required('Данс эзэмшигчийн нэрээ оруулна уу'),
+  orderTimeInterval: Yup.string().required(
+    'Захиалга хоорондын хугацаагаа оруулна уу'
+  ),
   orderOpenDay: null,
   orderCloseDay: null,
   orderCloseHour: null,
@@ -177,6 +180,23 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
             </FormElement>
           </div>
         </div>
+
+        <FormElement
+          label='Захиалга хоорондын хугацаа'
+          message={errors.orderTimeInterval?.message}
+        >
+          <Controller
+            name='orderTimeInterval'
+            control={control}
+            defaultValue={watch('orderTimeInterval')}
+            render={({ field }) => (
+              <input
+                className='w-full'
+                {...field}
+              />
+            )}
+          />
+        </FormElement>
 
         <div>
           <div className='flex items-center gap-1 text-sm mb-1'>
