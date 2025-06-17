@@ -4,14 +4,14 @@ import { useEffect, useState } from 'react';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { createUUID, weekToMGL } from '@/lib/helper';
-import { Calendar, Photo, Select } from '@/ui';
-import { ChevronArrow, UsersIcon } from '@/utils/icons';
-import { useBookingContext } from '@/context/BookingContext';
-import BookingLayout from '@/layouts/BookingLayout';
+import { Calendar, Select } from '@/ui';
+import { ChevronArrow } from '@/utils/icons';
+import { useGuestContext } from '@/context/GuestContext';
+import GuestLayout from '@/layouts/GuestLayout';
 
 const Employees = ({ title }) => {
   const { chosenTime, chosenDate, setChosenTime, setChosenDate } =
-    useBookingContext();
+    useGuestContext();
 
   const [employees, setEmployees] = useState([
     { label: 'Employee 1', value: 'employee_1' },
@@ -53,7 +53,7 @@ const Employees = ({ title }) => {
   };
 
   return (
-    <BookingLayout
+    <GuestLayout
       title={title}
       nextPage='confirm'
     >
@@ -104,7 +104,7 @@ const Employees = ({ title }) => {
         </span>
       </div>
 
-      <div className='flex justify-between mb-4.5'>
+      <div className='w-[calc(100vw-36px)] sm:w-auto overflow-x-scroll flex justify-between gap-1 mb-4.5'>
         {days?.map((day) => (
           <button
             key={createUUID()}
@@ -113,7 +113,7 @@ const Employees = ({ title }) => {
           >
             <div
               className={[
-                'w-16 h-16 grid place-items-center border rounded-full',
+                'w-10 sm:w-16 h-10 sm:h-16 grid place-items-center border rounded-full',
                 parseInt(day.day) === moment(chosenDate).date()
                   ? 'bg-primary text-white'
                   : '',
@@ -128,12 +128,12 @@ const Employees = ({ title }) => {
         ))}
       </div>
 
-      <div className='grid grid-cols-4 gap-8'>
+      <div className='grid grid-cols-4 gap-4 lg:gap-8'>
         {[...new Array(12)].map((_, idx) => (
           <button
             key={createUUID()}
             className={[
-              'normal_btn w-full py-6',
+              'normal_btn w-full lg:py-6',
               chosenTime === idx ? 'bg-primary text-white' : '',
             ].join(' ')}
             onClick={() => setChosenTime(idx)}
@@ -145,20 +145,20 @@ const Employees = ({ title }) => {
       </div>
 
       {/* <div className='flex flex-col justify-center items-center gap-2'>
-          <Photo
-            className='w-12 h-12 rounded'
-            image='/logos/logo_17.jpg'
-            noIMG_URL
-          />
+        <Photo
+          className='w-12 h-12 rounded'
+          image='/logos/logo_17.jpg'
+          noIMG_URL
+        />
 
-          <div className='w-min text-center'>
-            <b className='text-nowrap'>Сараа дээр энэ өдөр цаг дууссан байна</b>
-            <p className='text-gray-500 text-sm leading-none'>
-              Та дараагийн боломжит өдөр цаг захиалах боломжтой
-            </p>
-          </div>
-        </div> */}
-    </BookingLayout>
+        <div className='w-min text-center'>
+          <b className='text-nowrap'>Энэ өдөр цаг дууссан байна</b>
+          <p className='text-gray-500 text-sm leading-tight mt-1'>
+            Та дараагийн боломжит өдөр цаг захиалах боломжтой
+          </p>
+        </div>
+      </div> */}
+    </GuestLayout>
   );
 };
 

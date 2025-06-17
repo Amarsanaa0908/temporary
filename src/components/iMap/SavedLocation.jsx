@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import { apiList, callGet } from '@/axios/api';
 
-const SavedLocation = ({ initialLat, initialLng }) => {
+const SavedLocation = ({ initialLat, initialLng, heightCSS = 'h-[600px]' }) => {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
 
@@ -104,7 +104,10 @@ const SavedLocation = ({ initialLat, initialLng }) => {
   return (
     <div
       ref={mapContainerRef}
-      className='w-full h-[600px] grid place-content-center border rounded-lg'
+      className={[
+        'w-full grid place-content-center border rounded-lg',
+        heightCSS,
+      ].join(' ')}
     >
       <span className='load_spinner w-6' />
     </div>

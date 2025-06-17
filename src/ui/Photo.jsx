@@ -26,14 +26,19 @@ const Photo = ({
   }, [image, noIMG_URL]);
 
   return (
-    <figure className={className}>
+    <figure
+      className={[
+        className,
+        'overflow-hidden',
+        avatar || rounded ? 'rounded-full' : 'rounded-md',
+      ].join(' ')}
+    >
       <img
         key={photo} // Зургийн эх үүсвэр солигдоход дахин render хийнэ
         className={[
           'w-full h-full',
           fit === 'cover' ? 'object-cover' : '',
           fit === 'contain' ? 'object-contain' : '',
-          avatar || rounded ? 'rounded-full' : 'rounded-md',
         ].join(' ')}
         src={photo}
         alt='photo'

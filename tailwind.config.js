@@ -31,38 +31,12 @@ module.exports = {
         },
       },
 
-      fontFamily: {
-        sans: ['Golos Text', 'sans-serif'],
-        second: ['Montserrat', 'sans'],
-      },
-      spacing: {
-        4.5: '1.125rem', // 18px = 1.125rem
-      },
-      borderRadius: {
-        4.5: '1.125rem', // 18px = 1.125rem
-      },
-      borderColor: {
-        DEFAULT: 'var(--light-grey-color)',
-      },
-      /* left, top, right, bottom */
-      inset: {
-        menu: 'var(--menu-width)',
-        small_menu: 'var(--small_menu-width)',
-      },
       zIndex: {
         load_box: 'var(--load_box-z-index)',
         notif: 'var(--notif-z-index)',
         modal: 'var(--modal-z-index)',
         tooltip: 'var(--tooltip-z-index)',
         header: 'var(--header-z-index)',
-      },
-      colors: {
-        primary: '#6c30ed',
-        dark: 'var(--dark-color)',
-        grey: 'var(--grey-color)',
-        dark_grey: 'var(--dark-grey-color)',
-        light_grey: 'var(--light-grey-color)',
-        main_orange: 'var(--main-orange)',
       },
       width: {
         menu: 'var(--menu-width)',
@@ -79,14 +53,42 @@ module.exports = {
       minHeight: {
         content: 'calc(100vh - var(--header-height))',
       },
+      fontFamily: {
+        sans: ['Golos Text', 'sans-serif'],
+        second: ['Montserrat', 'sans'],
+      },
+      spacing: {
+        4.5: '1.125rem', // 18px = 1.125rem
+      },
+      /* left, top, right, bottom */
+      inset: {
+        menu: 'var(--menu-width)',
+        small_menu: 'var(--small_menu-width)',
+      },
+      colors: {
+        primary: '#6c30ed',
+        dark: 'var(--dark-color)',
+        grey: 'var(--grey-color)',
+        dark_grey: 'var(--dark-grey-color)',
+        light_grey: 'var(--light-grey-color)',
+        main_orange: 'var(--main-orange)',
+      },
       boxShadow: {
         tooltip: '0 0 10px 10px rgba(0, 0, 0, 0.06)',
         sidebar: '0 1px 6px rgba(0, 0, 0, 0.2)',
         footer: '0 1px 8px rgba(0, 0, 0, 0.2)',
+        top: '0 -4px 6px -1px rgba(0, 0, 0, 0.1)', // top shadow
+        top_md: '0 -6px 10px -2px rgba(0, 0, 0, 0.15)', // stronger
       },
       dropShadow: {
         tbl_left: '-2.8px 0 1px rgba(0, 0, 0, 0.1)',
         tbl_right: '2.8px 0 1px rgba(0, 0, 0, 0.1)',
+      },
+      borderRadius: {
+        4.5: '1.125rem', // 18px = 1.125rem
+      },
+      borderColor: {
+        DEFAULT: 'var(--light-grey-color)',
       },
     },
   },

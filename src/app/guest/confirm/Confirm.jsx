@@ -7,7 +7,9 @@ import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex } from '@/lib/regex';
 import { phoneOnChange } from '@/lib/helper';
 import { FormElement, Photo } from '@/ui';
-import BookingLayout from '@/layouts/BookingLayout';
+import { useGuestContext } from '@/context/GuestContext';
+import GuestLayout from '@/layouts/GuestLayout';
+import InfoBox from '@/components/Guest/InfoBox';
 import PayBill from '@/components/Modals/Order/PayBill';
 
 const schema = Yup.object({
@@ -20,6 +22,8 @@ const schema = Yup.object({
 });
 
 const Confirm = ({ title }) => {
+  const { APP_TEXT } = useGuestContext();
+
   const [isLoading, setIsLoading] = useState(false);
   const [openPayBill, setOpenPayBill] = useState(false);
 
@@ -43,7 +47,7 @@ const Confirm = ({ title }) => {
   };
 
   return (
-    <BookingLayout
+    <GuestLayout
       title={title}
       nextPage='end'
     >
@@ -53,20 +57,15 @@ const Confirm = ({ title }) => {
         onClose={() => setOpenPayBill(false)}
       />
 
-      <div className='w-fit flex items-center gap-2 border rounded-full px-2 py-1'>
-        <Photo
-          className='w-6 h-6 rounded'
-          image='/logos/logo_17.jpg'
-          noIMG_URL
-        />
-        Сараа
-      </div>
-
       <form
-        className='w-[428px] mt-2'
+        className='lg:w-80'
         onSubmit={handleSubmit(confirmHandler)}
       >
-        <div className='flex flex-col gap-2'>
+        <div className='lg:hidden mb-6'>
+          <InfoBox />
+        </div>
+
+        <div className='flex flex-col gap-2 mt-6'>
           <FormElement
             label='Утасны дугаар'
             message={errors.phoneNumber?.message}
@@ -111,14 +110,24 @@ const Confirm = ({ title }) => {
         </div>
 
         <button
-          className='first_btn w-full h-10 mt-4.5'
+          className='first_btn flex w-full h-10 mt-4.5'
           type='submit'
           disabled={isLoading}
         >
           {isLoading ? <span className='load_spinner w-4' /> : 'Баталгаажуулах'}
         </button>
       </form>
-    </BookingLayout>
+
+      <div className='hidden lg:flex flex-col items-center mt-6'>
+        <Photo
+          className='w-[92px] h-[92px]'
+          image='/images/app_qr_code.png'
+          noIMG_URL
+        />
+
+        <b className='w-48 font-medium text-center'>{APP_TEXT}</b>
+      </div>
+    </GuestLayout>
   );
 };
 

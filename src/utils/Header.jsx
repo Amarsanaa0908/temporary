@@ -18,7 +18,7 @@ import { useBaseContext } from '@/context/BaseContext';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
-const Header = ({ onBooking, onFreePromo }) => {
+const Header = ({ onGuest, onFreePromo }) => {
   const { isUser, setIsUser } = useBaseContext();
   const { userInfo, userStatus } = useMainContext();
 
@@ -45,7 +45,7 @@ const Header = ({ onBooking, onFreePromo }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => destroyTokens(onBooking || onFreePromo),
+      yesOnClick: () => destroyTokens(onGuest || onFreePromo),
     });
   };
 
@@ -263,11 +263,11 @@ const Header = ({ onBooking, onFreePromo }) => {
         renderAuthIcon()
       ) : (
         <>
-          {onBooking || onFreePromo ? (
+          {onGuest || onFreePromo ? (
             <Link
               className={[
                 'click_effect text-sm rounded-full outline outline-2 px-3 py-1 hover:outline-primary',
-                onBooking
+                onGuest
                   ? 'bg-[linear-gradient(136deg,_#b947ff_-14.36%,_#4a19d6_52.52%,_#33b3ca_122.64%)] text-white outline-transparent hover:bg-[linear-gradient(0deg,_#fff,_#fff,_#fff)]'
                   : '',
                 onFreePromo ? 'outline-gray-200' : '',
