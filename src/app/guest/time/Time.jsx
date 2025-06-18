@@ -4,52 +4,123 @@ import { useEffect, useState } from 'react';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { createUUID, weekToMGL } from '@/lib/helper';
-import { Calendar, Select } from '@/ui';
+import { Calendar, Photo, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
+import { apiList, callPost } from '@/axios/api';
 import { useGuestContext } from '@/context/GuestContext';
 import GuestLayout from '@/layouts/GuestLayout';
 
 const Employees = ({ title }) => {
-  const { chosenTime, chosenDate, setChosenTime, setChosenDate } =
-    useGuestContext();
+  const {
+    states: { chosenServices, chosenEmployee, chosenDate, chosenTime },
+    setters: { setChosenEmployee, setChosenDate, setChosenTime },
+    fetchers: { fetchEmployees },
+  } = useGuestContext();
 
-  const [employees, setEmployees] = useState([
-    { label: 'Employee 1', value: 'employee_1' },
-    { label: 'Employee 2', value: 'employee_2' },
-    { label: 'Employee 3', value: 'employee_3' },
-    { label: 'Employee 4', value: 'employee_4' },
-    { label: 'Employee 5', value: 'employee_5' },
-  ]);
-  const [selectedEmployee, setSelectedEmployee] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [employees, setEmployees] = useState([]);
+  const [times, setTimes] = useState([]);
+  const [dateNoTime, setNoTimeDate] = useState();
   const [days, setDays] = useState([]);
-  const [selectedDay, setSelectedDay] = useState('');
+
+  useEffect(() => {
+    fetchEmployees(setEmployees);
+    setChosenDate(moment().format(dateFormats.WITHOUT_TIME));
+  }, []);
+
+  useEffect(() => {
+    setIsLoading(true);
+
+    callPost(
+      `${apiList.guest}/time`,
+      {
+        employeeId: chosenEmployee.id,
+        serviceIds:
+          chosenServices?.length > 0
+            ? chosenServices.map((service) => service.id)
+            : [],
+        startDate: chosenDate ?? moment().format(dateFormats.WITHOUT_TIME),
+      },
+      true
+    )
+      .then((res) => {
+        if (res?.status) {
+          setTimes(res.data.times);
+        }
+      })
+      .finally(() => setIsLoading(false));
+  }, [chosenEmployee, chosenServices, chosenDate]);
 
   useEffect(() => {
     const getDayItem = (day) => {
-      const date = moment(chosenDate).format(`YYYY-MM-${day}`);
+      const _date = moment(dateNoTime).format(`YYYY-MM-DD`);
 
       return {
         day,
         dayCode: weekToMGL({
-          day: moment(new Date(date)).format('dddd'),
+          day: moment(new Date(_date)).format('dddd'),
           isShort: true,
         }),
       };
     };
 
-    const startDate = moment(chosenDate);
+    const startDate = moment(dateNoTime);
 
     const daysArr = Array.from({ length: 7 }, (_, idx) =>
       startDate.clone().add(idx, 'days').format('DD')
     );
 
     setDays(daysArr.map((day) => getDayItem(day)));
-  }, [chosenDate]);
+  }, [dateNoTime]);
+
+  const getEmployeeOptions = () => {
+    return employees?.length > 0
+      ? employees.map((item) => ({
+          ...item,
+          value: item.id,
+          label: (
+            <div className='flex items-center gap-2'>
+              <Photo
+                className='w-6 h-6'
+                image={item.profileImg}
+                avatar
+              />
+
+              {item.employeeNickname}
+            </div>
+          ),
+        }))
+      : [];
+  };
+
+  const employeeOnChange = (sel) => {
+    setChosenEmployee(sel);
+    setChosenTime();
+  };
 
   const changeDateBy = (amount, unit) => {
     const newDate = moment(chosenDate).add(amount, unit);
 
     setChosenDate(newDate);
+  };
+
+  const calendarOnChange = (date) => {
+    setChosenDate(moment(date).format(dateFormats.WITHOUT_TIME));
+    setNoTimeDate(date);
+    setChosenTime();
+  };
+
+  const chosenDayChecker = (day) => {
+    if (chosenDate) {
+      return parseInt(day) === moment(chosenDate).date();
+    } else {
+      return parseInt(day) === moment(dateNoTime).date();
+    }
+  };
+
+  const dayOnChange = (day) => {
+    setChosenDate(moment(dateNoTime).format(`YYYY-MM-${day}`));
+    setChosenTime();
   };
 
   return (
@@ -60,9 +131,9 @@ const Employees = ({ title }) => {
       <div className='w-fit'>
         <Select
           placeholder='Ажилтан сонгох'
-          value={selectedEmployee}
-          options={employees}
-          onChange={(sel) => setSelectedEmployee(sel.value)}
+          value={chosenEmployee.id}
+          options={getEmployeeOptions()}
+          onChange={employeeOnChange}
         />
       </div>
 
@@ -70,14 +141,14 @@ const Employees = ({ title }) => {
         <Calendar
           label={
             <b className='font-medium'>
-              {moment(chosenDate).format(dateFormats.WITHOUT_TIME)}
+              {moment(dateNoTime).format(dateFormats.WITHOUT_TIME)}
             </b>
           }
-          value={chosenDate}
+          value={dateNoTime}
           labelWidth='auto'
           leftPlacement
           hideBorder
-          onChange={setChosenDate}
+          onChange={calendarOnChange}
         />
 
         <span className='flex items-center gap-2'>
@@ -109,15 +180,13 @@ const Employees = ({ title }) => {
           <button
             key={createUUID()}
             className='text_btn w-fit h-fit flex-col gap-1 text-dark'
-            onClick={() => setSelectedDay(day.day)}
+            onClick={() => dayOnChange(day.day)}
           >
             <div
               className={[
                 'w-10 sm:w-16 h-10 sm:h-16 grid place-items-center border rounded-full',
-                parseInt(day.day) === moment(chosenDate).date()
-                  ? 'bg-primary text-white'
-                  : '',
-                selectedDay === day.day ? 'border-primary' : '',
+                chosenDayChecker(day.day) ? 'bg-primary text-white' : '',
+                chosenDayChecker(day.day) ? 'border-primary' : '',
               ].join(' ')}
             >
               {day.day}
@@ -128,36 +197,43 @@ const Employees = ({ title }) => {
         ))}
       </div>
 
-      <div className='grid grid-cols-4 gap-4 lg:gap-8'>
-        {[...new Array(12)].map((_, idx) => (
-          <button
-            key={createUUID()}
-            className={[
-              'normal_btn w-full lg:py-6',
-              chosenTime === idx ? 'bg-primary text-white' : '',
-            ].join(' ')}
-            onClick={() => setChosenTime(idx)}
-          >
-            {String(selectedDay ? selectedDay : idx).padStart(2, '0')}:
-            {String(idx).padStart(2, '0')}
-          </button>
-        ))}
-      </div>
+      {isLoading ? (
+        <span className='load_spinner w-6 mx-auto' />
+      ) : (
+        <>
+          {times?.length > 0 ? (
+            <div className='grid grid-cols-4 gap-4 lg:gap-8'>
+              {times.map((time) => (
+                <button
+                  key={createUUID()}
+                  className={[
+                    'normal_btn w-full lg:py-6',
+                    chosenTime === time ? 'bg-primary text-white' : '',
+                  ].join(' ')}
+                  onClick={() => setChosenTime(time)}
+                >
+                  {time}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className='flex flex-col justify-center items-center gap-2'>
+              <Photo
+                className='w-16 h-16'
+                image={chosenEmployee.profileImg}
+                avatar
+              />
 
-      {/* <div className='flex flex-col justify-center items-center gap-2'>
-        <Photo
-          className='w-12 h-12 rounded'
-          image='/logos/logo_17.jpg'
-          noIMG_URL
-        />
-
-        <div className='w-min text-center'>
-          <b className='text-nowrap'>Энэ өдөр цаг дууссан байна</b>
-          <p className='text-gray-500 text-sm leading-tight mt-1'>
-            Та дараагийн боломжит өдөр цаг захиалах боломжтой
-          </p>
-        </div>
-      </div> */}
+              <div className='w-min text-center'>
+                <b className='text-nowrap'>Энэ өдөр цаг дууссан байна</b>
+                <p className='text-gray-500 text-sm leading-tight mt-1'>
+                  Та дараагийн боломжит өдөр цаг захиалах боломжтой
+                </p>
+              </div>
+            </div>
+          )}
+        </>
+      )}
     </GuestLayout>
   );
 };

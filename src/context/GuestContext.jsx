@@ -1,10 +1,8 @@
 'use client';
 
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import moment from 'moment';
-import { dateFormats } from '@/lib/constants';
-import { apiList, callGet } from '@/axios/api';
+import { apiList, callGet, callPost } from '@/axios/api';
 
 const GuestContext = createContext(null);
 
@@ -12,58 +10,77 @@ export const GuestProvider = ({ children }) => {
   const searchParams = useSearchParams();
   const orgName = searchParams.get('org');
 
-  const [pageReload, setPageReload] = useState(false);
+  const [pageReload, setPageReload] = useState(true);
   const [lastPageIdx, setLastPageIdx] = useState(0);
-
-  const [info, setInfo] = useState();
-  const [serviceTypes, setServiceTypes] = useState([]);
-  const [services, setServices] = useState([]);
-
   const [chosenSerType, setChosenSerType] = useState('');
   const [chosenServices, setChosenServices] = useState([]);
-  const [chosenEmployee, setChosenEmployee] = useState();
+  const [chosenEmployee, setChosenEmployee] = useState({});
   const [chosenTime, setChosenTime] = useState('');
-  const [chosenDate, setChosenDate] = useState(
-    moment().format(dateFormats.WITHOUT_TIME)
-  );
+  const [chosenDate, setChosenDate] = useState();
 
-  useEffect(() => {
+  const fetchInfo = (setter) => {
     callGet(`${apiList.guest}/detail?id=${orgName}`).then((res) => {
       if (res?.status) {
-        setInfo(res.data);
+        const info = res?.data;
+
+        info &&
+          setter({
+            ...info,
+            introduction: info?.introduction,
+            phoneNumber1: info?.phoneNumber,
+            phoneNumber2: info?.additionalPhone,
+            fb: info?.fbLink,
+            ig: info?.igLink,
+            address1: info?.address,
+            address2: info?.address2,
+          });
       }
     });
+  };
 
-    setServiceTypes([
-      { id: '1', name: 'Service Cate1' },
-      { id: '2', name: 'Service Cate2' },
-      { id: '3', name: 'Service Cate3' },
-      { id: '4', name: 'Service Cate4' },
-      { id: '5', name: 'Service Cate5' },
-      { id: '6', name: 'Service Cate6' },
-      { id: '7', name: 'Service Cate7' },
-      { id: '8', name: 'Service Cate8' },
-      { id: '9', name: 'Service Cate9' },
-      { id: '10', name: 'Service Cate10' },
-      { id: '11', name: 'Service Cate11' },
-      { id: '12', name: 'Service Cate12' },
-    ]);
+  const fetchServiceTypes = (setter) => {
+    callGet(
+      `${apiList.ref}filters=[["parentCode","IN",["SERVICE_CATEGORY"]]]`
+    ).then((res) => {
+      if (res?.items?.length > 0) {
+        setter(res.items);
+      }
+    });
+  };
 
-    setServices([
-      { id: '1', name: 'Service 1', time: '30', price: '120000' },
-      { id: '2', name: 'Service 2', time: '60', price: '100000' },
-      { id: '3', name: 'Service 3', time: '60', price: '110000' },
-      { id: '4', name: 'Service 4', time: '30', price: '100000' },
-      { id: '5', name: 'Service 5', time: '40', price: '140000' },
-      { id: '6', name: 'Service 6', time: '40', price: '200000' },
-      { id: '7', name: 'Service 7', time: '50', price: '120000' },
-      { id: '8', name: 'Service 8', time: '30', price: '180000' },
-      { id: '9', name: 'Service 9', time: '30', price: '5000' },
-      { id: '10', name: 'Service 10', time: '60', price: '80000' },
-      { id: '11', name: 'Service 11', time: '40', price: '210000' },
-      { id: '12', name: 'Service 12', time: '30', price: '120000' },
-    ]);
-  }, []);
+  const fetchServices = (setter, isAll) => {
+    callGet(
+      `${apiList.guest}/services?id=${orgName}${isAll ? '' : '&size=5'}`
+    ).then((res) => {
+      if (res?.items?.length > 0) {
+        setter(res.items);
+      }
+    });
+  };
+
+  const fetchEmployees = (setter) => {
+    callGet(`${apiList.guest}/employee?id=${orgName}`).then((res) => {
+      if (res?.items?.length > 0) {
+        setter(res.items);
+      }
+    });
+  };
+
+  const fetchTimetable = (setter) => {
+    callGet(`${apiList.guest}/timetable?id=${orgName}`).then((res) => {
+      if (res?.items?.length > 0) {
+        setter(res.items);
+      }
+    });
+  };
+
+  const fetchReviews = (setter) => {
+    callGet(`${apiList.guest}/reviews?id=${orgName}`).then((res) => {
+      if (res?.items?.length > 0) {
+        setter(res.items);
+      }
+    });
+  };
 
   const getGotoURL = (gotoPage) => {
     let url = '#';
@@ -80,28 +97,41 @@ export const GuestProvider = ({ children }) => {
 
     chosenServices.forEach((service) => {
       total.price += parseInt(service.price);
-      total.duration += parseInt(service.time);
+      total.duration += parseInt(service.duration);
     });
 
     return total;
   };
 
+  const orderOnSumbit = (values, setIsLoading, setOpenPayBill) => {
+    setIsLoading(true);
+    setOpenPayBill(true);
+
+    const DATA = {
+      name: orgName,
+      serviceIds: chosenServices.map((service) => service.id),
+      employeeId: chosenEmployee.id,
+      startDate: `${chosenDate} ${chosenTime}`,
+      ...values,
+    };
+
+    callPost(`${apiList.guest}/order`, DATA).finally(() => setIsLoading(false));
+  };
+
   return (
     <GuestContext.Provider
-      value={useMemo(
-        () => ({
-          APP_TEXT: 'Аппаа татаж захиалгаа хянаарай',
+      value={{
+        APP_TEXT: 'Аппаа татаж захиалгаа хянаарай',
+        states: {
           pageReload,
           lastPageIdx,
-          info,
-          serviceTypes,
-          services,
           chosenSerType,
           chosenServices,
           chosenEmployee,
           chosenTime,
           chosenDate,
-          getGotoURL,
+        },
+        setters: {
           setPageReload,
           setLastPageIdx,
           setChosenSerType,
@@ -109,30 +139,21 @@ export const GuestProvider = ({ children }) => {
           setChosenEmployee,
           setChosenTime,
           setChosenDate,
-          calculateTotal,
-        }),
-        [
-          pageReload,
-          lastPageIdx,
-          info,
-          serviceTypes,
-          services,
-          chosenSerType,
-          chosenServices,
-          chosenEmployee,
-          chosenTime,
-          chosenDate,
+        },
+        fetchers: {
+          fetchInfo,
+          fetchServiceTypes,
+          fetchServices,
+          fetchEmployees,
+          fetchTimetable,
+          fetchReviews,
+        },
+        functions: {
           getGotoURL,
-          setPageReload,
-          setLastPageIdx,
-          setChosenSerType,
-          setChosenServices,
-          setChosenEmployee,
-          setChosenTime,
-          setChosenDate,
           calculateTotal,
-        ]
-      )}
+          orderOnSumbit,
+        },
+      }}
     >
       {children}
     </GuestContext.Provider>

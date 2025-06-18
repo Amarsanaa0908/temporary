@@ -3,12 +3,19 @@
 import { useEffect, useTransition } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { TbArrowLeft } from 'react-icons/tb';
-import { createUUID, formatAmount } from '@/lib/helper';
+import { createUUID, formatAmount, formatMinutesToTime } from '@/lib/helper';
 import { Photo } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
 import { useGuestContext } from '@/context/GuestContext';
 import BaseLayout from './BaseLayout';
 import InfoBox from '@/components/Guest/InfoBox';
+
+const BREADCRUMB = [
+  { name: 'Үйлчилгээ', url: '/services' },
+  { name: 'Ажилтан', url: '/employees' },
+  { name: 'Цаг', url: '/time' },
+  { name: 'Баталгаажуулалт', url: '/confirm' },
+];
 
 const GuestLayout = ({ children, title, nextPage }) => {
   const router = useRouter();
@@ -16,25 +23,19 @@ const GuestLayout = ({ children, title, nextPage }) => {
 
   const {
     APP_TEXT,
-    pageReload,
-    lastPageIdx,
-    chosenServices,
-    chosenEmployee,
-    chosenTime,
-    chosenDate,
-    getGotoURL,
-    setPageReload,
-    setLastPageIdx,
-    calculateTotal,
+    states: {
+      pageReload,
+      lastPageIdx,
+      chosenServices,
+      chosenEmployee,
+      chosenTime,
+      chosenDate,
+    },
+    setters: { setPageReload, setLastPageIdx },
+    functions: { getGotoURL, calculateTotal },
   } = useGuestContext();
 
   const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    if (!isPending) {
-      setPageReload(false);
-    }
-  }, [isPending]);
 
   useEffect(() => {
     if (pageReload) {
@@ -45,12 +46,52 @@ const GuestLayout = ({ children, title, nextPage }) => {
     }
   }, [pageReload]);
 
-  const PAGE_WAY = [
-    { name: 'Үйлчилгээ', url: '/services' },
-    { name: 'Ажилтан', url: '/employees' },
-    { name: 'Цаг', url: '/time' },
-    { name: 'Баталгаажуулалт', url: '/confirm' },
-  ];
+  useEffect(() => {
+    if (!isPending) {
+      setPageReload(false);
+    }
+  }, [isPending]);
+
+  useEffect(() => {
+    setPageReload(true);
+
+    startTransition(() => {
+      let gotoFirst = false;
+
+      switch (String(pathname).split('/')[2]) {
+        case 'employees':
+          if (!chosenServices.length > 0) gotoFirst = true;
+          break;
+
+        case 'time':
+          if (!(chosenServices.length > 0 && chosenEmployee?.id))
+            gotoFirst = true;
+          break;
+
+        case 'confirm':
+          if (
+            !(
+              chosenServices.length > 0 &&
+              chosenEmployee?.id &&
+              chosenDate &&
+              chosenTime
+            )
+          )
+            gotoFirst = true;
+          break;
+      }
+
+      if (gotoFirst) {
+        router.push(getGotoURL('services'));
+      }
+    });
+  }, []);
+
+  const findIdxNowURL = () => {
+    const nowURL = '/' + String(pathname).split('/')[2];
+
+    return BREADCRUMB.findIndex((item) => item.url === nowURL);
+  };
 
   const gotoNextPage = () => {
     setPageReload(true);
@@ -68,15 +109,9 @@ const GuestLayout = ({ children, title, nextPage }) => {
       if (findIdxNowURL() === 0) {
         router.push(getGotoURL());
       } else {
-        router.push(getGotoURL(PAGE_WAY[findIdxNowURL() - 1].url));
+        router.push(getGotoURL(BREADCRUMB[findIdxNowURL() - 1].url));
       }
     });
-  };
-
-  const findIdxNowURL = () => {
-    const nowURL = '/' + String(pathname).split('/')[2];
-
-    return PAGE_WAY.findIndex((item) => item.url === nowURL);
   };
 
   const nextPageIsAllowed = (which) => {
@@ -98,8 +133,8 @@ const GuestLayout = ({ children, title, nextPage }) => {
 
       case 1:
         res = {
-          disabled: !chosenEmployee,
-          text: chosenEmployee ? 'Үргэлжлүүлэх' : 'Ажилтнаа сонгоно уу',
+          disabled: !chosenEmployee?.id,
+          text: chosenEmployee?.id ? 'Үргэлжлүүлэх' : 'Ажилтнаа сонгоно уу',
         };
         break;
 
@@ -137,7 +172,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
           </button>
 
           <ul className='flex items-center gap-2'>
-            {PAGE_WAY.map((item, idx) => (
+            {BREADCRUMB.map((item, idx) => (
               <li
                 key={createUUID()}
                 className='flex items-center text-sm'
@@ -147,7 +182,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
                   className={[
                     'text_btn mr-1',
                     pageReload
-                      ? []
+                      ? ['pointer-events-none']
                       : [
                           idx > lastPageIdx
                             ? 'pointer-events-none text-gray-400'
@@ -164,7 +199,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
                   {item.name}
                 </button>
 
-                {PAGE_WAY.length === idx + 1 || <ChevronArrow size={16} />}
+                {BREADCRUMB.length === idx + 1 || <ChevronArrow size={16} />}
               </li>
             ))}
           </ul>
@@ -248,7 +283,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
                   <li className='flex items-center gap-1 text-gray-500 text-sm'>
                     {chosenServices.length} үйлчилгээ
                     <p className='text-xl leading-none mb-1'>•</p>
-                    {calculateTotal().duration} мин
+                    {formatMinutesToTime(calculateTotal().duration)}
                   </li>
                 </ul>
 

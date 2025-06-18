@@ -76,6 +76,18 @@ export const getIfEmpty = (value, enableNull = false) => {
   }
 };
 
+export const formatMinutesToTime = (minutes) => {
+  if (minutes) {
+    const hrs = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    const hourStr = hrs > 0 ? `${hrs} цаг` : '';
+    const minStr = mins > 0 ? `${mins} мин` : '';
+
+    return [hourStr, minStr].filter(Boolean).join(' ');
+  }
+};
+
 export const formatAmount = (value, noCurrency) => {
   let res = {
     formatted: '',
@@ -221,20 +233,20 @@ export const getParamsTable = ({
 
 /* ============ CALENDAR API ============================================================ */
 export const weekToMGL = ({ day, isShort = false }) => {
-  switch (day) {
-    case 'Monday':
+  switch (String(day).toLowerCase()) {
+    case 'monday':
       return isShort ? 'Да' : 'Даваа';
-    case 'Tuesday':
+    case 'tuesday':
       return isShort ? 'Мя' : 'Мягмар';
-    case 'Wednesday':
+    case 'wednesday':
       return isShort ? 'Лх' : 'Лхагва';
-    case 'Thursday':
+    case 'thursday':
       return isShort ? 'Пү' : 'Пүрэв';
-    case 'Friday':
+    case 'friday':
       return isShort ? 'Ба' : 'Баасан';
-    case 'Saturday':
+    case 'saturday':
       return isShort ? 'Бя' : 'Бямба';
-    case 'Sunday':
+    case 'sunday':
       return isShort ? 'Ня' : 'Ням';
     default:
       return '';

@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FiCheck, FiPlus } from 'react-icons/fi';
-import { formatAmount } from '@/lib/helper';
+import { formatAmount, formatMinutesToTime } from '@/lib/helper';
 import { useHorizontalScrolling } from '@/lib/hook/horizontalScrolling';
 import { ChevronArrow } from '@/utils/icons';
 import { useGuestContext } from '@/context/GuestContext';
@@ -10,19 +10,22 @@ import GuestLayout from '@/layouts/GuestLayout';
 
 const Services = ({ title }) => {
   const {
-    pageReload,
-    serviceTypes,
-    services,
-    chosenSerType,
-    chosenServices,
-    setChosenServices,
-    setChosenSerType,
+    states: { pageReload, chosenSerType, chosenServices },
+    setters: { setChosenSerType, setChosenServices },
+    fetchers: { fetchServiceTypes, fetchServices },
   } = useGuestContext();
 
   const { wrapperRef, canScrollLeft, canScrollRight, scrollHandler } =
     useHorizontalScrolling({ pageReload });
 
-  useEffect(() => {}, []);
+  const [serviceTypes, setServiceTypes] = useState([]);
+  const [services, setServices] = useState([]);
+  const [isAllServices, setIsAllServices] = useState(false);
+
+  useEffect(() => {
+    fetchServiceTypes(setServiceTypes);
+    fetchServices(setServices, isAllServices);
+  }, [isAllServices]);
 
   const chooseServiceHandler = (service) => {
     if (chosenServices.includes(service)) {
@@ -44,15 +47,15 @@ const Services = ({ title }) => {
         >
           {serviceTypes.map((type) => (
             <button
-              key={type.id}
+              key={type.code}
               className={[
                 'normal_btn !shadow-none h-auto rounded-full py-1 m-1',
-                chosenSerType === type.id
+                chosenSerType === type.code
                   ? '!bg-dark !text-white'
                   : 'bg-gray-200 text-dark',
               ].join(' ')}
-              disabled={chosenSerType === type.id}
-              onClick={() => setChosenSerType(type)}
+              disabled={chosenSerType === type.code}
+              onClick={() => setChosenSerType(type.code)}
             >
               {type.name}
             </button>
@@ -95,7 +98,9 @@ const Services = ({ title }) => {
           >
             <span>
               <b className='font-medium'>{service.name}</b>
-              <p className='text-gray-500 text-sm'>{service.time} мин</p>
+              <p className='text-gray-500 text-sm'>
+                {formatMinutesToTime(service.duration)}
+              </p>
               <b className='block font-medium mt-2'>
                 {formatAmount(service.price).formatted}
               </b>
@@ -120,6 +125,24 @@ const Services = ({ title }) => {
             </span>
           </button>
         ))}
+
+        <center>
+          {isAllServices ? (
+            <button
+              className='normal_btn h-auto py-1'
+              onClick={() => setIsAllServices(false)}
+            >
+              Хураах
+            </button>
+          ) : (
+            <button
+              className='normal_btn h-auto py-1'
+              onClick={() => setIsAllServices(true)}
+            >
+              Бүгдийг харах
+            </button>
+          )}
+        </center>
       </div>
     </GuestLayout>
   );

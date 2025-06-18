@@ -6,7 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex } from '@/lib/regex';
 import { phoneOnChange } from '@/lib/helper';
-import { FormElement, Photo } from '@/ui';
+import { FormElement, Photo, Textarea } from '@/ui';
 import { useGuestContext } from '@/context/GuestContext';
 import GuestLayout from '@/layouts/GuestLayout';
 import InfoBox from '@/components/Guest/InfoBox';
@@ -19,10 +19,14 @@ const schema = Yup.object({
   email: Yup.string()
     .required('И-мэйл хаягаа оруулна уу')
     .matches(emailRegex.regex, emailRegex.msg),
+  memo: Yup.string(),
 });
 
 const Confirm = ({ title }) => {
-  const { APP_TEXT } = useGuestContext();
+  const {
+    APP_TEXT,
+    functions: { orderOnSumbit },
+  } = useGuestContext();
 
   const [isLoading, setIsLoading] = useState(false);
   const [openPayBill, setOpenPayBill] = useState(false);
@@ -35,16 +39,6 @@ const Confirm = ({ title }) => {
   } = useForm({
     resolver: yupResolver(schema),
   });
-
-  const confirmHandler = () => {
-    setIsLoading(true);
-
-    setOpenPayBill(true);
-
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
-  };
 
   return (
     <GuestLayout
@@ -59,7 +53,9 @@ const Confirm = ({ title }) => {
 
       <form
         className='lg:w-80'
-        onSubmit={handleSubmit(confirmHandler)}
+        onSubmit={handleSubmit((vals) =>
+          orderOnSumbit(vals, setIsLoading, setOpenPayBill)
+        )}
       >
         <div className='lg:hidden mb-6'>
           <InfoBox />
@@ -102,6 +98,25 @@ const Confirm = ({ title }) => {
                     errors.email ? 'alert_input' : '',
                   ].join(' ')}
                   value={value}
+                  onChange={onChange}
+                />
+              )}
+            />
+          </FormElement>
+
+          <FormElement
+            label='Тэмдэглэл'
+            hideAsterisk
+          >
+            <Controller
+              name='memo'
+              control={control}
+              defaultValue={watch('memo') ?? ''}
+              render={({ field: { value, onChange } }) => (
+                <Textarea
+                  value={value}
+                  shownCount
+                  maxLength={200}
                   onChange={onChange}
                 />
               )}

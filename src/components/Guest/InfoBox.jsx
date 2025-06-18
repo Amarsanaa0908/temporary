@@ -1,8 +1,14 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { TbAlertTriangleFilled } from 'react-icons/tb';
-import { createUUID, formatAmount, getIfEmpty } from '@/lib/helper';
+import {
+  createUUID,
+  formatAmount,
+  formatMinutesToTime,
+  getIfEmpty,
+} from '@/lib/helper';
 import { CalendarIcon, PersonIcon, StarOutline, TimeIcon } from '@/utils/icons';
 import { Photo } from '@/ui';
 import { useGuestContext } from '@/context/GuestContext';
@@ -13,13 +19,34 @@ const InfoBox = () => {
   const pathname = usePathname();
 
   const {
-    info,
-    chosenServices,
-    chosenEmployee,
-    chosenTime,
-    chosenDate,
-    calculateTotal,
+    states: { chosenServices, chosenEmployee, chosenTime, chosenDate },
+    fetchers: { fetchInfo },
+    functions: { calculateTotal },
   } = useGuestContext();
+
+  const [info, setInfo] = useState({});
+
+  useEffect(() => {
+    fetchInfo(setInfo);
+  }, []);
+
+  const getEndTime = () => {
+    const servicesTime = chosenServices.reduce(
+      (acc, curr) => acc + curr.duration,
+      ''
+    );
+
+    const [hours, minutes] = chosenTime.split(':').map(Number);
+    const date = new Date();
+
+    date.setHours(hours);
+    date.setMinutes(minutes + parseInt(servicesTime));
+
+    const newHours = String(date.getHours()).padStart(2, '0');
+    const newMinutes = String(date.getMinutes()).padStart(2, '0');
+
+    return `${newHours}:${newMinutes}`;
+  };
 
   return (
     <div className='flex flex-col gap-4.5'>
@@ -52,29 +79,28 @@ const InfoBox = () => {
       </div>
 
       <ul className='flex flex-col gap-2 text-sm font-medium'>
-        {(chosenEmployee || chosenEmployee >= 0) && (
+        {chosenEmployee.id && (
           <li className='flex items-center gap-2'>
             <span className='-m-1'>
               <PersonIcon size={22} />
             </span>
-            Employee {chosenEmployee}
+            {chosenEmployee.employeeNickname}
           </li>
         )}
 
-        {chosenDate && chosenTime && (
-          <>
-            <li className='flex items-center gap-2'>
-              <span className='-m-1'>
-                <CalendarIcon />
-              </span>
-              {chosenDate}
-            </li>
+        {chosenDate && (
+          <li className='flex items-center gap-2'>
+            <span className='-m-1'>
+              <CalendarIcon />
+            </span>
+            {chosenDate}
+          </li>
+        )}
 
-            <li className='flex items-center gap-[6px]'>
-              <TimeIcon size={18} /> 00:10 ~ 00:
-              {String(chosenTime).padStart(2, '0')}
-            </li>
-          </>
+        {chosenTime && (
+          <li className='flex items-center gap-[6px]'>
+            <TimeIcon size={18} /> {chosenTime} ~ {getEndTime(chosenTime, 90)}
+          </li>
         )}
       </ul>
 
@@ -88,7 +114,9 @@ const InfoBox = () => {
               >
                 <span>
                   <b className='font-medium'>{service.name}</b>
-                  <p className='text-gray-500 text-xs'>{service.time} мин</p>
+                  <p className='text-gray-500 text-xs'>
+                    {formatMinutesToTime(service.duration)}
+                  </p>
                 </span>
 
                 <b className='font-medium'>

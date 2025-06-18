@@ -5,7 +5,13 @@ import { useRouter } from 'next/navigation';
 import moment from 'moment';
 import { RiFacebookCircleLine, RiInstagramLine } from 'react-icons/ri';
 import { dateFormats } from '@/lib/constants';
-import { createUUID, formatAmount, getIfEmpty } from '@/lib/helper';
+import {
+  createUUID,
+  formatAmount,
+  formatMinutesToTime,
+  getIfEmpty,
+  weekToMGL,
+} from '@/lib/helper';
 import { useHorizontalScrolling } from '@/lib/hook/horizontalScrolling';
 import { Photo } from '@/ui';
 import {
@@ -15,7 +21,6 @@ import {
   PersonIcon,
   StarOutline,
 } from '@/utils/icons';
-import { apiList, callGet } from '@/axios/api';
 import { useGuestContext } from '@/context/GuestContext';
 import BaseLayout from '@/layouts/BaseLayout';
 import SavedLocation from '@/components/iMap/SavedLocation';
@@ -25,41 +30,40 @@ const Guest = () => {
 
   const {
     APP_TEXT,
-    pageReload,
-    info,
-    serviceTypes,
-    services,
-    chosenSerType,
-    getGotoURL,
-    setPageReload,
-    setChosenSerType,
-    setChosenServices,
+    states: { pageReload, chosenSerType },
+    setters: { setPageReload, setChosenSerType, setChosenServices },
+    fetchers: {
+      fetchInfo,
+      fetchServiceTypes,
+      fetchServices,
+      fetchEmployees,
+      fetchTimetable,
+      fetchReviews,
+    },
+    functions: { getGotoURL },
   } = useGuestContext();
 
   const { wrapperRef, canScrollLeft, canScrollRight, scrollHandler } =
     useHorizontalScrolling({ pageReload });
 
-  const [dupeInfo, setDupeInfo] = useState({});
+  const [info, setInfo] = useState({});
+  const [serviceTypes, setServiceTypes] = useState([]);
+  const [services, setServices] = useState([]);
+  const [employees, setEmployees] = useState([]);
+  const [timetable, setTimetable] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [isAllServices, setIsAllServices] = useState(false);
 
   useEffect(() => {
     setPageReload(false);
+
+    fetchInfo(setInfo);
+    fetchServiceTypes(setServiceTypes);
+    fetchServices(setServices, isAllServices);
+    fetchEmployees(setEmployees);
+    fetchTimetable(setTimetable);
+    fetchReviews(setReviews);
   }, []);
-
-  useEffect(() => {
-    // callGet(`${apiList.service}/list`).then((res) => {
-    //   console.log(res);
-    // });
-
-    setDupeInfo({
-      introduction: info?.introduction,
-      phoneNumber1: info?.phoneNumber,
-      phoneNumber2: info?.additionalPhone,
-      fb: info?.fbLink,
-      ig: info?.igLink,
-      address1: info?.address,
-      address2: info?.address2,
-    });
-  }, [info]);
 
   const orderOnClick = (service) => {
     service?.id && setChosenServices([service]);
@@ -95,25 +99,25 @@ const Guest = () => {
               </ul>
 
               <div className='flex lg:hidden flex-col gap-3 mt-3'>
-                <p>{dupeInfo.introduction}</p>
+                <p>{info.introduction}</p>
 
-                {((dupeInfo.introduction &&
-                  dupeInfo.phoneNumber1 &&
-                  dupeInfo.fb &&
-                  dupeInfo.ig &&
-                  dupeInfo.address1) ||
-                  dupeInfo.phoneNumber2 ||
-                  dupeInfo.address2) && (
+                {((info.introduction &&
+                  info.phoneNumber1 &&
+                  info.fb &&
+                  info.ig &&
+                  info.address1) ||
+                  info.phoneNumber2 ||
+                  info.address2) && (
                   <ul className='flex flex-col gap-2'>
                     <li className='flex items-center gap-2'>
                       <CallingPhoneIcon />
-                      {dupeInfo.phoneNumber1}
+                      {info.phoneNumber1}
                     </li>
 
-                    {dupeInfo.phoneNumber2 && (
+                    {info.phoneNumber2 && (
                       <li className='flex items-center gap-2'>
                         <CallingPhoneIcon />
-                        {dupeInfo.phoneNumber2}
+                        {info.phoneNumber2}
                       </li>
                     )}
 
@@ -122,28 +126,28 @@ const Guest = () => {
                         size={20}
                         color='var(--primary-color)'
                       />
-                      {dupeInfo.fb}
+                      {info.fb}
                     </li>
                     <li className='flex items-center gap-2'>
                       <RiInstagramLine
                         size={20}
                         color='var(--primary-color)'
                       />
-                      {dupeInfo.ig}
+                      {info.ig}
                     </li>
                     <li className='flex gap-2'>
                       <span className='mt-[4px]'>
                         <LocationIcon size={20} />
                       </span>
-                      {dupeInfo.address1}
+                      {info.address1}
                     </li>
 
-                    {dupeInfo?.address2 && (
+                    {info?.address2 && (
                       <li className='flex gap-2'>
                         <span className='mt-[4px]'>
                           <LocationIcon size={20} />
                         </span>
-                        {dupeInfo.address2}
+                        {info.address2}
                       </li>
                     )}
                   </ul>
@@ -168,15 +172,15 @@ const Guest = () => {
                 >
                   {serviceTypes.map((type) => (
                     <button
-                      key={type.id}
+                      key={type.code}
                       className={[
                         'normal_btn !shadow-none h-auto rounded-full py-1 m-1',
-                        chosenSerType === type.id
+                        chosenSerType === type.code
                           ? '!bg-dark !text-white'
                           : 'bg-gray-200 text-dark',
                       ].join(' ')}
-                      disabled={chosenSerType === type.id}
-                      onClick={() => setChosenSerType(type.id)}
+                      disabled={chosenSerType === type.code}
+                      onClick={() => setChosenSerType(type.code)}
                     >
                       {type.name}
                     </button>
@@ -214,7 +218,7 @@ const Guest = () => {
                     <span>
                       <b className='font-medium'>{service.name}</b>
                       <p className='text-gray-500 text-sm'>
-                        {service.time} мин
+                        {formatMinutesToTime(service.duration)}
                       </p>
                       <b className='block font-medium mt-2'>
                         {formatAmount(service.price).formatted}
@@ -222,68 +226,95 @@ const Guest = () => {
                     </span>
 
                     <button
-                      className='normal_btn text-dark rounded-full'
+                      className='normal_btn h-7 text-dark rounded-full'
                       onClick={() => orderOnClick(service)}
                     >
                       Захиалах
                     </button>
                   </li>
                 ))}
-              </ul>
-            </li>
 
-            <li className='flex flex-col gap-2'>
-              <h2>Ажилтнууд</h2>
-
-              <ul className='flex justify-center sm:justify-start flex-wrap gap-16'>
-                {[...new Array(7)].map((_, idx) => (
-                  <li key={idx}>
-                    <figure className='relative w-24 h-24'>
-                      <Photo
-                        className='rounded'
-                        image='/logos/logo_17.jpg'
-                        noIMG_URL
-                      />
-
-                      <figcaption className='absolute -bottom-4 right-1/2 translate-x-1/2 flex items-center bg-white text-sm border rounded-full px-1'>
-                        <b>5.0</b>
-
-                        <StarOutline
-                          color='#F79009'
-                          size={16}
-                        />
-                      </figcaption>
-                    </figure>
-
-                    <div className='text-center mt-4'>
-                      <b>Сараа</b>
-                      <p className='text-sm text-gray-500'>Nail Artist</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </li>
-
-            <li className='flex flex-col gap-2'>
-              <h2>Цагийн хуваарь</h2>
-
-              <ul className='lg:w-96'>
-                {[...new Array(7)].map((_, idx) => (
-                  <li
-                    key={idx}
-                    className='flex justify-between'
+                {isAllServices ? (
+                  <button
+                    className='normal_btn h-auto py-1 mx-auto'
+                    onClick={() => setIsAllServices(false)}
                   >
-                    <p>Даваа</p>
-                    <b className='font-medium'>08:00 ~ 21:00</b>
-                  </li>
-                ))}
+                    Хураах
+                  </button>
+                ) : (
+                  <button
+                    className='normal_btn h-auto py-1 mx-auto'
+                    onClick={() => setIsAllServices(true)}
+                  >
+                    Бүгдийг харах
+                  </button>
+                )}
               </ul>
             </li>
+
+            {employees?.length > 0 && (
+              <li className='flex flex-col gap-2'>
+                <h2>Ажилтнууд</h2>
+
+                <ul className='flex justify-center sm:justify-start flex-wrap gap-16'>
+                  {employees.map((employee) => (
+                    <li
+                      key={employee.id}
+                      className='w-32 flex flex-col items-center gap-4 text-center'
+                    >
+                      <figure className='relative w-24 h-24'>
+                        <Photo
+                          className='min-w-24 min-h-24 w-24 h-24'
+                          image={employee.profileImg}
+                          avatar
+                        />
+
+                        <figcaption className='absolute -bottom-4 right-1/2 translate-x-1/2 flex items-center bg-white text-sm border rounded-full px-1'>
+                          <b>{Number(employee.avg).toFixed(1)}</b>
+
+                          <StarOutline
+                            color='#F79009'
+                            size={16}
+                          />
+                        </figcaption>
+                      </figure>
+
+                      <div>
+                        <b>{employee.employeeNickname}</b>
+                        <p className='text-sm text-gray-500'>
+                          {employee.profession}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )}
+
+            {timetable?.length > 0 && (
+              <li className='flex flex-col gap-2'>
+                <h2>Цагийн хуваарь</h2>
+
+                <ul className='sm:w-96'>
+                  {timetable.map((item) => (
+                    <li
+                      key={item.id}
+                      className='flex justify-between'
+                    >
+                      <p>{weekToMGL({ day: item.dayCode })}</p>
+                      <b className='font-medium'>
+                        {item.startTime} ~ {item.endTime}
+                      </b>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )}
 
             <li className='flex flex-col gap-2'>
               <h2>Байршил</h2>
 
-              <p>{getIfEmpty(dupeInfo?.address1, true)}</p>
+              <p>{getIfEmpty(info?.address1, true)}</p>
 
               {info?.latitude && info?.longitude && (
                 <SavedLocation
@@ -301,51 +332,60 @@ const Guest = () => {
               Захиалах
             </button>
 
-            <li className='flex flex-col gap-2'>
-              <h2>Сэтгэгдэл</h2>
+            {reviews?.length > 0 && (
+              <li className='flex flex-col gap-2'>
+                <h2>Сэтгэгдэл</h2>
 
-              <ul className='grid md:grid-cols-2 gap-x-4.5 gap-y-12'>
-                {[...new Array(5)].map((_, idx) => (
-                  <li key={idx}>
-                    <div className='flex flex-col gap-1 mb-2'>
-                      <div className='flex items-center gap-2'>
-                        {/* <Photo
-                        className='w-16 h-16 rounded'
-                        image='/logos/logo_17.jpg'
-                        noIMG_URL
-                      /> */}
+                <ul className='grid md:grid-cols-2 gap-x-4.5 gap-y-8'>
+                  {reviews.map((review) => (
+                    <li
+                      key={review.id}
+                      className='h-fit border rounded-lg p-4'
+                    >
+                      <div className='flex flex-col gap-1 mb-2'>
+                        <div className='flex items-center gap-2'>
+                          {review.profileImg ? (
+                            <Photo
+                              className='min-w-16 w-16 h-16 rounded'
+                              image={review.profileImg}
+                              rounded
+                            />
+                          ) : (
+                            <div className='min-w-16 w-16 h-16 grid place-content-center bg-gray-200 font-semibold rounded-full'>
+                              {String(review.nickname)
+                                .slice(0, 1)
+                                .toUpperCase()}
+                            </div>
+                          )}
 
-                        <div className='w-16 h-16 grid place-content-center bg-gray-300 font-semibold rounded-full'>
-                          Г
+                          <span>
+                            <b className='block w-56 sm:w-80 md:w-48 xl:w-80 truncate overflow-hidden text-nowrap leading-none'>
+                              {review.nickname}
+                            </b>
+                            <p className='text-gray-500 text-sm'>
+                              {moment(review.createdAt).format(
+                                dateFormats.WITH_TIME
+                              )}
+                            </p>
+                          </span>
                         </div>
 
-                        <span>
-                          <b className='leading-none'>Гэрэлээ</b>
-                          <p className='text-gray-500 text-sm'>
-                            {moment().format(dateFormats.WITH_TIME)}
-                          </p>
-                        </span>
+                        <div className='flex'>
+                          {[...new Array(review.rate)].map((_) => (
+                            <StarOutline
+                              key={createUUID()}
+                              color='#F79009'
+                            />
+                          ))}
+                        </div>
                       </div>
 
-                      <div className='flex'>
-                        {[...new Array(4)].map((_) => (
-                          <StarOutline
-                            key={createUUID()}
-                            color='#F79009'
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    <p>
-                      Lorem ipsum dolor sit amet consectetur. Fermentum mattis
-                      quam sagittis nulla. Facilisis donec imperdiet duis nibh
-                      porttitor in donec adipiscing scelerisque
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </li>
+                      <p>{review.comment}</p>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )}
           </ul>
 
           <div className='sticky top-20 h-fit hidden lg:flex flex-col gap-6'>
@@ -363,7 +403,7 @@ const Guest = () => {
                   </h2>
                 </div>
 
-                <p>{dupeInfo.introduction}</p>
+                <p>{info.introduction}</p>
 
                 <div className='flex items-center gap-1'>
                   <h2 className='mr-1'>4.9</h2>
@@ -385,23 +425,23 @@ const Guest = () => {
                 </button>
               </div>
 
-              {((dupeInfo.introduction &&
-                dupeInfo.phoneNumber1 &&
-                dupeInfo.fb &&
-                dupeInfo.ig &&
-                dupeInfo.address1) ||
-                dupeInfo.phoneNumber2 ||
-                dupeInfo.address2) && (
+              {((info.introduction &&
+                info.phoneNumber1 &&
+                info.fb &&
+                info.ig &&
+                info.address1) ||
+                info.phoneNumber2 ||
+                info.address2) && (
                 <ul className='flex flex-col gap-2 px-6 py-4'>
                   <li className='flex items-center gap-2'>
                     <CallingPhoneIcon />
-                    {dupeInfo.phoneNumber1}
+                    {info.phoneNumber1}
                   </li>
 
-                  {dupeInfo.phoneNumber2 && (
+                  {info.phoneNumber2 && (
                     <li className='flex items-center gap-2'>
                       <CallingPhoneIcon />
-                      {dupeInfo.phoneNumber2}
+                      {info.phoneNumber2}
                     </li>
                   )}
 
@@ -410,43 +450,33 @@ const Guest = () => {
                       size={20}
                       color='var(--primary-color)'
                     />
-                    {dupeInfo.fb}
+                    {info.fb}
                   </li>
                   <li className='flex items-center gap-2'>
                     <RiInstagramLine
                       size={20}
                       color='var(--primary-color)'
                     />
-                    {dupeInfo.ig}
+                    {info.ig}
                   </li>
                   <li className='flex gap-2'>
                     <span className='mt-[4px]'>
                       <LocationIcon size={20} />
                     </span>
-                    {dupeInfo.address1}
+                    {info.address1}
                   </li>
 
-                  {dupeInfo?.address2 && (
+                  {info?.address2 && (
                     <li className='flex gap-2'>
                       <span className='mt-[4px]'>
                         <LocationIcon size={20} />
                       </span>
-                      {dupeInfo.address2}
+                      {info.address2}
                     </li>
                   )}
                 </ul>
               )}
             </div>
-
-            {/* <div className='flex justify-center items-center gap-2 xl:gap-4.5 bg-white text-center border shadow-md rounded-2xl p-4'>
-            <Photo
-              className='min-w-[92px] h-[92px]'
-              image='/images/app_qr_code.png'
-              noIMG_URL
-            />
-
-            <b className='font-medium'>{APP_TEXT}</b>
-          </div> */}
 
             <div className='flex flex-col items-center'>
               <Photo

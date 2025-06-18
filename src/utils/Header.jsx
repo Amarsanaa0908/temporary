@@ -277,93 +277,93 @@ const Header = ({ onGuest, onFreePromo }) => {
               Бүртгүүлэх
             </Link>
           ) : (
-            <div className='hidden lg:flex gap-6'>
-              <div className='flex gap-1 border border-dark_grey rounded-full p-1'>
-                <button
-                  className={[
-                    'h-auto rounded-full px-2',
-                    isUser ? 'third_btn' : 'text_btn text-gray-500',
-                  ].join(' ')}
-                  onClick={() => modeHandler('user')}
-                >
-                  Хэрэглэгч
-                </button>
-                <button
-                  className={[
-                    'h-auto rounded-full px-2',
-                    isUser ? 'text_btn text-gray-500' : 'third_btn',
-                  ].join(' ')}
-                  onClick={() => modeHandler('business')}
-                >
-                  Бизнес
-                </button>
-              </div>
-
-              {isUser || (
-                <div className='flex gap-3'>
+            <>
+              <div className='hidden lg:flex gap-6'>
+                <div className='flex gap-1 border border-dark_grey rounded-full p-1'>
                   <button
-                    className='text_btn click_effect !w-full text-primary hover:opacity-60'
-                    onClick={() => router.push('/login')}
+                    className={[
+                      'h-auto rounded-full px-2',
+                      isUser ? 'third_btn' : 'text_btn text-gray-500',
+                    ].join(' ')}
+                    onClick={() => modeHandler('user')}
                   >
-                    Нэвтрэх
+                    Хэрэглэгч
                   </button>
-                  <button onClick={() => router.push('/register')}>
-                    Бүртгүүлэх
+                  <button
+                    className={[
+                      'h-auto rounded-full px-2',
+                      isUser ? 'text_btn text-gray-500' : 'third_btn',
+                    ].join(' ')}
+                    onClick={() => modeHandler('business')}
+                  >
+                    Бизнес
                   </button>
                 </div>
-              )}
-            </div>
-          )}
 
-          {onFreePromo || (
-            <div className='lg:hidden'>
-              <Popover
-                content={
-                  <button className='normal_btn h-auto px-[6px] py-1 '>
-                    <PiUserListBold size={20} />
-                  </button>
-                }
-                contentRadius={isUser ? 52 : 12}
-              >
-                <div className='flex flex-col p-1'>
-                  <div className='flex gap-1 '>
+                {isUser || (
+                  <div className='flex gap-3'>
                     <button
-                      className={[
-                        'h-auto rounded-full px-2',
-                        isUser ? 'third_btn' : 'text_btn text-gray-500',
-                      ].join(' ')}
-                      onClick={() => modeHandler('user')}
+                      className='text_btn click_effect !w-full text-primary hover:opacity-60'
+                      onClick={() => router.push('/login')}
                     >
-                      Хэрэглэгч
+                      Нэвтрэх
                     </button>
-
-                    <button
-                      className={[
-                        'h-auto rounded-full px-2',
-                        isUser ? 'text_btn text-gray-500' : 'third_btn',
-                      ].join(' ')}
-                      onClick={() => modeHandler('business')}
-                    >
-                      Бизнес
+                    <button onClick={() => router.push('/register')}>
+                      Бүртгүүлэх
                     </button>
                   </div>
+                )}
+              </div>
 
-                  {isUser || (
-                    <div className='flex flex-col items-center gap-3 border-t pt-2 mt-2 mb-1'>
+              <div className='lg:hidden'>
+                <Popover
+                  content={
+                    <button className='normal_btn h-auto px-[6px] py-1 '>
+                      <PiUserListBold size={20} />
+                    </button>
+                  }
+                  contentRadius={isUser ? 52 : 12}
+                >
+                  <div className='flex flex-col p-1'>
+                    <div className='flex gap-1 '>
                       <button
-                        className='text_btn click_effect !w-full text-primary hover:opacity-60'
-                        onClick={() => router.push('/login')}
+                        className={[
+                          'h-auto rounded-full px-2',
+                          isUser ? 'third_btn' : 'text_btn text-gray-500',
+                        ].join(' ')}
+                        onClick={() => modeHandler('user')}
                       >
-                        Нэвтрэх
+                        Хэрэглэгч
                       </button>
-                      <button onClick={() => router.push('/register')}>
-                        Бүртгүүлэх
+
+                      <button
+                        className={[
+                          'h-auto rounded-full px-2',
+                          isUser ? 'text_btn text-gray-500' : 'third_btn',
+                        ].join(' ')}
+                        onClick={() => modeHandler('business')}
+                      >
+                        Бизнес
                       </button>
                     </div>
-                  )}
-                </div>
-              </Popover>
-            </div>
+
+                    {isUser || (
+                      <div className='flex flex-col items-center gap-3 border-t pt-2 mt-2 mb-1'>
+                        <button
+                          className='text_btn click_effect !w-full text-primary hover:opacity-60'
+                          onClick={() => router.push('/login')}
+                        >
+                          Нэвтрэх
+                        </button>
+                        <button onClick={() => router.push('/register')}>
+                          Бүртгүүлэх
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </Popover>
+              </div>
+            </>
           )}
         </>
       )}
