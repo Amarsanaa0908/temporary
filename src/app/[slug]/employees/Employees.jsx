@@ -3,15 +3,15 @@
 import { useEffect, useState } from 'react';
 import { Photo } from '@/ui';
 import { UsersIcon } from '@/utils/icons';
-import { useGuestContext } from '@/context/GuestContext';
-import GuestLayout from '@/layouts/GuestLayout';
+import { useBookingContext } from '@/context/BookingContext';
+import BookingLayout from '@/layouts/BookingLayout';
 
 const Employees = ({ title }) => {
   const {
     states: { chosenEmployee },
     setters: { setChosenEmployee },
     fetchers: { fetchEmployees },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const [employees, setEmployees] = useState([]);
 
@@ -32,7 +32,7 @@ const Employees = ({ title }) => {
   );
 
   return (
-    <GuestLayout
+    <BookingLayout
       title={title}
       nextPage='time'
     >
@@ -68,7 +68,7 @@ const Employees = ({ title }) => {
             </ItemWrapper>
           ))}
       </div>
-    </GuestLayout>
+    </BookingLayout>
   );
 };
 

@@ -1,15 +1,12 @@
 'use client';
 
-import { createContext, useContext, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
-const GuestContext = createContext(null);
+const BookingContext = createContext(null);
 
-export const GuestProvider = ({ children }) => {
-  const searchParams = useSearchParams();
-  const orgName = searchParams.get('org');
-
+export const BookingProvider = ({ children, orgName }) => {
+  const [foundChecking, setFoundChecking] = useState(true);
   const [pageReload, setPageReload] = useState(true);
   const [lastPageIdx, setLastPageIdx] = useState(0);
   const [chosenSerType, setChosenSerType] = useState('');
@@ -17,6 +14,16 @@ export const GuestProvider = ({ children }) => {
   const [chosenEmployee, setChosenEmployee] = useState({});
   const [chosenTime, setChosenTime] = useState('');
   const [chosenDate, setChosenDate] = useState();
+
+  useEffect(() => {
+    callGet(`${apiList.guest}/detail?id=${orgName}`).then((res) => {
+      if (res?.status) {
+        setFoundChecking(false);
+      } else {
+        window.location.replace('/not-found');
+      }
+    });
+  }, []);
 
   const fetchInfo = (setter) => {
     callGet(`${apiList.guest}/detail?id=${orgName}`).then((res) => {
@@ -89,7 +96,7 @@ export const GuestProvider = ({ children }) => {
     let url = '#';
 
     if (orgName) {
-      url = `/guest/${gotoPage ?? ''}?org=${orgName}`;
+      url = `/${orgName}/${gotoPage ?? ''}`;
     }
 
     return url;
@@ -158,7 +165,7 @@ export const GuestProvider = ({ children }) => {
   };
 
   return (
-    <GuestContext.Provider
+    <BookingContext.Provider
       value={{
         APP_TEXT: 'Аппаа татаж захиалгаа хянаарай',
         states: {
@@ -194,9 +201,9 @@ export const GuestProvider = ({ children }) => {
         },
       }}
     >
-      {children}
-    </GuestContext.Provider>
+      {foundChecking || children}
+    </BookingContext.Provider>
   );
 };
 
-export const useGuestContext = () => useContext(GuestContext);
+export const useBookingContext = () => useContext(BookingContext);

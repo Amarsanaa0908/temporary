@@ -7,15 +7,15 @@ import { createUUID, weekToMGL } from '@/lib/helper';
 import { Calendar, Photo, Select } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
 import { apiList, callPost } from '@/axios/api';
-import { useGuestContext } from '@/context/GuestContext';
-import GuestLayout from '@/layouts/GuestLayout';
+import { useBookingContext } from '@/context/BookingContext';
+import BookingLayout from '@/layouts/BookingLayout';
 
 const Employees = ({ title }) => {
   const {
     states: { chosenServices, chosenEmployee, chosenDate, chosenTime },
     setters: { setChosenEmployee, setChosenDate, setChosenTime },
     fetchers: { fetchEmployees },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const [isLoading, setIsLoading] = useState(false);
   const [employees, setEmployees] = useState([]);
@@ -124,7 +124,7 @@ const Employees = ({ title }) => {
   };
 
   return (
-    <GuestLayout
+    <BookingLayout
       title={title}
       nextPage='confirm'
     >
@@ -234,7 +234,7 @@ const Employees = ({ title }) => {
           )}
         </>
       )}
-    </GuestLayout>
+    </BookingLayout>
   );
 };
 

@@ -4,7 +4,7 @@ import Footer from '@/utils/Footer';
 const BaseLayout = ({
   children,
   onFreePromo = false,
-  onGuest = false,
+  onBooking = false,
   onThanks = false,
   shownBackground = false,
 }) => {
@@ -12,7 +12,7 @@ const BaseLayout = ({
     <main className='base_layout'>
       <Header
         onFreePromo={onFreePromo}
-        onGuest={onGuest}
+        onBooking={onBooking}
         onThanks={onThanks}
       />
 
@@ -26,7 +26,7 @@ const BaseLayout = ({
         {children}
       </div>
 
-      {onGuest || <Footer />}
+      {onBooking || <Footer />}
     </main>
   );
 };

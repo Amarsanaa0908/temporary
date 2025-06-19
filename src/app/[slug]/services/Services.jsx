@@ -5,15 +5,15 @@ import { FiCheck, FiPlus } from 'react-icons/fi';
 import { formatAmount, formatMinutesToTime, getIfEmpty } from '@/lib/helper';
 import { useHorizontalScrolling } from '@/lib/hook/horizontalScrolling';
 import { ChevronArrow } from '@/utils/icons';
-import { useGuestContext } from '@/context/GuestContext';
-import GuestLayout from '@/layouts/GuestLayout';
+import { useBookingContext } from '@/context/BookingContext';
+import BookingLayout from '@/layouts/BookingLayout';
 
 const Services = ({ title }) => {
   const {
     states: { pageReload, chosenSerType, chosenServices },
     setters: { setChosenSerType, setChosenServices },
     fetchers: { fetchServiceTypes, fetchServices },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const { wrapperRef, canScrollLeft, canScrollRight, scrollHandler } =
     useHorizontalScrolling({ pageReload });
@@ -36,7 +36,7 @@ const Services = ({ title }) => {
   };
 
   return (
-    <GuestLayout
+    <BookingLayout
       title={title}
       nextPage='employees'
     >
@@ -151,7 +151,7 @@ const Services = ({ title }) => {
           </center>
         )}
       </div>
-    </GuestLayout>
+    </BookingLayout>
   );
 };
 

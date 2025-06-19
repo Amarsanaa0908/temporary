@@ -6,9 +6,9 @@ import { TbArrowLeft } from 'react-icons/tb';
 import { createUUID, formatAmount, formatMinutesToTime } from '@/lib/helper';
 import { Photo } from '@/ui';
 import { ChevronArrow } from '@/utils/icons';
-import { useGuestContext } from '@/context/GuestContext';
+import { useBookingContext } from '@/context/BookingContext';
 import BaseLayout from './BaseLayout';
-import InfoBox from '@/components/Guest/InfoBox';
+import InfoBox from '@/components/Booking/InfoBox';
 
 const BREADCRUMB = [
   { name: 'Үйлчилгээ', url: '/services' },
@@ -17,7 +17,7 @@ const BREADCRUMB = [
   { name: 'Баталгаажуулалт', url: '/confirm' },
 ];
 
-const GuestLayout = ({ children, title, nextPage }) => {
+const BookingLayout = ({ children, title, nextPage }) => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -33,7 +33,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
     },
     setters: { setPageReload, setLastPageIdx },
     functions: { getGotoURL, calculateTotal },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const [isPending, startTransition] = useTransition();
 
@@ -161,7 +161,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
   };
 
   return (
-    <BaseLayout onGuest>
+    <BaseLayout onBooking>
       <div className='px-4 md:px-10 pt-8 pb-40 lg:pb-12'>
         <div className='hidden lg:flex items-center gap-6 mb-6'>
           <button
@@ -337,4 +337,4 @@ const GuestLayout = ({ children, title, nextPage }) => {
   );
 };
 
-export default GuestLayout;
+export default BookingLayout;

@@ -7,9 +7,9 @@ import * as Yup from 'yup';
 import { emailRegex, onlyNumberRegex } from '@/lib/regex';
 import { phoneOnChange } from '@/lib/helper';
 import { FormElement, Photo, Textarea } from '@/ui';
-import { useGuestContext } from '@/context/GuestContext';
-import GuestLayout from '@/layouts/GuestLayout';
-import InfoBox from '@/components/Guest/InfoBox';
+import { useBookingContext } from '@/context/BookingContext';
+import BookingLayout from '@/layouts/BookingLayout';
+import InfoBox from '@/components/Booking/InfoBox';
 import PayBill from '@/components/Modals/Order/PayBill';
 
 const schema = Yup.object({
@@ -26,7 +26,7 @@ const Confirm = ({ title }) => {
   const {
     APP_TEXT,
     functions: { calculateTotal, orderOnSumbit },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const [isLoading, setIsLoading] = useState(false);
   const [openPayBill, setOpenPayBill] = useState(false);
@@ -48,7 +48,7 @@ const Confirm = ({ title }) => {
   };
 
   return (
-    <GuestLayout
+    <BookingLayout
       title={title}
       nextPage='end'
     >
@@ -151,7 +151,7 @@ const Confirm = ({ title }) => {
 
         <b className='w-48 font-medium text-center'>{APP_TEXT}</b>
       </div>
-    </GuestLayout>
+    </BookingLayout>
   );
 };
 

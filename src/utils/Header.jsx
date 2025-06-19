@@ -13,13 +13,13 @@ import {
 } from 'react-icons/pi';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getToken } from '@/lib/auth';
-import { UNAUTH_PAGES } from '@/lib/helper';
+// import { UNAUTH_PAGES } from '@/lib/helper';
 import { useBaseContext } from '@/context/BaseContext';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
-const Header = ({ onFreePromo, onGuest, onThanks }) => {
-  const { isUser, setIsUser } = useBaseContext();
+const Header = ({ onFreePromo, onBooking, onThanks }) => {
+  const { authPages, isUser, setIsUser } = useBaseContext();
   const { userInfo, userStatus } = useMainContext();
 
   const router = useRouter();
@@ -45,7 +45,7 @@ const Header = ({ onFreePromo, onGuest, onThanks }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => destroyTokens(onFreePromo || onGuest || onThanks),
+      yesOnClick: () => destroyTokens(onFreePromo || onBooking || onThanks),
     });
   };
 
@@ -142,7 +142,10 @@ const Header = ({ onFreePromo, onGuest, onThanks }) => {
       userStatus === USER_STATUS.file ||
       userStatus === USER_STATUS.fileCheck
     ) {
-      if (UNAUTH_PAGES.includes(pathname)) {
+      if (
+        // UNAUTH_PAGES.includes(pathname)
+        !authPages?.includes(pathname)
+      ) {
         authIcon = (
           <Tooltip
             content='Бүртгэлээ үргэлжлүүлэх'
@@ -263,11 +266,11 @@ const Header = ({ onFreePromo, onGuest, onThanks }) => {
         renderAuthIcon()
       ) : (
         <>
-          {onGuest || onFreePromo ? (
+          {onBooking || onFreePromo ? (
             <Link
               className={[
                 'click_effect text-sm rounded-full outline outline-2 px-3 py-1 hover:outline-primary',
-                onGuest
+                onBooking
                   ? 'bg-[linear-gradient(136deg,_#b947ff_-14.36%,_#4a19d6_52.52%,_#33b3ca_122.64%)] text-white outline-transparent hover:bg-[linear-gradient(0deg,_#fff,_#fff,_#fff)]'
                   : '',
                 onFreePromo ? 'outline-gray-200' : '',

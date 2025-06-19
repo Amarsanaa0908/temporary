@@ -11,7 +11,7 @@ import {
 } from '@/lib/helper';
 import { CalendarIcon, PersonIcon, StarOutline, TimeIcon } from '@/utils/icons';
 import { Photo } from '@/ui';
-import { useGuestContext } from '@/context/GuestContext';
+import { useBookingContext } from '@/context/BookingContext';
 
 const InfoBox = () => {
   const pathname = usePathname();
@@ -20,7 +20,7 @@ const InfoBox = () => {
     states: { chosenServices, chosenEmployee, chosenTime, chosenDate },
     fetchers: { fetchInfo },
     functions: { calculateTotal },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const [info, setInfo] = useState({});
 

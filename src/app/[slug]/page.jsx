@@ -21,11 +21,11 @@ import {
   PersonIcon,
   StarOutline,
 } from '@/utils/icons';
-import { useGuestContext } from '@/context/GuestContext';
+import { useBookingContext } from '@/context/BookingContext';
 import BaseLayout from '@/layouts/BaseLayout';
 import SavedLocation from '@/components/iMap/SavedLocation';
 
-const Guest = () => {
+const Booking = () => {
   const router = useRouter();
 
   const {
@@ -41,7 +41,7 @@ const Guest = () => {
       fetchReviews,
     },
     functions: { getGotoURL },
-  } = useGuestContext();
+  } = useBookingContext();
 
   const { wrapperRef, canScrollLeft, canScrollRight, scrollHandler } =
     useHorizontalScrolling({ pageReload });
@@ -76,7 +76,7 @@ const Guest = () => {
   };
 
   return (
-    <BaseLayout onGuest>
+    <BaseLayout onBooking>
       {pageReload ? (
         <div className='h-screen grid place-content-center'>
           <span className='load_spinner w-8' />
@@ -538,4 +538,4 @@ const Guest = () => {
   );
 };
 
-export default Guest;
+export default Booking;

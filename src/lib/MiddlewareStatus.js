@@ -4,9 +4,10 @@ import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useMainContext } from '@/context/MainContext';
 import { USER_ROLES, USER_STATUS } from './constants';
-import { getUserRole } from './auth';
-import { checkAuthPage, UNAUTH_PAGES } from './helper';
+import { getToken, getUserRole } from './auth';
+// import { checkAuthPage, UNAUTH_PAGES } from './helper';
 import { Modal } from '@/ui';
+import { useBaseContext } from '@/context/BaseContext';
 
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
@@ -15,19 +16,30 @@ const MiddlewareStatus = ({ children }) => {
   const router = useRouter();
 
   const { reload, userStatus, setReload } = useMainContext();
+  const { authPages } = useBaseContext();
 
+  // useEffect(() => {
+  //   const isAuthPage = checkAuthPage();
+
+  //   if (!isAuthPage) {
+  //     router.push('/login');
+  //   } else {
+  //     setReload(false);
+  //   }
+  // }, [userStatus, pathname]);
   useEffect(() => {
-    const isAuthPage = checkAuthPage();
-
-    if (!isAuthPage) {
+    if (!getToken() && authPages?.includes(pathname)) {
       router.push('/login');
     } else {
       setReload(false);
     }
-  }, [userStatus, pathname]);
+  }, [userStatus, authPages, pathname]);
 
   const handleStatusActions = () => {
-    if (!UNAUTH_PAGES.includes(pathname)) {
+    if (
+      // !UNAUTH_PAGES.includes(pathname)
+      authPages?.includes(pathname)
+    ) {
       switch (userStatus) {
         case USER_STATUS.firstLogin:
           Modal.warning({

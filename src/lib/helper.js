@@ -29,16 +29,22 @@ export const UNAUTH_PAGES = [
   '/zzz',
 ];
 
-export const createUUID = () => {
-  return 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
-    const random = (Math.random() * 16) | 0;
-    const res = char === 'x' ? random : (random & 0x3) | 0x8;
-
-    return res.toString(16);
-  });
-};
-
 export const checkAuthPage = () => {
+  // const unauth_pages = ['/garnet', '/guest/*'];
+  // const pathname = '/guest/asd';
+
+  // const isUnauthPage = (pathname) => {
+  //   return unauth_pages.some((route) => {
+  //     if (route.endsWith('/*')) {
+  //       const baseRoute = route.replace('/*', '');
+  //       return pathname === baseRoute || pathname.startsWith(baseRoute + '/');
+  //     }
+
+  //     return pathname === route;
+  //   });
+  // };
+  // console.log(isUnauthPage('/guest'));
+
   const pathname = window.location.pathname;
 
   if (getToken() || UNAUTH_PAGES.includes(pathname)) {
@@ -46,6 +52,15 @@ export const checkAuthPage = () => {
   } else {
     return false;
   }
+};
+
+export const createUUID = () => {
+  return 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+    const random = (Math.random() * 16) | 0;
+    const res = char === 'x' ? random : (random & 0x3) | 0x8;
+
+    return res.toString(16);
+  });
 };
 
 export const phoneOnChange = (e, onChange) => {

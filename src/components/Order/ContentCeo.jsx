@@ -57,9 +57,7 @@ const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
       try {
         const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
 
-        await navigator.clipboard.writeText(
-          `${DOMAIN}/guest?org=${userInfo.slug}`
-        );
+        await navigator.clipboard.writeText(`${DOMAIN}/${userInfo.slug}`);
 
         Notification.success({
           desc: 'Холбоос хуулагдлаа',

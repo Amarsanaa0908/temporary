@@ -42,9 +42,7 @@ const EmployeeVacation = () => {
           content: 'Цуцлахдаа итгэлтэй байна уу?',
           yesOnClick: async (id) => {
             setIsLoading(true);
-            await callDelete(
-              `${apiList.vacation}/?employeeId=${data.employeeId}`
-            );
+            await callDelete(`${apiList.vacation}/?id=${data.id}`);
             Modal.hide(id);
 
             setIsLoading(false);

@@ -10,17 +10,6 @@ import '../styles/main.css';
 const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-// export const metadata = {
-//   description: 'Timex | Цаг захиалгын платформ',
-//   title: {
-//     default: 'Timex',
-//     template: 'Timex | %s',
-//   },
-//   icons: {
-//     icon: '/favicon.ico',
-//   },
-// };
-
 export const metadata = {
   title: {
     default: 'Timex',
