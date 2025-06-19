@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { UNAUTH_PAGES } from '@/lib/helper';
 
 const BaseContext = createContext();
 
@@ -13,7 +14,7 @@ export const BaseProvider = ({ children }) => {
   useEffect(() => {
     if (pathname === '/login' || pathname === '/register') {
       setIsUser(false);
-    } else if (pathname === '/') {
+    } else if (UNAUTH_PAGES.includes(pathname) || pathname === '/') {
       setIsUser(true);
     }
   }, [pathname]);

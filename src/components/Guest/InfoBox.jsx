@@ -13,8 +13,6 @@ import { CalendarIcon, PersonIcon, StarOutline, TimeIcon } from '@/utils/icons';
 import { Photo } from '@/ui';
 import { useGuestContext } from '@/context/GuestContext';
 
-const ADVANCE_PAYMENT = 24000;
-
 const InfoBox = () => {
   const pathname = usePathname();
 
@@ -32,8 +30,8 @@ const InfoBox = () => {
 
   const getEndTime = () => {
     const servicesTime = chosenServices.reduce(
-      (acc, curr) => acc + curr.duration,
-      ''
+      (acc, curr) => acc + parseInt(curr.duration),
+      0
     );
 
     const [hours, minutes] = chosenTime.split(':').map(Number);
@@ -84,6 +82,7 @@ const InfoBox = () => {
             <span className='-m-1'>
               <PersonIcon size={22} />
             </span>
+
             {chosenEmployee.employeeNickname}
           </li>
         )}
@@ -93,13 +92,15 @@ const InfoBox = () => {
             <span className='-m-1'>
               <CalendarIcon />
             </span>
+
             {chosenDate}
           </li>
         )}
 
         {chosenTime && (
           <li className='flex items-center gap-[6px]'>
-            <TimeIcon size={18} /> {chosenTime} ~ {getEndTime(chosenTime, 90)}
+            <TimeIcon size={18} />
+            {`${chosenTime} ~ ${getEndTime()}`}
           </li>
         )}
       </ul>
@@ -131,56 +132,63 @@ const InfoBox = () => {
           )}
         </ul>
 
-        <ul className='flex flex-col gap-1 font-medium'>
-          <li className='flex justify-between'>
-            <p>Нийт</p>
-            <p>{formatAmount(calculateTotal().price).formatted}</p>
-          </li>
-
-          {String(pathname).includes('confirm') && (
+        <ul className='flex flex-col text-sm'>
+          {calculateTotal().prePayment > 0 && (
             <>
-              <li className='flex justify-between text-primary'>
-                <p>Урьдчилгаа төлбөр</p>
-                <p>{formatAmount(ADVANCE_PAYMENT).formatted}</p>
-              </li>
               <li className='flex justify-between'>
-                <p>Үлдэгдэл төлбөр</p>
-                <p>
-                  {
-                    formatAmount(calculateTotal().price - ADVANCE_PAYMENT)
-                      .formatted
-                  }
+                <p>Нийт</p>
+                <p>{formatAmount(calculateTotal().price).formatted}</p>
+              </li>
+
+              <li className='flex justify-between'>
+                <p>Урьдчилгаа</p>
+                <p className='text-red-500'>
+                  -{formatAmount(calculateTotal().prePayment).formatted}
                 </p>
               </li>
             </>
           )}
+
+          {calculateTotal().price > 0 && (
+            <li className='flex justify-between text-primary text-base font-medium mt-1'>
+              <p>Төлөх дүн</p>
+              <p>
+                {
+                  formatAmount(
+                    calculateTotal().price - calculateTotal().prePayment
+                  ).formatted
+                }
+              </p>
+            </li>
+          )}
         </ul>
 
-        {String(pathname).includes('confirm') && (
-          <div className='bg-[#F7900914] text-[#B54708] border border-[#FEC84B] rounded-xl p-4.5 mt-2'>
-            <div className='flex items-center gap-2'>
-              <TbAlertTriangleFilled
-                color='orange'
-                size={22}
-              />
+        {String(pathname).includes('confirm') &&
+          calculateTotal().prePayment > 0 && (
+            <div className='bg-[#F7900914] text-[#B54708] border border-[#FEC84B] rounded-xl p-4.5 mt-2'>
+              <div className='flex items-center gap-2'>
+                <TbAlertTriangleFilled
+                  color='orange'
+                  size={22}
+                />
 
-              <b>Анхааруулга</b>
+                <b>Анхааруулга</b>
+              </div>
+
+              <ul className='flex flex-col gap-3 list-disc text-sm ml-4 mt-1'>
+                <li>
+                  Урьдчилгаа{' '}
+                  {formatAmount(calculateTotal().prePayment).formatted}
+                  -ийг төлсөнөөр таны захиалга баталгаажих болно.
+                </li>
+
+                <li>
+                  Захиалгаа цуцалсан тохиолдолд урьдчилгаа төлбөрийг буцаан
+                  <b className='text-red-500'> олгохгүй</b> болохыг анхаарна уу.
+                </li>
+              </ul>
             </div>
-
-            <ul className='flex flex-col gap-3 list-disc text-sm ml-4 mt-1'>
-              <li>
-                Урьдчилгаа {formatAmount(ADVANCE_PAYMENT).formatted}-ийг
-                төлсөнөөр таны захиалга баталгаажих болно.
-              </li>
-
-              <li>
-                Захиалгаа цуцалсан тохиолдолд урьдчилгаа төлбөр буцаж
-                <b className='text-red-500'> олгогдохгүй</b> болохыг анхаарна
-                уу.
-              </li>
-            </ul>
-          </div>
-        )}
+          )}
       </div>
     </div>
   );

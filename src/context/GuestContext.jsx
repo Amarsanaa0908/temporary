@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { apiList, callGet, callPost } from '@/axios/api';
+import { apiList, callGet, callPatch, callPost } from '@/axios/api';
 
 const GuestContext = createContext(null);
 
@@ -49,11 +49,14 @@ export const GuestProvider = ({ children }) => {
   };
 
   const fetchServices = (setter, isAll) => {
-    callGet(
-      `${apiList.guest}/services?id=${orgName}${isAll ? '' : '&size=5'}`
-    ).then((res) => {
-      if (res?.items?.length > 0) {
-        setter(res.items);
+    const endPoint =
+      `${apiList.guest}/services?id=${orgName}` +
+      (chosenSerType ? `&filters=[["category", "${chosenSerType}"]]` : '') +
+      (isAll ? '' : '&size=5');
+
+    callGet(endPoint).then((res) => {
+      if (res?.items) {
+        setter({ data: res.items, totalLength: res.total });
       }
     });
   };
@@ -93,19 +96,19 @@ export const GuestProvider = ({ children }) => {
   };
 
   const calculateTotal = () => {
-    let total = { price: 0, duration: 0 };
+    let total = { duration: 0, price: 0, prePayment: 0 };
 
     chosenServices.forEach((service) => {
-      total.price += parseInt(service.price);
       total.duration += parseInt(service.duration);
+      total.price += parseInt(service.price);
+      total.prePayment += parseInt(service.prePayment);
     });
 
     return total;
   };
 
-  const orderOnSumbit = (values, setIsLoading, setOpenPayBill) => {
+  const orderOnSumbit = (values, setIsLoading, setOpenPayBill, setInvoice) => {
     setIsLoading(true);
-    setOpenPayBill(true);
 
     const DATA = {
       name: orgName,
@@ -115,7 +118,43 @@ export const GuestProvider = ({ children }) => {
       ...values,
     };
 
-    callPost(`${apiList.guest}/order`, DATA).finally(() => setIsLoading(false));
+    callPost(`${apiList.guest}/order`, DATA).then((res) => {
+      if (res?.status) {
+        const { id: orderID, prePayment } = res.data;
+
+        if (parseInt(prePayment) > 0) {
+          callPost(`${apiList.guest}/invoice`, {
+            id: orderID,
+            status: 'active',
+          })
+            .then((res) => {
+              if (res?.status) {
+                const _res = JSON.parse(res.data.result);
+
+                setOpenPayBill(true);
+                setInvoice({
+                  orderID,
+                  id: _res.invoice_id,
+                  qrCode: _res.qr_image,
+                  banks: _res.urls,
+                });
+              }
+            })
+            .finally(() => setIsLoading(false));
+        } else {
+          callPatch(`${apiList.guest}/status`, {
+            id: orderID,
+            status: 'ORDER_STATUS_ACTIVE',
+          }).then((res) => {
+            if (res?.status) {
+              window.location.replace(`/thanks?id=${orderID}`);
+            } else {
+              setIsLoading(false);
+            }
+          });
+        }
+      }
+    });
   };
 
   return (

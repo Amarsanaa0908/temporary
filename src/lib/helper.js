@@ -14,6 +14,7 @@ export const UNAUTH_PAGES = [
   '/guest/services',
   '/guest/time',
   '/guest/confirm',
+  '/thanks',
   '/login',
   '/register',
   '/reset-password',

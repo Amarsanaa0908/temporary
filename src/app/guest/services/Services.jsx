@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { FiCheck, FiPlus } from 'react-icons/fi';
-import { formatAmount, formatMinutesToTime } from '@/lib/helper';
+import { formatAmount, formatMinutesToTime, getIfEmpty } from '@/lib/helper';
 import { useHorizontalScrolling } from '@/lib/hook/horizontalScrolling';
 import { ChevronArrow } from '@/utils/icons';
 import { useGuestContext } from '@/context/GuestContext';
@@ -19,13 +19,13 @@ const Services = ({ title }) => {
     useHorizontalScrolling({ pageReload });
 
   const [serviceTypes, setServiceTypes] = useState([]);
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState({ data: [], totalLength: 0 });
   const [isAllServices, setIsAllServices] = useState(false);
 
   useEffect(() => {
     fetchServiceTypes(setServiceTypes);
     fetchServices(setServices, isAllServices);
-  }, [isAllServices]);
+  }, [chosenSerType, isAllServices]);
 
   const chooseServiceHandler = (service) => {
     if (chosenServices.includes(service)) {
@@ -54,8 +54,9 @@ const Services = ({ title }) => {
                   ? '!bg-dark !text-white'
                   : 'bg-gray-200 text-dark',
               ].join(' ')}
-              disabled={chosenSerType === type.code}
-              onClick={() => setChosenSerType(type.code)}
+              onClick={() =>
+                setChosenSerType(chosenSerType === type.code ? '' : type.code)
+              }
             >
               {type.name}
             </button>
@@ -85,64 +86,70 @@ const Services = ({ title }) => {
       </div>
 
       <div className='flex flex-col gap-4.5'>
-        {services.map((service) => (
-          <button
-            key={service.id}
-            className={[
-              'normal_btn !text-dark !shadow-none w-full h-fit justify-between text-left rounded-2xl px-6 py-4 transition-transform duration-300 hover:scale-[1.028] hover:outline-gray-100',
-              chosenServices.some((ser) => ser.id === service.id)
-                ? '!bg-primary/10 !outline-primary'
-                : '',
-            ].join(' ')}
-            onClick={() => chooseServiceHandler(service)}
-          >
-            <span>
-              <b className='font-medium'>{service.name}</b>
-              <p className='text-gray-500 text-sm'>
-                {formatMinutesToTime(service.duration)}
-              </p>
-              <b className='block font-medium mt-2'>
-                {formatAmount(service.price).formatted}
-              </b>
-            </span>
-
-            <span
+        {services?.data?.length > 0 ? (
+          services.data.map((service) => (
+            <button
+              key={service.id}
               className={[
-                'text-2xl border rounded-xl p-[6px]',
+                'normal_btn !text-dark !shadow-none w-full h-fit justify-between text-left rounded-2xl px-6 py-4 transition-transform duration-300 hover:scale-[1.028] hover:outline-gray-100',
                 chosenServices.some((ser) => ser.id === service.id)
-                  ? 'border-green-600'
+                  ? '!bg-primary/10 !outline-primary'
                   : '',
               ].join(' ')}
+              onClick={() => chooseServiceHandler(service)}
             >
-              {chosenServices.some((ser) => ser.id === service.id) ? (
-                <FiCheck
-                  color='green'
-                  size={18}
-                />
-              ) : (
-                <FiPlus size={18} />
-              )}
-            </span>
-          </button>
-        ))}
+              <span>
+                <b className='font-medium'>{service.name}</b>
+                <p className='text-gray-500 text-sm'>
+                  {formatMinutesToTime(service.duration)}
+                </p>
+                <b className='block font-medium mt-2'>
+                  {formatAmount(service.price).formatted}
+                </b>
+              </span>
 
-        <center>
-          {isAllServices ? (
-            <button
-              className='normal_btn h-auto py-1'
-              onClick={() => setIsAllServices(false)}
-            >
-              Хураах
+              <span
+                className={[
+                  'text-2xl border rounded-xl p-[6px]',
+                  chosenServices.some((ser) => ser.id === service.id)
+                    ? 'border-green-600'
+                    : '',
+                ].join(' ')}
+              >
+                {chosenServices.some((ser) => ser.id === service.id) ? (
+                  <FiCheck
+                    color='green'
+                    size={18}
+                  />
+                ) : (
+                  <FiPlus size={18} />
+                )}
+              </span>
             </button>
-          ) : (
-            <button
-              className='normal_btn h-auto py-1'
-              onClick={() => setIsAllServices(true)}
-            >
-              Бүгдийг харах
-            </button>
-          )}
-        </center>
+          ))
+        ) : (
+          <center>{getIfEmpty()}</center>
+        )}
+
+        {services?.totalLength > 5 && (
+          <center>
+            {isAllServices ? (
+              <button
+                className='normal_btn h-auto py-1'
+                onClick={() => setIsAllServices(false)}
+              >
+                Хураах
+              </button>
+            ) : (
+              <button
+                className='normal_btn h-auto py-1'
+                onClick={() => setIsAllServices(true)}
+              >
+                Бүгдийг харах
+              </button>
+            )}
+          </center>
+        )}
       </div>
     </GuestLayout>
   );

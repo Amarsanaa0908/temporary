@@ -43,7 +43,7 @@ const DetailDrawer = ({ showMemoModal }) => {
   const [prices, setPrices] = useState([]);
   const [editingPrice, setEditingPrice] = useState(false);
   const [payType, setPayType] = useState('');
-  const [qrImage, setQrImage] = useState('');
+  const [invoice, setInvoice] = useState({});
   const [payLoading, setPayLoading] = useState(false);
   const [openPayBill, setOpenPayBill] = useState(false);
 
@@ -174,7 +174,7 @@ const DetailDrawer = ({ showMemoModal }) => {
 
     callPost(`${apiList.order}/note`, DATA).then((res) => {
       if (res?.status) {
-        setQrImage('');
+        setInvoice({});
         setEditingMemo(false);
       }
 
@@ -217,10 +217,14 @@ const DetailDrawer = ({ showMemoModal }) => {
         setEditingPrice(false);
 
         const _res = JSON.parse(res.data.result);
-        const { qr_image } = _res;
 
         setOpenPayBill(noModal);
-        setQrImage(qr_image);
+        setInvoice({
+          orderID,
+          id: _res.invoice_id,
+          qrCode: _res.qr_image,
+          banks: _res.urls,
+        });
       }
 
       setPayLoading(false);
@@ -246,7 +250,7 @@ const DetailDrawer = ({ showMemoModal }) => {
     >
       <PayBill
         open={openPayBill}
-        qrCode={qrImage}
+        invoice={invoice}
         totalAmount={calculateTotalPrice}
         onClose={onClosePayBill}
       />

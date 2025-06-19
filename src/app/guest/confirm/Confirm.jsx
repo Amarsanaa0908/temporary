@@ -19,17 +19,18 @@ const schema = Yup.object({
   email: Yup.string()
     .required('И-мэйл хаягаа оруулна уу')
     .matches(emailRegex.regex, emailRegex.msg),
-  memo: Yup.string(),
+  note: Yup.string(),
 });
 
 const Confirm = ({ title }) => {
   const {
     APP_TEXT,
-    functions: { orderOnSumbit },
+    functions: { calculateTotal, orderOnSumbit },
   } = useGuestContext();
 
   const [isLoading, setIsLoading] = useState(false);
   const [openPayBill, setOpenPayBill] = useState(false);
+  const [invoice, setInvoice] = useState({});
 
   const {
     formState: { errors },
@@ -40,6 +41,12 @@ const Confirm = ({ title }) => {
     resolver: yupResolver(schema),
   });
 
+  const getTotalAmount = () => {
+    const amount = calculateTotal().prePayment;
+
+    return { int: amount, string: String(amount) };
+  };
+
   return (
     <GuestLayout
       title={title}
@@ -47,14 +54,16 @@ const Confirm = ({ title }) => {
     >
       <PayBill
         open={openPayBill}
-        totalAmount={() => ({ int: 120000, str: '120,000' })}
+        invoice={invoice}
+        hideAlert
+        totalAmount={() => getTotalAmount()}
         onClose={() => setOpenPayBill(false)}
       />
 
       <form
         className='lg:w-80'
         onSubmit={handleSubmit((vals) =>
-          orderOnSumbit(vals, setIsLoading, setOpenPayBill)
+          orderOnSumbit(vals, setIsLoading, setOpenPayBill, setInvoice)
         )}
       >
         <div className='lg:hidden mb-6'>
@@ -109,9 +118,9 @@ const Confirm = ({ title }) => {
             hideAsterisk
           >
             <Controller
-              name='memo'
+              name='note'
               control={control}
-              defaultValue={watch('memo') ?? ''}
+              defaultValue={watch('note') ?? ''}
               render={({ field: { value, onChange } }) => (
                 <Textarea
                   value={value}

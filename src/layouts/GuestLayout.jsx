@@ -242,7 +242,7 @@ const GuestLayout = ({ children, title, nextPage }) => {
             ].join(' ')}
           >
             <div className='flex flex-col gap-4.5 bg-white border shadow-md rounded-2xl px-6 py-4'>
-              <InfoBox />
+              {(nextPage === 'end' && pageReload) || <InfoBox />}
 
               {nextPage === 'end' || (
                 <button

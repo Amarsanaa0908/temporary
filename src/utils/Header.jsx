@@ -18,7 +18,7 @@ import { useBaseContext } from '@/context/BaseContext';
 import { useMainContext } from '@/context/MainContext';
 import { Modal, Photo, Popover, Tooltip } from '@/ui';
 
-const Header = ({ onGuest, onFreePromo }) => {
+const Header = ({ onFreePromo, onGuest, onThanks }) => {
   const { isUser, setIsUser } = useBaseContext();
   const { userInfo, userStatus } = useMainContext();
 
@@ -45,7 +45,7 @@ const Header = ({ onGuest, onFreePromo }) => {
     Modal.warning({
       content: 'Та гарахдаа итгэлтэй байна уу?',
       widthFit: true,
-      yesOnClick: () => destroyTokens(onGuest || onFreePromo),
+      yesOnClick: () => destroyTokens(onFreePromo || onGuest || onThanks),
     });
   };
 

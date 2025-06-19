@@ -48,7 +48,7 @@ const Guest = () => {
 
   const [info, setInfo] = useState({});
   const [serviceTypes, setServiceTypes] = useState([]);
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState({ data: [], totalLength: 0 });
   const [employees, setEmployees] = useState([]);
   const [timetable, setTimetable] = useState([]);
   const [reviews, setReviews] = useState([]);
@@ -59,11 +59,14 @@ const Guest = () => {
 
     fetchInfo(setInfo);
     fetchServiceTypes(setServiceTypes);
-    fetchServices(setServices, isAllServices);
     fetchEmployees(setEmployees);
     fetchTimetable(setTimetable);
     fetchReviews(setReviews);
   }, []);
+
+  useEffect(() => {
+    fetchServices(setServices, isAllServices);
+  }, [chosenSerType, isAllServices]);
 
   const orderOnClick = (service) => {
     service?.id && setChosenServices([service]);
@@ -179,8 +182,11 @@ const Guest = () => {
                           ? '!bg-dark !text-white'
                           : 'bg-gray-200 text-dark',
                       ].join(' ')}
-                      disabled={chosenSerType === type.code}
-                      onClick={() => setChosenSerType(type.code)}
+                      onClick={() =>
+                        setChosenSerType(
+                          chosenSerType === type.code ? '' : type.code
+                        )
+                      }
                     >
                       {type.name}
                     </button>
@@ -210,44 +216,52 @@ const Guest = () => {
               </div>
 
               <ul className='flex flex-col gap-4.5'>
-                {services.map((service) => (
-                  <li
-                    key={service.id}
-                    className='flex justify-between items-center border rounded-2xl px-6 py-4'
-                  >
-                    <span>
-                      <b className='font-medium'>{service.name}</b>
-                      <p className='text-gray-500 text-sm'>
-                        {formatMinutesToTime(service.duration)}
-                      </p>
-                      <b className='block font-medium mt-2'>
-                        {formatAmount(service.price).formatted}
-                      </b>
-                    </span>
-
-                    <button
-                      className='normal_btn h-7 text-dark rounded-full'
-                      onClick={() => orderOnClick(service)}
+                {services?.data?.length > 0 ? (
+                  services.data.map((service) => (
+                    <li
+                      key={service.id}
+                      className='flex justify-between items-center border rounded-2xl px-6 py-4'
                     >
-                      Захиалах
-                    </button>
-                  </li>
-                ))}
+                      <span>
+                        <b className='font-medium'>{service.name}</b>
+                        <p className='text-gray-500 text-sm'>
+                          {formatMinutesToTime(service.duration)}
+                        </p>
+                        <b className='block font-medium mt-2'>
+                          {formatAmount(service.price).formatted}
+                        </b>
+                      </span>
 
-                {isAllServices ? (
-                  <button
-                    className='normal_btn h-auto py-1 mx-auto'
-                    onClick={() => setIsAllServices(false)}
-                  >
-                    Хураах
-                  </button>
+                      <button
+                        className='normal_btn h-7 text-dark rounded-full'
+                        onClick={() => orderOnClick(service)}
+                      >
+                        Захиалах
+                      </button>
+                    </li>
+                  ))
                 ) : (
-                  <button
-                    className='normal_btn h-auto py-1 mx-auto'
-                    onClick={() => setIsAllServices(true)}
-                  >
-                    Бүгдийг харах
-                  </button>
+                  <center>{getIfEmpty()}</center>
+                )}
+
+                {services?.totalLength > 5 && (
+                  <center>
+                    {isAllServices ? (
+                      <button
+                        className='normal_btn h-auto py-1'
+                        onClick={() => setIsAllServices(false)}
+                      >
+                        Хураах
+                      </button>
+                    ) : (
+                      <button
+                        className='normal_btn h-auto py-1'
+                        onClick={() => setIsAllServices(true)}
+                      >
+                        Бүгдийг харах
+                      </button>
+                    )}
+                  </center>
                 )}
               </ul>
             </li>

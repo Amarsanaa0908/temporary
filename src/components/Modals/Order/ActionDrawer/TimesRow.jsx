@@ -29,8 +29,6 @@ const TimesRow = ({
         startDate: moment(startDate).format(dateFormats.WITHOUT_TIME),
       };
 
-      console.log('bundlePrevTime', bundlePrevTime);
-
       orderID && (DATA.id = orderID);
 
       callPost(`${apiList.order}/time`, DATA, { hideMsg: true }).then((res) => {

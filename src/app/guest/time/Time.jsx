@@ -31,18 +31,16 @@ const Employees = ({ title }) => {
   useEffect(() => {
     setIsLoading(true);
 
-    callPost(
-      `${apiList.guest}/time`,
-      {
-        employeeId: chosenEmployee.id,
-        serviceIds:
-          chosenServices?.length > 0
-            ? chosenServices.map((service) => service.id)
-            : [],
-        startDate: chosenDate ?? moment().format(dateFormats.WITHOUT_TIME),
-      },
-      true
-    )
+    const REQ = {
+      employeeId: chosenEmployee.id,
+      serviceIds:
+        chosenServices?.length > 0
+          ? chosenServices.map((service) => service.id)
+          : [],
+      startDate: chosenDate ?? moment().format(dateFormats.WITHOUT_TIME),
+    };
+
+    callPost(`${apiList.guest}/time`, REQ, true)
       .then((res) => {
         if (res?.status) {
           setTimes(res.data.times);
@@ -53,7 +51,7 @@ const Employees = ({ title }) => {
 
   useEffect(() => {
     const getDayItem = (day) => {
-      const _date = moment(dateNoTime).format(`YYYY-MM-DD`);
+      const _date = moment(dateNoTime).format(dateFormats.WITHOUT_TIME);
 
       return {
         day,
@@ -98,10 +96,12 @@ const Employees = ({ title }) => {
     setChosenTime();
   };
 
-  const changeDateBy = (amount, unit) => {
-    const newDate = moment(chosenDate).add(amount, unit);
+  const changeDateBy = (amount) => {
+    const newDate = moment(chosenDate).add(amount, 'day');
+    const formated = moment(newDate).format(dateFormats.WITHOUT_TIME);
 
-    setChosenDate(newDate);
+    setChosenDate(formated);
+    setNoTimeDate(formated);
   };
 
   const calendarOnChange = (date) => {
@@ -154,7 +154,7 @@ const Employees = ({ title }) => {
         <span className='flex items-center gap-2'>
           <button
             className='text_btn'
-            onClick={() => changeDateBy(-1, 'day')}
+            onClick={() => changeDateBy(-1)}
           >
             <ChevronArrow
               styles='stroke-dark hover:stroke-primary'
@@ -165,7 +165,7 @@ const Employees = ({ title }) => {
 
           <button
             className='text_btn'
-            onClick={() => changeDateBy(1, 'day')}
+            onClick={() => changeDateBy(1)}
           >
             <ChevronArrow
               styles='stroke-dark hover:stroke-primary'
