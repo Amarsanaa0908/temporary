@@ -95,6 +95,14 @@ const TimeOrder = ({ id }) => {
           </ul>
 
           <div>
+            <b className='block font-medium mb-2'>Захиалга хоорондын хугацаа</b>
+
+            <b className='bg-grey rounded-full px-4 py-2'>
+              {`${data?.orderIntervalMin}`}
+            </b>
+          </div>
+
+          <div>
             <div className='flex items-center gap-1 text-sm mb-2'>
               <b className='text-base font-medium'>Захиалга нээх хугацаа</b>
               /-н өмнө/

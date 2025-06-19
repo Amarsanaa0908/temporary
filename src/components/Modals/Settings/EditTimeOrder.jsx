@@ -12,7 +12,7 @@ const schema = Yup.object({
   bankCode: Yup.string().required('Банкны нэрээ оруулна уу'),
   accountNumber: Yup.string().required('Дансны дугаараа оруулна уу'),
   accountName: Yup.string().required('Данс эзэмшигчийн нэрээ оруулна уу'),
-  orderTimeInterval: Yup.string().required(
+  orderIntervalMin: Yup.string().required(
     'Захиалга хоорондын хугацаагаа оруулна уу'
   ),
   orderOpenDay: null,
@@ -28,6 +28,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
   const { userInfo, fecthUserInfo, fetchUserStatus } = useMainContext();
 
   const [bankList, setBankList] = useState([]);
+  const [timeIntervals, setTimeIntervals] = useState([]);
 
   const {
     formState: { errors },
@@ -52,6 +53,14 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
           setBankList(_options);
         }
       });
+
+      callGet(`${apiList.ref}filters=["parent_code","INTERVAL_DURATION"]`).then(
+        (res) => {
+          if (res?.items?.length > 0) {
+            setTimeIntervals(res.items);
+          }
+        }
+      );
 
       let orderOpenDay = 30;
       let orderCloseMin = 30;
@@ -101,7 +110,9 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
   const saveOnSubmit = (values) => {
     setIsLoading(true);
 
-    callPost(`${apiList.order}/conf/`, values).then((res) => {
+    const DATA = { ...values, orderTimeInterval: values.orderIntervalMin };
+
+    callPost(`${apiList.order}/conf/`, DATA).then((res) => {
       if (res?.status) {
         onClose();
 
@@ -183,17 +194,28 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
 
         <FormElement
           label='Захиалга хоорондын хугацаа'
-          message={errors.orderTimeInterval?.message}
+          message={errors.orderIntervalMin?.message}
         >
           <Controller
-            name='orderTimeInterval'
+            name='orderIntervalMin'
             control={control}
-            defaultValue={watch('orderTimeInterval')}
-            render={({ field }) => (
-              <input
-                className='w-full'
-                {...field}
-              />
+            defaultValue={watch('orderIntervalMin')}
+            render={({ field: { value, onChange } }) => (
+              <div className='w-full grid grid-cols-3 gap-4.5'>
+                {timeIntervals.map((interval) => (
+                  <button
+                    key={interval.code}
+                    className={[
+                      'normal_btn w-full',
+                      value === interval.name ? '!bg-primary !text-white' : '',
+                    ].join(' ')}
+                    type='button'
+                    onClick={() => onChange(interval.name)}
+                  >
+                    {interval.name}
+                  </button>
+                ))}
+              </div>
             )}
           />
         </FormElement>
