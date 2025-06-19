@@ -5,8 +5,8 @@ import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { USER_STATUS } from '@/lib/constants';
 import { weekToMGL } from '@/lib/helper';
-import { ChevronArrow } from '@/utils/icons';
-import { Calendar, Modal, Photo, Select } from '@/ui';
+import { ChevronArrow, LinkIcon } from '@/utils/icons';
+import { Calendar, Modal, Notification, Photo, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { useOrderContext } from '@/context/OrderContext';
 import AddMemo from '@/components/Modals/Order/AddMemo';
@@ -18,7 +18,7 @@ import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
-  const { userStatus } = useMainContext();
+  const { userInfo, userStatus } = useMainContext();
   const {
     constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
     states: { orderID, selectedMonth, timeFilter, planbySize, onCalendar },
@@ -84,6 +84,32 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
   const closeMemoModal = () => {
     setOrderID('');
     setOpenMemo(false);
+  };
+
+  const copyOrgaLinkHandler = async () => {
+    if (userInfo?.slug) {
+      try {
+        const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
+
+        await navigator.clipboard.writeText(
+          `${DOMAIN}/guest?org=${userInfo.slug}`
+        );
+
+        Notification.success({
+          desc: 'Холбоос хуулагдлаа',
+        });
+      } catch (err) {
+        Notification.error({
+          title: 'Амжилтгүй',
+          desc: 'Холбоос хуулагдсангүй',
+        });
+      }
+    } else {
+      Notification.error({
+        title: 'Амжилтгүй',
+        desc: 'Дахин оролдоно уу',
+      });
+    }
   };
 
   return (
@@ -194,6 +220,13 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
 
             <span className='flex flex-wrap gap-2'>
               <FilterPopover hideService={timeFilter === timeMonthLabel} />
+
+              <button
+                className='normal_btn gap-1 px-2 ml-2'
+                onClick={copyOrgaLinkHandler}
+              >
+                <LinkIcon />
+              </button>
 
               <button
                 className='gap-1 px-[6px]'

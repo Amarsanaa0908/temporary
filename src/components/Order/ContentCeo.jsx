@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { generatePlanbyWeeks } from '@/lib/helper';
-import { Calendar, Select } from '@/ui';
+import { LinkIcon } from '@/utils/icons';
+import { Calendar, Notification, Select } from '@/ui';
+import { useMainContext } from '@/context/MainContext';
 import { useOrderContext } from '@/context/OrderContext';
 import CalendarMode from '@/components/Order/CalendarMode';
 import FilterPopover from '@/components/Order/FilterPopover';
@@ -12,6 +14,7 @@ import AddCeoMeet from '@/components/Modals/Order/ActionDrawer/AddCeoMeet';
 import CeoDetailDrawer from '@/components/Modals/Order/CeoDetailDrawer';
 
 const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
+  const { userInfo } = useMainContext();
   const {
     constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
     states: { selectedMonth, timeFilter, planbySize },
@@ -47,6 +50,32 @@ const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
     setSelectedWeek('1');
     setWeeks(weeks);
     setIntervals(intervals);
+  };
+
+  const copyOrgaLinkHandler = async () => {
+    if (userInfo?.slug) {
+      try {
+        const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
+
+        await navigator.clipboard.writeText(
+          `${DOMAIN}/guest?org=${userInfo.slug}`
+        );
+
+        Notification.success({
+          desc: 'Холбоос хуулагдлаа',
+        });
+      } catch (err) {
+        Notification.error({
+          title: 'Амжилтгүй',
+          desc: 'Холбоос хуулагдсангүй',
+        });
+      }
+    } else {
+      Notification.error({
+        title: 'Амжилтгүй',
+        desc: 'Дахин оролдоно уу',
+      });
+    }
   };
 
   return (
@@ -110,6 +139,13 @@ const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
           <div className='flex justify-between gap-4.5'>
             <span className='flex flex-wrap gap-2'>
               <FilterPopover />
+
+              <button
+                className='normal_btn gap-1 px-2 ml-2'
+                onClick={copyOrgaLinkHandler}
+              >
+                <LinkIcon />
+              </button>
 
               <button
                 className='gap-1 px-[6px]'
