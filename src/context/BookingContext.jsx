@@ -84,10 +84,12 @@ export const BookingProvider = ({ children, orgName }) => {
     });
   };
 
-  const fetchReviews = (setter) => {
-    callGet(`${apiList.guest}/reviews?id=${orgName}`).then((res) => {
+  const fetchReviews = (setter, isAll) => {
+    callGet(
+      `${apiList.guest}/reviews?id=${orgName}` + (isAll ? '' : '&size=6')
+    ).then((res) => {
       if (res?.items?.length > 0) {
-        setter(res.items);
+        setter({ data: res.items, totalLength: res.total });
       }
     });
   };

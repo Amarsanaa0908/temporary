@@ -23,7 +23,22 @@ import {
 } from '@/utils/icons';
 import { useBookingContext } from '@/context/BookingContext';
 import BaseLayout from '@/layouts/BaseLayout';
-import SavedLocation from '@/components/iMap/SavedLocation';
+
+const GoogleMapEmbed = ({ lat, lng, zoom = 14 }) => {
+  const src = `https://www.google.com/maps?q=${lat},${lng}&hl=mn&z=${zoom}&output=embed`;
+
+  return (
+    <iframe
+      title='Google Map'
+      width='100%'
+      height='400'
+      style={{ border: 0 }}
+      loading='lazy'
+      allowFullScreen
+      src={src}
+    />
+  );
+};
 
 const Booking = () => {
   const router = useRouter();
@@ -53,6 +68,7 @@ const Booking = () => {
   const [timetable, setTimetable] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [isAllServices, setIsAllServices] = useState(false);
+  const [isAllReviews, setIsAllReviews] = useState(false);
 
   useEffect(() => {
     setPageReload(false);
@@ -61,12 +77,15 @@ const Booking = () => {
     fetchServiceTypes(setServiceTypes);
     fetchEmployees(setEmployees);
     fetchTimetable(setTimetable);
-    fetchReviews(setReviews);
   }, []);
 
   useEffect(() => {
     fetchServices(setServices, isAllServices);
   }, [chosenSerType, isAllServices]);
+
+  useEffect(() => {
+    fetchReviews(setReviews, isAllReviews);
+  }, [isAllReviews]);
 
   const orderOnClick = (service) => {
     service?.id && setChosenServices([service]);
@@ -331,10 +350,9 @@ const Booking = () => {
               <p>{getIfEmpty(info?.address1, true)}</p>
 
               {info?.latitude && info?.longitude && (
-                <SavedLocation
-                  initialLat={info.latitude}
-                  initialLng={info.longitude}
-                  heightCSS='h-80 lg:h-[400px]'
+                <GoogleMapEmbed
+                  lat={info.latitude}
+                  lng={info.longitude}
                 />
               )}
             </li>
@@ -346,15 +364,15 @@ const Booking = () => {
               Захиалах
             </button>
 
-            {reviews?.length > 0 && (
+            {reviews?.data?.length > 0 && (
               <li className='flex flex-col gap-2'>
                 <h2>Сэтгэгдэл</h2>
 
-                <ul className='grid md:grid-cols-2 gap-x-4.5 gap-y-8'>
-                  {reviews.map((review) => (
+                <ul className='grid md:grid-cols-2 gap-x-4.5 gap-y-8 mb-2'>
+                  {reviews.data.map((review) => (
                     <li
                       key={review.id}
-                      className='h-fit border rounded-lg p-4'
+                      className='border rounded-lg p-4'
                     >
                       <div className='flex flex-col gap-1 mb-2'>
                         <div className='flex items-center gap-2'>
@@ -398,6 +416,26 @@ const Booking = () => {
                     </li>
                   ))}
                 </ul>
+
+                {reviews?.totalLength > 6 && (
+                  <center>
+                    {isAllReviews ? (
+                      <button
+                        className='normal_btn h-auto py-1'
+                        onClick={() => setIsAllReviews(false)}
+                      >
+                        Хураах
+                      </button>
+                    ) : (
+                      <button
+                        className='normal_btn h-auto py-1'
+                        onClick={() => setIsAllReviews(true)}
+                      >
+                        Бүгдийг харах
+                      </button>
+                    )}
+                  </center>
+                )}
               </li>
             )}
           </ul>
