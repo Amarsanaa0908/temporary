@@ -24,14 +24,14 @@ import {
 import { useBookingContext } from '@/context/BookingContext';
 import BaseLayout from '@/layouts/BaseLayout';
 
-const GoogleMapEmbed = ({ lat, lng, zoom = 14 }) => {
-  const src = `https://www.google.com/maps?q=${lat},${lng}&hl=mn&z=${zoom}&output=embed`;
+const GoogleMapEmbed = ({ lat, lng }) => {
+  const src = `https://www.google.com/maps?q=${lat},${lng}&hl=mn&z=14&output=embed`;
 
   return (
     <iframe
       title='Google Map'
       width='100%'
-      height='400'
+      height='420'
       style={{ border: 0 }}
       loading='lazy'
       allowFullScreen

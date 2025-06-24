@@ -95,10 +95,12 @@ const TimeOrder = ({ id }) => {
           </ul>
 
           <div>
-            <b className='block font-medium mb-2'>Захиалга хоорондын хугацаа</b>
+            <b className='block font-medium mb-2'>
+              Захиалгын үргэлжлэх хугацаа
+            </b>
 
             <b className='bg-grey rounded-full px-4 py-2'>
-              {`${data?.orderIntervalMin}`}
+              {data?.orderIntervalMin ?? '---'}
             </b>
           </div>
 

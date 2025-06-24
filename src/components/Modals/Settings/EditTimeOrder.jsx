@@ -12,9 +12,7 @@ const schema = Yup.object({
   bankCode: Yup.string().required('Банкны нэрээ оруулна уу'),
   accountNumber: Yup.string().required('Дансны дугаараа оруулна уу'),
   accountName: Yup.string().required('Данс эзэмшигчийн нэрээ оруулна уу'),
-  orderIntervalMin: Yup.string().required(
-    'Захиалга хоорондын хугацаагаа оруулна уу'
-  ),
+  orderIntervalMin: Yup.string(),
   orderOpenDay: null,
   orderCloseDay: null,
   orderCloseHour: null,
@@ -54,7 +52,7 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         }
       });
 
-      callGet(`${apiList.ref}filters=["parent_code","INTERVAL_DURATION"]`).then(
+      callGet(`${apiList.ref}filters=["parentCode","INTERVAL_DURATION"]`).then(
         (res) => {
           if (res?.items?.length > 0) {
             setTimeIntervals(res.items);
@@ -86,6 +84,9 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         accountNumber: userInfo.accountNumber,
         accountName: userInfo.accountName,
         ...data,
+        orderIntervalMin: data?.orderIntervalMin
+          ? data.orderIntervalMin
+          : '15:00',
         orderOpenDay,
         orderCloseMin,
         orderEditHour,
@@ -193,15 +194,15 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
         </div>
 
         <FormElement
-          label='Захиалга хоорондын хугацаа'
-          message={errors.orderIntervalMin?.message}
+          label='Захиалгын үргэлжлэх хугацаа'
+          hideAsterisk
         >
           <Controller
             name='orderIntervalMin'
             control={control}
             defaultValue={watch('orderIntervalMin')}
             render={({ field: { value, onChange } }) => (
-              <div className='w-full grid grid-cols-3 gap-4.5'>
+              <div className='w-full grid grid-cols-3 gap-4.5 mt-1'>
                 {timeIntervals.map((interval) => (
                   <button
                     key={interval.code}
