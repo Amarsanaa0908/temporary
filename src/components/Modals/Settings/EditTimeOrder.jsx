@@ -193,33 +193,38 @@ const EditTimeOrder = ({ data, open, setIsLoading, setOpen }) => {
           </div>
         </div>
 
-        <FormElement
-          label='Захиалгын үргэлжлэх хугацаа'
-          hideAsterisk
-        >
-          <Controller
-            name='orderIntervalMin'
-            control={control}
-            defaultValue={watch('orderIntervalMin')}
-            render={({ field: { value, onChange } }) => (
-              <div className='w-full grid grid-cols-3 gap-4.5 mt-1'>
-                {timeIntervals.map((interval) => (
-                  <button
-                    key={interval.code}
-                    className={[
-                      'normal_btn w-full',
-                      value === interval.name ? '!bg-primary !text-white' : '',
-                    ].join(' ')}
-                    type='button'
-                    onClick={() => onChange(interval.name)}
-                  >
-                    {interval.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          />
-        </FormElement>
+        <div>
+          <div className='flex items-center gap-1 text-sm mb-1'>
+            <b className='text-base font-medium'>Захиалгын үргэлжлэх хугацаа</b>
+          </div>
+
+          <FormElement hideAsterisk>
+            <Controller
+              name='orderIntervalMin'
+              control={control}
+              defaultValue={watch('orderIntervalMin')}
+              render={({ field: { value, onChange } }) => (
+                <div className='w-full grid grid-cols-3 gap-4.5 mt-1'>
+                  {timeIntervals.map((interval) => (
+                    <button
+                      key={interval.code}
+                      className={[
+                        'normal_btn w-full',
+                        value === interval.description
+                          ? '!bg-primary !text-white'
+                          : '',
+                      ].join(' ')}
+                      type='button'
+                      onClick={() => onChange(interval.description)}
+                    >
+                      {interval.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            />
+          </FormElement>
+        </div>
 
         <div>
           <div className='flex items-center gap-1 text-sm mb-1'>

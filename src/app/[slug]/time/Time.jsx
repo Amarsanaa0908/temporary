@@ -24,12 +24,9 @@ const Employees = ({ title }) => {
   const [days, setDays] = useState([]);
 
   useEffect(() => {
-    fetchEmployees(setEmployees);
-    setChosenDate(moment().format(dateFormats.WITHOUT_TIME));
-  }, []);
-
-  useEffect(() => {
     setIsLoading(true);
+
+    fetchEmployees(setEmployees);
 
     const REQ = {
       employeeId: chosenEmployee.id,
@@ -50,25 +47,21 @@ const Employees = ({ title }) => {
   }, [chosenEmployee, chosenServices, chosenDate]);
 
   useEffect(() => {
-    const getDayItem = (day) => {
-      const _date = moment(dateNoTime).format(dateFormats.WITHOUT_TIME);
-
-      return {
-        day,
-        dayCode: weekToMGL({
-          day: moment(new Date(_date)).format('dddd'),
-          isShort: true,
-        }),
-      };
-    };
+    const getDayItem = (date) => ({
+      day: moment(date).format('DD'),
+      dayCode: weekToMGL({
+        day: moment(new Date(date)).format('dddd'),
+        isShort: true,
+      }),
+    });
 
     const startDate = moment(dateNoTime);
 
-    const daysArr = Array.from({ length: 7 }, (_, idx) =>
-      startDate.clone().add(idx, 'days').format('DD')
+    const dateArr = Array.from({ length: 7 }, (_, idx) =>
+      startDate.clone().add(idx, 'days').format(dateFormats.WITHOUT_TIME)
     );
 
-    setDays(daysArr.map((day) => getDayItem(day)));
+    setDays(dateArr.map((date) => getDayItem(date)));
   }, [dateNoTime]);
 
   const getEmployeeOptions = () => {
@@ -102,6 +95,7 @@ const Employees = ({ title }) => {
 
     setChosenDate(formated);
     setNoTimeDate(formated);
+    setChosenTime();
   };
 
   const calendarOnChange = (date) => {
@@ -121,6 +115,11 @@ const Employees = ({ title }) => {
   const dayOnChange = (day) => {
     setChosenDate(moment(dateNoTime).format(`YYYY-MM-${day}`));
     setChosenTime();
+  };
+
+  const timeOnChange = (time) => {
+    setChosenTime(time);
+    chosenDate || setChosenDate(moment().format(dateFormats.WITHOUT_TIME));
   };
 
   return (
@@ -175,16 +174,16 @@ const Employees = ({ title }) => {
         </span>
       </div>
 
-      <div className='w-[calc(100vw-36px)] sm:w-auto overflow-x-scroll flex justify-between gap-1 mb-4.5'>
+      <div className='w-[calc(100vw-36px)] sm:w-auto flex justify-between gap-1 mb-4.5'>
         {days?.map((day) => (
           <button
             key={createUUID()}
-            className='text_btn w-fit h-fit flex-col gap-1 text-dark'
+            className='text_btn w-fit h-fit flex-col gap-1 text-dark p-0'
             onClick={() => dayOnChange(day.day)}
           >
             <div
               className={[
-                'w-10 sm:w-16 h-10 sm:h-16 grid place-items-center border rounded-full',
+                'w-8 sm:w-16 h-8 sm:h-16 relative flex flex-col justify-center items-center border rounded-full',
                 chosenDayChecker(day.day) ? 'bg-primary text-white' : '',
                 chosenDayChecker(day.day) ? 'border-primary' : '',
               ].join(' ')}
@@ -210,7 +209,7 @@ const Employees = ({ title }) => {
                     'normal_btn w-full lg:py-6',
                     chosenTime === time ? 'bg-primary text-white' : '',
                   ].join(' ')}
-                  onClick={() => setChosenTime(time)}
+                  onClick={() => timeOnChange(time)}
                 >
                   {time}
                 </button>

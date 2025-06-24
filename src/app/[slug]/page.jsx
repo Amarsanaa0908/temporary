@@ -29,10 +29,8 @@ const GoogleMapEmbed = ({ lat, lng }) => {
 
   return (
     <iframe
+      className='w-full h-56 sm:h-80 xl:h-[412px] rounded-lg border-none'
       title='Google Map'
-      width='100%'
-      height='420'
-      style={{ border: 0 }}
       loading='lazy'
       allowFullScreen
       src={src}
@@ -107,13 +105,13 @@ const Booking = () => {
               <h1>{getIfEmpty(info?.name, true)}</h1>
 
               <ul className='flex font-medium'>
-                <li className='flex items-center gap-1'>
+                <li className='flex items-center gap-1 text-sm sm:text-base'>
                   Үнэлгээ <StarOutline color='#F79009' /> 5.0
                 </li>
 
                 <li className='text-xl leading-none mx-4.5'>•</li>
 
-                <li className='flex items-center gap-1'>
+                <li className='flex items-center gap-1 text-sm sm:text-base'>
                   Туршлага <PersonIcon color='var(--primary-color)' />
                   {getIfEmpty(info?.name, true) &&
                     ` ${getIfEmpty(info?.operatingYears)} жил`}
@@ -357,13 +355,6 @@ const Booking = () => {
               )}
             </li>
 
-            <button
-              className='lg:hidden first_btn w-full'
-              onClick={orderOnClick}
-            >
-              Захиалах
-            </button>
-
             {reviews?.data?.length > 0 && (
               <li className='flex flex-col gap-2'>
                 <h2>Сэтгэгдэл</h2>
@@ -391,7 +382,7 @@ const Booking = () => {
                           )}
 
                           <span>
-                            <b className='block w-56 sm:w-80 md:w-48 xl:w-80 truncate overflow-hidden text-nowrap leading-none'>
+                            <b className='block w-40 sm:w-80 md:w-48 xl:w-80 truncate overflow-hidden text-nowrap leading-none'>
                               {review.nickname}
                             </b>
                             <p className='text-gray-500 text-sm'>

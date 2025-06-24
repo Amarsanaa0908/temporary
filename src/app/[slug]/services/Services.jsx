@@ -28,7 +28,7 @@ const Services = ({ title }) => {
   }, [chosenSerType, isAllServices]);
 
   const chooseServiceHandler = (service) => {
-    if (chosenServices.includes(service)) {
+    if (chosenServices.some((ser) => ser.id === service.id)) {
       setChosenServices((prev) => prev.filter((ser) => ser.id !== service.id));
     } else {
       setChosenServices((prev) => [...prev, service]);

@@ -37,7 +37,7 @@ const Employees = ({ title }) => {
       nextPage='time'
     >
       <div className='flex justify-evenly lg:justify-start flex-wrap gap-8 mx-auto'>
-        <ItemWrapper chosen={{ id: 'anyone' }}>
+        {/* <ItemWrapper chosen={{ id: 'anyone' }}>
           <div className='w-16 h-16 flex justify-center items-center bg-gray-200 rounded-full'>
             <UsersIcon />
           </div>
@@ -45,7 +45,7 @@ const Employees = ({ title }) => {
           <b className='leading-none'>
             Хэн ч байж <br /> болно
           </b>
-        </ItemWrapper>
+        </ItemWrapper> */}
 
         {employees?.length > 0 &&
           employees.map((employee) => (

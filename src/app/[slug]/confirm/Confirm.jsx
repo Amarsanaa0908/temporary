@@ -66,11 +66,11 @@ const Confirm = ({ title }) => {
           orderOnSumbit(vals, setIsLoading, setOpenPayBill, setInvoice)
         )}
       >
-        <div className='lg:hidden mb-6'>
+        <div className='lg:hidden border-b pb-4.5 mb-4.5'>
           <InfoBox />
         </div>
 
-        <div className='flex flex-col gap-2 mt-6'>
+        <div className='flex flex-col gap-3'>
           <FormElement
             label='Утасны дугаар'
             message={errors.phoneNumber?.message}

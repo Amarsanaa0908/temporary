@@ -162,7 +162,7 @@ const BookingLayout = ({ children, title, nextPage }) => {
 
   return (
     <BaseLayout onBooking>
-      <div className='px-4 md:px-10 pt-8 pb-40 lg:pb-12'>
+      <div className='px-4.5 md:px-12 xl:px-48 pt-8 pb-40 lg:pb-12'>
         <div className='hidden lg:flex items-center gap-6 mb-6'>
           <button
             className='normal_btn h-auto text-dark outline-none p-0'
@@ -208,8 +208,8 @@ const BookingLayout = ({ children, title, nextPage }) => {
         <div
           className={
             nextPage === 'end'
-              ? 'flex justify-center items-center gap-16'
-              : 'grid lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)] gap-8'
+              ? 'flex justify-center items- gap-16'
+              : 'grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,2fr)] gap-8'
           }
         >
           {pageReload ? (
@@ -217,19 +217,22 @@ const BookingLayout = ({ children, title, nextPage }) => {
               <span className='load_spinner w-8' />
             </div>
           ) : (
-            <div className='flex flex-col gap-4.5 lg:gap-2'>
-              {nextPage === 'end' || (
-                <div className='flex items-center gap-3'>
-                  <button
-                    className='normal_btn lg:hidden h-auto text-dark outline-none p-0'
-                    onClick={() => router.back()}
-                  >
-                    <TbArrowLeft size={24} />
-                  </button>
+            <div className='flex flex-col gap-4.5'>
+              <div
+                className={[
+                  'flex items-center gap-3',
+                  nextPage === 'end' ? 'lg:hidden' : '',
+                ].join(' ')}
+              >
+                <button
+                  className='normal_btn lg:hidden h-auto text-dark outline-none p-0'
+                  onClick={goBackHandler}
+                >
+                  <TbArrowLeft size={24} />
+                </button>
 
-                  <b className='font-medium text-xl lg:text-2xl'>{title}</b>
-                </div>
-              )}
+                <b className='font-medium text-xl lg:text-2xl'>{title}</b>
+              </div>
 
               {children}
             </div>
@@ -241,19 +244,21 @@ const BookingLayout = ({ children, title, nextPage }) => {
               nextPage === 'end' ? 'w-[428px]' : '',
             ].join(' ')}
           >
-            <div className='flex flex-col gap-4.5 bg-white border shadow-md rounded-2xl px-6 py-4'>
-              {(nextPage === 'end' && pageReload) || <InfoBox />}
+            {(nextPage === 'end' && pageReload) || (
+              <div className='flex flex-col gap-4.5 bg-white border shadow-md rounded-2xl px-6 py-4'>
+                <InfoBox />
 
-              {nextPage === 'end' || (
-                <button
-                  className='first_btn w-full'
-                  disabled={nextPageIsAllowed('disabled') || pageReload}
-                  onClick={gotoNextPage}
-                >
-                  {nextPageIsAllowed('text')}
-                </button>
-              )}
-            </div>
+                {nextPage === 'end' || (
+                  <button
+                    className='first_btn w-full'
+                    disabled={nextPageIsAllowed('disabled') || pageReload}
+                    onClick={gotoNextPage}
+                  >
+                    {nextPageIsAllowed('text')}
+                  </button>
+                )}
+              </div>
+            )}
 
             {nextPage === 'end' || (
               <div className='flex flex-col items-center'>

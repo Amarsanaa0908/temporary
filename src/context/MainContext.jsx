@@ -59,7 +59,6 @@ export const MainProvider = ({ children }) => {
     callPost(`${apiList.payment}/welcome`, {}, true).then((res) => {
       if (res?.code === '0000') {
         Modal.confirm({
-          title: null,
           content: 'Таны урамшууллын багц идэвхэжлээ',
           yesText: 'Ойлголоо',
           hiddenNoButton: true,
