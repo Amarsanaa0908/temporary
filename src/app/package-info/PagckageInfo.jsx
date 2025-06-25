@@ -25,7 +25,7 @@ const PagckageInfo = ({ title }) => {
           title={title}
           subtitle='Таны багц амжилттай идэвхжсэн. Хэрэгцээндээ тохируулан үргэлжлүүлэн ашиглаарай!'
           right={
-            <div className='w-full lg:w-auto flex justify-between lg:justify-normal flex-wrap gap-4.5 mt-2 lg:mt-0'>
+            <div className='w-full xl:w-auto flex justify-center lg:justify-end flex-wrap gap-4.5 mt-2 lg:mt-0'>
               <Link
                 className='normal_btn click_effect flex items-center whitespace-nowrap rounded-lg px-2 hover:border-primary'
                 href='/payment?type=extend'

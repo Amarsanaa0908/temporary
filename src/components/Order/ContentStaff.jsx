@@ -1,13 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
-import { USER_STATUS } from '@/lib/constants';
 import { weekToMGL } from '@/lib/helper';
-import { ChevronArrow, LinkIcon } from '@/utils/icons';
-import { Calendar, Modal, Notification, Photo, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
+import { ChevronArrow } from '@/utils/icons';
+import { Calendar, Photo, Select } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import AddMemo from '@/components/Modals/Order/AddMemo';
 import FilterPopover from './FilterPopover';
@@ -15,10 +12,7 @@ import CalendarMode from './CalendarMode';
 import TableMode from './TableMode';
 import DetailDrawer from '@/components/Modals/Order/DetailDrawer';
 
-const CONTACT_PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE;
-
 const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
-  const { userInfo, userStatus } = useMainContext();
   const {
     constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
     states: { orderID, selectedMonth, timeFilter, planbySize, onCalendar },
@@ -30,26 +24,10 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
       setPlanbySize,
       setOnCalendar,
     },
-    handlers: { handleVisibleActionDrawer },
   } = useOrderContext();
 
   const [memoType, setMemoType] = useState('');
   const [openMemo, setOpenMemo] = useState(false);
-
-  const createOrderOnclick = () => {
-    if (userStatus === USER_STATUS.inactive) {
-      Modal.warning({
-        width: 520,
-        title: 'Таны үйлчилгээний эрхийг хаасан байна',
-        content: `Та info@timex.mn имэйл хаягт имэйл илгээж эсвэл ${CONTACT_PHONE} утасны дугаарт хандан лавлана уу.`,
-        yesText: 'Ойлголоо',
-        hideNoButton: true,
-        yesOnClick: Modal.hide,
-      });
-    } else {
-      handleVisibleActionDrawer('add');
-    }
-  };
 
   const changeDateBy = (amount, unit) => {
     const newDate = moment(selectedMonth).add(amount, unit);
@@ -86,30 +64,6 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
     setOpenMemo(false);
   };
 
-  const copyOrgaLinkHandler = async () => {
-    if (userInfo?.slug) {
-      try {
-        const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
-
-        await navigator.clipboard.writeText(`${DOMAIN}/${userInfo.slug}`);
-
-        Notification.success({
-          desc: 'Холбоос хуулагдлаа',
-        });
-      } catch (err) {
-        Notification.error({
-          title: 'Амжилтгүй',
-          desc: 'Холбоос хуулагдсангүй',
-        });
-      }
-    } else {
-      Notification.error({
-        title: 'Амжилтгүй',
-        desc: 'Дахин оролдоно уу',
-      });
-    }
-  };
-
   return (
     <>
       <DetailDrawer showMemoModal={showMemoModal} />
@@ -123,39 +77,20 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
           onClose={closeMemoModal}
         />
 
-        <div className='flex gap-3 mx-auto lg:mx-0'>
-          <button
-            className='normal_btn h-fit group rounded-xl p-[6px]'
-            onClick={prevDateOnClick}
-          >
-            <ChevronArrow
-              styles='stroke-dark group-hover:stroke-primary'
-              rotate='left'
-            />
-          </button>
-
-          <Calendar
-            label={
-              timeFilter === timeMonthLabel
-                ? moment(selectedMonth).format('YYYY, M-р сар')
-                : moment(selectedMonth).format('M-р сарын D') +
-                  ` (${weekToMGL({
-                    day: moment(selectedMonth).format('dddd'),
-                  })})`
-            }
-            value={selectedMonth}
-            onlyMonth={timeFilter === timeMonthLabel}
-            labelWidth={timeFilter === timeMonthLabel && 142}
-            onChange={calendarOnChange}
-          />
-
-          <button
-            className='normal_btn h-fit group rounded-xl p-[6px]'
-            onClick={nextDateOnClick}
-          >
-            <ChevronArrow styles='stroke-dark group-hover:stroke-primary' />
-          </button>
-        </div>
+        <Calendar
+          label={
+            timeFilter === timeMonthLabel
+              ? moment(selectedMonth).format('YYYY, M-р сар')
+              : moment(selectedMonth).format('M-р сарын D') +
+                ` (${weekToMGL({
+                  day: moment(selectedMonth).format('dddd'),
+                })})`
+          }
+          value={selectedMonth}
+          onlyMonth={timeFilter === timeMonthLabel}
+          labelWidth={timeFilter === timeMonthLabel && 142}
+          onChange={calendarOnChange}
+        />
 
         <div className='flex flex-col lg:flex-row lg:justify-between gap-4 lg:gap-4.5'>
           <span className='flex gap-3'>
@@ -216,24 +151,7 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
               </button>
             </span>
 
-            <span className='flex flex-wrap gap-2'>
-              <FilterPopover hideService={timeFilter === timeMonthLabel} />
-
-              <button
-                className='normal_btn gap-1 px-2 ml-2'
-                onClick={copyOrgaLinkHandler}
-              >
-                <LinkIcon />
-              </button>
-
-              <button
-                className='gap-1 px-[6px]'
-                onClick={createOrderOnclick}
-              >
-                <TbCirclePlus size={20} />
-                Захиалга нэмэх
-              </button>
-            </span>
+            <FilterPopover hideService={timeFilter === timeMonthLabel} />
           </div>
         </div>
       </div>

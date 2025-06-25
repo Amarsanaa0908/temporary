@@ -20,6 +20,9 @@ module.exports = {
     },
 
     extend: {
+      screens: {
+        xs: '424px',
+      },
       animation: {
         bell: 'bell 0.4s ease-in-out infinite',
       },

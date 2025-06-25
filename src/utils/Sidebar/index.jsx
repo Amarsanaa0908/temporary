@@ -197,7 +197,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               >
                 <Photo
                   className='w-8 h-8'
-                  image='/images/logo.svg'
+                  image='/images/logo.png'
                   noIMG_URL
                 />
               </span>

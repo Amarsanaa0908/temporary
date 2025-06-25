@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useEpg } from '@nessprim/planby-pro';
 import moment from 'moment';
 import { dateFormats } from '../constants';
+import { apiList, callPost } from '@/axios/api';
 
 const CHANNEL_WIDTH = 200;
 
@@ -77,6 +78,8 @@ export const usePlanbyOptions = ({
             String(props.since).split(':')[1],
         };
 
+        console.log('grid data', DATA);
+
         setPlanbyCellData(DATA);
         shownAction();
       },
@@ -85,25 +88,35 @@ export const usePlanbyOptions = ({
       enabled: true,
       mode: 'multi-rows',
       onDnDMouseUp: async (event) => {
-        /* event = { id, since, till, targetChannelUuid, data } */
+        // /* event = { id, since, till, targetChannelUuid, data } */
+        // console.log(
+        //   `\x1b[1m Order ID: \x1b[0m ${event.id}\n` +
+        //     `\x1b[1m Shine ajiltanID: \x1b[0m ${event.targetChannelUuid}\n` +
+        //     `\x1b[1m AjiltanID: \x1b[0m ${event.data.employeeId}\n` +
+        //     `\x1b[1m Services: \x1b[0m ${event.data.services.map(
+        //       (service) => service.id
+        //     )}\n` +
+        //     `\x1b[1m Order start time: \x1b[0m ${moment(event.since).format(
+        //       'HH:mm'
+        //     )}\n` +
+        //     `\x1b[1m Order end time: \x1b[0m ${moment(event.till).format(
+        //       'HH:mm'
+        //     )}\n`
+        // );
 
-        // console.log('onDnDMouseUp', event);
-        console.log(
-          `\x1b[1m Order ID: \x1b[0m ${event.id}\n` +
-            `\x1b[1m Shine ajiltanID: \x1b[0m ${event.targetChannelUuid}\n` +
-            `\x1b[1m Order start time: \x1b[0m ${moment(event.since).format(
-              'HH:mm'
-            )}`
-        );
-        // console.log('Shine ajiltanID:', event.targetChannelUuid);
-        // console.log('Order start time:', moment(event.since).format('HH:mm'));
+        const DATA = {
+          orderId: event.id,
+          employeeId: event.data.employeeId,
+          targetEmployeeId: event.targetChannelUuid,
+          serviceIds: event.data.services.map((service) => service.id),
+          startDate: moment(event.since).format('YYYY-MM-DD HH:mm'),
+          endDate: moment(event.till).format('YYYY-MM-DD HH:mm'),
+        };
 
-        return true; /* Boolean */
+        const res = await callPost(`${apiList.order}/change`, DATA);
+
+        return res?.status; /* Boolean */
       },
-      // onDnDSuccess: (event) => {
-      /* event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition } */
-      //   console.log('onDnDSuccess', event);
-      // },
     },
     theme: {
       primary: {

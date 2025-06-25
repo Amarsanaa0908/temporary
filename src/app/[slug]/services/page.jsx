@@ -1,10 +1,15 @@
-import Services from './Services';
+import ServiceItems from '@/components/Booking/ServiceItems';
+import BookingLayout from '@/layouts/BookingLayout';
 
-const title = 'Үйлчилгээ сонгох';
-export const metadata = { title };
-
-const WebServicesPage = () => {
-  return <Services title={title} />;
+const Services = () => {
+  return (
+    <BookingLayout
+      title='Үйлчилгээ сонгох'
+      nextPage='employees'
+    >
+      <ServiceItems onOrder />
+    </BookingLayout>
+  );
 };
 
-export default WebServicesPage;
+export default Services;

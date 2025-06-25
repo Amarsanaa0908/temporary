@@ -19,7 +19,7 @@ const Box = ({
       {(title || subtitle || right) && (
         <div
           className={[
-            'flex flex-col sm:flex-row justify-between sm:items-center flex-wrap gap-2 px-4.5 pt-4.5',
+            'flex sm:justify-between items-center flex-wrap gap-3 px-4.5 pt-4.5',
             noDivider ? '' : 'border-b pb-4.5',
           ].join(' ')}
         >
@@ -31,7 +31,7 @@ const Box = ({
             {subtitle && <p className='text-sm text-gray-500'>{subtitle}</p>}
           </span>
 
-          {right}
+          <span className='mx-auto sm:mx-0'>{right}</span>
         </div>
       )}
 

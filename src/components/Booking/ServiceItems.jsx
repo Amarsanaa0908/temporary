@@ -1,18 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { FiCheck, FiPlus } from 'react-icons/fi';
-import { formatAmount, formatMinutesToTime, getIfEmpty } from '@/lib/helper';
+import { formatAmount, formatMinutesToTime } from '@/lib/helper';
 import { useHorizontalScrolling } from '@/lib/hook/horizontalScrolling';
 import { ChevronArrow } from '@/utils/icons';
 import { useBookingContext } from '@/context/BookingContext';
-import BookingLayout from '@/layouts/BookingLayout';
 
-const Services = ({ title }) => {
+const ServiceItems = ({ onOrder = false }) => {
+  const router = useRouter();
+
   const {
     states: { pageReload, chosenSerType, chosenServices },
-    setters: { setChosenSerType, setChosenServices },
+    setters: { setPageReload, setChosenSerType, setChosenServices },
     fetchers: { fetchServiceTypes, fetchServices },
+    functions: { getGotoURL },
   } = useBookingContext();
 
   const { wrapperRef, canScrollLeft, canScrollRight, scrollHandler } =
@@ -24,8 +27,18 @@ const Services = ({ title }) => {
 
   useEffect(() => {
     fetchServiceTypes(setServiceTypes);
+  }, []);
+
+  useEffect(() => {
     fetchServices(setServices, isAllServices);
   }, [chosenSerType, isAllServices]);
+
+  const orderOnClick = (service) => {
+    setChosenServices([service]);
+
+    setPageReload(true);
+    router.push(getGotoURL('services'));
+  };
 
   const chooseServiceHandler = (service) => {
     if (chosenServices.some((ser) => ser.id === service.id)) {
@@ -35,11 +48,83 @@ const Services = ({ title }) => {
     }
   };
 
+  const renderServices = () => {
+    if (services?.data?.length <= 0) {
+      return <p className='text-gray-500'>Үйлчилгээ олдсонгүй</p>;
+    }
+
+    if (onOrder) {
+      return services.data.map((service) => (
+        <button
+          key={service.id}
+          className={[
+            'normal_btn !text-dark !shadow-none w-full h-fit justify-between text-left rounded-2xl px-6 py-4 transition-transform duration-300 hover:scale-[1.028] hover:outline-gray-100',
+            chosenServices.some((ser) => ser.id === service.id)
+              ? '!bg-primary/10 !outline-primary'
+              : '',
+          ].join(' ')}
+          onClick={() => chooseServiceHandler(service)}
+        >
+          <span>
+            <b className='font-medium'>{service.name}</b>
+            <p className='text-gray-500 text-sm'>
+              {formatMinutesToTime(service.duration)}
+            </p>
+            <b className='block font-medium mt-2'>
+              {formatAmount(service.price).formatted}
+            </b>
+          </span>
+
+          <span
+            className={[
+              'text-2xl border rounded-xl p-[6px]',
+              chosenServices.some((ser) => ser.id === service.id)
+                ? 'border-green-600'
+                : '',
+            ].join(' ')}
+          >
+            {chosenServices.some((ser) => ser.id === service.id) ? (
+              <FiCheck
+                color='green'
+                size={18}
+              />
+            ) : (
+              <FiPlus size={18} />
+            )}
+          </span>
+        </button>
+      ));
+    }
+
+    if (!onOrder) {
+      return services.data.map((service) => (
+        <div
+          key={service.id}
+          className='flex justify-between items-center border rounded-2xl px-6 py-4'
+        >
+          <span>
+            <b className='font-medium'>{service.name}</b>
+            <p className='text-gray-500 text-sm'>
+              {formatMinutesToTime(service.duration)}
+            </p>
+            <b className='block font-medium mt-2'>
+              {formatAmount(service.price).formatted}
+            </b>
+          </span>
+
+          <button
+            className='normal_btn h-7 text-dark rounded-full'
+            onClick={() => orderOnClick(service)}
+          >
+            Захиалах
+          </button>
+        </div>
+      ));
+    }
+  };
+
   return (
-    <BookingLayout
-      title={title}
-      nextPage='employees'
-    >
+    <div className='flex flex-col gap-2'>
       <div className='w-[calc(100vw-42px)] sm:w-[calc(100vw-84px)] lg:w-full relative mb-1'>
         <div
           ref={wrapperRef}
@@ -86,63 +171,20 @@ const Services = ({ title }) => {
       </div>
 
       <div className='flex flex-col gap-4.5'>
-        {services?.data?.length > 0 ? (
-          services.data.map((service) => (
-            <button
-              key={service.id}
-              className={[
-                'normal_btn !text-dark !shadow-none w-full h-fit justify-between text-left rounded-2xl px-6 py-4 transition-transform duration-300 hover:scale-[1.028] hover:outline-gray-100',
-                chosenServices.some((ser) => ser.id === service.id)
-                  ? '!bg-primary/10 !outline-primary'
-                  : '',
-              ].join(' ')}
-              onClick={() => chooseServiceHandler(service)}
-            >
-              <span>
-                <b className='font-medium'>{service.name}</b>
-                <p className='text-gray-500 text-sm'>
-                  {formatMinutesToTime(service.duration)}
-                </p>
-                <b className='block font-medium mt-2'>
-                  {formatAmount(service.price).formatted}
-                </b>
-              </span>
-
-              <span
-                className={[
-                  'text-2xl border rounded-xl p-[6px]',
-                  chosenServices.some((ser) => ser.id === service.id)
-                    ? 'border-green-600'
-                    : '',
-                ].join(' ')}
-              >
-                {chosenServices.some((ser) => ser.id === service.id) ? (
-                  <FiCheck
-                    color='green'
-                    size={18}
-                  />
-                ) : (
-                  <FiPlus size={18} />
-                )}
-              </span>
-            </button>
-          ))
-        ) : (
-          <center>{getIfEmpty()}</center>
-        )}
+        {renderServices()}
 
         {services?.totalLength > 5 && (
           <center>
             {isAllServices ? (
               <button
-                className='normal_btn h-auto py-1'
+                className='normal_btn h-auto px-4 py-[2px]'
                 onClick={() => setIsAllServices(false)}
               >
                 Хураах
               </button>
             ) : (
               <button
-                className='normal_btn h-auto py-1'
+                className='normal_btn h-auto py-[2px]'
                 onClick={() => setIsAllServices(true)}
               >
                 Бүгдийг харах
@@ -151,8 +193,8 @@ const Services = ({ title }) => {
           </center>
         )}
       </div>
-    </BookingLayout>
+    </div>
   );
 };
 
-export default Services;
+export default ServiceItems;

@@ -33,11 +33,13 @@ const WEEK_DAYS = [
 const TimexCalendar = ({
   label,
   value,
-  leftPlacement = false,
-  onlyMonth = false,
-  hideBorder = false,
+  placement = '',
   labelWidth,
   labelRound = 12,
+  btnsSpaceBetween = 12,
+  onlyMonth = false,
+  hideBorder = false,
+  hideNextPrev = false,
   onChange,
   nowOnClick,
 }) => {
@@ -75,6 +77,11 @@ const TimexCalendar = ({
     }
   };
 
+  const nextPrevOnClick = (amount) => {
+    const newDate = moment(value).add(amount, 'day');
+    onChange(newDate);
+  };
+
   const gotoNowOnClick = () => {
     onChangeHandler(moment(), true);
 
@@ -84,8 +91,25 @@ const TimexCalendar = ({
   return (
     <div
       ref={containerRef}
-      className='relative z-[11]'
+      className='relative z-[11] flex'
+      style={{ gap: btnsSpaceBetween }}
     >
+      {hideNextPrev || (
+        <button
+          className={[
+            'h-auto group rounded-xl',
+            hideBorder ? 'text_btn' : 'normal_btn p-1',
+          ].join(' ')}
+          onClick={() => nextPrevOnClick(-1)}
+        >
+          <ChevronArrow
+            styles='stroke-dark group-hover:stroke-primary'
+            rotate='left'
+            size={24}
+          />
+        </button>
+      )}
+
       <button
         className={[
           'w-52 h-auto text-dark',
@@ -97,10 +121,28 @@ const TimexCalendar = ({
         {label}
       </button>
 
+      {hideNextPrev || (
+        <button
+          className={[
+            'h-auto group rounded-xl',
+            hideBorder ? 'text_btn' : 'normal_btn p-1',
+          ].join(' ')}
+          onClick={() => nextPrevOnClick(1)}
+        >
+          <ChevronArrow
+            styles='stroke-dark group-hover:stroke-primary'
+            size={24}
+          />
+        </button>
+      )}
+
       <div
         className={[
-          'absolute bg-white rounded-lg shadow-tooltip p-4 pb-1 mt-3',
-          leftPlacement ? '' : 'left-1/2  -translate-x-1/2',
+          'absolute bg-white rounded-lg shadow-tooltip p-4 pb-1',
+          hideBorder ? 'top-[26px]' : 'top-[42px]',
+          placement ? '' : 'left-1/2  -translate-x-1/2',
+          placement === 'right' ? 'right-0' : '',
+          placement === 'left' ? 'left-0' : '',
           openCalendar ? '' : 'hidden',
         ].join(' ')}
       >

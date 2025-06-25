@@ -5,27 +5,21 @@ import { useRouter } from 'next/navigation';
 import moment from 'moment';
 import { RiFacebookCircleLine, RiInstagramLine } from 'react-icons/ri';
 import { dateFormats } from '@/lib/constants';
-import {
-  createUUID,
-  formatAmount,
-  formatMinutesToTime,
-  getIfEmpty,
-  weekToMGL,
-} from '@/lib/helper';
-import { useHorizontalScrolling } from '@/lib/hook/horizontalScrolling';
+import { createUUID, getIfEmpty, weekToMGL } from '@/lib/helper';
 import { Photo } from '@/ui';
 import {
+  CalendarIcon,
   CallingPhoneIcon,
-  ChevronArrow,
   LocationIcon,
   PersonIcon,
   StarOutline,
 } from '@/utils/icons';
 import { useBookingContext } from '@/context/BookingContext';
 import BaseLayout from '@/layouts/BaseLayout';
+import ServiceItems from '@/components/Booking/ServiceItems';
 
 const GoogleMapEmbed = ({ lat, lng }) => {
-  const src = `https://www.google.com/maps?q=${lat},${lng}&hl=mn&z=14&output=embed`;
+  const src = `https://www.google.com/maps?q=${lat},${lng}&hl=mn&z=16&output=embed`;
 
   return (
     <iframe
@@ -43,54 +37,114 @@ const Booking = () => {
 
   const {
     APP_TEXT,
-    states: { pageReload, chosenSerType },
-    setters: { setPageReload, setChosenSerType, setChosenServices },
-    fetchers: {
-      fetchInfo,
-      fetchServiceTypes,
-      fetchServices,
-      fetchEmployees,
-      fetchTimetable,
-      fetchReviews,
-    },
+    states: { pageReload },
+    setters: { setPageReload },
+    fetchers: { fetchInfo, fetchEmployees, fetchTimetable, fetchReviews },
     functions: { getGotoURL },
   } = useBookingContext();
 
-  const { wrapperRef, canScrollLeft, canScrollRight, scrollHandler } =
-    useHorizontalScrolling({ pageReload });
-
   const [info, setInfo] = useState({});
-  const [serviceTypes, setServiceTypes] = useState([]);
-  const [services, setServices] = useState({ data: [], totalLength: 0 });
   const [employees, setEmployees] = useState([]);
   const [timetable, setTimetable] = useState([]);
   const [reviews, setReviews] = useState([]);
-  const [isAllServices, setIsAllServices] = useState(false);
   const [isAllReviews, setIsAllReviews] = useState(false);
 
   useEffect(() => {
     setPageReload(false);
 
     fetchInfo(setInfo);
-    fetchServiceTypes(setServiceTypes);
     fetchEmployees(setEmployees);
     fetchTimetable(setTimetable);
   }, []);
 
   useEffect(() => {
-    fetchServices(setServices, isAllServices);
-  }, [chosenSerType, isAllServices]);
-
-  useEffect(() => {
     fetchReviews(setReviews, isAllReviews);
   }, [isAllReviews]);
 
-  const orderOnClick = (service) => {
-    service?.id && setChosenServices([service]);
-
+  const orderOnClick = () => {
     setPageReload(true);
     router.push(getGotoURL('services'));
   };
+
+  const renderInfos = (onBox) =>
+    ((info.introduction &&
+      info.phoneNumber1 &&
+      info.fb &&
+      info.ig &&
+      info.address1) ||
+      info.phoneNumber2 ||
+      info.address2) && (
+      <ul
+        className={['flex flex-col gap-2', onBox ? 'px-6 py-4' : ''].join(' ')}
+      >
+        <li className='flex items-center gap-2'>
+          <CallingPhoneIcon />
+          {info.phoneNumber1}
+        </li>
+
+        {info.phoneNumber2 && (
+          <li className='flex items-center gap-2'>
+            <CallingPhoneIcon />
+            {info.phoneNumber2}
+          </li>
+        )}
+
+        <li className='flex items-center gap-2'>
+          <RiFacebookCircleLine
+            size={20}
+            color='var(--primary-color)'
+          />
+          {info.fb}
+        </li>
+        <li className='flex items-center gap-2'>
+          <RiInstagramLine
+            size={20}
+            color='var(--primary-color)'
+          />
+          {info.ig}
+        </li>
+        <li className='flex gap-2'>
+          <span className='mt-[4px]'>
+            <LocationIcon size={20} />
+          </span>
+          {info.address1}
+        </li>
+
+        {info?.address2 && (
+          <li className='flex gap-2'>
+            <span className='mt-[4px]'>
+              <LocationIcon size={20} />
+            </span>
+            {info.address2}
+          </li>
+        )}
+
+        {onBox && (
+          <li className='flex gap-2'>
+            <span className='mt-[4px]'>
+              <CalendarIcon
+                size={20}
+                color='var(--primary-color)'
+              />
+            </span>
+
+            <ul className='w-full flex flex-col justify-between gap-2'>
+              {timetable.map((item) => (
+                <li
+                  key={item.id}
+                  className='flex justify-between'
+                >
+                  <p>{weekToMGL({ day: item.dayCode })}</p>
+                  <p>
+                    {item.startTime} ~ {item.endTime}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )}
+      </ul>
+    );
 
   return (
     <BaseLayout onBooking>
@@ -99,7 +153,7 @@ const Booking = () => {
           <span className='load_spinner w-8' />
         </div>
       ) : (
-        <div className='flex flex-col lg:grid lg:grid-cols-[minmax(0,4fr)_2fr] gap-8 lg:px-4 lg:pt-8 pb-12'>
+        <div className='flex flex-col lg:grid lg:grid-cols-[minmax(0,3fr)_2fr] 2xl:grid-cols-[minmax(0,4fr)_2fr] gap-8 md:px-4.5 xl:px-48 lg:pt-8 pb-12'>
           <div className='col-span-2 flex flex-col-reverse lg:flex-col gap-4.5 lg:gap-8'>
             <div className='px-4 lg:px-0'>
               <h1>{getIfEmpty(info?.name, true)}</h1>
@@ -121,62 +175,12 @@ const Booking = () => {
               <div className='flex lg:hidden flex-col gap-3 mt-3'>
                 <p>{info.introduction}</p>
 
-                {((info.introduction &&
-                  info.phoneNumber1 &&
-                  info.fb &&
-                  info.ig &&
-                  info.address1) ||
-                  info.phoneNumber2 ||
-                  info.address2) && (
-                  <ul className='flex flex-col gap-2'>
-                    <li className='flex items-center gap-2'>
-                      <CallingPhoneIcon />
-                      {info.phoneNumber1}
-                    </li>
-
-                    {info.phoneNumber2 && (
-                      <li className='flex items-center gap-2'>
-                        <CallingPhoneIcon />
-                        {info.phoneNumber2}
-                      </li>
-                    )}
-
-                    <li className='flex items-center gap-2'>
-                      <RiFacebookCircleLine
-                        size={20}
-                        color='var(--primary-color)'
-                      />
-                      {info.fb}
-                    </li>
-                    <li className='flex items-center gap-2'>
-                      <RiInstagramLine
-                        size={20}
-                        color='var(--primary-color)'
-                      />
-                      {info.ig}
-                    </li>
-                    <li className='flex gap-2'>
-                      <span className='mt-[4px]'>
-                        <LocationIcon size={20} />
-                      </span>
-                      {info.address1}
-                    </li>
-
-                    {info?.address2 && (
-                      <li className='flex gap-2'>
-                        <span className='mt-[4px]'>
-                          <LocationIcon size={20} />
-                        </span>
-                        {info.address2}
-                      </li>
-                    )}
-                  </ul>
-                )}
+                {renderInfos()}
               </div>
             </div>
 
             <Photo
-              className='col-span-2 h-80 rounded-none lg:rounded-md'
+              className='col-span-2 h-64 md:h-72 lg:h-96 rounded-none lg:rounded-md -mx-4.5 lg:mx-0'
               image={info?.cover}
             />
           </div>
@@ -185,102 +189,7 @@ const Booking = () => {
             <li className='flex flex-col gap-2'>
               <h2>Үйлчилгээнүүд</h2>
 
-              <div className='w-[calc(100vw-42px)] sm:w-[calc(100vw-84px)] lg:w-full relative mb-1'>
-                <div
-                  ref={wrapperRef}
-                  className='overflow-hidden flex gap-3 text-sm text-nowrap'
-                >
-                  {serviceTypes.map((type) => (
-                    <button
-                      key={type.code}
-                      className={[
-                        'normal_btn !shadow-none h-auto rounded-full py-1 m-1',
-                        chosenSerType === type.code
-                          ? '!bg-dark !text-white'
-                          : 'bg-gray-200 text-dark',
-                      ].join(' ')}
-                      onClick={() =>
-                        setChosenSerType(
-                          chosenSerType === type.code ? '' : type.code
-                        )
-                      }
-                    >
-                      {type.name}
-                    </button>
-                  ))}
-                </div>
-
-                {canScrollLeft && (
-                  <button
-                    className='group first_btn absolute top-1/2 left-0 -translate-y-1/2 h-auto opacity-80 p-1'
-                    onClick={() => scrollHandler('left')}
-                  >
-                    <ChevronArrow
-                      rotate='left'
-                      styles='stroke-white group-hover:stroke-primary'
-                    />
-                  </button>
-                )}
-
-                {canScrollRight && (
-                  <button
-                    className='group first_btn absolute top-1/2 right-0 -translate-y-1/2 h-auto opacity-80 p-1'
-                    onClick={() => scrollHandler('right')}
-                  >
-                    <ChevronArrow styles='stroke-white group-hover:stroke-primary' />
-                  </button>
-                )}
-              </div>
-
-              <ul className='flex flex-col gap-4.5'>
-                {services?.data?.length > 0 ? (
-                  services.data.map((service) => (
-                    <li
-                      key={service.id}
-                      className='flex justify-between items-center border rounded-2xl px-6 py-4'
-                    >
-                      <span>
-                        <b className='font-medium'>{service.name}</b>
-                        <p className='text-gray-500 text-sm'>
-                          {formatMinutesToTime(service.duration)}
-                        </p>
-                        <b className='block font-medium mt-2'>
-                          {formatAmount(service.price).formatted}
-                        </b>
-                      </span>
-
-                      <button
-                        className='normal_btn h-7 text-dark rounded-full'
-                        onClick={() => orderOnClick(service)}
-                      >
-                        Захиалах
-                      </button>
-                    </li>
-                  ))
-                ) : (
-                  <center>{getIfEmpty()}</center>
-                )}
-
-                {services?.totalLength > 5 && (
-                  <center>
-                    {isAllServices ? (
-                      <button
-                        className='normal_btn h-auto py-1'
-                        onClick={() => setIsAllServices(false)}
-                      >
-                        Хураах
-                      </button>
-                    ) : (
-                      <button
-                        className='normal_btn h-auto py-1'
-                        onClick={() => setIsAllServices(true)}
-                      >
-                        Бүгдийг харах
-                      </button>
-                    )}
-                  </center>
-                )}
-              </ul>
+              <ServiceItems />
             </li>
 
             {employees?.length > 0 && (
@@ -323,7 +232,7 @@ const Booking = () => {
             )}
 
             {timetable?.length > 0 && (
-              <li className='flex flex-col gap-2'>
+              <li className='flex lg:hidden flex-col gap-2'>
                 <h2>Цагийн хуваарь</h2>
 
                 <ul className='sm:w-96'>
@@ -468,57 +377,7 @@ const Booking = () => {
                 </button>
               </div>
 
-              {((info.introduction &&
-                info.phoneNumber1 &&
-                info.fb &&
-                info.ig &&
-                info.address1) ||
-                info.phoneNumber2 ||
-                info.address2) && (
-                <ul className='flex flex-col gap-2 px-6 py-4'>
-                  <li className='flex items-center gap-2'>
-                    <CallingPhoneIcon />
-                    {info.phoneNumber1}
-                  </li>
-
-                  {info.phoneNumber2 && (
-                    <li className='flex items-center gap-2'>
-                      <CallingPhoneIcon />
-                      {info.phoneNumber2}
-                    </li>
-                  )}
-
-                  <li className='flex items-center gap-2'>
-                    <RiFacebookCircleLine
-                      size={20}
-                      color='var(--primary-color)'
-                    />
-                    {info.fb}
-                  </li>
-                  <li className='flex items-center gap-2'>
-                    <RiInstagramLine
-                      size={20}
-                      color='var(--primary-color)'
-                    />
-                    {info.ig}
-                  </li>
-                  <li className='flex gap-2'>
-                    <span className='mt-[4px]'>
-                      <LocationIcon size={20} />
-                    </span>
-                    {info.address1}
-                  </li>
-
-                  {info?.address2 && (
-                    <li className='flex gap-2'>
-                      <span className='mt-[4px]'>
-                        <LocationIcon size={20} />
-                      </span>
-                      {info.address2}
-                    </li>
-                  )}
-                </ul>
-              )}
+              {renderInfos(true)}
             </div>
 
             <div className='flex flex-col items-center'>

@@ -25,7 +25,7 @@ export const BookingProvider = ({ children, orgName }) => {
     });
   }, []);
 
-  const fetchInfo = (setter) => {
+  const fetchInfo = async (setter) => {
     callGet(`${apiList.guest}/detail?id=${orgName}`).then((res) => {
       if (res?.status) {
         const info = res?.data;

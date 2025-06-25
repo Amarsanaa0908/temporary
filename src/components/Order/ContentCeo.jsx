@@ -1,27 +1,26 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { generatePlanbyWeeks } from '@/lib/helper';
-import { LinkIcon } from '@/utils/icons';
-import { Calendar, Notification, Select } from '@/ui';
-import { useMainContext } from '@/context/MainContext';
+import { Calendar, Select } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import CalendarMode from '@/components/Order/CalendarMode';
 import FilterPopover from '@/components/Order/FilterPopover';
-import AddCeoMeet from '@/components/Modals/Order/ActionDrawer/AddCeoMeet';
 import CeoDetailDrawer from '@/components/Modals/Order/CeoDetailDrawer';
 
-const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
-  const { userInfo } = useMainContext();
+const ContentCeo = ({
+  openMeetAdd,
+  setOpenAddMeet,
+  calendarOnChange,
+  timeFilterOnChange,
+}) => {
   const {
     constants: { timeDayLabel, timeMonthLabel, planbySizeOptions },
     states: { selectedMonth, timeFilter, planbySize },
     setters: { setPlanbySize },
   } = useOrderContext();
 
-  const [openAdd, setOpenAdd] = useState(false);
   const [weeks, setWeeks] = useState({});
   const [intervals, setIntervals] = useState({});
   const [selectedWeek, setSelectedWeek] = useState('1');
@@ -52,35 +51,11 @@ const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
     setIntervals(intervals);
   };
 
-  const copyOrgaLinkHandler = async () => {
-    if (userInfo?.slug) {
-      try {
-        const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
-
-        await navigator.clipboard.writeText(`${DOMAIN}/${userInfo.slug}`);
-
-        Notification.success({
-          desc: 'Холбоос хуулагдлаа',
-        });
-      } catch (err) {
-        Notification.error({
-          title: 'Амжилтгүй',
-          desc: 'Холбоос хуулагдсангүй',
-        });
-      }
-    } else {
-      Notification.error({
-        title: 'Амжилтгүй',
-        desc: 'Дахин оролдоно уу',
-      });
-    }
-  };
-
   return (
     <>
       <AddCeoMeet
-        open={openAdd}
-        onClose={() => setOpenAdd(false)}
+        open={openMeetAdd}
+        onClose={() => setOpenAddMeet(false)}
       />
 
       <CeoDetailDrawer />
@@ -90,7 +65,7 @@ const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
           <Calendar
             label={moment(selectedMonth).format('YYYY, M-р сар')}
             value={selectedMonth}
-            leftPlacement
+            placement='left'
             onlyMonth
             labelWidth={142}
             labelRound={8}
@@ -134,33 +109,14 @@ const ContentCeo = ({ calendarOnChange, timeFilterOnChange }) => {
             />
           </span>
 
-          <div className='flex justify-between gap-4.5'>
-            <span className='flex flex-wrap gap-2'>
-              <FilterPopover />
-
-              <button
-                className='normal_btn gap-1 px-2 ml-2'
-                onClick={copyOrgaLinkHandler}
-              >
-                <LinkIcon />
-              </button>
-
-              <button
-                className='gap-1 px-[6px]'
-                onClick={() => setOpenAdd(true)}
-              >
-                <TbCirclePlus size={20} />
-                Захиалга нэмэх
-              </button>
-            </span>
-          </div>
+          <FilterPopover />
         </div>
       </div>
 
       <CalendarMode
         isByWeek={timeFilter === timeDayLabel}
         ceoSelectedWeek={selectedWeek}
-        showAddCeoMeet={() => setOpenAdd(true)}
+        showAddCeoMeet={() => setOpenAddMeet(true)}
       />
     </>
   );

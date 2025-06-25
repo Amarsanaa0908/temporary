@@ -5,12 +5,11 @@ import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { createUUID, weekToMGL } from '@/lib/helper';
 import { Calendar, Photo, Select } from '@/ui';
-import { ChevronArrow } from '@/utils/icons';
 import { apiList, callPost } from '@/axios/api';
 import { useBookingContext } from '@/context/BookingContext';
 import BookingLayout from '@/layouts/BookingLayout';
 
-const Employees = ({ title }) => {
+const Employees = () => {
   const {
     states: { chosenServices, chosenEmployee, chosenDate, chosenTime },
     setters: { setChosenEmployee, setChosenDate, setChosenTime },
@@ -89,15 +88,6 @@ const Employees = ({ title }) => {
     setChosenTime();
   };
 
-  const changeDateBy = (amount) => {
-    const newDate = moment(chosenDate).add(amount, 'day');
-    const formated = moment(newDate).format(dateFormats.WITHOUT_TIME);
-
-    setChosenDate(formated);
-    setNoTimeDate(formated);
-    setChosenTime();
-  };
-
   const calendarOnChange = (date) => {
     setChosenDate(moment(date).format(dateFormats.WITHOUT_TIME));
     setNoTimeDate(date);
@@ -124,19 +114,19 @@ const Employees = ({ title }) => {
 
   return (
     <BookingLayout
-      title={title}
+      title='Цаг сонгох'
       nextPage='confirm'
     >
-      <div className='w-fit'>
-        <Select
-          placeholder='Ажилтан сонгох'
-          value={chosenEmployee.id}
-          options={getEmployeeOptions()}
-          onChange={employeeOnChange}
-        />
-      </div>
+      <div className='flex justify-center xs:justify-between items-center flex-wrap gap-3'>
+        <span className='w-fit sm:border- sm:pr-'>
+          <Select
+            placeholder='Ажилтан сонгох'
+            value={chosenEmployee.id}
+            options={getEmployeeOptions()}
+            onChange={employeeOnChange}
+          />
+        </span>
 
-      <div className='flex justify-between items-center'>
         <Calendar
           label={
             <b className='font-medium'>
@@ -145,33 +135,9 @@ const Employees = ({ title }) => {
           }
           value={dateNoTime}
           labelWidth='auto'
-          leftPlacement
-          hideBorder
+          placement='right'
           onChange={calendarOnChange}
         />
-
-        <span className='flex items-center gap-2'>
-          <button
-            className='text_btn'
-            onClick={() => changeDateBy(-1)}
-          >
-            <ChevronArrow
-              styles='stroke-dark hover:stroke-primary'
-              rotate='left'
-              size={24}
-            />
-          </button>
-
-          <button
-            className='text_btn'
-            onClick={() => changeDateBy(1)}
-          >
-            <ChevronArrow
-              styles='stroke-dark hover:stroke-primary'
-              size={24}
-            />
-          </button>
-        </span>
       </div>
 
       <div className='w-[calc(100vw-36px)] sm:w-auto flex justify-between gap-1 mb-4.5'>
