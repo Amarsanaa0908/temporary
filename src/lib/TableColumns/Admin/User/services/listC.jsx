@@ -98,7 +98,12 @@ export const listC = (setIsLoading) => {
     },
     {
       accessorKey: 'price',
-      header: 'Төлбөр',
+      header: 'Үндсэн төлбөр',
+      filterType: dataType.AMOUNT,
+    },
+    {
+      accessorKey: 'compare_price',
+      header: 'Хямдарсан төлбөр',
       filterType: dataType.AMOUNT,
     },
     {

@@ -70,9 +70,26 @@ const ServiceItems = ({ onOrder = false }) => {
             <p className='text-gray-500 text-sm'>
               {formatMinutesToTime(service.duration)}
             </p>
-            <b className='block font-medium mt-2'>
-              {formatAmount(service.price).formatted}
-            </b>
+
+            <span className='flex w-fit text-right mt-2'>
+              {service.comparePrice > 0 && (
+                <span className='flex gap-1 mr-1'>
+                  <p className='text-gray-500 line-through'>
+                    {formatAmount(service.price).formatted}
+                  </p>
+                  /
+                </span>
+              )}
+
+              <b
+                className={[
+                  'font-medium',
+                  service.comparePrice > 0 ? 'text-primary' : '',
+                ].join(' ')}
+              >
+                {formatAmount(service.usageAmount).formatted}
+              </b>
+            </span>
           </span>
 
           <span
@@ -107,9 +124,26 @@ const ServiceItems = ({ onOrder = false }) => {
             <p className='text-gray-500 text-sm'>
               {formatMinutesToTime(service.duration)}
             </p>
-            <b className='block font-medium mt-2'>
-              {formatAmount(service.price).formatted}
-            </b>
+
+            <span className='flex w-fit text-right mt-2'>
+              {service.comparePrice > 0 && (
+                <span className='flex gap-1 mr-1'>
+                  <p className='text-gray-500 line-through'>
+                    {formatAmount(service.price).formatted}
+                  </p>
+                  /
+                </span>
+              )}
+
+              <b
+                className={[
+                  'font-medium',
+                  service.comparePrice > 0 ? 'text-primary' : '',
+                ].join(' ')}
+              >
+                {formatAmount(service.usageAmount).formatted}
+              </b>
+            </span>
           </span>
 
           <button

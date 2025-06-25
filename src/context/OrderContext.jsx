@@ -43,6 +43,7 @@ export const OrderProvider = ({ children }) => {
   const IS_CEO = getUserRole() === USER_ROLES.individual;
 
   const [isLoading, setIsLoading] = useState(true);
+  const [dndPending, setDndPending] = useState(true);
   const [employees, setEmployees] = useState([]);
   const [orders, setOrders] = useState([]);
 
@@ -107,9 +108,11 @@ export const OrderProvider = ({ children }) => {
       setOrders(allOrders);
 
       setIsLoading(false);
+      setDndPending(false);
     }
   }, [
     isLoading,
+    dndPending,
     IS_CEO,
     onCalendar,
     selectedMonth,
@@ -161,6 +164,7 @@ export const OrderProvider = ({ children }) => {
         states: {
           isCEO: IS_CEO,
           isLoading,
+          dndPending,
           employees,
           orders,
           orderID,
@@ -177,6 +181,7 @@ export const OrderProvider = ({ children }) => {
         },
         setters: {
           setIsLoading,
+          setDndPending,
           setOrderID,
           setPlanbyCellData,
           setSelectedMonth,

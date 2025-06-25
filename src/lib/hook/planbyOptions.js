@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useEpg } from '@nessprim/planby-pro';
 import moment from 'moment';
 import { dateFormats } from '../constants';
 import { apiList, callPost } from '@/axios/api';
+import { Notification } from '@/ui';
 
 const CHANNEL_WIDTH = 200;
 
@@ -15,9 +16,12 @@ export const usePlanbyOptions = ({
   startDate,
   channels,
   contents,
+  setDndPending,
   setPlanbyCellData,
   shownAction,
 }) => {
+  const dndLastEventRef = useRef('');
+
   const [channelWidth, setChannelWidth] = useState(CHANNEL_WIDTH);
 
   const calculateChannelWidth = useCallback(() => {
@@ -49,6 +53,50 @@ export const usePlanbyOptions = ({
     return () => observer.disconnect(); // Цэвэрлэх
   }, [calculateChannelWidth]);
 
+  const onDnDMouseUp = async (event) => {
+    setDndPending(true);
+
+    const isRealMove =
+      event.since !== event.data.since ||
+      event.till !== event.data.till ||
+      event.data.employeeId !== event.targetChannelUuid;
+
+    if (!isRealMove) {
+      return false; // буцааж revert хий
+    }
+
+    const key = `${event.id}-${event.since}-${event.till}-${event.targetChannelUuid}`;
+    if (dndLastEventRef.current === key) {
+      return true; // аль хэдийн POST хийсэн тул дахин revert хийх шаардлагагүй
+    }
+
+    dndLastEventRef.current = key;
+
+    try {
+      const DATA = {
+        orderId: event.id,
+        employeeId: event.data.employeeId,
+        targetEmployeeId: event.targetChannelUuid,
+        serviceIds: event.data.services.map((service) => service.id),
+        startDate: moment(event.since).format('YYYY-MM-DD HH:mm'),
+        endDate: moment(event.till).format('YYYY-MM-DD HH:mm'),
+      };
+
+      const res = await callPost(`${apiList.order}/change`, DATA, true);
+      const success = res?.status === true;
+
+      if (!res?.status) {
+        Notification.error({
+          desc: 'Уг цаг дээр захиалга өгөх боломжгүй байна',
+        });
+      }
+
+      return success;
+    } catch (error) {
+      return false;
+    }
+  };
+
   const { getEpgProps, getLayoutProps } = useEpg({
     channels,
     epg: contents,
@@ -78,8 +126,6 @@ export const usePlanbyOptions = ({
             String(props.since).split(':')[1],
         };
 
-        console.log('grid data', DATA);
-
         setPlanbyCellData(DATA);
         shownAction();
       },
@@ -87,36 +133,7 @@ export const usePlanbyOptions = ({
     dnd: isCEO || {
       enabled: true,
       mode: 'multi-rows',
-      onDnDMouseUp: async (event) => {
-        // /* event = { id, since, till, targetChannelUuid, data } */
-        // console.log(
-        //   `\x1b[1m Order ID: \x1b[0m ${event.id}\n` +
-        //     `\x1b[1m Shine ajiltanID: \x1b[0m ${event.targetChannelUuid}\n` +
-        //     `\x1b[1m AjiltanID: \x1b[0m ${event.data.employeeId}\n` +
-        //     `\x1b[1m Services: \x1b[0m ${event.data.services.map(
-        //       (service) => service.id
-        //     )}\n` +
-        //     `\x1b[1m Order start time: \x1b[0m ${moment(event.since).format(
-        //       'HH:mm'
-        //     )}\n` +
-        //     `\x1b[1m Order end time: \x1b[0m ${moment(event.till).format(
-        //       'HH:mm'
-        //     )}\n`
-        // );
-
-        const DATA = {
-          orderId: event.id,
-          employeeId: event.data.employeeId,
-          targetEmployeeId: event.targetChannelUuid,
-          serviceIds: event.data.services.map((service) => service.id),
-          startDate: moment(event.since).format('YYYY-MM-DD HH:mm'),
-          endDate: moment(event.till).format('YYYY-MM-DD HH:mm'),
-        };
-
-        const res = await callPost(`${apiList.order}/change`, DATA);
-
-        return res?.status; /* Boolean */
-      },
+      onDnDMouseUp: onDnDMouseUp,
     },
     theme: {
       primary: {

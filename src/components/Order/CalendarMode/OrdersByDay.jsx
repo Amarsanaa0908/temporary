@@ -25,7 +25,7 @@ const OrdersByDay = ({
 
   const {
     states: { isCEO, isLoading, employees, orders, selectedMonth, planbySize },
-    setters: { setIsLoading, setPlanbyCellData },
+    setters: { setIsLoading, setDndPending, setPlanbyCellData },
     handlers: { handleVisibleActionDrawer },
   } = useOrderContext();
 
@@ -100,6 +100,7 @@ const OrdersByDay = ({
     startDate: isCEO ? getTempDate() : selectedMonth,
     channels,
     contents,
+    setDndPending,
     setPlanbyCellData,
     shownAction: openAddDrawer,
   });

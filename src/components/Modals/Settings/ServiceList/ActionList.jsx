@@ -7,7 +7,16 @@ import * as Yup from 'yup';
 import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
 import { formatAmount } from '@/lib/helper';
-import { FormElement, InputAddon, Modal, Select, Switch, Textarea } from '@/ui';
+import { AskCircleIcon } from '@/utils/icons';
+import {
+  FormElement,
+  InputAddon,
+  Modal,
+  Select,
+  Switch,
+  Textarea,
+  Tooltip,
+} from '@/ui';
 import { apiList, callGet, callPost, callPut } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
@@ -24,7 +33,19 @@ const schema = (subCateList, typeList, isTypeOther, isPrePayment) =>
     sub_category_name: isTypeOther
       ? Yup.string().required('Бусад үйлчилгээгээ оруулна уу')
       : null,
-    price: Yup.string().required('Төлбөрөө оруулна уу'),
+    price: Yup.string().required('Үндсэн төлбөрөө оруулна уу'),
+    compare_price: Yup.string().test(
+      'is-less-than-price',
+      'Үндсэн төлбөрөөс бага дүн оруулна уу',
+      function (value) {
+        const { price } = this.parent;
+
+        const _price = parseInt(formatAmount(value).parse);
+        const _comparePrice = parseInt(formatAmount(price).parse);
+
+        return _price <= _comparePrice;
+      }
+    ),
     duration_code: Yup.string().required('Хугацаагаа оруулна уу'),
     pre_payment: isPrePayment
       ? Yup.string().required('Урьдчилгаа төлбөрөө оруулна уу')
@@ -199,6 +220,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
     setIsLoading(true);
 
     const _price = formatAmount(values.price).parse;
+    const _comparePrice = formatAmount(values.compare_price).parse;
     const _prePayment = formatAmount(values.pre_payment ?? 0).parse;
 
     let DATA = {
@@ -209,6 +231,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
       typeCode: values.type_code,
       description: values.description,
       price: parseFloat(_price),
+      comparePrice: parseFloat(_comparePrice),
       duration: values.duration_code,
       memo: values.memo,
       prePayment: parseFloat(_prePayment),
@@ -250,6 +273,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
   return (
     <Modal
       title={`Үйлчилгээ ${type}`}
+      width={480}
       open={open}
       enableForm
       onOK={handleSubmit(saveOnSubmit)}
@@ -391,27 +415,59 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
         />
       </FormElement>
 
-      <FormElement
-        label='Төлбөр'
-        message={errors.price?.message}
-      >
-        <Controller
-          name='price'
-          control={control}
-          defaultValue={watch('price') ?? ''}
-          render={({ field: { value, onChange } }) => (
-            <InputAddon
-              after='₮'
-              value={formatAmount(value, 1).formatted}
-              alert={errors.price}
-              noArrow
-              onChange={(e) =>
-                onChange(formatAmount(e.target.value, 1).formatted)
-              }
-            />
-          )}
-        />
-      </FormElement>
+      <div className='grid grid-cols-2 gap-4'>
+        <FormElement
+          label='Үндсэн төлбөр'
+          message={errors.price?.message}
+        >
+          <Controller
+            name='price'
+            control={control}
+            defaultValue={watch('price') ?? ''}
+            render={({ field: { value, onChange } }) => (
+              <InputAddon
+                after='₮'
+                value={formatAmount(value, 1).formatted}
+                alert={errors.price}
+                noArrow
+                onChange={(e) =>
+                  onChange(formatAmount(e.target.value, 1).formatted)
+                }
+              />
+            )}
+          />
+        </FormElement>
+
+        <FormElement
+          label='Хямдарсан төлбөр'
+          hideAsterisk
+          message={errors.compare_price?.message}
+        >
+          <Controller
+            name='compare_price'
+            control={control}
+            defaultValue={watch('compare_price') ?? ''}
+            render={({ field: { value, onChange } }) => (
+              <InputAddon
+                after={
+                  <Tooltip
+                    content='Хямдарсан төлбөр'
+                    placement='top'
+                  >
+                    <AskCircleIcon size={18} />
+                  </Tooltip>
+                }
+                value={formatAmount(value, 1).formatted}
+                alert={errors.compare_price}
+                noArrow
+                onChange={(e) =>
+                  onChange(formatAmount(e.target.value, 1).formatted)
+                }
+              />
+            )}
+          />
+        </FormElement>
+      </div>
 
       <FormElement
         label='Хугацаа'

@@ -121,7 +121,7 @@ const InfoBox = () => {
                 </span>
 
                 <b className='font-medium'>
-                  {formatAmount(service.price).formatted}
+                  {formatAmount(service.usageAmount).formatted}
                 </b>
               </li>
             ))

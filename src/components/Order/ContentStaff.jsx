@@ -36,11 +36,11 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
     setIsLoading(true);
   };
 
-  const nextDateOnClick = () =>
-    changeDateBy(1, timeFilter === timeDayLabel ? 'day' : 'month');
+  // const nextDateOnClick = () =>
+  //   changeDateBy(1, timeFilter === timeDayLabel ? 'day' : 'month');
 
-  const prevDateOnClick = () =>
-    changeDateBy(-1, timeFilter === timeDayLabel ? 'day' : 'month');
+  // const prevDateOnClick = () =>
+  //   changeDateBy(-1, timeFilter === timeDayLabel ? 'day' : 'month');
 
   const switchModeOnClick = (mode) => {
     if (mode === 'calendar') {

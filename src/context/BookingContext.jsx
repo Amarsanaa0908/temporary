@@ -63,7 +63,14 @@ export const BookingProvider = ({ children, orgName }) => {
 
     callGet(endPoint).then((res) => {
       if (res?.items) {
-        setter({ data: res.items, totalLength: res.total });
+        const { items } = res;
+
+        const data = items.map((item) => ({
+          ...item,
+          usageAmount: item.comparePrice > 0 ? item.comparePrice : item.price,
+        }));
+
+        setter({ data, totalLength: res.total });
       }
     });
   };
@@ -109,7 +116,7 @@ export const BookingProvider = ({ children, orgName }) => {
 
     chosenServices.forEach((service) => {
       total.duration += parseInt(service.duration);
-      total.price += parseInt(service.price);
+      total.price += parseInt(service.usageAmount);
       total.prePayment += parseInt(service.prePayment);
     });
 
