@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import moment from 'moment';
 import { weekToMGL } from '@/lib/helper';
-import { ChevronArrow } from '@/utils/icons';
+// import { ChevronArrow } from '@/utils/icons';
 import { Calendar, Photo, Select } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import AddMemo from '@/components/Modals/Order/AddMemo';
@@ -19,7 +19,7 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
     setters: {
       setIsLoading,
       setOrderID,
-      setSelectedMonth,
+      // setSelectedMonth,
       setTimeFilter,
       setPlanbySize,
       setOnCalendar,
@@ -29,12 +29,12 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
   const [memoType, setMemoType] = useState('');
   const [openMemo, setOpenMemo] = useState(false);
 
-  const changeDateBy = (amount, unit) => {
-    const newDate = moment(selectedMonth).add(amount, unit);
+  // const changeDateBy = (amount, unit) => {
+  //   const newDate = moment(selectedMonth).add(amount, unit);
 
-    setSelectedMonth(newDate);
-    setIsLoading(true);
-  };
+  //   setSelectedMonth(newDate);
+  //   setIsLoading(true);
+  // };
 
   // const nextDateOnClick = () =>
   //   changeDateBy(1, timeFilter === timeDayLabel ? 'day' : 'month');

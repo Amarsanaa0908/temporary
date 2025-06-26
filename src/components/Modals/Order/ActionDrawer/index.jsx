@@ -239,12 +239,24 @@ const ActionDrawer = ({
   };
 
   const bundleServicesOnChange = (changeType, service, value, index = 0) => {
+    const nextIdx = index + 1;
+
+    console.log('prev');
+
     if (changeType === 'employee') {
       setBundleServices((prev) =>
         prev.map((item) => {
           if (item.id === service.id) {
+            if (prev[nextIdx]) {
+              prev[nextIdx] = {
+                ...prev[nextIdx],
+                prevServiceID: prev[nextIdx].id,
+              };
+            }
+
             return {
               ...item,
+
               chosenEmployee: {
                 avatar: '',
                 ...value,
@@ -265,8 +277,6 @@ const ActionDrawer = ({
       setBundleServices((prev) =>
         prev.map((item) => {
           if (item.id === service.id) {
-            const nextIdx = index + 1;
-
             if (prev[nextIdx]) {
               prev[nextIdx] = {
                 ...prev[nextIdx],
@@ -307,68 +317,71 @@ const ActionDrawer = ({
   };
 
   const saveHandler = () => {
-    let savingDate = moment(getValues('startDate')).format(
-      dateFormats.WITHOUT_TIME
-    );
+    console.log('VALUES', getValues());
+    console.log('bundleServices', bundleServices);
 
-    if (serviceType === 'single') {
-      savingDate = savingDate + ' ' + getValues('orderTime');
-    }
+    // let savingDate = moment(getValues('startDate')).format(
+    //   dateFormats.WITHOUT_TIME
+    // );
 
-    const DATA = {
-      phoneNumber: getValues('customerPhoneNumber'),
-      startDate: getValues('startDate')
-        ? savingDate
-        : moment(getValues('startDate')).format(dateFormats.WITH_TIME),
-    };
+    // if (serviceType === 'single') {
+    //   savingDate = savingDate + ' ' + getValues('orderTime');
+    // }
 
-    if (serviceType === 'bundle') {
-      const servicesFilled = bundleServices.every(
-        (service) => service.chosenEmployee?.id && service.chosenTime
-      );
+    // const DATA = {
+    //   phoneNumber: getValues('customerPhoneNumber'),
+    //   startDate: getValues('startDate')
+    //     ? savingDate
+    //     : moment(getValues('startDate')).format(dateFormats.WITH_TIME),
+    // };
 
-      if (servicesFilled) {
-        setIsLoading(true);
+    // if (serviceType === 'bundle') {
+    //   const servicesFilled = bundleServices.every(
+    //     (service) => service.chosenEmployee?.id && service.chosenTime
+    //   );
 
-        DATA.bundleId = getValues('bundle');
-        DATA.services = bundleServices.map((service) => ({
-          employeeId: service.chosenEmployee.employeeId,
-          serviceId: service.id,
-          startTime: service.chosenTime,
-        }));
+    //   if (servicesFilled) {
+    //     setIsLoading(true);
 
-        callPost(`${apiList.order}/bundle`, DATA).then((res) => {
-          if (res?.status) {
-            onCloseHandler();
-          }
-        });
-      } else {
-        setBundleServices((prev) =>
-          prev.map((item) => ({
-            ...item,
-            alert:
-              item.chosenEmployee?.id && item.chosenTime
-                ? ''
-                : getBServiceAlert(item.name),
-          }))
-        );
-      }
-    }
+    //     DATA.bundleId = getValues('bundle');
+    //     DATA.services = bundleServices.map((service) => ({
+    //       employeeId: service.chosenEmployee.employeeId,
+    //       serviceId: service.id,
+    //       startTime: service.chosenTime,
+    //     }));
 
-    if (serviceType === 'single') {
-      setIsLoading(true);
+    //     callPost(`${apiList.order}/bundle`, DATA).then((res) => {
+    //       if (res?.status) {
+    //         onCloseHandler();
+    //       }
+    //     });
+    //   } else {
+    //     setBundleServices((prev) =>
+    //       prev.map((item) => ({
+    //         ...item,
+    //         alert:
+    //           item.chosenEmployee?.id && item.chosenTime
+    //             ? ''
+    //             : getBServiceAlert(item.name),
+    //       }))
+    //     );
+    //   }
+    // }
 
-      DATA.employeeId = getValues('employeeId');
-      DATA.serviceIds = getValues('services');
+    // if (serviceType === 'single') {
+    //   setIsLoading(true);
 
-      orderID && (DATA.id = orderID);
+    //   DATA.employeeId = getValues('employeeId');
+    //   DATA.serviceIds = getValues('services');
 
-      callPost(`${apiList.order}/`, DATA).then((res) => {
-        if (res?.status) {
-          onCloseHandler();
-        }
-      });
-    }
+    //   orderID && (DATA.id = orderID);
+
+    //   callPost(`${apiList.order}/`, DATA).then((res) => {
+    //     if (res?.status) {
+    //       onCloseHandler();
+    //     }
+    //   });
+    // }
   };
 
   const renderTimes = () => {
@@ -658,12 +671,13 @@ const ActionDrawer = ({
                         {service.chosenEmployee.employeeId && (
                           <TimesRow
                             orderID={orderID}
+                            bundleID={service?.bundleId}
                             employeeID={service.chosenEmployee.employeeId}
                             services={[service.id]}
                             startDate={getValues('startDate')}
                             selectedTime={service.chosenTime}
+                            prevServiceID={service?.prevServiceID}
                             bundlePrevTime={service?.prevChosenTime}
-                            isBundle
                             control={control}
                             watch={watch}
                             errors={errors}
