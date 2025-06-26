@@ -3,7 +3,7 @@ import { RangeIcon } from '@/utils/icons';
 const InputDouble = ({
   placeholder = ['', ''],
   after,
-  type,
+  type = '',
   value = ['', ''],
   alert = false,
   disabled = false,

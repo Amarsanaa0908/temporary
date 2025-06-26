@@ -6,6 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import moment from 'moment';
 import { onlyNumberRegex } from '@/lib/regex';
+import { phoneOnChange } from '@/lib/helper';
 import { DatePicker, Drawer, FormElement, Notification, Select } from '@/ui';
 import { useOrderContext } from '@/context/OrderContext';
 import { apiList, callGet, callPost } from '@/axios/api';
@@ -163,16 +164,15 @@ const AddCeoMeet = ({ open, onClose }) => {
           <Controller
             name='phoneNumber'
             control={control}
-            defaultValue={watch('phoneNumber')}
-            render={({ field }) => (
+            defaultValue={watch('phoneNumber') ?? ''}
+            render={({ field: { value, onChange } }) => (
               <input
                 className={[
-                  'no_arrow w-full',
+                  'w-full',
                   errors.phoneNumber ? 'alert_input' : '',
                 ].join(' ')}
-                {...field}
-                value={field.value ?? ''}
-                type='number'
+                value={value}
+                onChange={(e) => phoneOnChange(e, onChange)}
               />
             )}
           />

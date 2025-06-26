@@ -219,10 +219,6 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
   const saveOnSubmit = (values) => {
     setIsLoading(true);
 
-    const _price = formatAmount(values.price).parse;
-    const _comparePrice = formatAmount(values.compare_price).parse;
-    const _prePayment = formatAmount(values.pre_payment ?? 0).parse;
-
     let DATA = {
       name: values.name,
       category: values.category_code,
@@ -230,11 +226,11 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
       subCategoryName: values.sub_category_name,
       typeCode: values.type_code,
       description: values.description,
-      price: parseFloat(_price),
-      comparePrice: parseFloat(_comparePrice),
+      price: parseFloat(values.price ?? 0),
+      comparePrice: parseFloat(values.compare_price ?? 0),
       duration: values.duration_code,
       memo: values.memo,
-      prePayment: parseFloat(_prePayment),
+      prePayment: parseFloat(values.pre_payment ?? 0),
     };
 
     if (data?.id) {
@@ -430,9 +426,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
                 value={formatAmount(value, 1).formatted}
                 alert={errors.price}
                 noArrow
-                onChange={(e) =>
-                  onChange(formatAmount(e.target.value, 1).formatted)
-                }
+                onChange={(e) => onChange(formatAmount(e.target.value).parse)}
               />
             )}
           />
@@ -460,9 +454,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
                 value={formatAmount(value, 1).formatted}
                 alert={errors.compare_price}
                 noArrow
-                onChange={(e) =>
-                  onChange(formatAmount(e.target.value, 1).formatted)
-                }
+                onChange={(e) => onChange(formatAmount(e.target.value).parse)}
               />
             )}
           />
@@ -534,9 +526,7 @@ const ActionList = ({ type, data, open, setIsLoading, setOpen }) => {
                 value={formatAmount(value, 1).formatted}
                 alert={errors.pre_payment}
                 noArrow
-                onChange={(e) =>
-                  onChange(formatAmount(e.target.value, 1).formatted)
-                }
+                onChange={(e) => onChange(formatAmount(e.target.value).parse)}
               />
             )}
           />

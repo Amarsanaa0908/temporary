@@ -68,10 +68,15 @@ export const phoneOnChange = (e, onChange) => {
 
   newValue = newValue.replace(/\D/g, '');
 
-  if (String(newValue).length <= 8) {
+  if (String(newValue).length <= 8 && onChange) {
     e.target.value = newValue;
 
     onChange(e);
+    return;
+  } else {
+    e.target.value = String(newValue).slice(0, 8);
+
+    return e;
   }
 };
 

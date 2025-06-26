@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { saveAs } from 'file-saver';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
-import { createUUID } from '@/lib/helper';
+import { formatAmount, phoneOnChange } from '@/lib/helper';
 import {
   DatePicker,
   FormElement,
@@ -413,24 +413,40 @@ const Filters = ({
           />
         );
       case 'amount':
+        const formatted = searchFilters
+          .get(key)
+          ?.map((val) => formatAmount(val, 1).formatted);
+
+        const parseAmount = (vals) =>
+          vals?.map((val) => formatAmount(val).parse);
+
         return (
           <InputDouble
             placeholder={['Бага утга', 'Их утга']}
-            value={searchFilters.get(key)}
+            value={formatted}
             after={<p className='pr-1'>₮</p>}
             rounded
-            onChange={(vals) => onChangeHandler(key, vals)}
+            onChange={(vals) => onChangeHandler(key, parseAmount(vals))}
           />
         );
 
       default:
+        const getValue = (e) => {
+          let val = e.target.value;
+
+          if (phoneOnChange(e)?.target.value) {
+            val = phoneOnChange(e)?.target.value;
+          }
+
+          return val;
+        };
+
         return (
           <input
             className='w-full rounded_input'
             placeholder='Бичих'
             value={searchFilters.get(key) || ''}
-            type={type === 'phone' ? 'number' : 'text'}
-            onChange={(e) => onChangeHandler(key, e.target.value)}
+            onChange={(e) => onChangeHandler(key, getValue(e))}
           />
         );
     }
@@ -440,7 +456,7 @@ const Filters = ({
     if (filters?.length > 0) {
       return filters.map((filter) => (
         <div
-          key={createUUID()}
+          key={filter.key}
           className={[
             filter.type === 'rangeTime' ? 'lg:col-span-2 xl:col-span-1' : '',
             filter.type === 'multiSelect' ? 'md:col-span-2 xl:col-span-1' : '',

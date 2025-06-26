@@ -7,7 +7,7 @@ import * as Yup from 'yup';
 import { TbAlertTriangleFilled } from 'react-icons/tb';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
-import { getIfEmpty } from '@/lib/helper';
+import { getIfEmpty, phoneOnChange } from '@/lib/helper';
 import { onlyNumberRegex } from '@/lib/regex';
 import { Collapse, DatePicker, Drawer, FormElement, Photo, Select } from '@/ui';
 import { apiList, callGet, callPost } from '@/axios/api';
@@ -239,24 +239,15 @@ const ActionDrawer = ({
   };
 
   const bundleServicesOnChange = (changeType, service, value, index = 0) => {
-    const nextIdx = index + 1;
-
-    console.log('prev');
-
     if (changeType === 'employee') {
       setBundleServices((prev) =>
         prev.map((item) => {
           if (item.id === service.id) {
-            if (prev[nextIdx]) {
-              prev[nextIdx] = {
-                ...prev[nextIdx],
-                prevServiceID: prev[nextIdx].id,
-              };
-            }
+            const prevIdx = index - 1;
 
             return {
               ...item,
-
+              prevServiceID: prevIdx >= 0 ? prev[prevIdx].id : '',
               chosenEmployee: {
                 avatar: '',
                 ...value,
@@ -277,6 +268,8 @@ const ActionDrawer = ({
       setBundleServices((prev) =>
         prev.map((item) => {
           if (item.id === service.id) {
+            const nextIdx = index + 1;
+
             if (prev[nextIdx]) {
               prev[nextIdx] = {
                 ...prev[nextIdx],
@@ -317,71 +310,68 @@ const ActionDrawer = ({
   };
 
   const saveHandler = () => {
-    console.log('VALUES', getValues());
-    console.log('bundleServices', bundleServices);
+    let savingDate = moment(getValues('startDate')).format(
+      dateFormats.WITHOUT_TIME
+    );
 
-    // let savingDate = moment(getValues('startDate')).format(
-    //   dateFormats.WITHOUT_TIME
-    // );
+    if (serviceType === 'single') {
+      savingDate = savingDate + ' ' + getValues('orderTime');
+    }
 
-    // if (serviceType === 'single') {
-    //   savingDate = savingDate + ' ' + getValues('orderTime');
-    // }
+    const DATA = {
+      phoneNumber: getValues('customerPhoneNumber'),
+      startDate: getValues('startDate')
+        ? savingDate
+        : moment(getValues('startDate')).format(dateFormats.WITH_TIME),
+    };
 
-    // const DATA = {
-    //   phoneNumber: getValues('customerPhoneNumber'),
-    //   startDate: getValues('startDate')
-    //     ? savingDate
-    //     : moment(getValues('startDate')).format(dateFormats.WITH_TIME),
-    // };
+    if (serviceType === 'bundle') {
+      const servicesFilled = bundleServices.every(
+        (service) => service.chosenEmployee?.id && service.chosenTime
+      );
 
-    // if (serviceType === 'bundle') {
-    //   const servicesFilled = bundleServices.every(
-    //     (service) => service.chosenEmployee?.id && service.chosenTime
-    //   );
+      if (servicesFilled) {
+        setIsLoading(true);
 
-    //   if (servicesFilled) {
-    //     setIsLoading(true);
+        DATA.bundleId = getValues('bundle');
+        DATA.services = bundleServices.map((service) => ({
+          employeeId: service.chosenEmployee.employeeId,
+          serviceId: service.id,
+          startTime: service.chosenTime,
+        }));
 
-    //     DATA.bundleId = getValues('bundle');
-    //     DATA.services = bundleServices.map((service) => ({
-    //       employeeId: service.chosenEmployee.employeeId,
-    //       serviceId: service.id,
-    //       startTime: service.chosenTime,
-    //     }));
+        callPost(`${apiList.order}/bundle`, DATA).then((res) => {
+          if (res?.status) {
+            onCloseHandler();
+          }
+        });
+      } else {
+        setBundleServices((prev) =>
+          prev.map((item) => ({
+            ...item,
+            alert:
+              item.chosenEmployee?.id && item.chosenTime
+                ? ''
+                : getBServiceAlert(item.name),
+          }))
+        );
+      }
+    }
 
-    //     callPost(`${apiList.order}/bundle`, DATA).then((res) => {
-    //       if (res?.status) {
-    //         onCloseHandler();
-    //       }
-    //     });
-    //   } else {
-    //     setBundleServices((prev) =>
-    //       prev.map((item) => ({
-    //         ...item,
-    //         alert:
-    //           item.chosenEmployee?.id && item.chosenTime
-    //             ? ''
-    //             : getBServiceAlert(item.name),
-    //       }))
-    //     );
-    //   }
-    // }
+    if (serviceType === 'single') {
+      setIsLoading(true);
 
-    // if (serviceType === 'single') {
-    //   setIsLoading(true);
+      DATA.employeeId = getValues('employeeId');
+      DATA.serviceIds = getValues('services');
 
-    //   DATA.employeeId = getValues('employeeId');
-    //   DATA.serviceIds = getValues('services');
+      orderID && (DATA.id = orderID);
 
-    //   orderID && (DATA.id = orderID);
-
-    //   callPost(`${apiList.order}/`, DATA).then((res) => {
-    //     if (res?.status) {
-    //       onCloseHandler();
-    //     }
-    //   });
-    // }
+      callPost(`${apiList.order}/`, DATA).then((res) => {
+        if (res?.status) {
+          onCloseHandler();
+        }
+      });
+    }
   };
 
   const renderTimes = () => {
@@ -442,16 +432,15 @@ const ActionDrawer = ({
           <Controller
             name='customerPhoneNumber'
             control={control}
-            defaultValue={watch('customerPhoneNumber')}
-            render={({ field }) => (
+            defaultValue={watch('customerPhoneNumber') ?? ''}
+            render={({ field: { value, onChange } }) => (
               <input
                 className={[
-                  'no_arrow w-full',
+                  'w-full',
                   errors.customerPhoneNumber ? 'alert_input' : '',
                 ].join(' ')}
-                {...field}
-                value={field.value ?? ''}
-                type='number'
+                value={value}
+                onChange={(e) => phoneOnChange(e, onChange)}
               />
             )}
           />
@@ -661,7 +650,8 @@ const ActionDrawer = ({
                                 bundleServicesOnChange(
                                   'employee',
                                   service,
-                                  sel.data
+                                  sel.data,
+                                  idx
                                 )
                               }
                             />
