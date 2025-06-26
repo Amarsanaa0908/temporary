@@ -21,9 +21,18 @@ const PayBill = ({
   };
 
   const checkPaymentOnClick = () => {
-    callPatch(`${apiList.guest}/invoice?id=${invoice.id}`).then((res) => {
+    const { id, orderID } = invoice;
+
+    callPatch(`${apiList.guest}/invoice?id=${id}`).then((res) => {
       if (res?.status) {
-        window.location.replace(`/thanks?id=${invoice.orderID}`);
+        callPatch(`${apiList.guest}/status`, {
+          id: orderID,
+          status: 'ORDER_STATUS_ACTIVE',
+        }).then((statusRes) => {
+          if (statusRes?.status) {
+            window.location.replace(`/thanks?id=${orderID}`);
+          }
+        });
       }
     });
   };

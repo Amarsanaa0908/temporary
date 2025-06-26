@@ -7,12 +7,13 @@ import { apiList, callPost } from '@/axios/api';
 
 const TimesRow = ({
   orderID,
+  bundleID,
   employeeID,
   services,
   startDate,
   selectedTime,
+  prevServiceID,
   bundlePrevTime,
-  isBundle = false,
   control,
   watch,
   errors,
@@ -24,8 +25,8 @@ const TimesRow = ({
   useEffect(() => {
     if (employeeID && services?.length > 0 && startDate) {
       const DATA = {
-        employeeId: employeeID,
         serviceIds: services,
+        employeeId: employeeID,
         startDate: moment(startDate).format(dateFormats.WITHOUT_TIME),
       };
 
@@ -42,6 +43,38 @@ const TimesRow = ({
       });
     }
   }, [orderID, employeeID, services, startDate]);
+
+  // useEffect(() => {
+  //   if (employeeID && services?.length > 0 && startDate) {
+  //     const DATA = {
+  //       employeeId: employeeID,
+  //       startDate: moment(startDate).format(dateFormats.WITHOUT_TIME),
+  //     };
+
+  //     orderID && (DATA.id = orderID);
+
+  //     if (bundleID) {
+  //       DATA.bundleId = bundleID;
+  //       DATA.previousServiceId = prevServiceID;
+  //       DATA.previousTime = bundlePrevTime ?? '';
+  //       DATA.serviceId = services[0];
+  //     } else {
+  //       DATA.serviceIds = services;
+  //     }
+
+  //     callPost(`${apiList.order}/${bundleID ? 'bundle/' : ''}time`, DATA, {
+  //       hideMsg: true,
+  //     }).then((res) => {
+  //       if (res?.data?.times) {
+  //         setTimes(res.data.times);
+  //       } else {
+  //         setTimes([]);
+  //       }
+
+  //       setIsLoading(false);
+  //     });
+  //   }
+  // }, [orderID, bundleID, employeeID, services, startDate]);
 
   const renderTimes = () => {
     const timesList = (
@@ -62,7 +95,7 @@ const TimesRow = ({
       </div>
     );
 
-    if (isBundle) {
+    if (bundleID) {
       return timesList;
     }
 
@@ -81,7 +114,7 @@ const TimesRow = ({
   ) : (
     <FormElement
       label='Эхлэх цаг'
-      message={!isBundle && times?.length > 0 && errors.orderTime?.message}
+      message={!bundleID && times?.length > 0 && errors.orderTime?.message}
     >
       <div className='w-full'>
         {times?.length > 0 ? (
