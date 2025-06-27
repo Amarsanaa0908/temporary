@@ -33,14 +33,22 @@ export const BookingProvider = ({ children, orgName }) => {
     });
   };
 
-  const fetchServiceTypes = (setter) => {
-    callGet(
-      `${apiList.ref}filters=[["parentCode","IN",["SERVICE_CATEGORY"]]]`
-    ).then((res) => {
-      if (res?.items?.length > 0) {
-        setter(res.items);
+  const fetchServiceTypes = async (setter) => {
+    let category = 'SERVICE_CATEGORY_1';
+
+    const detailRes = await callGet(`${apiList.guest}/detail?id=${orgName}`);
+
+    if (detailRes?.status && detailRes?.data?.category) {
+      category = detailRes.data.category;
+    }
+
+    callGet(`${apiList.ref}filters=[["parentCode","IN",["${category}"]]]`).then(
+      (res) => {
+        if (res?.items?.length > 0) {
+          setter(res.items);
+        }
       }
-    });
+    );
   };
 
   const fetchServices = (setter, isAll) => {

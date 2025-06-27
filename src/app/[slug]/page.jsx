@@ -8,6 +8,7 @@ import { dateFormats } from '@/lib/constants';
 import { createUUID, getIfEmpty, weekToMGL } from '@/lib/helper';
 import { Photo } from '@/ui';
 import {
+  BranchIcon,
   CalendarIcon,
   CallingPhoneIcon,
   LocationIcon,
@@ -17,6 +18,8 @@ import {
 import { useBookingContext } from '@/context/BookingContext';
 import BaseLayout from '@/layouts/BaseLayout';
 import ServiceItems from '@/components/Booking/ServiceItems';
+
+const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
 
 const GoogleMapEmbed = ({ lat, lng }) => {
   const src = `https://www.google.com/maps?q=${lat},${lng}&hl=mn&z=16&output=embed`;
@@ -65,6 +68,30 @@ const Booking = () => {
     setPageReload(true);
     router.push(getGotoURL('services'));
   };
+
+  const renderBranches = () =>
+    info?.branches?.length > 0 ? (
+      <div className='border-b pb-2 lg:border-b-0 lg:pb-0'>
+        <b>Салбарууд:</b>
+
+        <ul className='flex flex-col gap-1 mt-1'>
+          {info.branches.map((branch) => (
+            <li className='flex items-center gap-2'>
+              <BranchIcon size={18} />
+
+              <a
+                className='text-nowrap truncate'
+                href={`${DOMAIN}/${branch.slug}`}
+                target='_blank'
+                rel='noreferrer'
+              >
+                {branch.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : null;
 
   const renderInfos = (onBox) => (
     <ul className={['flex flex-col gap-2', onBox ? 'px-6 py-4' : ''].join(' ')}>
@@ -196,6 +223,7 @@ const Booking = () => {
               <div className='flex lg:hidden flex-col gap-3 mt-3'>
                 {info?.introduction && <p>{info.introduction}</p>}
 
+                {renderBranches()}
                 {renderInfos()}
               </div>
             </div>
@@ -389,6 +417,8 @@ const Booking = () => {
                     />
                   ))}
                 </div>
+
+                {renderBranches()}
 
                 <button
                   className='first_btn w-full'
