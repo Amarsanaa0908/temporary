@@ -28,19 +28,7 @@ export const BookingProvider = ({ children, orgName }) => {
   const fetchInfo = async (setter) => {
     callGet(`${apiList.guest}/detail?id=${orgName}`).then((res) => {
       if (res?.status) {
-        const info = res?.data;
-
-        info &&
-          setter({
-            ...info,
-            introduction: info?.introduction,
-            phoneNumber1: info?.phoneNumber,
-            phoneNumber2: info?.additionalPhone,
-            fb: info?.fbLink,
-            ig: info?.igLink,
-            address1: info?.address,
-            address2: info?.address2,
-          });
+        setter(res.data);
       }
     });
   };

@@ -33,7 +33,7 @@ const FormElement = ({
       {message && (
         <p
           className={[
-            'text-red-500 text-sm',
+            'text-red-500 text-sm whitespace-pre-line',
             shownInputAsterrisk ? 'ml-4' : '',
           ].join(' ')}
         >

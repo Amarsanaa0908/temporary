@@ -66,85 +66,106 @@ const Booking = () => {
     router.push(getGotoURL('services'));
   };
 
-  const renderInfos = (onBox) =>
-    ((info.introduction &&
-      info.phoneNumber1 &&
-      info.fb &&
-      info.ig &&
-      info.address1) ||
-      info.phoneNumber2 ||
-      info.address2) && (
-      <ul
-        className={['flex flex-col gap-2', onBox ? 'px-6 py-4' : ''].join(' ')}
-      >
+  const renderInfos = (onBox) => (
+    <ul className={['flex flex-col gap-2', onBox ? 'px-6 py-4' : ''].join(' ')}>
+      {info?.phoneNumber && (
         <li className='flex items-center gap-2'>
           <CallingPhoneIcon />
-          {info.phoneNumber1}
+          {info.phoneNumber}
         </li>
+      )}
 
-        {info.phoneNumber2 && (
-          <li className='flex items-center gap-2'>
-            <CallingPhoneIcon />
-            {info.phoneNumber2}
-          </li>
-        )}
+      {info?.additionalPhone && (
+        <li className='flex items-center gap-2'>
+          <CallingPhoneIcon />
+          {info.additionalPhone}
+        </li>
+      )}
 
+      {info?.fbLink && (
         <li className='flex items-center gap-2'>
-          <RiFacebookCircleLine
-            size={20}
-            color='var(--primary-color)'
-          />
-          {info.fb}
+          <span className='min-w-5'>
+            <RiFacebookCircleLine
+              size={20}
+              color='var(--primary-color)'
+            />
+          </span>
+
+          <a
+            className='text-nowrap truncate'
+            href={info.fbLink}
+            target='_blank'
+            rel='noreferrer'
+          >
+            {info.fbLink}
+          </a>
         </li>
+      )}
+
+      {info?.igLink && (
         <li className='flex items-center gap-2'>
-          <RiInstagramLine
-            size={20}
-            color='var(--primary-color)'
-          />
-          {info.ig}
+          <span className='min-w-5'>
+            <RiInstagramLine
+              size={20}
+              color='var(--primary-color)'
+            />
+          </span>
+
+          <a
+            className='text-nowrap truncate'
+            href={info.igLink}
+            target='_blank'
+            rel='noreferrer'
+          >
+            {info.igLink}
+          </a>
         </li>
+      )}
+
+      {info?.address && (
         <li className='flex gap-2'>
           <span className='mt-[4px]'>
             <LocationIcon size={20} />
           </span>
-          {info.address1}
+          {info.address}
         </li>
+      )}
 
-        {info?.address2 && (
-          <li className='flex gap-2'>
-            <span className='mt-[4px]'>
-              <LocationIcon size={20} />
-            </span>
-            {info.address2}
-          </li>
-        )}
+      {info?.address2 && (
+        <li className='flex gap-2'>
+          <span className='mt-[4px]'>
+            <LocationIcon size={20} />
+          </span>
+          {info.address2}
+        </li>
+      )}
 
-        {onBox && (
-          <li className='flex gap-2'>
-            <span className='mt-[4px]'>
-              <CalendarIcon
-                size={20}
-                color='var(--primary-color)'
-              />
-            </span>
+      {onBox && timetable?.length > 0 && (
+        <li className='flex gap-2'>
+          <span className='mt-[4px]'>
+            <CalendarIcon
+              size={22}
+              color='var(--primary-color)'
+            />
+          </span>
 
-            <ul className='w-full flex flex-col justify-between gap-2'>
-              {timetable.map((item) => (
-                <li
-                  key={item.id}
-                  className='flex justify-between'
-                >
-                  <p>{weekToMGL({ day: item.dayCode })}</p>
-                  <p>
-                    {item.startTime} ~ {item.endTime}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </li>
-        )}
-      </ul>
-    );
+          <ul className='w-full flex flex-col justify-between gap-2'>
+            {timetable.map((item) => (
+              <li
+                key={item.id}
+                className='flex justify-between'
+              >
+                <p>{weekToMGL({ day: item.dayCode })}</p>
+                <p>
+                  {item.startTime} ~ {item.endTime}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </li>
+      )}
+    </ul>
+  );
 
   return (
     <BaseLayout onBooking>
@@ -153,7 +174,7 @@ const Booking = () => {
           <span className='load_spinner w-8' />
         </div>
       ) : (
-        <div className='flex flex-col lg:grid lg:grid-cols-[minmax(0,3fr)_2fr] 2xl:grid-cols-[minmax(0,4fr)_2fr] gap-8 md:px-4.5 xl:px-48 lg:pt-8 pb-12'>
+        <div className='flex flex-col lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] 2xl:grid-cols-[minmax(0,4fr)_minmax(0,2fr)] gap-8 md:px-4.5 xl:px-48 lg:pt-8 pb-12'>
           <div className='col-span-2 flex flex-col-reverse lg:flex-col gap-4.5 lg:gap-8'>
             <div className='px-4 lg:px-0'>
               <h1>{getIfEmpty(info?.name, true)}</h1>
@@ -173,7 +194,7 @@ const Booking = () => {
               </ul>
 
               <div className='flex lg:hidden flex-col gap-3 mt-3'>
-                <p>{info.introduction}</p>
+                {info?.introduction && <p>{info.introduction}</p>}
 
                 {renderInfos()}
               </div>
@@ -254,7 +275,7 @@ const Booking = () => {
             <li className='flex flex-col gap-2'>
               <h2>Байршил</h2>
 
-              <p>{getIfEmpty(info?.address1, true)}</p>
+              <p>{getIfEmpty(info?.address, true)}</p>
 
               {info?.latitude && info?.longitude && (
                 <GoogleMapEmbed
@@ -355,12 +376,12 @@ const Booking = () => {
                   </h2>
                 </div>
 
-                <p>{info.introduction}</p>
+                {info?.introduction && <p>{info.introduction}</p>}
 
-                <div className='flex items-center gap-1'>
-                  <h2 className='mr-1'>4.9</h2>
+                <div className='flex items-center'>
+                  <h2 className='mr-2'>5.0</h2>
 
-                  {[...new Array(4)].map((_) => (
+                  {[...new Array(5)].map((_) => (
                     <StarOutline
                       key={createUUID()}
                       color='#F79009'

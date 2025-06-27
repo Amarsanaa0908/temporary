@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { TbCirclePlus } from 'react-icons/tb';
 import moment from 'moment';
 import { dateFormats, USER_STATUS } from '@/lib/constants';
+import { copyClipboard } from '@/lib/helper';
 import Box from '@/utils/Box';
 import { LinkIcon } from '@/utils/icons';
-import { Notification, Tooltip } from '@/ui';
+import { Tooltip } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { OrderProvider, useOrderContext } from '@/context/OrderContext';
 import AdminLayout from '@/layouts/AdminLayout';
@@ -45,26 +46,10 @@ const OrderContent = ({ title }) => {
     }
   };
 
-  const copyOrgaLinkHandler = async () => {
-    if (userInfo?.slug) {
-      try {
-        const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
-        await navigator.clipboard.writeText(`${DOMAIN}/${userInfo.slug}`);
-        Notification.success({
-          desc: 'Холбоос хуулагдлаа',
-        });
-      } catch (err) {
-        Notification.error({
-          title: 'Амжилтгүй',
-          desc: 'Холбоос хуулагдсангүй',
-        });
-      }
-    } else {
-      Notification.error({
-        title: 'Амжилтгүй',
-        desc: 'Дахин оролдоно уу',
-      });
-    }
+  const copyOrgaLinkHandler = () => {
+    const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
+
+    copyClipboard(`${DOMAIN}/${userInfo.slug}`);
   };
 
   const calendarOnChange = (date) => {
@@ -86,31 +71,29 @@ const OrderContent = ({ title }) => {
   return (
     <AdminLayout>
       <Box
-        title={
+        title={title}
+        subtitle={`Бүх ${isCEO ? '' : 'ажилтны'} захиалгууд`}
+        right={
           <div className='flex items-center gap-2'>
-            {title}
             <Tooltip
               content='Холбоос хуулах'
-              placement='right'
+              placement='left'
             >
               <button
-                className='text_btn click_effect'
+                className='normal_btn h-auto p-[6px] outline-primary'
                 onClick={copyOrgaLinkHandler}
               >
                 <LinkIcon size={20} />
               </button>
             </Tooltip>
+            <button
+              className='gap-1 px-[6px]'
+              onClick={createOrderOnclick}
+            >
+              <TbCirclePlus size={20} />
+              Захиалга нэмэх
+            </button>
           </div>
-        }
-        subtitle={`Бүх ${isCEO ? '' : 'ажилтны'} захиалгууд`}
-        right={
-          <button
-            className='gap-1 px-[6px]'
-            onClick={createOrderOnclick}
-          >
-            <TbCirclePlus size={20} />
-            Захиалга нэмэх
-          </button>
         }
         noBodyPadding
       >

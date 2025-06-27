@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { FiPlusCircle } from 'react-icons/fi';
-import { Photo } from '@/ui';
+import { PiGlobeLight, PiPlusCircleBold } from 'react-icons/pi';
+import { Photo, Tooltip } from '@/ui';
 import {
   CallingPhoneIcon,
   DarkFacebookIcon,
@@ -14,7 +14,7 @@ import {
   PencilIcon,
   VerifyOutline,
 } from '@/utils/icons';
-import { createUUID, getIfEmpty } from '@/lib/helper';
+import { copyClipboard, createUUID, getIfEmpty } from '@/lib/helper';
 import { apiList, callGet } from '@/axios/api';
 import EditOrga from '../../Modals/Settings/Info/EditOrga';
 
@@ -22,6 +22,8 @@ import EditOrga from '../../Modals/Settings/Info/EditOrga';
 const SavedLocation = dynamic(() => import('@/components/iMap/SavedLocation'), {
   ssr: false,
 });
+
+const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
 
 const OrgaInfo = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -115,10 +117,57 @@ const OrgaInfo = () => {
               </p>
             </span>
 
+            <p className='flex lg:items-center gap-2'>
+              <span className='mt-1 lg:mt-0'>
+                <LinkIcon size={22} />
+              </span>
+
+              {/* {getIfEmpty(data?.slug, true) ? (
+                <Tooltip
+                  content='Холбоос хуулах'
+                  placement='top'
+                >
+                  <button
+                    className='text_btn'
+                    onClick={() =>
+                      copyClipboard(
+                        `${DOMAIN}/${data.slug}`,
+                        'Холбоос байхгүй байна'
+                      )
+                    }
+                  >
+                    {data.slug}
+                  </button>
+                </Tooltip>
+              ) : (
+                getIfEmpty()
+              )} */}
+
+              <Tooltip
+                content='Холбоос хуулах'
+                placement='top'
+              >
+                <button
+                  className='text_btn'
+                  onClick={() =>
+                    copyClipboard(
+                      'timex.mn/ayukhai-beauty-salon',
+                      'Холбоос байхгүй байна'
+                    )
+                  }
+                >
+                  ayukhai-beauty-salon
+                </button>
+              </Tooltip>
+            </p>
+
             <span className='flex flex-col gap-3'>
               <p className='flex items-center gap-2'>
                 <span>
-                  <LinkIcon />
+                  <PiGlobeLight
+                    size={24}
+                    color='var(--primary-color)'
+                  />
                 </span>
 
                 {getIfEmpty(data?.webSite, true) ? (
@@ -218,7 +267,7 @@ const OrgaInfo = () => {
           className='gap-[6px] mt-4'
           onClick={() => setOpenEdit(true)}
         >
-          <FiPlusCircle />
+          <PiPlusCircleBold size={18} />
           Мэдээлэл оруулах
         </button>
       </div>

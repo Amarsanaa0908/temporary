@@ -80,9 +80,18 @@ export const phoneOnChange = (e, onChange) => {
   }
 };
 
-export const copyClipboard = (value) => {
-  navigator.clipboard.writeText(value);
-  Notification.success({ title: 'Амжилттай хуулагдлаа' });
+export const copyClipboard = async (value, errorMsg = '') => {
+  if (value) {
+    try {
+      await navigator.clipboard.writeText(value);
+
+      Notification.success({ title: 'Амжилттай хуулагдлаа' });
+    } catch (err) {
+      Notification.error({ title: 'Хуулахад алдаа гарлаа' });
+    }
+  } else {
+    errorMsg && Notification.error({ title: errorMsg });
+  }
 };
 
 export const getIfEmpty = (value, enableNull = false) => {

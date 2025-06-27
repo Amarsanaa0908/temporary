@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { SiFacebook, SiInstagram } from 'react-icons/si';
+import { PiGlobeLight } from 'react-icons/pi';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -21,9 +22,9 @@ import {
   Select,
   Textarea,
 } from '@/ui';
+import { LinkIcon } from '@/utils/icons';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPatch, callPost } from '@/axios/api';
-import { LinkIcon } from '@/utils/icons';
 
 // SSR-с зайлсхийхийн тулд dynamic import ашиглана
 const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'), {
@@ -33,7 +34,16 @@ const FindLocation = dynamic(() => import('@/components/iMap/FindLocation'), {
 const schema = Yup.object({
   cover: Yup.string().required('Ковер зургаа оруулна уу'),
   profile: Yup.string().required('Логогоо оруулна уу'),
-  name: Yup.string().required('Салбарын нэрээ оруулна уу'),
+  name: Yup.string().required('Байгууллагын нэрээ оруулна уу'),
+  slug: Yup.string()
+    .required('Байгууллагын холбоосоо оруулна уу')
+    .matches(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      `Дараах дүрмийг мөрдөн бичнэ үү:
+        · Латин жижиг үсэг (a~z),
+        · Үгийн дунд хасах тэмдэг (-),
+        · Тоо (0~9)`
+    ),
   phoneNumber: Yup.string()
     .required('Утасны дугаараа оруулна уу')
     .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
@@ -64,6 +74,60 @@ const schema = Yup.object({
   detail: null,
   imap_location: Yup.object().required('Байршилаа оруулна уу'),
 });
+
+const convertToSlug = (value) => {
+  const cyrillicToLatinMap = {
+    а: 'a',
+    б: 'b',
+    в: 'v',
+    г: 'g',
+    д: 'd',
+    е: 'e',
+    ё: 'yo',
+    ж: 'j',
+    з: 'z',
+    и: 'i',
+    й: 'i',
+    к: 'k',
+    л: 'l',
+    м: 'm',
+    н: 'n',
+    о: 'o',
+    ө: 'u',
+    п: 'p',
+    р: 'r',
+    с: 's',
+    т: 't',
+    у: 'u',
+    ү: 'u',
+    ф: 'f',
+    х: 'h',
+    ц: 'ts',
+    ч: 'ch',
+    ш: 'sh',
+    щ: 'sh',
+    ъ: 'i',
+    ы: 'ii',
+    ь: 'i',
+    э: 'e',
+    ю: 'yu',
+    я: 'ya',
+  };
+
+  let slug = '';
+
+  if (value) {
+    slug = String(value)
+      .toLowerCase()
+      .split('')
+      .map((char) => cyrillicToLatinMap[char] || char)
+      .join('')
+      .replace(/[^a-z0-9]+/g, '-') // орлуулах
+      .replace(/^-+|-+$/g, ''); // эхэнд болон төгсгөлд байгаа тусгай тэмдэгт, хоосон зайг арилгах
+  }
+
+  return slug;
+};
 
 const EditOrga = ({ data, open, setOpen }) => {
   const { setReload, fetchUserStatus } = useMainContext();
@@ -145,6 +209,7 @@ const EditOrga = ({ data, open, setOpen }) => {
 
     let DATA = {
       ...data,
+      slug: data?.slug ? data.slug : convertToSlug(data?.name),
       aimag: aimagCode,
       soumDuureg: duuregCode,
       bagKhoroo: horooCode,
@@ -392,7 +457,7 @@ const EditOrga = ({ data, open, setOpen }) => {
 
         <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
           <FormElement
-            label='Салбарын нэр'
+            label='Байгууллагын нэр'
             message={errors.name?.message}
           >
             <Controller
@@ -411,18 +476,19 @@ const EditOrga = ({ data, open, setOpen }) => {
           </FormElement>
 
           <FormElement
-            label='Үйл ажиллагааны төрөл'
-            message={errors.categoryName?.message}
+            label='Байгууллагын холбоос'
+            message={errors.slug?.message}
           >
             <Controller
-              name='categoryName'
+              name='slug'
               control={control}
-              render={({ field: { onChange } }) => (
-                <Select
-                  options={categoryList}
-                  value={watch('categoryName')}
-                  alert={errors.categoryName}
-                  onChange={(sel) => onChange(sel && sel.value)}
+              defaultValue={watch('slug')}
+              render={({ field: { value, onChange } }) => (
+                <InputAddon
+                  before={<LinkIcon size={20} />}
+                  value={value || convertToSlug(watch('name'))}
+                  alert={errors.webSite}
+                  onChange={onChange}
                 />
               )}
             />
@@ -464,7 +530,7 @@ const EditOrga = ({ data, open, setOpen }) => {
                 <input
                   className={[
                     'w-full',
-                    errors.phoneNumber ? 'alert_input' : '',
+                    errors.additionalPhone ? 'alert_input' : '',
                   ].join(' ')}
                   value={value}
                   onChange={(e) => phoneOnChange(e, onChange)}
@@ -475,6 +541,24 @@ const EditOrga = ({ data, open, setOpen }) => {
         </span>
 
         <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Үйл ажиллагааны төрөл'
+            message={errors.categoryName?.message}
+          >
+            <Controller
+              name='categoryName'
+              control={control}
+              render={({ field: { onChange } }) => (
+                <Select
+                  options={categoryList}
+                  value={watch('categoryName')}
+                  alert={errors.categoryName}
+                  onChange={(sel) => onChange(sel && sel.value)}
+                />
+              )}
+            />
+          </FormElement>
+
           <FormElement
             label='Ажилласан жил'
             message={errors.operatingYears?.message}
@@ -491,26 +575,6 @@ const EditOrga = ({ data, open, setOpen }) => {
                   ].join(' ')}
                   type='number'
                   {...field}
-                />
-              )}
-            />
-          </FormElement>
-
-          <FormElement
-            label='Вебсайтын линк'
-            message={errors.webSite?.message}
-            hideAsterisk
-          >
-            <Controller
-              name='webSite'
-              control={control}
-              defaultValue={watch('webSite') ?? ''}
-              render={({ field: { value, onChange } }) => (
-                <InputAddon
-                  before={<LinkIcon size={20} />}
-                  value={value}
-                  alert={errors.webSite}
-                  onChange={onChange}
                 />
               )}
             />
@@ -562,6 +626,33 @@ const EditOrga = ({ data, open, setOpen }) => {
                   }
                   value={value}
                   alert={errors.igLink}
+                  onChange={onChange}
+                />
+              )}
+            />
+          </FormElement>
+        </span>
+
+        <span className='grid sm:grid-cols-2 gap-3 sm:gap-8'>
+          <FormElement
+            label='Вебсайтын линк'
+            message={errors.webSite?.message}
+            hideAsterisk
+          >
+            <Controller
+              name='webSite'
+              control={control}
+              defaultValue={watch('webSite') ?? ''}
+              render={({ field: { value, onChange } }) => (
+                <InputAddon
+                  before={
+                    <PiGlobeLight
+                      size={20}
+                      color='var(--primary-color)'
+                    />
+                  }
+                  value={value}
+                  alert={errors.webSite}
                   onChange={onChange}
                 />
               )}
