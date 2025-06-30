@@ -11,7 +11,7 @@ const Select = ({
   defaultValue,
   alert = false,
   widthFit = false,
-  menuFull = false,
+  // menuFull = false,
   rounded = false,
   searchable = false,
   shownClear = false,
@@ -72,7 +72,7 @@ const Select = ({
       styles={CUSTOM_STYLES(
         multiple,
         widthFit,
-        menuFull,
+        // menuFull,
         round,
         searchable,
         alert
@@ -112,7 +112,7 @@ const Select = ({
 const CUSTOM_STYLES = (
   multiple,
   widthFit,
-  menuFull,
+  // menuFull,
   round,
   searchable,
   alert
@@ -179,7 +179,8 @@ const CUSTOM_STYLES = (
     menu: (base) => ({
       ...base,
       zIndex: 20,
-      width: menuFull ? '100%' : 'max-content',
+      // width: menuFull ? '100%' : 'max-content',
+      whiteSpace: 'nowrap',
       marginTop: 4,
       padding: 0,
     }),

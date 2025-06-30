@@ -122,7 +122,7 @@ const OrgaInfo = () => {
                 <LinkIcon size={22} />
               </span>
 
-              {/* {getIfEmpty(data?.slug, true) ? (
+              {getIfEmpty(data?.slug, true) ? (
                 <Tooltip
                   content='Холбоос хуулах'
                   placement='top'
@@ -141,24 +141,7 @@ const OrgaInfo = () => {
                 </Tooltip>
               ) : (
                 getIfEmpty()
-              )} */}
-
-              <Tooltip
-                content='Холбоос хуулах'
-                placement='top'
-              >
-                <button
-                  className='text_btn'
-                  onClick={() =>
-                    copyClipboard(
-                      'timex.mn/ayukhai-beauty-salon',
-                      'Холбоос байхгүй байна'
-                    )
-                  }
-                >
-                  ayukhai-beauty-salon
-                </button>
-              </Tooltip>
+              )}
             </p>
 
             <span className='flex flex-col gap-3'>

@@ -38,10 +38,10 @@ export const listC = (setIsLoading) => {
       yesOnClick: async (_id) => {
         setIsLoading(true);
 
-        // await callPatch(`${apiList.service}/`, {
-        //   id,
-        //   isActive: checked,
-        // });
+        await callPatch(`${apiList.service}/`, {
+          id,
+          isActive: checked,
+        });
         Modal.hide(_id);
 
         setIsLoading(false);

@@ -54,7 +54,7 @@ export const BookingProvider = ({ children, orgName }) => {
   const fetchServices = (setter, isAll) => {
     const endPoint =
       `${apiList.guest}/services?id=${orgName}` +
-      (chosenSerType ? `&filters=[["category", "${chosenSerType}"]]` : '') +
+      (chosenSerType ? `&filters=[["subCategory", "${chosenSerType}"]]` : '') +
       (isAll ? '' : '&size=5');
 
     callGet(endPoint).then((res) => {

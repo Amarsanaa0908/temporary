@@ -94,7 +94,12 @@ const Booking = () => {
     ) : null;
 
   const renderInfos = (onBox) => (
-    <ul className={['flex flex-col gap-2', onBox ? 'px-6 py-4' : ''].join(' ')}>
+    <ul
+      className={[
+        'w-[calc(100vw-48px)] md:w-[calc(100vw-72px)] lg:w-full flex flex-col gap-2',
+        onBox ? 'px-6 py-4' : '',
+      ].join(' ')}
+    >
       {info?.phoneNumber && (
         <li className='flex items-center gap-2'>
           <CallingPhoneIcon />
@@ -206,12 +211,14 @@ const Booking = () => {
             <div className='px-4 lg:px-0'>
               <h1>{getIfEmpty(info?.name, true)}</h1>
 
-              <ul className='flex font-medium'>
+              <ul className='flex flex-col xs:flex-row font-medium'>
                 <li className='flex items-center gap-1 text-sm sm:text-base'>
                   Үнэлгээ <StarOutline color='#F79009' /> 5.0
                 </li>
 
-                <li className='text-xl leading-none mx-4.5'>•</li>
+                <li className='hidden xs:block text-xl leading-none mx-4.5'>
+                  •
+                </li>
 
                 <li className='flex items-center gap-1 text-sm sm:text-base'>
                   Туршлага <PersonIcon color='var(--primary-color)' />
@@ -229,7 +236,7 @@ const Booking = () => {
             </div>
 
             <Photo
-              className='col-span-2 h-64 md:h-72 lg:h-96 rounded-none lg:rounded-md -mx-4.5 lg:mx-0'
+              className='col-span-2 h-64 md:h-72 lg:h-96 rounded-none lg:rounded-md'
               image={info?.cover}
             />
           </div>

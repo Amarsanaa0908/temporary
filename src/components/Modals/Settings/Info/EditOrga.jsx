@@ -349,6 +349,7 @@ const EditOrga = ({ data, open, setOpen }) => {
     formData.append('profile', getValues('profile'));
     formData.append('cover', _cover);
     formData.append('name', getValues('name'));
+    formData.append('slug', getValues('slug'));
     formData.append('phoneNumber', _phone);
     formData.append('additionalPhone', _addPhone);
     formData.append('categoryName', getValues('categoryName'));

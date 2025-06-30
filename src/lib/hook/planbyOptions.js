@@ -7,7 +7,7 @@ import { dateFormats } from '../constants';
 import { apiList, callPost } from '@/axios/api';
 import { Notification } from '@/ui';
 
-const CHANNEL_WIDTH = 200;
+const CHANNEL_WIDTH = 100;
 
 export const usePlanbyOptions = ({
   isCEO,
