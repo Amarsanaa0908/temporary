@@ -132,7 +132,7 @@ export const GetColumns = ({
           shownSort: true,
           cell: ({ getValue }) =>
             getValue() && (
-              <center>
+              <center className='text-nowrap'>
                 {moment(getValue()).format(dateFormats.WITHOUT_TIME) ===
                 '0001-01-01'
                   ? null
@@ -146,7 +146,7 @@ export const GetColumns = ({
           shownSort: true,
           cell: ({ getValue }) =>
             getValue() && (
-              <center>
+              <center className='text-nowrap'>
                 {moment(getValue()).format(dateFormats.WITHOUT_TIME) ===
                 '0001-01-01'
                   ? null

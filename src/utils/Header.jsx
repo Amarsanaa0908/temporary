@@ -153,7 +153,7 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
           >
             <button
               className='first_btn h-auto rounded-full p-2 hover:bg-primary hover:text-gray-300'
-              onClick={() => router.push(nextURL)}
+              onClick={logoutHandler}
             >
               <PiFingerprint size={20} />
             </button>

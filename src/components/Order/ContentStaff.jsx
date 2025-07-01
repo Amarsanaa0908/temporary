@@ -78,15 +78,15 @@ const ContentStaff = ({ calendarOnChange, timeFilterOnChange }) => {
         />
 
         <Calendar
-          label={
+          value={selectedMonth}
+          labelFormat={
             timeFilter === timeMonthLabel
-              ? moment(selectedMonth).format('YYYY, M-р сар')
-              : moment(selectedMonth).format('M-р сарын D') +
+              ? 'YYYY, M-р сар'
+              : 'M-р сарын D' +
                 ` (${weekToMGL({
                   day: moment(selectedMonth).format('dddd'),
                 })})`
           }
-          value={selectedMonth}
           onlyMonth={timeFilter === timeMonthLabel}
           labelWidth={timeFilter === timeMonthLabel && 142}
           onChange={calendarOnChange}

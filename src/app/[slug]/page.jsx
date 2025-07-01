@@ -75,8 +75,11 @@ const Booking = () => {
         <b>Салбарууд:</b>
 
         <ul className='flex flex-col gap-1 mt-1'>
-          {info.branches.map((branch) => (
-            <li className='flex items-center gap-2'>
+          {info.branches.map((branch, idx) => (
+            <div
+              key={`${branch.slug}__${idx}`}
+              className='flex items-center gap-2'
+            >
               <BranchIcon size={18} />
 
               <a
@@ -87,7 +90,7 @@ const Booking = () => {
               >
                 {branch.name}
               </a>
-            </li>
+            </div>
           ))}
         </ul>
       </div>
@@ -340,9 +343,11 @@ const Booking = () => {
                             />
                           ) : (
                             <div className='min-w-16 w-16 h-16 grid place-content-center bg-gray-200 font-semibold rounded-full'>
-                              {String(review.nickname)
-                                .slice(0, 1)
-                                .toUpperCase()}
+                              {review.nickname
+                                ? String(review.nickname)
+                                    .slice(0, 1)
+                                    .toUpperCase()
+                                : 'U'}
                             </div>
                           )}
 

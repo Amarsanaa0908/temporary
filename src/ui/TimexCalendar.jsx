@@ -31,8 +31,9 @@ const WEEK_DAYS = [
 ];
 
 const TimexCalendar = ({
-  label,
   value,
+  labelFormat = dateFormats.WITHOUT_TIME,
+  minDate = null,
   placement = '',
   labelWidth,
   labelRound = 12,
@@ -100,12 +101,17 @@ const TimexCalendar = ({
             'h-auto group rounded-xl',
             hideBorder ? 'text_btn' : 'normal_btn p-1',
           ].join(' ')}
+          disabled={
+            minDate &&
+            moment().format(dateFormats.WITHOUT_TIME) ===
+              moment(value).format(dateFormats.WITHOUT_TIME)
+          }
           onClick={() => nextPrevOnClick(-1)}
         >
           <ChevronArrow
             styles='stroke-dark group-hover:stroke-primary'
             rotate='left'
-            size={24}
+            size={22}
           />
         </button>
       )}
@@ -118,7 +124,7 @@ const TimexCalendar = ({
         style={{ width: labelWidth, borderRadius: labelRound }}
         onClick={() => setOpenCalendar(true)}
       >
-        {label}
+        {moment(value ?? new Date()).format(labelFormat)}
       </button>
 
       {hideNextPrev || (
@@ -131,11 +137,10 @@ const TimexCalendar = ({
         >
           <ChevronArrow
             styles='stroke-dark group-hover:stroke-primary'
-            size={24}
+            size={22}
           />
         </button>
       )}
-
       <div
         className={[
           'absolute bg-white rounded-lg shadow-tooltip p-4 pb-1',
@@ -166,6 +171,7 @@ const TimexCalendar = ({
             monthYearSeparator=' '
             onlyMonthPicker={onlyMonth}
             format={dateFormats.WITHOUT_TIME}
+            minDate={minDate}
             value={moment(value).format(dateFormats.WITHOUT_TIME)}
             onChange={(date) => onChangeHandler(date, true)}
             mapDays={({ date }) => {

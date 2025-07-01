@@ -64,8 +64,8 @@ const ContentCeo = ({
       <div className='flex flex-col-reverse xl:flex-row justify-between gap-4.5 px-4.5 my-4.5'>
         <div className='flex gap-3 mx-auto lg:mx-0'>
           <Calendar
-            label={moment(selectedMonth).format('YYYY, M-р сар')}
             value={selectedMonth}
+            labelFormat={'YYYY, M-р сар'}
             placement='left'
             onlyMonth
             labelWidth={142}

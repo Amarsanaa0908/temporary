@@ -24,7 +24,6 @@ import ChooseServices from './ChooseServices';
 const schema = (isEndDate) =>
   Yup.object({
     name: Yup.string().required('Багцын нэрээ оруулна уу'),
-    memo: Yup.string().required('Тайлбараа оруулна уу'),
     services: Yup.lazy((value) =>
       Array.isArray(value)
         ? Yup.array()
@@ -232,7 +231,7 @@ const ActionBundle = ({
 
       <FormElement
         label='Тайлбар'
-        message={errors.memo?.message}
+        hideAsterisk
       >
         <Controller
           name='memo'
@@ -242,7 +241,6 @@ const ActionBundle = ({
             <Textarea
               className='w-full'
               rows={4}
-              type={errors.memo?.message && 'alert'}
               value={value}
               maxLength={200}
               shownCount
