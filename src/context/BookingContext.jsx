@@ -51,10 +51,27 @@ export const BookingProvider = ({ children, orgName }) => {
     );
   };
 
-  const fetchServices = (setter, isAll) => {
+  const fetchServices = (setter, isAll, ofEmployee) => {
+    const getFilters = () => {
+      let filters = '';
+
+      if (chosenSerType || chosenEmployee?.id) {
+        filters =
+          '&filters=[' +
+          (chosenSerType ? `["subCategory", "${chosenSerType}"]` : '') +
+          (chosenSerType && chosenEmployee?.id ? ',' : '') +
+          (chosenEmployee?.id ? `["employeeId", "${chosenEmployee.id}"]` : '') +
+          ']';
+      }
+
+      return filters;
+    };
+
     const endPoint =
-      `${apiList.guest}/services?id=${orgName}` +
-      (chosenSerType ? `&filters=[["subCategory", "${chosenSerType}"]]` : '') +
+      `${apiList.guest}/services${
+        ofEmployee ? '/employee' : ''
+      }?id=${orgName}` +
+      getFilters() +
       (isAll ? '' : '&size=5');
 
     callGet(endPoint).then((res) => {
@@ -77,6 +94,18 @@ export const BookingProvider = ({ children, orgName }) => {
         setter(res.items);
       }
     });
+  };
+
+  const fetchEmployeeServices = (setter) => {
+    if (chosenServices?.length > 0 && chosenServices[0].id) {
+      callGet(
+        `${apiList.guest}/employee/service?id=${orgName}&filters=[["serviceId","${chosenServices[0].id}"]]`
+      ).then((res) => {
+        if (res?.items?.length > 0) {
+          setter(res.items);
+        }
+      });
+    }
   };
 
   const fetchTimetable = (setter) => {
@@ -195,6 +224,7 @@ export const BookingProvider = ({ children, orgName }) => {
           fetchInfo,
           fetchServiceTypes,
           fetchServices,
+          fetchEmployeeServices,
           fetchEmployees,
           fetchTimetable,
           fetchReviews,

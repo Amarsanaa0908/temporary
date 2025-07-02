@@ -128,7 +128,7 @@ export const RawModal = (props) => {
                   {onCancel && (
                     <button
                       className={[
-                        'normal_btn',
+                        'normal_btn  h-fit px-2 py-[2px]',
                         confirmModal || warningModal || errorModal
                           ? ''
                           : 'w-full',
@@ -154,7 +154,7 @@ export const RawModal = (props) => {
                     <button
                       className={[
                         confirmModal || warningModal || errorModal
-                          ? 'normal_btn text-white px-2'
+                          ? 'normal_btn h-fit text-white px-2 py-[2px]'
                           : 'w-full',
                         confirmModal
                           ? 'bg-green-500 hover:outline-green-500 hover:text-green-500'

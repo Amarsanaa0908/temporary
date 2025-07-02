@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ImCamera } from 'react-icons/im';
 import { QRCodeCanvas } from 'qrcode.react';
 import { USER_ROLES } from '@/lib/constants';
 import { getUserRole } from '@/lib/auth';
@@ -103,12 +104,23 @@ const MyInfo = ({ title }) => {
           subtitle='Та өөрийн мэдээллээ бүрэн зөв оруулсан эсэхээ сайтар нягтална уу'
         >
           <div className='flex flex-col gap-4.5'>
-            <div className='flex flex-col items-center gap-2 border rounded-xl py-10'>
-              <Photo
-                className='w-16 h-16'
-                image={userInfo?.profileImage}
-                avatar
-              />
+            <div className='flex flex-col items-center gap-4 border rounded-xl p-16'>
+              <div className='relative w-16 h-16'>
+                <Photo
+                  className='w-16 h-16'
+                  image={userInfo?.profileImage}
+                  avatar
+                />
+
+                {getUserRole() === USER_ROLES.individual || (
+                  <button
+                    className='absolute -bottom-1 -right-1 h-auto p-[6px] rounded-full'
+                    onClick={() => openModalHandler('profile')}
+                  >
+                    <ImCamera size={14} />
+                  </button>
+                )}
+              </div>
 
               <b className='font-medium'>
                 {getUserRole() === USER_ROLES.super

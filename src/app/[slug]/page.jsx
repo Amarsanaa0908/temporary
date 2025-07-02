@@ -43,7 +43,6 @@ const Booking = () => {
     states: { pageReload },
     setters: { setPageReload },
     fetchers: { fetchInfo, fetchEmployees, fetchTimetable, fetchReviews },
-    functions: { getGotoURL },
   } = useBookingContext();
 
   const [info, setInfo] = useState({});
@@ -63,11 +62,6 @@ const Booking = () => {
   useEffect(() => {
     fetchReviews(setReviews, isAllReviews);
   }, [isAllReviews]);
-
-  const orderOnClick = () => {
-    setPageReload(true);
-    router.push(getGotoURL('services'));
-  };
 
   const renderBranches = () =>
     info?.branches?.length > 0 ? (
@@ -431,13 +425,6 @@ const Booking = () => {
                 </div>
 
                 {renderBranches()}
-
-                <button
-                  className='first_btn w-full'
-                  onClick={orderOnClick}
-                >
-                  Захиалах
-                </button>
               </div>
 
               {renderInfos(true)}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Photo } from '@/ui';
-import { UsersIcon } from '@/utils/icons';
+// import { UsersIcon } from '@/utils/icons';
 import { useBookingContext } from '@/context/BookingContext';
 import BookingLayout from '@/layouts/BookingLayout';
 
@@ -10,13 +10,13 @@ const Employees = () => {
   const {
     states: { chosenEmployee },
     setters: { setChosenEmployee },
-    fetchers: { fetchEmployees },
+    fetchers: { fetchEmployeeServices },
   } = useBookingContext();
 
   const [employees, setEmployees] = useState([]);
 
   useEffect(() => {
-    fetchEmployees(setEmployees);
+    fetchEmployeeServices(setEmployees);
   }, []);
 
   const ItemWrapper = ({ children, chosen }) => (
@@ -34,7 +34,7 @@ const Employees = () => {
   return (
     <BookingLayout
       title='Ажилтан сонгох'
-      nextPage='time'
+      nextPage='services'
     >
       <div className='flex justify-evenly lg:justify-start flex-wrap gap-8 mx-auto'>
         {/* <ItemWrapper chosen={{ id: 'anyone' }}>
@@ -62,7 +62,7 @@ const Employees = () => {
               <div>
                 <b>{employee.employeeNickname}</b>
                 <p className='leading-none text-gray-500 text-sm'>
-                  {employee.profession}
+                  {employee.profession ? employee.profession : 'Ажилтан'}
                 </p>
               </div>
             </ItemWrapper>

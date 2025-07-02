@@ -30,14 +30,14 @@ const ServiceItems = ({ onOrder = false }) => {
   }, []);
 
   useEffect(() => {
-    fetchServices(setServices, isAllServices);
-  }, [chosenSerType, isAllServices]);
+    fetchServices(setServices, isAllServices, onOrder);
+  }, [chosenSerType, isAllServices, onOrder]);
 
   const orderOnClick = (service) => {
     setChosenServices([service]);
 
     setPageReload(true);
-    router.push(getGotoURL('services'));
+    router.push(getGotoURL('employees'));
   };
 
   const chooseServiceHandler = (service) => {

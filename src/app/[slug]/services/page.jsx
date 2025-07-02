@@ -5,7 +5,7 @@ const Services = () => {
   return (
     <BookingLayout
       title='Үйлчилгээ сонгох'
-      nextPage='employees'
+      nextPage='time'
     >
       <ServiceItems onOrder />
     </BookingLayout>

@@ -107,7 +107,7 @@ const Login = ({ title }) => {
           const { status: userStatus } = res.data;
 
           setToken(res.data.token, res.data.exp);
-          sendUserRole(userRole);
+          sendUserRole(userRole ?? '');
 
           handleFromLogin(token, userRole, userStatus);
         } else {

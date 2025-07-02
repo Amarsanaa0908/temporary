@@ -11,8 +11,8 @@ import BaseLayout from './BaseLayout';
 import InfoBox from '@/components/Booking/InfoBox';
 
 const BREADCRUMB = [
-  { name: 'Үйлчилгээ', url: '/services' },
   { name: 'Ажилтан', url: '/employees' },
+  { name: 'Үйлчилгээ', url: '/services' },
   { name: 'Цаг', url: '/time' },
   { name: 'Баталгаажуулалт', url: '/confirm' },
 ];
@@ -63,6 +63,10 @@ const BookingLayout = ({ children, title, nextPage }) => {
           if (!chosenServices.length > 0) gotoFirst = true;
           break;
 
+        case 'services':
+          if (!chosenEmployee?.id) gotoFirst = true;
+          break;
+
         case 'time':
           if (!(chosenServices.length > 0 && chosenEmployee?.id))
             gotoFirst = true;
@@ -82,7 +86,7 @@ const BookingLayout = ({ children, title, nextPage }) => {
       }
 
       if (gotoFirst) {
-        router.push(getGotoURL('services'));
+        router.push(getGotoURL());
       }
     });
   }, []);

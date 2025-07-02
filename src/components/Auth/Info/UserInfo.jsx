@@ -16,8 +16,6 @@ import { FormElement, Select } from '@/ui';
 import { useMainContext } from '@/context/MainContext';
 import { apiList, callGet, callPost } from '@/axios/api';
 import BaseLayout from '@/layouts/BaseLayout';
-import { sendUserRole } from '@/lib/auth';
-import { USER_ROLES } from '@/lib/constants';
 
 const schema = Yup.object({
   firstName: Yup.string()
@@ -71,18 +69,17 @@ const UserInfo = ({ changeStep }) => {
     });
   }, []);
 
-  const continueOnClick = () => {
+  const continueOnClick = (values) => {
     setIsLoading(true);
 
     callPost(`${apiList.user}/info`, {
-      ...getValues(),
+      ...values,
       hasBranch: false,
     }).then((res) => {
       if (res.status) {
-        router.replace('/register/verification');
+        // router.replace('/register/verification');
+        router.replace('/payment?type=buy');
         fetchUserStatus();
-
-        sendUserRole(USER_ROLES.organization);
       } else {
         setIsLoading(false);
       }

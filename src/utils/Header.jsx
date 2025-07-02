@@ -4,13 +4,14 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  PiFingerprint,
-  PiPowerBold,
-  PiSortAscendingBold,
-  PiUserBold,
-  PiUserListBold,
-  PiWalletBold,
-} from 'react-icons/pi';
+  TbLayoutDashboard,
+  TbPower,
+  TbSortDescending,
+  TbClipboardList,
+  TbUser,
+  TbWallet,
+  TbUserDown,
+} from 'react-icons/tb';
 import { USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { destroyTokens, getUserRole, getToken } from '@/lib/auth';
 // import { UNAUTH_PAGES } from '@/lib/helper';
@@ -67,74 +68,131 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
     }
 
     let authIcon = (
-      <div className='relative group/wrapper'>
-        <Link
-          className='group/link click_effect relative h-auto flex items-center bg-primary rounded-full'
-          href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
-        >
-          <figure className='lg:absolute bg-primary rounded-full p-[2px]'>
-            <Photo
-              className='w-8 h-8'
-              image={userInfo?.profileImage}
-              avatar
-            />
-          </figure>
+      <Popover
+        content={
+          <div className='relative flex items-center bg-primary rounded-full'>
+            <figure className='xs:absolute bg-primary rounded-full p-[2px]'>
+              <Photo
+                className='w-8 h-8'
+                image={userInfo?.profileImage}
+                avatar
+              />
+            </figure>
 
-          <p className='hidden lg:block text-white text-sm pl-[38px] pr-2 py-1 rounded-full'>
-            Хяналтын самбар
-          </p>
-        </Link>
-
-        <div
-          className={[
-            'absolute -left-full -translate-x-1/2 w-fit invisible group-hover/wrapper:visible pt-[6px]',
-            'lg:left-0 lg:translate-x-0 lg:w-full lg:pt-[10px]',
-          ].join(' ')}
-        >
-          <div className='flex flex-col gap-1 bg-white rounded-xl shadow text-nowrap p-2'>
-            {role === USER_ROLES.super || (
-              <Link
-                className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
-                href='/package-info'
-              >
-                <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
-                  <PiWalletBold
-                    color='white'
-                    size={18}
-                  />
-                </span>
-                Миний багц
-              </Link>
-            )}
-
-            <Link
-              className='flex gap-2 rounded-lg px-2 py-1 hover:bg-primary hover:text-white'
-              href='/my-info'
-            >
-              <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
-                <PiUserBold
-                  color='white'
-                  size={18}
-                />
-              </span>
-              Профайл
-            </Link>
-
-            <button
-              className='text_btn click_effect w-full justify-start gap-2 px-2 py-1 mt-[6px] hover:bg-orange-400 hover:text-white'
-              onClick={logoutHandler}
-            >
-              <span className='min-w-[26px] min-h-[26px] grid place-content-center bg-zinc-300 rounded-full'>
-                <PiPowerBold
-                  color='white'
-                  size={18}
-                />
-              </span>
-              Гарах
-            </button>
+            <p className='hidden xs:block text-white text-sm rounded-full pl-[38px] pr-2 py-1 ml-1'>
+              {`${String(userInfo?.lastName).slice(0, 1)}. ${
+                userInfo?.firstName
+              }`}
+            </p>
           </div>
+        }
+        contentRadius={12}
+        topSpace={10}
+      >
+        <div className='flex flex-col gap-1 text-nowrap p-[2px]'>
+          <Link
+            className='group flex gap-2 rounded-lg px-2 pl-[6px] py-1 hover:bg-primary hover:text-white'
+            href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
+          >
+            <span className='min-w-[22px] h-[22px] grid place-content-center bg-zinc-300 rounded-full group-hover:bg-primary'>
+              <TbLayoutDashboard color='white' />
+            </span>
+            Хяналтын самбар
+          </Link>
+
+          {role === USER_ROLES.super || (
+            <Link
+              className='group flex gap-2 rounded-lg px-2 pl-[6px] py-1 hover:bg-primary hover:text-white'
+              href='/package-info'
+            >
+              <span className='min-w-[22px] h-[22px] grid place-content-center bg-zinc-300 rounded-full group-hover:bg-primary'>
+                <TbWallet color='white' />
+              </span>
+              Миний багц
+            </Link>
+          )}
+
+          <Link
+            className='group flex gap-2 rounded-lg px-2 pl-[6px] py-1 hover:bg-primary hover:text-white'
+            href='/my-info'
+          >
+            <span className='min-w-[22px] h-[22px] grid place-content-center bg-zinc-300 rounded-full group-hover:bg-primary'>
+              <TbUser color='white' />
+            </span>
+            Профайл
+          </Link>
+
+          <button
+            className='text_btn click_effect w-full justify-start gap-2 text-orange-400 px-2 py-1 mt-[6px] hover:bg-orange-400 hover:text-white'
+            onClick={logoutHandler}
+          >
+            <span className='min-w-[22px] h-[22px] grid place-content-center bg-orange-400 rounded-full'>
+              <TbPower color='white' />
+            </span>
+            Гарах
+          </button>
         </div>
-      </div>
+      </Popover>
+
+      // <div className='relative group/wrapper'>
+      //   <Link
+      //     className='group/link click_effect relative h-auto flex items-center bg-primary rounded-full'
+      //     href={`${role === USER_ROLES.super ? '/admin' : ''}/dashboard`}
+      //   >
+      //     <figure className='lg:absolute bg-primary rounded-full p-[2px]'>
+      //       <Photo
+      //         className='w-8 h-8'
+      //         image={userInfo?.profileImage}
+      //         avatar
+      //       />
+      //     </figure>
+
+      //     <p className='hidden lg:block text-white text-sm pl-[38px] pr-2 py-1 rounded-full'>
+      //       Хяналтын самбар
+      //     </p>
+      //   </Link>
+
+      //   <div
+      //     className={[
+      //       'absolute -left-full -translate-x-1/2 w-fit invisible group-hover/wrapper:visible pt-[6px]',
+      //       'lg:left-0 lg:translate-x-0 lg:w-full lg:pt-[10px]',
+      //     ].join(' ')}
+      //   >
+      //     <div className='flex flex-col gap-1 bg-white rounded-xl shadow text-nowrap p-1'>
+      //       {role === USER_ROLES.super || (
+      //         <Link
+      //           className='group flex gap-2 rounded-lg px-2 pl-[6px] py-1 hover:bg-primary hover:text-white'
+      //           href='/package-info'
+      //         >
+      //           <span className='min-w-[22px] h-[22px] grid place-content-center bg-zinc-300 rounded-full group-hover:bg-primary'>
+      //             <TbWallet color='white' />
+      //           </span>
+      //           Миний багц
+      //         </Link>
+      //       )}
+
+      //       <Link
+      //         className='group flex gap-2 rounded-lg px-2 pl-[6px] py-1 hover:bg-primary hover:text-white'
+      //         href='/my-info'
+      //       >
+      //         <span className='min-w-[22px] h-[22px] grid place-content-center bg-zinc-300 rounded-full group-hover:bg-primary'>
+      //           <TbUser color='white' />
+      //         </span>
+      //         Профайл
+      //       </Link>
+
+      //       <button
+      //         className='text_btn click_effect w-full justify-start gap-2 text-orange-400 px-2 py-1 mt-[6px] hover:bg-orange-400 hover:text-white'
+      //         onClick={logoutHandler}
+      //       >
+      //         <span className='min-w-[22px] h-[22px] grid place-content-center bg-orange-400 rounded-full'>
+      //           <TbPower color='white' />
+      //         </span>
+      //         Гарах
+      //       </button>
+      //     </div>
+      //   </div>
+      // </div>
     );
 
     if (
@@ -147,17 +205,42 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
         !authPages?.includes(pathname)
       ) {
         authIcon = (
-          <Tooltip
-            content='Бүртгэлээ үргэлжлүүлэх'
-            placement='right'
+          <Popover
+            content={
+              <div className='bg-primary text-white hover:text-gray-300 rounded-full p-[6px]'>
+                <TbUserDown size={18} />
+              </div>
+            }
+            contentRadius={12}
           >
-            <button
-              className='first_btn h-auto rounded-full p-2 hover:bg-primary hover:text-gray-300'
-              onClick={logoutHandler}
-            >
-              <PiFingerprint size={20} />
-            </button>
-          </Tooltip>
+            <div className='p-[2px]'>
+              <Link
+                className='group flex gap-2 rounded-lg px-2 pl-[6px] py-1 hover:bg-primary hover:text-white'
+                href={nextURL}
+              >
+                <span className='min-w-[22px] h-[22px] grid place-content-center bg-zinc-300 rounded-full group-hover:bg-primary'>
+                  <TbClipboardList
+                    color='white'
+                    size={18}
+                  />
+                </span>
+                Бүртгэл
+              </Link>
+
+              <button
+                className='text_btn click_effect w-full justify-start gap-2 text-orange-400 px-2 py-1 mt-1 hover:bg-orange-400 hover:text-white'
+                onClick={logoutHandler}
+              >
+                <span className='min-w-[22px] h-[22px] grid place-content-center bg-orange-400 rounded-full'>
+                  <TbPower
+                    color='white'
+                    size={18}
+                  />
+                </span>
+                Гарах
+              </button>
+            </div>
+          </Popover>
         );
       } else {
         authIcon = (
@@ -169,7 +252,7 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
               className='first_btn h-auto rounded-full p-[10px] hover:bg-primary hover:text-gray-300'
               onClick={logoutHandler}
             >
-              <PiPowerBold />
+              <TbPower />
             </button>
           </Tooltip>
         );
@@ -187,7 +270,7 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
         onFreePromo ? 'shadow-sm' : 'background_img_1',
       ].join(' ')}
     >
-      <div className='w-full lg:w-auto flex justify-between lg:justify-normal items-center gap-8'>
+      <div className='flex justify-between lg:justify-normal items-center gap-2 lg:gap-8'>
         <Link href='/'>
           <Photo
             className='w-24'
@@ -225,41 +308,41 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
             Апп татах
           </a>
         </div>
-      </div>
 
-      <div className='lg:hidden ml-4.5'>
-        <Popover
-          content={
-            <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
-              <PiSortAscendingBold size={20} />
-            </button>
-          }
-        >
-          <div className='flex flex-col gap-2 text-sm py-1'>
-            <Link
-              className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-              href='/welcome-free/info'
-            >
-              Үнэ
-            </Link>
+        <div className='lg:hidden'>
+          <Popover
+            content={
+              <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
+                <TbSortDescending size={18} />
+              </button>
+            }
+          >
+            <div className='flex flex-col gap-2 text-sm py-1'>
+              <Link
+                className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+                href='/welcome-free/info'
+              >
+                Үнэ
+              </Link>
 
-            <Link
-              className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-              href='/welcome-free'
-            >
-              Урамшуулал
-            </Link>
+              <Link
+                className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+                href='/welcome-free'
+              >
+                Урамшуулал
+              </Link>
 
-            <a
-              className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
-              href='https://onelink.to/5ttqsq'
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              Апп татах
-            </a>
-          </div>
-        </Popover>
+              <a
+                className='text-gray-500 rounded-full px-2 py-[2px] hover:bg-gray-300 hover:text-dark'
+                href='https://onelink.to/5ttqsq'
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                Апп татах
+              </a>
+            </div>
+          </Popover>
+        </div>
       </div>
 
       {token ? (
@@ -322,7 +405,7 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
                 <Popover
                   content={
                     <button className='normal_btn h-auto px-[6px] py-1 '>
-                      <PiUserListBold size={20} />
+                      <TbUserDown size={20} />
                     </button>
                   }
                   contentRadius={isUser ? 52 : 12}

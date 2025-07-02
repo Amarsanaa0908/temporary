@@ -1,6 +1,6 @@
 'use client';
 
-// import { useState } from 'react';
+import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
@@ -11,9 +11,9 @@ import { apiList, callPatch, callPost } from '@/axios/api';
 import { useMainContext } from '@/context/MainContext';
 
 const schema = {
-  // profile: Yup.object({
-  //   profile: Yup.string().required('Профайл зургаа оруулна уу'),
-  // }),
+  profile: Yup.object({
+    profile: Yup.string().required('Профайл зургаа оруулна уу'),
+  }),
   phoneNumber: Yup.object({
     confirm_code: Yup.string()
       .required('Баталгаажуулах кодоо оруулна уу')
@@ -52,12 +52,12 @@ const EditProfile = ({
 }) => {
   const { fecthUserInfo } = useMainContext();
 
-  // const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const {
     formState: { errors },
     control,
-    // setValue,
+    setValue,
     getValues,
     clearErrors,
     reset,
@@ -68,8 +68,8 @@ const EditProfile = ({
 
   const getTitle = () => {
     switch (which) {
-      // case 'profile':
-      //   return 'Профайл зураг';
+      case 'profile':
+        return 'Профайл зураг';
       case 'phoneNumber':
         return 'Утасны дугаар';
       case 'new_email':
@@ -98,22 +98,20 @@ const EditProfile = ({
   };
 
   const submitHandler = async () => {
-    // if (which === 'profile') {
-    //   setIsLoading(true);
+    if (which === 'profile') {
+      setIsLoading(true);
 
-    //   const formData = new FormData();
-    //   formData.append('profile', getValues('profile'));
+      const formData = new FormData();
+      formData.append('profile', getValues('profile'));
 
-    //   await callPatch(`${apiList.user}/info`, formData)
-    //     .then((res) => {
-    //       if (res.status) {
-    //         closeHandler();
-    //       }
-    //     })
-    //     .finally(() => setIsLoading(false));
-    // } else
-
-    if (which === 'phoneNumber') {
+      await callPatch(`${apiList.user}/info`, formData)
+        .then((res) => {
+          if (res.status) {
+            closeHandler();
+          }
+        })
+        .finally(() => setIsLoading(false));
+    } else if (which === 'phoneNumber') {
       const DATA = {
         code: getValues('confirm_code'),
         newPhoneNumber: getValues('new_phone_number'),
@@ -217,16 +215,16 @@ const EditProfile = ({
 
   const renderInput = (field) => {
     switch (which) {
-      // case 'profile':
-      //   return (
-      //     <PhotoUploader
-      //       className='w-20'
-      //       initial={data?.profileImage}
-      //       center
-      //       avatar
-      //       getUploadedIMG={(val) => setValue('profile', val)}
-      //     />
-      //   );
+      case 'profile':
+        return (
+          <PhotoUploader
+            className='w-20'
+            initial={data?.profileImage}
+            center
+            avatar
+            getUploadedIMG={(val) => setValue('profile', val)}
+          />
+        );
       case 'password':
         return (
           <InputPassword
@@ -255,7 +253,7 @@ const EditProfile = ({
       title={`${getTitle()} солих`}
       open={open}
       okText='Солих'
-      // isLoading={isLoading}
+      isLoading={isLoading}
       enableForm
       onOK={handleSubmit(submitHandler)}
       onCancel={closeHandler}

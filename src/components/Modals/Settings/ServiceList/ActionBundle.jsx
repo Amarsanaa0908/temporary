@@ -41,12 +41,16 @@ const schema = (isEndDate) =>
         'is-less-than-comparePrice',
         'Үндсэн төлбөрөөс бага дүн оруулна уу',
         function (value) {
-          const { comparePrice } = this.parent;
+          if (value) {
+            const { comparePrice } = this.parent;
 
-          const _price = parseInt(formatAmount(value).parse);
-          const _comparePrice = parseInt(formatAmount(comparePrice).parse);
+            const _price = parseInt(formatAmount(value).parse);
+            const _comparePrice = parseInt(formatAmount(comparePrice).parse);
 
-          return _price <= _comparePrice;
+            return _price <= _comparePrice;
+          }
+
+          return true;
         }
       ),
   });

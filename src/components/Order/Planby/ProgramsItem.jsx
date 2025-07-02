@@ -44,7 +44,29 @@ const ProgramsItem = ({ program, ...rest }) => {
     since,
     till,
     note,
+    color,
   } = program.data;
+
+  // function hexToRgb(hex) {
+  //   // # тэмдэгийг арилгах
+  //   hex = hex.replace(/^#/, '');
+
+  //   // 3 оронтой hex бол 6 оронтой болгон хөрвүүлнэ
+  //   if (hex.length === 3) {
+  //     hex = hex
+  //       .split('')
+  //       .map((char) => char + char)
+  //       .join('');
+  //   }
+
+  //   const bigint = parseInt(hex, 16);
+
+  //   const r = (bigint >> 16) & 255;
+  //   const g = (bigint >> 8) & 255;
+  //   const b = bigint & 255;
+
+  //   return `rgb(${r} ${g} ${b})`;
+  // }
 
   const sinceTime = formatTime(
     getRTLSinceTime(since),
@@ -90,6 +112,7 @@ const ProgramsItem = ({ program, ...rest }) => {
         ].join(' ')}
         style={{
           background: employeeID && '#f3eefd',
+          // background: employeeID && hexToRgb(color),
           backgroundImage: employeeID || "url('/images/free_time_bck.svg')",
         }}
         width={styles.width}
