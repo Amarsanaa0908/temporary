@@ -61,7 +61,7 @@ const Employees = () => {
 
               <div>
                 <b>{employee.employeeNickname}</b>
-                <p className='leading-none text-gray-500 text-sm'>
+                <p className='leading-none text-gray-500 text-wrap text-sm'>
                   {employee.profession ? employee.profession : 'Ажилтан'}
                 </p>
               </div>

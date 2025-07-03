@@ -47,7 +47,7 @@ const Popover = ({
   return (
     <div className='relative z-[11]'>
       <button
-        className='text_btn'
+        className='text_btn click_effect'
         type='button'
         onClick={() => setOpenMenu(true)}
       >

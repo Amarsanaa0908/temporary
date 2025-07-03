@@ -59,7 +59,7 @@ const InfoBox = () => {
           <b className='leading-none'>{getIfEmpty(info?.name, true)}</b>
 
           <div className='flex items-center text-sm'>
-            <p className='mr-1'>5</p>
+            <p className='mr-1'>5.0</p>
 
             {[...new Array(5)].map((_) => (
               <StarOutline

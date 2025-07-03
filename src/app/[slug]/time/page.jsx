@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { createUUID, weekToMGL } from '@/lib/helper';
-import { Calendar, Photo, Select } from '@/ui';
+import { Calendar, Photo } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 import { useBookingContext } from '@/context/BookingContext';
 import BookingLayout from '@/layouts/BookingLayout';
@@ -12,20 +12,16 @@ import BookingLayout from '@/layouts/BookingLayout';
 const Employees = () => {
   const {
     states: { chosenServices, chosenEmployee, chosenDate, chosenTime },
-    setters: { setChosenEmployee, setChosenDate, setChosenTime },
-    fetchers: { fetchEmployees },
+    setters: { setChosenDate, setChosenTime },
   } = useBookingContext();
 
   const [isLoading, setIsLoading] = useState(false);
-  const [employees, setEmployees] = useState([]);
   const [times, setTimes] = useState([]);
   const [dateNoTime, setNoTimeDate] = useState();
   const [days, setDays] = useState([]);
 
   useEffect(() => {
     setIsLoading(true);
-
-    fetchEmployees(setEmployees);
 
     const REQ = {
       employeeId: chosenEmployee.id,
@@ -63,31 +59,6 @@ const Employees = () => {
     setDays(dateArr.map((date) => getDayItem(date)));
   }, [dateNoTime]);
 
-  const getEmployeeOptions = () => {
-    return employees?.length > 0
-      ? employees.map((item) => ({
-          ...item,
-          value: item.id,
-          label: (
-            <div className='flex items-center gap-2'>
-              <Photo
-                className='w-6 h-6'
-                image={item.profileImg}
-                avatar
-              />
-
-              {item.employeeNickname}
-            </div>
-          ),
-        }))
-      : [];
-  };
-
-  const employeeOnChange = (sel) => {
-    setChosenEmployee(sel);
-    setChosenTime();
-  };
-
   const calendarOnChange = (date) => {
     setChosenDate(moment(date).format(dateFormats.WITHOUT_TIME));
     setNoTimeDate(date);
@@ -117,24 +88,13 @@ const Employees = () => {
       title='Цаг сонгох'
       nextPage='confirm'
     >
-      <div className='flex justify-center xs:justify-between items-center flex-wrap gap-3'>
-        <span className='w-fit sm:border- sm:pr-'>
-          <Select
-            placeholder='Ажилтан сонгох'
-            value={chosenEmployee.id}
-            options={getEmployeeOptions()}
-            onChange={employeeOnChange}
-          />
-        </span>
-
-        <Calendar
-          value={dateNoTime}
-          minDate={new Date()}
-          labelWidth='auto'
-          placement='right'
-          onChange={calendarOnChange}
-        />
-      </div>
+      <Calendar
+        value={dateNoTime}
+        minDate={new Date()}
+        labelWidth='auto'
+        placement='right'
+        onChange={calendarOnChange}
+      />
 
       <div className='w-[calc(100vw-36px)] sm:w-auto flex justify-between gap-1 mb-4.5'>
         {days?.map((day) => (
@@ -169,7 +129,9 @@ const Employees = () => {
                   key={createUUID()}
                   className={[
                     'normal_btn w-full lg:py-6',
-                    chosenTime === time ? 'bg-primary text-white' : '',
+                    chosenTime === time
+                      ? 'pointer-events-none bg-primary text-white'
+                      : '',
                   ].join(' ')}
                   onClick={() => timeOnChange(time)}
                 >

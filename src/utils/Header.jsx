@@ -67,11 +67,24 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
         nextURL = `${role === USER_ROLES.super ? '/admin' : ''}/dashboard`;
     }
 
+    let username = '';
+
+    if (userInfo?.lastName) {
+      username += `${String(userInfo.lastName).slice(0, 1)}. `;
+    }
+
+    userInfo?.firstName && (username += userInfo.firstName);
+
     let authIcon = (
       <Popover
         content={
           <div className='relative flex items-center bg-primary rounded-full'>
-            <figure className='xs:absolute bg-primary rounded-full p-[2px]'>
+            <figure
+              className={[
+                'bg-primary rounded-full p-[2px]',
+                username ? 'xs:absolute' : '',
+              ].join(' ')}
+            >
               <Photo
                 className='w-8 h-8'
                 image={userInfo?.profileImage}
@@ -79,11 +92,11 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
               />
             </figure>
 
-            <p className='hidden xs:block text-white text-sm rounded-full pl-[38px] pr-2 py-1 ml-1'>
-              {`${String(userInfo?.lastName).slice(0, 1)}. ${
-                userInfo?.firstName
-              }`}
-            </p>
+            {username && (
+              <p className='hidden xs:block text-white text-sm rounded-full pl-[38px] pr-2 py-1 ml-1'>
+                {username}
+              </p>
+            )}
           </div>
         }
         contentRadius={12}
@@ -312,9 +325,9 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
         <div className='lg:hidden'>
           <Popover
             content={
-              <button className='normal_btn h-auto px-[6px] py-1 mr-3'>
+              <div className='text-primary bg-white border rounded-lg px-[6px] py-1'>
                 <TbSortDescending size={18} />
-              </button>
+              </div>
             }
           >
             <div className='flex flex-col gap-2 text-sm py-1'>
@@ -404,9 +417,9 @@ const Header = ({ onFreePromo, onBooking, onThanks }) => {
               <div className='lg:hidden'>
                 <Popover
                   content={
-                    <button className='normal_btn h-auto px-[6px] py-1 '>
+                    <div className='text-primary bg-white border rounded-lg px-[6px] py-1'>
                       <TbUserDown size={20} />
-                    </button>
+                    </div>
                   }
                   contentRadius={isUser ? 52 : 12}
                 >

@@ -127,18 +127,18 @@ const BookingLayout = ({ children, title, nextPage }) => {
     switch (findIdxNowURL()) {
       case 0:
         res = {
-          disabled: !chosenServices?.length > 0,
-          text:
-            chosenServices?.length > 0
-              ? 'Үргэлжлүүлэх'
-              : 'Үйлчилгээгээ сонгоно уу',
+          disabled: !chosenEmployee?.id,
+          text: chosenEmployee?.id ? 'Үргэлжлүүлэх' : 'Ажилтнаа сонгоно уу',
         };
         break;
 
       case 1:
         res = {
-          disabled: !chosenEmployee?.id,
-          text: chosenEmployee?.id ? 'Үргэлжлүүлэх' : 'Ажилтнаа сонгоно уу',
+          disabled: !chosenServices?.length > 0,
+          text:
+            chosenServices?.length > 0
+              ? 'Үргэлжлүүлэх'
+              : 'Үйлчилгээгээ сонгоно уу',
         };
         break;
 

@@ -95,26 +95,24 @@ const TimexCalendar = ({
       className='relative z-[11] flex'
       style={{ gap: btnsSpaceBetween }}
     >
-      {hideNextPrev || (
-        <button
-          className={[
-            'h-auto group rounded-xl',
-            hideBorder ? 'text_btn' : 'normal_btn p-1',
-          ].join(' ')}
-          disabled={
-            minDate &&
-            moment().format(dateFormats.WITHOUT_TIME) ===
-              moment(value).format(dateFormats.WITHOUT_TIME)
-          }
-          onClick={() => nextPrevOnClick(-1)}
-        >
-          <ChevronArrow
-            styles='stroke-dark group-hover:stroke-primary'
-            rotate='left'
-            size={22}
-          />
-        </button>
-      )}
+      {hideNextPrev ||
+        (minDate &&
+          moment().format(dateFormats.WITHOUT_TIME) ===
+            moment(value).format(dateFormats.WITHOUT_TIME)) || (
+          <button
+            className={[
+              'h-auto group rounded-xl',
+              hideBorder ? 'text_btn' : 'normal_btn p-1',
+            ].join(' ')}
+            onClick={() => nextPrevOnClick(-1)}
+          >
+            <ChevronArrow
+              styles='stroke-dark group-hover:stroke-primary'
+              rotate='left'
+              size={22}
+            />
+          </button>
+        )}
 
       <button
         className={[

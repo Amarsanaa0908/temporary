@@ -34,20 +34,20 @@ export const BookingProvider = ({ children, orgName }) => {
   };
 
   const fetchServiceTypes = async (setter) => {
-    let category = 'SERVICE_CATEGORY_1';
+    callGet(`${apiList.guest}/detail?id=${orgName}`).then((res) => {
+      if (res?.status) {
+        const { categories } = res.data;
 
-    const detailRes = await callGet(`${apiList.guest}/detail?id=${orgName}`);
-
-    if (detailRes?.status && detailRes?.data?.category) {
-      category = detailRes.data.category;
-    }
-
-    callGet(`${apiList.ref}filters=[["parentCode","IN",["${category}"]]]`).then(
-      (res) => {
-        if (res?.items?.length > 0) {
-          setter(res.items);
-        }
+        setter(categories);
       }
+    });
+  };
+
+  const orderServiceToTop = (allServices) => {
+    const chosenID = chosenServices[0].id;
+
+    return [...allServices].sort(
+      (a, b) => (b.id === chosenID) - (a.id === chosenID)
     );
   };
 
@@ -58,30 +58,44 @@ export const BookingProvider = ({ children, orgName }) => {
       if (chosenSerType || chosenEmployee?.id) {
         filters =
           '&filters=[' +
-          (chosenSerType ? `["subCategory", "${chosenSerType}"]` : '') +
-          (chosenSerType && chosenEmployee?.id ? ',' : '') +
-          (chosenEmployee?.id ? `["employeeId", "${chosenEmployee.id}"]` : '') +
-          ']';
+          (chosenSerType ? `["subCategory", "${chosenSerType}"]` : '');
+
+        if (ofEmployee) {
+          filters +=
+            (chosenSerType && chosenEmployee?.id ? ', ' : '') +
+            chosenEmployee?.id
+              ? `["employeeId", "${chosenEmployee.id}"]`
+              : '';
+        }
+
+        filters += ']';
       }
 
       return filters;
     };
+
+    let sizeEndPoint = '';
+
+    isAll || (sizeEndPoint = '&size=5');
+    ofEmployee && (sizeEndPoint = '');
 
     const endPoint =
       `${apiList.guest}/services${
         ofEmployee ? '/employee' : ''
       }?id=${orgName}` +
       getFilters() +
-      (isAll ? '' : '&size=5');
+      sizeEndPoint;
 
     callGet(endPoint).then((res) => {
       if (res?.items) {
         const { items } = res;
 
-        const data = items.map((item) => ({
+        let data = items.map((item) => ({
           ...item,
           usageAmount: item.comparePrice > 0 ? item.comparePrice : item.price,
         }));
+
+        ofEmployee && (data = orderServiceToTop(data));
 
         setter({ data, totalLength: res.total });
       }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import moment from 'moment';
 import { RiFacebookCircleLine, RiInstagramLine } from 'react-icons/ri';
 import { dateFormats } from '@/lib/constants';
@@ -36,8 +35,6 @@ const GoogleMapEmbed = ({ lat, lng }) => {
 };
 
 const Booking = () => {
-  const router = useRouter();
-
   const {
     APP_TEXT,
     states: { pageReload },
