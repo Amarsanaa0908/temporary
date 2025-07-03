@@ -27,6 +27,7 @@ const Web = () => {
         code={code}
         banner={banner}
         open={openEdit}
+        isLoading={isLoading}
         setIsLoading={setIsLoading}
         setOpen={setOpenEdit}
       />

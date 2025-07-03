@@ -35,7 +35,7 @@ const WelcomeFree = ({ title }) => {
 
       <div className='font-second w-full text-white'>
         <div className='h-screen md:h-auto flex items-end bg-[url("/images/welcome_promo_cover.svg")] md:bg-none bg-center bg-cover'>
-          <h1 className='w-[810px] xl:w-[1120px] bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text text-transparent text-5xl xl:text-[80px] leading-tight p-4.5 lg:p-12'>
+          <h1 className='w-[810px] xl:w-[1120px] bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text !text-transparent text-5xl xl:text-[80px] leading-tight p-4.5 lg:p-12'>
             {title}
           </h1>
         </div>
@@ -87,13 +87,13 @@ const WelcomeFree = ({ title }) => {
 
           <div className='font-sans'>
             <p className='2xl:w-[600px] bg-[linear-gradient(90deg,#FFFFFF,#999999)] bg-clip-text text-transparent'>
-              6 сарын турш манай үйлчилгээг ашиглан ажлаа илүү үр дүнтэй, хялбар
-              болгох боломжийг эдлээрэй! Бид танд хамгийн шилдэг шийдлийг санал
+              Манай үйлчилгээг ашиглан ажлаа илүү үр дүнтэй, хялбар болгох
+              боломжийг ашиглаарай! Бид танд хамгийн шилдэг шийдлийг санал
               болгож байна.
             </p>
 
             <a
-              className='block w-fit bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text text-transparent border rounded-full px-3 py-1 mt-2 ml-auto'
+              className='block w-fit bg-[linear-gradient(90deg,#999999,#FFFFFF)] bg-clip-text text-transparent border rounded-full px-3 py-1 mt-2 ml-auto hover:text-gray-400'
               href={`tel:${CONTACT_PHONE}`}
             >
               {CONTACT_PHONE}

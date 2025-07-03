@@ -120,7 +120,7 @@ const GenerateStep = ({
             name='codes'
             control={control}
             defaultValue={watch('codes') ?? ''}
-            render={({ field: { onChange, value } }) => {
+            render={({ field: { value, onChange } }) => {
               const handleChange = (e) => {
                 const { value } = e.target;
                 const uppercase = String(value).toUpperCase();
@@ -267,7 +267,7 @@ const GenerateStep = ({
           name='generateType'
           control={control}
           defaultValue={watch('generateType') ?? ''}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <div className='flex gap-4'>
               <RadioButton
                 id='system'
@@ -298,7 +298,7 @@ const GenerateStep = ({
         type='submit'
         disabled={generating}
       >
-        {generating ? <span className='load_spinner w-4' /> : 'Дараах'}
+        {generating ? <span className='load_spinner w-4' /> : 'Үргэлжлүүлэх'}
       </button>
     </form>
   );

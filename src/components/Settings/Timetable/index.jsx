@@ -3,7 +3,7 @@ import TimetableTab from './TimetableTab';
 import Vacation from './Vacation';
 import EmployeeVacation from './EmployeeVacation';
 
-const Timetable = () => {
+const Timetable = ({ isCEO }) => {
   const TAB_DATAS = [
     {
       title: 'Цагийн хуваарь',
@@ -18,6 +18,10 @@ const Timetable = () => {
       content: <EmployeeVacation />,
     },
   ];
+
+  if (isCEO) {
+    TAB_DATAS.pop();
+  }
 
   return <Tabs tabs={TAB_DATAS} />;
 };

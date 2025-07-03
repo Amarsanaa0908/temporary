@@ -162,7 +162,7 @@ const ActionHighlight = ({ data, type, open, setIsLoading, setOpen }) => {
           name='category'
           control={control}
           defaultValue={watch('category')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={categories}
@@ -183,7 +183,7 @@ const ActionHighlight = ({ data, type, open, setIsLoading, setOpen }) => {
           name='subCategory'
           control={control}
           defaultValue={watch('subCategory')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={categories}
@@ -205,7 +205,7 @@ const ActionHighlight = ({ data, type, open, setIsLoading, setOpen }) => {
           name='startDate'
           control={control}
           defaultValue={watch('startDate')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
               minDate={new Date()}
@@ -225,7 +225,7 @@ const ActionHighlight = ({ data, type, open, setIsLoading, setOpen }) => {
           name='endDate'
           control={control}
           defaultValue={watch('endDate')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <DatePicker
               value={value ? new Date(value) : null}
               minDate={watch('startDate')}
@@ -245,7 +245,7 @@ const ActionHighlight = ({ data, type, open, setIsLoading, setOpen }) => {
           name='userId'
           control={control}
           defaultValue={watch('userId')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={users}

@@ -23,9 +23,11 @@ const Dashboard = ({ title }) => {
   const [openWelcome, setOpenWelcome] = useState(false);
 
   useEffect(() => {
-    callGet(`${apiList.branch}/list`).then((res) => {
-      res?.items && setBranches(res.items);
-    });
+    if (getUserRole() === USER_ROLES.company) {
+      callGet(`${apiList.branch}/list`).then((res) => {
+        res?.items && setBranches(res.items);
+      });
+    }
   }, []);
 
   useEffect(() => {

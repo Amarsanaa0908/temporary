@@ -164,7 +164,8 @@ const CUSTOM_STYLES = (multiple, widthFit, round, searchable, alert) => {
     menu: (base) => ({
       ...base,
       zIndex: 20,
-      width: 'max-content',
+      width: 'fit-content',
+      whiteSpace: 'nowrap',
       marginTop: 4,
       padding: 0,
     }),

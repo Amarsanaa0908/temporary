@@ -140,7 +140,7 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
           name='user'
           control={control}
           defaultValue={watch('user')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <span className='w-full'>
               <Select
                 options={userOptions}
@@ -181,7 +181,7 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
           name='is_time'
           control={control}
           defaultValue={watch('is_time')}
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { value, onChange } }) => (
             <div className='flex gap-4'>
               <RadioButton
                 id='yes'
@@ -215,7 +215,7 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
               name='start_date'
               control={control}
               defaultValue={watch('start_date')}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
                   minDate={new Date()}
@@ -235,7 +235,7 @@ const MassNotifSettings = ({ data, type, open, setIsLoading, setOpen }) => {
               name='end_date'
               control={control}
               defaultValue={watch('end_date')}
-              render={({ field: { onChange, value } }) => (
+              render={({ field: { value, onChange } }) => (
                 <DatePicker
                   value={value ? new Date(value) : null}
                   minDate={watch('start_date')}

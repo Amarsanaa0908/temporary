@@ -1,8 +1,33 @@
-import Link from 'next/link';
-import { Modal, Photo } from '@/ui';
-import { DownloadIcon } from '@/utils/icons';
+'use client';
 
-const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
+import { useEffect, useState } from 'react';
+import {
+  disableTipAddEmployee,
+  enableTipAddEmployee,
+  getTipAddEmployee,
+} from '@/lib/helper';
+import { DownloadIcon } from '@/utils/icons';
+import { Checkbox, Modal, Photo } from '@/ui';
+
+const AddTip = ({
+  step,
+  open,
+  shownAction,
+  setIsLoading,
+  setOpen,
+  setStep,
+  showActionHandler,
+}) => {
+  const [neverSee, setNeverSee] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      if (getTipAddEmployee() === 'YES') {
+        setNeverSee(true);
+      }
+    }
+  }, [open]);
+
   const onClose = () => {
     setOpen(false);
     setStep(0);
@@ -17,10 +42,24 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
   const nextOnClick = () => {
     if (step === 4) {
       onClose();
-      showAction();
+      showActionHandler();
     } else {
       setStep(parseInt(step) + 1);
     }
+  };
+
+  const neverSeeOnChange = (e) => {
+    const { checked } = e.target;
+
+    if (checked) {
+      enableTipAddEmployee();
+      setIsLoading(true);
+    } else {
+      disableTipAddEmployee();
+      setIsLoading(true);
+    }
+
+    setNeverSee(checked);
   };
 
   const renderStep = () => {
@@ -49,27 +88,29 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
               />
 
               <div className='flex flex-col gap-4'>
-                <Link
+                <a
                   href='https://play.google.com/store/apps/details?id=mn.timex.timex'
                   target='_blank'
+                  rel='noopener noreferrer'
                 >
                   <Photo
                     className='w-32 sm:w-36'
                     image='/images/store_apple.svg'
                     noIMG_URL
                   />
-                </Link>
+                </a>
 
-                <Link
+                <a
                   href='https://apps.apple.com/mn/app/timex-mn/id6470434425'
                   target='_blank'
+                  rel='noopener noreferrer'
                 >
                   <Photo
                     className='w-32 sm:w-36'
                     image='/images/store_google.svg'
                     noIMG_URL
                   />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -136,6 +177,15 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
         <div className='flex flex-col items-center gap-4'>
           {renderStep()}
 
+          {step === 4 && shownAction && (
+            <Checkbox
+              checked={neverSee}
+              onChange={neverSeeOnChange}
+            >
+              Дахиж харахгүй
+            </Checkbox>
+          )}
+
           <div className='w-full flex gap-3'>
             {step > 1 ? (
               <button
@@ -145,13 +195,14 @@ const AddTip = ({ step, open, shownAction, setStep, showAction, setOpen }) => {
                 Өмнөх
               </button>
             ) : (
-              <Link
+              <a
                 className='normal_btn w-full flex justify-center items-center gap-1 text-dark rounded-lg'
                 href='https://onelink.to/5ttqsq'
                 target='_blank'
+                rel='noopener noreferrer'
               >
                 <DownloadIcon /> Апп татах
-              </Link>
+              </a>
             )}
 
             {(step < 4 || shownAction) && (

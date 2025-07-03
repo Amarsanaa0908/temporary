@@ -14,16 +14,20 @@ const Popover = ({
   const [openMenu, setOpenMenu] = useState(false);
 
   const hangleClickOutside = useCallback((e) => {
-    if (popoverRef.current && popoverRef.current.contains(e.target)) {
-      setOpenMenu(true);
-    } else {
+    if (!popoverRef?.current?.contains(e.target)) {
       setOpenMenu(false);
     }
   }, []);
 
   useEffect(() => {
-    document.addEventListener('click', hangleClickOutside);
-  }, [hangleClickOutside]);
+    if (openMenu) {
+      document.addEventListener('click', hangleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('click', hangleClickOutside);
+    };
+  }, [openMenu, hangleClickOutside]);
 
   const getContentDirection = () => {
     switch (contentDirection) {
@@ -41,15 +45,17 @@ const Popover = ({
   };
 
   return (
-    <div
-      ref={popoverRef}
-      className='relative z-[11]'
-    >
-      <div className='cursor-pointer active:scale-75 active:duration-500'>
+    <div className='relative z-[11]'>
+      <button
+        className='text_btn click_effect'
+        type='button'
+        onClick={() => setOpenMenu(true)}
+      >
         {content}
-      </div>
+      </button>
 
       <div
+        ref={popoverRef}
         className={[
           'block absolute bg-white shadow-tooltip p-1',
           getContentDirection(),

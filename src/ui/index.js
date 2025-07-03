@@ -26,3 +26,4 @@ export { default as Calendar } from './TimexCalendar';
 
 export { default as Popover } from './Popover';
 export { default as Tooltip } from './Tooltip';
+export { default as DragAndDrop } from './DragAndDrop';

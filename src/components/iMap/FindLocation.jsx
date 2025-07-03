@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
-import Leaflet from 'leaflet';
+import maplibregl from 'maplibre-gl';
 import { Modal } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
 
@@ -9,79 +9,120 @@ let LOCATION;
 
 const FindLocation = () => {
   const mapContainerRef = useRef(null);
-  const mapRef = useRef(null); // Ref to store the map instance
-  const positionRef = useRef(null); // Ref to store the marker instance
+  const mapRef = useRef(null);
+  const markerRef = useRef(null);
 
   const findLocation = useCallback(({ ssid }) => {
-    if (mapRef.current) return; // Map is already initialized, do nothing
+    if (mapRef.current) return; // Аль хэдийн үүссэн бол зогсооно
 
-    const map = Leaflet.map(mapContainerRef.current, {
-      layers: [
-        Leaflet.tileLayer(
-          `https://cloudgis.mn/map/v1/tilemap/std/{z}/{x}/{y}?ssid=${ssid}`
-        ),
-      ],
-    }).locate({ setView: true });
+    const defaultCenter = [106.927267, 47.91303];
 
-    mapRef.current = map; // Store map instance in ref
-
-    map.on('locationfound', (e) => {
-      const { lat } = e.latlng;
-      const { lng } = e.latlng;
-
-      if (!positionRef.current) {
-        positionRef.current = Leaflet.marker([lat, lng]).addTo(map);
-      }
-
-      LOCATION = e.latlng;
-
-      Modal.warning({
-        width: 520,
-        content:
-          'Газрын зураг дээр таны одоогийн байршлыг харуулж байгаа бөгөөд ажлын газрын байршлаа зөв сонгож хадгална уу!',
-        yesText: 'Ойлголоо',
-        hideNoButton: true,
-        yesOnClick: Modal.hide,
-      });
+    const map = new maplibregl.Map({
+      container: mapContainerRef.current,
+      style: {
+        version: 8,
+        sources: {
+          'custom-raster': {
+            type: 'raster',
+            tiles: [
+              `https://cloudgis.mn/map/v1/tilemap/std/{z}/{x}/{y}?ssid=${ssid}`,
+            ],
+            tileSize: 256,
+            maxzoom: 19,
+            minzoom: 0,
+          },
+        },
+        layers: [
+          {
+            id: 'raster-layer',
+            type: 'raster',
+            source: 'custom-raster',
+          },
+        ],
+      },
+      center: defaultCenter,
+      zoom: 16.8,
+      maxZoom: 19,
+      attributionControl: false,
     });
 
-    map.on('locationerror', () => {
-      const defaultLatLng = [47.91303, 106.927267];
+    mapRef.current = map;
 
-      map.setView(defaultLatLng, 13);
+    // Map controller
+    // mapRef.current.addControl(new maplibregl.NavigationControl(), 'top-right');
 
-      Modal.warning({
-        title: null,
-        content: 'Таны одоогийн байршлыг авч чадсангүй.',
-        yesText: 'Ойлголоо',
-        widthFit: true,
-        hideNoButton: true,
-        yesOnClick: Modal.hide,
-      });
-    });
+    // Try geolocation
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+
+          map.setCenter([lng, lat]);
+          map.setZoom(16.8);
+
+          if (!markerRef.current) {
+            markerRef.current = new maplibregl.Marker()
+              .setLngLat([lng, lat])
+              .addTo(map);
+          }
+
+          LOCATION = { lat, lng };
+
+          Modal.warning({
+            width: 520,
+            content:
+              'Газрын зураг дээр таны одоогийн байршлыг харуулж байгаа бөгөөд ажлын газрын байршлаа зөв сонгож хадгална уу!',
+            yesText: 'Ойлголоо',
+            hideNoButton: true,
+            yesOnClick: Modal.hide,
+          });
+        },
+        () => {
+          map.setCenter(defaultCenter);
+          map.setZoom(16.8);
+
+          Modal.warning({
+            title: null,
+            content: 'Таны одоогийн байршлыг авч чадсангүй.',
+            yesText: 'Ойлголоо',
+            widthFit: true,
+            hideNoButton: true,
+            yesOnClick: Modal.hide,
+          });
+        }
+      );
+    }
 
     map.on('click', (e) => {
-      const { lat } = e.latlng;
-      const { lng } = e.latlng;
+      const { lng, lat } = e.lngLat;
 
-      if (!positionRef.current) {
-        positionRef.current = Leaflet.marker([lat, lng]).addTo(map);
+      if (!markerRef.current) {
+        markerRef.current = new maplibregl.Marker()
+          .setLngLat([lng, lat])
+          .addTo(map);
       } else {
-        positionRef.current.setLatLng([lat, lng]);
+        markerRef.current.setLngLat([lng, lat]);
       }
 
-      LOCATION = e.latlng;
+      LOCATION = { lat, lng };
     });
   }, []);
 
   useEffect(() => {
     callGet(apiList.imap).then((res) => {
       if (res?.data) {
-        const ssid = res.data;
-
-        findLocation({ ssid });
+        findLocation({ ssid: res.data });
       }
     });
+
+    return () => {
+      if (mapRef.current) {
+        mapRef.current.remove();
+        mapRef.current = null;
+        markerRef.current = null;
+      }
+    };
   }, [findLocation]);
 
   return (

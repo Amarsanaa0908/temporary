@@ -28,15 +28,7 @@ const schema = (id) =>
           .matches(onlyNumberRegex(8).regex, onlyNumberRegex(8).msg),
   });
 
-const Action = ({ data, type, open, setIsLoading, setOpen }) => {
-  const PERMISSIONS = [
-    {
-      code: 'timetablePermission',
-      label: 'Цагийн хуваарь',
-      value: data?.timetablePermission,
-    },
-  ];
-
+const Action = ({ data, type, isLoading, open, setIsLoading, setOpen }) => {
   const { fetchUserStatus } = useMainContext();
 
   const [phone, setPhone] = useState('');
@@ -44,7 +36,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
   const [changeCompany, setChangeCompany] = useState(false);
   const [companies, setCompanies] = useState([]);
   const [choseCompany, setChoseCompany] = useState('');
-  const [permissions, setPermissions] = useState(PERMISSIONS);
+  const [permissions, setPermissions] = useState([]);
   const [services, setServices] = useState([]);
   const [servicesObj, setServicesObj] = useState({});
 
@@ -70,6 +62,15 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
 
   useEffect(() => {
     if (open) {
+      const PERMISSIONS = [
+        {
+          code: 'timetable',
+          label: 'Цагийн хуваарь',
+          value: data?.timetablePermission,
+        },
+      ];
+
+      setPermissions(PERMISSIONS);
       setServicesObj(data.services);
 
       callGet(`${apiList.service}/list`).then((res) => {
@@ -78,7 +79,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
         }
       });
     }
-  }, [open, data]);
+  }, [isLoading, open, data]);
 
   useEffect(() => {
     if (changeCompany) {
@@ -126,7 +127,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
 
     setPhone('');
     setEmployees([]);
-    setPermissions(PERMISSIONS.map((item) => ({ ...item, value: false })));
+    setPermissions([]);
     setServices([]);
   };
 
@@ -191,7 +192,7 @@ const Action = ({ data, type, open, setIsLoading, setOpen }) => {
 
   return (
     <Modal
-      title={`Ажилтан ${type}`}
+      title={type === 'add' ? 'Ажилтан нэмэх' : 'Тохиргоо'}
       open={open}
       enableForm
       widthFit

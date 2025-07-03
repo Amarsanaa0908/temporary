@@ -1,16 +1,15 @@
 'use client';
 
-import FeaturesOfferedBusiness from '@/components/Home/FeaturesOfferedBusiness';
-import FeaturesOfferedUser from '@/components/Home/FeaturesOfferedUser';
-import { useBaseContext } from '@/context/BaseContext';
-import BaseLayout from '@/layouts/BaseLayout';
-import { createUUID } from '@/lib/helper';
-import { BackedIcon } from '@/ui';
-import { Picon1, Picon2, Picon3, Picon4 } from '@/utils/icons';
 import Image from 'next/image';
-import Link from 'next/link';
 import * as SwiperModules from 'swiper/modules';
 import * as ReactSwiper from 'swiper/react';
+import { createUUID } from '@/lib/helper';
+import { useBaseContext } from '@/context/BaseContext';
+import { BackedIcon } from '@/ui';
+import { Picon1, Picon2, Picon3, Picon4 } from '@/utils/icons';
+import BaseLayout from '@/layouts/BaseLayout';
+import FeaturesOfferedBusiness from '@/components/Home/FeaturesOfferedBusiness';
+import FeaturesOfferedUser from '@/components/Home/FeaturesOfferedUser';
 
 const SLIDE_IMGs = [
   '/logos/logo_1.jpg',
@@ -24,11 +23,13 @@ const SLIDE_IMGs = [
   '/logos/logo_9.jpg',
   '/logos/logo_10.jpg',
   '/logos/logo_11.jpg',
-  '/logos/logo_1.jpg',
-  '/logos/logo_2.jpg',
-  '/logos/logo_3.jpg',
-  '/logos/logo_4.jpg',
-  '/logos/logo_5.jpg',
+  '/logos/logo_12.jpg',
+  '/logos/logo_13.jpg',
+  '/logos/logo_14.jpg',
+  '/logos/logo_15.jpg',
+  '/logos/logo_16.jpg',
+  '/logos/logo_17.jpg',
+  '/logos/logo_18.jpg',
 ];
 
 export default function Home() {
@@ -36,7 +37,7 @@ export default function Home() {
 
   return (
     <BaseLayout>
-      <div className='background_img_2 md:h-home_top flex flex-col'>
+      <div className='background_img_2 lg:h-home_top flex flex-col'>
         <div className='h-full flex flex-col gap-8 lg:flex-row justify-between items-center px-12 xl:px-[200px]'>
           <div className='pt-8'>
             <h3 className='text-center md:text-start text-[42px] md:text-[54px]'>
@@ -49,7 +50,7 @@ export default function Home() {
                 : 'Бид танд захиалга, үйл ажиллагаагаа төлөвлөх хялбар шийдлийг санал болгож байна.'}
             </p>
 
-            <div className='flex flex-col gap-2 items-center md:items-start'>
+            <div className='flex flex-col gap-2 items-center lg:items-start'>
               <b>Апп татах</b>
 
               <div className='flex gap-2'>
@@ -63,9 +64,10 @@ export default function Home() {
                 />
 
                 <div className='flex flex-col justify-between'>
-                  <Link
+                  <a
                     href='https://play.google.com/store/apps/details?id=mn.timex.timex'
                     target='_blank'
+                    rel='noopener noreferrer'
                   >
                     <Image
                       className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px]  object-contain'
@@ -75,11 +77,12 @@ export default function Home() {
                       height={500}
                       priority
                     />
-                  </Link>
+                  </a>
 
-                  <Link
+                  <a
                     href='https://apps.apple.com/mn/app/timex-mn/id6470434425'
                     target='_blank'
+                    rel='noopener noreferrer'
                   >
                     <Image
                       className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px]  object-contain'
@@ -89,14 +92,14 @@ export default function Home() {
                       height={500}
                       priority
                     />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
           <Image
-            className='w-[780px] h-[300px] xl:h-[460px] object-contain pb-8'
+            className='w-[780px] h-[260px] lg:h-[320px] xl:h-[460px] object-contain'
             src={
               isUser
                 ? '/images/home_top_user.png'
@@ -110,7 +113,7 @@ export default function Home() {
         </div>
 
         <div
-          className='bg-white py-[10px] mb-8'
+          className='bg-white py-[10px] my-8'
           style={{
             width: 'calc(100vw - var(--scrollbar-width))',
             boxShadow:
@@ -147,6 +150,36 @@ export default function Home() {
         </div>
       </div>
 
+      <ul className='grid md:grid-cols-2 gap-20 background_img_2 p-10 lg:px-[120px] lg:py-20'>
+        <li className='w-full md:aspect-video'>
+          <center className='text-lg font-medium -mt-4 mb-4'>
+            Байгууллагад
+          </center>
+
+          <iframe
+            className='w-full h-full rounded-xl'
+            src='https://www.youtube.com/embed/6uN-FXHO9lQ?si=WMKzciczYKPK4A9A'
+            title='YouTube video player'
+            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+            referrerPolicy='strict-origin-when-cross-origin'
+            allowFullScreen
+          ></iframe>
+        </li>
+
+        <li className='w-full md:aspect-video'>
+          <center className='text-lg font-medium -mt-4 mb-4'>Хувь хүнд</center>
+
+          <iframe
+            className='w-full h-full rounded-xl'
+            src='https://www.youtube.com/embed/i2PmiYx3GWY?si=ynZthgmWo3gbU3U0'
+            title='YouTube video player'
+            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+            referrerPolicy='strict-origin-when-cross-origin'
+            allowFullScreen
+          ></iframe>
+        </li>
+      </ul>
+
       <div className='flex flex-col gap-24 background_img_1 px-10 lg:px-[120px] py-24'>
         <div>
           <b className='text-primary font-medium'>Онцлог</b>
@@ -161,7 +194,10 @@ export default function Home() {
 
           <ul className='grid md:grid-cols-2 xl:grid-cols-4 gap-[28px] mt-10'>
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
+              <BackedIcon
+                outsideColor='#f7f4ff'
+                insideColor='#f1ecff'
+              >
                 <Picon1 />
               </BackedIcon>
 
@@ -176,7 +212,10 @@ export default function Home() {
             </li>
 
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
+              <BackedIcon
+                outsideColor='#f7f4ff'
+                insideColor='#f1ecff'
+              >
                 <Picon2 />
               </BackedIcon>
 
@@ -190,7 +229,10 @@ export default function Home() {
               </p>
             </li>
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
+              <BackedIcon
+                outsideColor='#f7f4ff'
+                insideColor='#f1ecff'
+              >
                 <Picon3 />
               </BackedIcon>
 
@@ -203,7 +245,10 @@ export default function Home() {
               </p>
             </li>
             <li className='bg-white border shadow rounded-2xl p-6'>
-              <BackedIcon outsideColor='#f7f4ff' insideColor='#f1ecff'>
+              <BackedIcon
+                outsideColor='#f7f4ff'
+                insideColor='#f1ecff'
+              >
                 <Picon4 />
               </BackedIcon>
 

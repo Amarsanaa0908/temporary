@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { AiOutlineStop } from 'react-icons/ai';
 import { apiList, callDelete } from '@/axios/api';
 import { Modal, Table } from '@/ui';
-import { invitedC } from '@/lib/TableColumns/branch/invitedC';
+import { invitedC } from '@/lib/TableColumns/Branch/invitedC';
 
 const Invited = () => {
   const [isLoading, setIsLoading] = useState(false);

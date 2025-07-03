@@ -37,6 +37,8 @@ const TimexDatePicker = ({
   minDate = null,
   range = false,
   withTime = false,
+  onlyYearPicker = false,
+  onlyMonthPicker = false,
   shownCleaner = false,
   alert = false,
   rounded = false,
@@ -87,6 +89,14 @@ const TimexDatePicker = ({
   };
 
   const getFormat = () => {
+    if (onlyMonthPicker) {
+      return 'YYYY-MM';
+    }
+
+    if (onlyYearPicker) {
+      return 'YYYY';
+    }
+
     if (withTime) {
       return dateFormats.WITH_TIME;
     } else {
@@ -136,6 +146,7 @@ const TimexDatePicker = ({
 
   const cleanerHandler = () => {
     onChange();
+
     if (range) {
       setTempValue([]);
     } else {
@@ -196,11 +207,15 @@ const TimexDatePicker = ({
   return (
     <DatePicker
       ref={ref}
+      className={onlyMonthPicker ? 'rmdp_only_month' : ''}
       headerOrder={['LEFT_BUTTON', 'YEAR_MONTH', 'RIGHT_BUTTON']}
       highlightToday={false}
       onOpenPickNewDate={false}
       months={MONTHS}
       weekDays={WEEK_DAYS}
+      weekStartDayIndex={1}
+      onlyYearPicker={onlyYearPicker}
+      onlyMonthPicker={onlyMonthPicker}
       format={getFormat()}
       minDate={minDate && new Date(minDate).setHours(0, 0, 0, 0)}
       value={tempValue}
@@ -213,6 +228,11 @@ const TimexDatePicker = ({
       onChange={onChangeHandler}
       onOpen={() => setShouldCloseCalendar(false)}
       onClose={() => (withTime ? shouldCloseCalendar : true)}
+      mapDays={({ date }) => {
+        const isWeekend = [0, 6].includes(date.weekDay.index);
+
+        return isWeekend && { className: 'weekend-day' };
+      }}
       render={(renValue, openCalendar) => renderInput(renValue, openCalendar)}
       renderButton={(direction, handleClick) => (
         <button

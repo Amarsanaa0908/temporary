@@ -3,21 +3,12 @@ import { LoadBox } from '@/ui';
 import { BaseProvider } from '@/context/BaseContext';
 import { MainProvider } from '@/context/MainContext';
 import MiddlewareStatus from '@/lib/MiddlewareStatus';
+import AnalyticsProvider from './providers';
 
 import '../styles/main.css';
 
 const DOMAIN = process.env.NEXT_PUBLIC_DOMAIN;
-
-// export const metadata = {
-//   description: 'Timex | Цаг захиалгын платформ',
-//   title: {
-//     default: 'Timex',
-//     template: 'Timex | %s',
-//   },
-//   icons: {
-//     icon: '/favicon.ico',
-//   },
-// };
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata = {
   title: {
@@ -113,23 +104,43 @@ export default function RootLayout({ children }) {
           href='https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap'
           rel='stylesheet'
         />
+
+        {/* Google Analytics script */}
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        ></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}', {
+                page_path: window.location.pathname,
+              });
+            `,
+          }}
+        />
       </head>
 
       <body>
-        <BaseProvider>
-          <MainProvider>
-            <LoadBox />
-            <ToastContainer
-              style={{ zIndex: 'var(--notif-z-index)' }}
-              position='top-right'
-              autoClose={2000}
-              transition={Slide}
-              hideProgressBar
-            />
+        <AnalyticsProvider>
+          <BaseProvider>
+            <MainProvider>
+              <LoadBox />
+              <ToastContainer
+                style={{ zIndex: 'var(--notif-z-index)' }}
+                position='top-right'
+                autoClose={2000}
+                transition={Slide}
+                hideProgressBar
+              />
 
-            <MiddlewareStatus>{children}</MiddlewareStatus>
-          </MainProvider>
-        </BaseProvider>
+              <MiddlewareStatus>{children}</MiddlewareStatus>
+            </MainProvider>
+          </BaseProvider>
+        </AnalyticsProvider>
         <div id='timex_modal'></div>
       </body>
     </html>

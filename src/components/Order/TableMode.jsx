@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { LiaNotesMedicalSolid } from 'react-icons/lia';
 import { AiOutlineStop } from 'react-icons/ai';
 import moment from 'moment';
@@ -5,18 +8,16 @@ import { dateFormats } from '@/lib/constants';
 import { getOrderCalenderAPI } from '@/lib/helper';
 import { Table } from '@/ui';
 import { calendarC } from '@/lib/TableColumns/Order/calendarC';
+import { useOrderContext } from '@/context/OrderContext';
 
-const TableMode = ({
-  isLoading,
-  startDate,
-  filterEmployees,
-  filterService,
-  showMemoModal,
-  showActionDrawer,
-  setIsCanceling,
-}) => {
+const TableMode = ({ showMemoModal }) => {
+  const {
+    states: { isLoading, selectedMonth, filterEmployees, filterService },
+    handlers: { handleVisibleDetailDrawer, handleVisibleCancelDrawer },
+  } = useOrderContext();
+
   const getApiURL = () => {
-    const dateFormat = moment(startDate).format(dateFormats.WITHOUT_TIME);
+    const dateFormat = moment(selectedMonth).format(dateFormats.WITHOUT_TIME);
     const sinceMonth = `["sinceMonth","${dateFormat}"]`;
 
     const orderAPI = getOrderCalenderAPI({
@@ -32,14 +33,13 @@ const TableMode = ({
   const actionsHandler = (type, data) => {
     switch (type) {
       case 'MEMO':
-        showMemoModal(data.id);
+        showMemoModal(data.id, 'order');
         break;
       case 'EDIT':
-        showActionDrawer(data.id);
+        handleVisibleDetailDrawer(data.id);
         break;
       case 'CANCEL':
-        setIsCanceling(true);
-        showActionDrawer(data.id);
+        handleVisibleCancelDrawer(data.id);
         break;
       default:
         return null;

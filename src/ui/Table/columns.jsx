@@ -6,6 +6,7 @@ import { Tooltip } from '@/ui';
 import { dataType, dateFormats } from '@/lib/constants';
 import { createUUID, formatAmount, getIfEmpty } from '@/lib/helper';
 import { BinIcon, SettingsIcon } from '@/utils/icons';
+import { get } from 'react-hook-form';
 
 const getStatus = (value) => {
   let _status = value;
@@ -131,7 +132,7 @@ export const GetColumns = ({
           shownSort: true,
           cell: ({ getValue }) =>
             getValue() && (
-              <center>
+              <center className='text-nowrap'>
                 {moment(getValue()).format(dateFormats.WITHOUT_TIME) ===
                 '0001-01-01'
                   ? null
@@ -145,7 +146,7 @@ export const GetColumns = ({
           shownSort: true,
           cell: ({ getValue }) =>
             getValue() && (
-              <center>
+              <center className='text-nowrap'>
                 {moment(getValue()).format(dateFormats.WITHOUT_TIME) ===
                 '0001-01-01'
                   ? null
@@ -158,7 +159,9 @@ export const GetColumns = ({
           ...col,
           shownSort: true,
           cell: ({ getValue }) =>
-            getIfEmpty(getValue(), true) && formatAmount(getValue()).formatted,
+            getIfEmpty(getValue(), true) && (
+              <center>{formatAmount(getValue()).formatted}</center>
+            ),
         };
       } else if (String(col.accessorKey).includes('status')) {
         return {
@@ -178,12 +181,17 @@ export const GetColumns = ({
       {
         accessorKey: 'number',
         header: '№',
+        size: 48,
+        pinningSide: 'left',
         enableColumnFilter: false,
+        cell: ({ getValue }) => <center>{getValue()}</center>,
       },
       ..._columns,
       {
         accessorKey: 'action',
         header: actionHeader,
+        size: 100,
+        pinningSide: 'right',
         enableColumnFilter: false,
         cell: ({ row: { original: data } }) => {
           delete data?.number;

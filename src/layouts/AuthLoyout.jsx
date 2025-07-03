@@ -61,7 +61,7 @@ const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
         )}
       </div>
 
-      <div className='relative flex flex-col justify-center bg-white px-8 md:px-48 lg:px-8'>
+      <div className='relative flex flex-col justify-center bg-white px-4.5 md:px-48 lg:px-8'>
         <Link
           className='absolute top-8 lef-8'
           href='/'
@@ -74,7 +74,7 @@ const AuthLoyout = ({ children, title = '', banners, step, changeStep }) => {
         </Link>
 
         <h3 className='relative h-8 flex justify-center items-center text-center font-semibold mb-8'>
-          {step > 0 && step < 4 && (
+          {step > 1 && (
             <button
               className='normal_btn absolute left-0 grid place-content-center p-1'
               onClick={goBackHandler}

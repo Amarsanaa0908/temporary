@@ -257,13 +257,13 @@ const Features = ({ noTitle = false, noShadow = false }) => {
               <td />
 
               <td>
-                <center>Харах</center>
+                <center className='text-gray-700'>Харах</center>
               </td>
               <td>
-                <center>Харах</center>
+                <center className='text-gray-700'>Харах</center>
               </td>
               <td>
-                <center className='text-primary'>Татах</center>
+                <center className='font-medium'>Татах</center>
               </td>
             </tr>
 
@@ -273,10 +273,10 @@ const Features = ({ noTitle = false, noShadow = false }) => {
               <td />
 
               <td>
-                <center>Харах</center>
+                <center className='text-gray-700'>Харах</center>
               </td>
               <td>
-                <center className='text-primary'>Татах</center>
+                <center className='font-medium'>Татах</center>
               </td>
             </tr>
 
@@ -286,10 +286,10 @@ const Features = ({ noTitle = false, noShadow = false }) => {
               <td />
 
               <td>
-                <center>Харах</center>
+                <center className='text-gray-700'>Харах</center>
               </td>
               <td>
-                <center className='text-primary'>Татах</center>
+                <center className='font-medium'>Татах</center>
               </td>
             </tr>
 
@@ -300,7 +300,7 @@ const Features = ({ noTitle = false, noShadow = false }) => {
               <td className='' />
 
               <td>
-                <center className='text-primary'>Татах</center>
+                <center className='font-medium'>Татах</center>
               </td>
             </tr>
           </tbody>

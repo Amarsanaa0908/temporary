@@ -18,9 +18,13 @@ export { default as UsersIcon } from './Users';
 export { default as LogoutIcon } from './Logout';
 export { default as SettingsIcon } from './Settings';
 export { default as CalendarIcon } from './Calendar';
+export { default as TimeIcon } from './Time';
 export { default as TimeSettingsIcon } from './TimeSettings';
 export { default as SearchingIcon } from './Searching';
 export { default as PencilIcon } from './Pencil';
+export { default as PencilEditIcon } from './PencilEdit';
+export { default as WorkBagIcon } from './WorkBag';
+
 export { default as DollIcon } from './Doll';
 export { default as BinIcon } from './Bin';
 export { default as CleanIcon } from './Clean';
@@ -47,6 +51,11 @@ export { default as InfoCircleIcon } from './InfoCircle';
 export { default as CopyIcon } from './Copy';
 export { default as DownloadIcon } from './Download';
 export { default as QrCodeIcon } from './QrCode';
+export { default as DarkFacebookIcon } from './DarkFacebook';
+export { default as DarkInstagramIcon } from './DarkInstagram';
+export { default as DarkTwitterIcon } from './DarkTwitter';
+export { default as DarkLinkedinIcon } from './DarkLinkedin';
+export { default as BranchIcon } from './Branch';
 
 export { default as PersonIcon } from './Person';
 export { default as InfinityIcon } from './Infinity';

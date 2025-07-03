@@ -3,21 +3,39 @@
 import { useState } from 'react';
 import { ChevronArrow } from '@/utils/icons';
 
-const Collapse = ({ children, title, opened = false }) => {
+const Collapse = ({
+  children,
+  title,
+  disabled = false,
+  opened = false,
+  /* ===== Гадны функц хэрэглэвэл ===== */
+  customOpened = false,
+  onChange,
+}) => {
   const [isOpen, setIsOpen] = useState(opened);
+
+  const openOnChange = () => {
+    if (onChange) {
+      onChange();
+    } else {
+      setIsOpen((prev) => !prev);
+    }
+  };
 
   return (
     <div>
       <button
         className='text_btn group w-full justify-between py-1'
-        onClick={() => setIsOpen((prev) => !prev)}
+        type='button'
+        disabled={disabled}
+        onClick={openOnChange}
       >
         {title}
 
         <span
           className={[
             'transition-transform duration-300',
-            isOpen ? 'rotate-180' : 'rotate-0',
+            customOpened || isOpen ? 'rotate-180' : 'rotate-0',
           ].join(' ')}
         >
           <ChevronArrow
@@ -27,17 +45,7 @@ const Collapse = ({ children, title, opened = false }) => {
         </span>
       </button>
 
-      {/* <div
-        ref={contentRef}
-        className='overflow-hidden transition-all duration-300 ease-in-out'
-        style={{
-          maxHeight: isOpen ? contentRef.current.scrollHeight : 0,
-        }}
-      >
-        {children}
-      </div> */}
-
-      {isOpen && <div className='mt-1 pb-2'> {children}</div>}
+      {(customOpened || isOpen) && <div className='mt-1 pb-2'> {children}</div>}
     </div>
   );
 };

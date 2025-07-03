@@ -49,26 +49,26 @@ export const employeeC = (setIsLoading) => {
       enableColumnFilter: false,
       shownSort: false,
       cell: ({ getValue }) => {
-        const _services = getValue();
+        const services = getValue();
 
         return (
           <ul className='flex gap-1 text-sm'>
             <li className='bg-primary/20 text-primary px-[6px] rounded-full'>
-              {_services[0]?.name}
+              {services[0]?.name}
             </li>
 
-            {_services[1]?.name && (
+            {services[1]?.name && (
               <li className='bg-primary/20 text-primary px-[6px] rounded-full'>
-                {_services[1].name}
+                {services[1].name}
               </li>
             )}
 
-            {_services?.length > 2 && (
+            {services?.length > 2 && (
               <Tooltip
                 placement='top'
                 content={
                   <ul className='flex flex-col items-center gap-2 text-sm'>
-                    {_services.slice(2).map((service) => (
+                    {services.slice(2).map((service) => (
                       <li
                         key={service.id}
                         className='bg-primary/20 text-primary px-[6px] rounded-full'

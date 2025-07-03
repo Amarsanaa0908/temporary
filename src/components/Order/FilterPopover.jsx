@@ -2,31 +2,32 @@ import { useEffect, useState } from 'react';
 import { TbFilterSearch } from 'react-icons/tb';
 import { Checkbox, Collapse, Photo, Popover } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
+import { useOrderContext } from '@/context/OrderContext';
 
-const FilterPopover = ({
-  filterService,
-  hideService,
-  setFilterEmployees,
-  setFilterService,
-  setIsLoading,
-}) => {
+const FilterPopover = ({ hideService }) => {
+  const {
+    states: { isCEO, filterService },
+    setters: { setIsLoading, setFilterEmployees, setFilterService },
+  } = useOrderContext();
+
   const [employees, setEmployees] = useState([]);
   const [services, setServices] = useState([]);
 
   useEffect(() => {
-    callGet(
-      `${apiList.employee}/list?sort=nickname&filters=[["active","true"]]`
-    ).then((res) => {
-      if (res?.items?.length > 0) {
-        const { items } = res;
-        const _data = items.map((item) => ({ ...item, checked: true }));
+    isCEO ||
+      callGet(
+        `${apiList.employee}/list?sort=nickname&filters=[["active","true"]]`
+      ).then((res) => {
+        if (res?.items?.length > 0) {
+          const { items } = res;
+          const _data = items.map((item) => ({ ...item, checked: true }));
 
-        setEmployees(_data);
-        setFilterEmployees(items.map((item) => item.id));
-      }
-    });
+          setEmployees(_data);
+          setFilterEmployees(items.map((item) => item.id));
+        }
+      });
 
-    if (!hideService) {
+    if (isCEO || !hideService) {
       callGet(
         `${apiList.service}/list?sort=name&filters=[["isActive","true"]]`
       ).then((res) => {
@@ -82,35 +83,37 @@ const FilterPopover = ({
       }
     >
       <div className='min-w-48 h-full flex flex-col gap-3 px-3 py-1'>
-        <Collapse
-          title='Ажилчид'
-          opened
-        >
-          <div className='flex flex-col gap-3'>
-            {employees?.length > 0 &&
-              employees.map((employee) => (
-                <Checkbox
-                  key={employee.id}
-                  value={employee.id}
-                  name={employee.id}
-                  checked={employee.checked}
-                  onChange={employeesOnChange}
-                >
-                  <div className='flex items-center gap-2 ml-1'>
-                    <Photo
-                      className='w-8 h-8'
-                      image={employee?.profileImg}
-                      avatar
-                    />
+        {isCEO || (
+          <Collapse
+            title='Ажилчид'
+            opened
+          >
+            <div className='flex flex-col gap-3'>
+              {employees?.length > 0 &&
+                employees.map((employee) => (
+                  <Checkbox
+                    key={employee.id}
+                    value={employee.id}
+                    name={employee.id}
+                    checked={employee.checked}
+                    onChange={employeesOnChange}
+                  >
+                    <div className='flex items-center gap-2 ml-1'>
+                      <Photo
+                        className='w-8 h-8'
+                        image={employee?.profileImg}
+                        avatar
+                      />
 
-                    {employee?.nickname}
-                  </div>
-                </Checkbox>
-              ))}
-          </div>
-        </Collapse>
+                      {employee?.nickname}
+                    </div>
+                  </Checkbox>
+                ))}
+            </div>
+          </Collapse>
+        )}
 
-        {hideService || (
+        {(hideService && !isCEO) || (
           <Collapse
             title='Үйлчилгээ'
             opened

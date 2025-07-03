@@ -2,7 +2,8 @@
 @tailwind utilities;
 @tailwind base;
 
-@import 'leaflet/dist/leaflet.css';
+/* @import 'leaflet/dist/leaflet.css'; */
+@import 'maplibre-gl/dist/maplibre-gl.css';
 @import 'react-toastify/dist/ReactToastify.css';
 @import 'swiper/css';
 @import 'swiper/css/autoplay';
@@ -72,7 +73,7 @@ body *:disabled::placeholder {
 }
 
 @layer utilities {
-  .my_effect {
+  .linear_effect {
     @apply transition-all duration-500 ease-linear;
   }
 
@@ -201,7 +202,7 @@ body *:disabled::placeholder {
   }
 
   select:hover {
-    border: 1px solid var(--primary-color);
+    border: 2px solid var(--primary-color);
   }
 
   textarea {

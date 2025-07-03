@@ -5,14 +5,14 @@ import { createUUID } from '@/lib/helper';
 import { CheckedOutline, ChevronArrow } from '@/utils/icons';
 import MobileMode from './MobileMode';
 
-const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
+const Steps = ({ steps, current, enableStep, normal = false, setCurrent }) => {
   const LAST_IDX = steps?.length && steps.length - 1;
 
   const [openDrawer, setOpenDrawer] = useState(false);
 
-  const enabledStepChecker = (index) => {
-    if (Number.isInteger(opened)) {
-      return index > opened;
+  const checkEnabledStep = (index) => {
+    if (Number.isInteger(enableStep)) {
+      return index > enableStep;
     } else {
       return index > current;
     }
@@ -28,7 +28,7 @@ const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
     }
 
     return steps[index].icon(
-      enabledStepChecker(index) ? 'silver' : 'var(--dark-color)'
+      checkEnabledStep(index) ? 'silver' : 'var(--dark-color)'
     );
   };
 
@@ -36,7 +36,7 @@ const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
     if (move === 'next') {
       setCurrent((prev) => prev + 1);
     } else {
-      setCurrent((prev) => prev - 1);
+      setCurrent((prev) => (prev < 0 ? 0 : prev - 1));
     }
   };
 
@@ -50,15 +50,15 @@ const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
       <button
         key={createUUID()}
         className={[
-          'normal_btn h-fit flex gap-1 text-sm font-medium rounded-full py-1',
+          'normal_btn h-fit flex gap-1 text-sm rounded-full py-1',
           item.isDone ? 'text-dark' : '',
           idx === current
-            ? `text-primary outline outline-primary ${
+            ? `text-primary font-[450] outline outline-primary ${
                 normal ? 'bg-primary/10' : 'bg-primary/5'
               }`
-            : '',
+            : 'font-medium',
         ].join(' ')}
-        disabled={enabledStepChecker(idx)}
+        disabled={checkEnabledStep(idx)}
         onClick={() => titleOnClick(idx)}
       >
         {generateIcon(idx)}
@@ -86,11 +86,9 @@ const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
           tabOnChange={tabOnChange}
           setOpenDrawer={setOpenDrawer}
         />
-
         <div className='hidden md:flex justify-center items-center flex-wrap gap-3'>
           {renderTitles()}
         </div>
-
         <div className={normal ? '' : 'bg-white rounded-3xl shadow p-4.5'}>
           {steps[current].content}
 
@@ -107,7 +105,7 @@ const Steps = ({ steps, current, opened, normal = false, setCurrent }) => {
             {current === LAST_IDX || (
               <button
                 className='first_btn rounded-full'
-                disabled={current + 1 > opened}
+                disabled={current + 1 > enableStep}
                 onClick={() => tabOnChange('next')}
               >
                 Дараах

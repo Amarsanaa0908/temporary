@@ -63,7 +63,7 @@ const Component = ({ children }) => {
 
         <div
           className={[
-            'my_effect sm:absolute sm:h-screen overflow-auto p-5',
+            'linear_effect sm:absolute sm:h-screen overflow-auto p-5',
             smallMenu
               ? 'left-small_menu sm:w-adn_small_content pl-8'
               : 'left-menu sm:w-adn_content',

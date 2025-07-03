@@ -3,22 +3,22 @@ import moment from 'moment';
 import { weekToMGL } from '@/lib/helper';
 import { Photo, Table } from '@/ui';
 import { apiList, callGet } from '@/axios/api';
+import { useOrderContext } from '@/context/OrderContext';
 
-const OrdersByMonth = ({
-  isLoading,
-  selectMonth,
-  timeFilter,
-  filterEmployees,
-}) => {
+const OrdersByMonth = () => {
+  const {
+    states: { isLoading, selectedMonth, timeFilter, filterEmployees },
+  } = useOrderContext();
+
   const [dataByMonth, setDataByMonth] = useState([]);
 
   useEffect(() => {
     if (timeFilter === '1month') {
-      const _selectMonth = moment(selectMonth).format('YYYY-MM');
+      const _selectedMonth = moment(selectedMonth).format('YYYY-MM');
 
       let mainAPI = `${apiList.order}/by/day`;
 
-      const filterMonthAPI = `["month","${_selectMonth}"]`;
+      const filterMonthAPI = `["month","${_selectedMonth}"]`;
       const filterEmpAPI =
         filterEmployees?.length > 0
           ? `,["employeeId","IN",[${filterEmployees.map(
@@ -38,18 +38,18 @@ const OrdersByMonth = ({
         }
       });
     }
-  }, [selectMonth, timeFilter, filterEmployees]);
+  }, [selectedMonth, timeFilter, filterEmployees]);
 
   // Generate an array of days in the current month
   const daysArray = useMemo(() => {
-    const year = moment(selectMonth).year();
-    const month = moment(selectMonth).month();
-    const daysInMonth = moment(selectMonth).daysInMonth();
+    const year = moment(selectedMonth).year();
+    const month = moment(selectedMonth).month();
+    const daysInMonth = moment(selectedMonth).daysInMonth();
 
     return Array.from({ length: daysInMonth }, (_, i) =>
       moment({ year, month, day: i + 1 }).format('YYYY-MM-DD')
     );
-  }, [selectMonth]);
+  }, [selectedMonth]);
 
   // Group data by nickname and day (memoize it to avoid unnecessary recalculations)
   const groupedData = useMemo(() => {

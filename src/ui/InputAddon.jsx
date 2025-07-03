@@ -43,6 +43,7 @@ const InputAddon = ({
         ].join(' ')}
         placeholder={placeholder}
         type={type}
+        disabled={disabled}
         value={value}
       />
 

@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { createUUID } from '@/lib/helper';
 import { Modal, PhotoUploader } from '@/ui';
 import { apiList, callPost } from '@/axios/api';
 
-const EditWeb = ({ code, banner, open, setIsLoading, setOpen }) => {
+const EditWeb = ({ code, banner, open, isLoading, setIsLoading, setOpen }) => {
   const [uploadFile, setUploadFile] = useState();
 
   const onClose = () => {
@@ -14,12 +13,10 @@ const EditWeb = ({ code, banner, open, setIsLoading, setOpen }) => {
   const saveHandler = () => {
     setIsLoading(true);
 
-    let _banner;
+    let _banner = banner;
 
     if (uploadFile) {
       _banner = uploadFile;
-    } else {
-      _banner = banner;
     }
 
     const formData = new FormData();
@@ -29,18 +26,18 @@ const EditWeb = ({ code, banner, open, setIsLoading, setOpen }) => {
 
     callPost(`${apiList.admin}/banner/login`, formData).then((res) => {
       if (res?.status) {
-        setIsLoading(false);
+        onClose();
       }
 
-      onClose();
+      setIsLoading(false);
     });
   };
 
   return (
     <Modal
-      key={createUUID()}
       title='Баннер солих'
       open={open}
+      isLoading={isLoading}
       onClose={onClose}
       onOK={saveHandler}
     >

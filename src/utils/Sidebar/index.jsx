@@ -24,7 +24,7 @@ const ICON_MIN_WIDTH = 'min-w-[48px]';
 const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   const pathname = usePathname();
 
-  const { userInfo, userStatus } = useMainContext();
+  const { userInfo, userStatus, verified } = useMainContext();
 
   const [menu, setMenu] = useState([]);
 
@@ -113,63 +113,54 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
   };
 
   const renderUserLevel = (size = 32) => {
-    const level = '1';
+    let level;
 
-    switch (level) {
-      case '1':
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_1 size={size} />
+    if (userStatus !== USER_STATUS.normal) {
+      level = '2';
+    } else if (userStatus === USER_STATUS.normal && verified !== 'APPROVED') {
+      level = '3';
+    } else if (userStatus === USER_STATUS.normal && verified === 'APPROVED') {
+      level = 'ok';
+    }
 
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              1
-            </b>
+    if (level === 'ok') {
+      return (
+        <div className='relative w-fit h-fit'>
+          <div className='relative z-[2]'>
+            <VerifyFill size={size >= 32 ? 28 : size} />
           </div>
-        );
+          <span className='absolute z-[1] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-white' />
+        </div>
+      );
+    } else {
+      return (
+        <div
+          className={[
+            'relative rounded-full',
+            size < 32 ? 'bg-slate-300' : 'drop-shadow shadow',
+          ].join(' ')}
+        >
+          {(() => {
+            switch (level) {
+              case '2':
+                return <UserLevel_2 size={size} />;
+              case '3':
+                return <UserLevel_3 size={size} />;
+              default:
+                return <UserLevel_1 size={size} />;
+            }
+          })()}
 
-      case '2':
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_2 size={size} />
-
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              2
-            </b>
-          </div>
-        );
-
-      case '3':
-        return (
-          <div className='relative w-fit h-fit'>
-            <UserLevel_3 size={size} />
-
-            <b
-              className={[
-                'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
-                size < 32 ? 'text-xs' : '',
-              ].join(' ')}
-            >
-              3
-            </b>
-          </div>
-        );
-
-      case 'ok':
-        return (
-          <div className=' w-fit h-fit'>
-            <VerifyFill size={size >= 32 ? 24 : size} />
-          </div>
-        );
+          <b
+            className={[
+              'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-dark',
+              size < 32 ? 'text-xs' : '',
+            ].join(' ')}
+          >
+            {level}
+          </b>
+        </div>
+      );
     }
   };
 
@@ -188,25 +179,25 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
       <aside
         className={[
-          'my_effect hidden sm:block fixed top-0 z-20 h-screen py-5 pl-5',
+          'linear_effect hidden sm:block fixed top-0 z-20 h-screen py-5 pl-5',
           smallMenu ? 'w-small_menu' : 'w-menu',
         ].join(' ')}
       >
         <nav className='relative h-full rounded-3xl shadow-[0_0_24px_0_#0E0E0E1F]'>
-          <div className='my_effect h-[50px] flex justify-between px-4 pt-3'>
+          <div className='linear_effect h-[50px] flex justify-between px-4 pt-3'>
             <Link
               className='flex items-center text-nowrap overflow-hidden hover:text-dark'
               href='/'
             >
               <span
                 className={[
-                  'my_effect flex justify-center mr-2',
+                  'linear_effect flex justify-center mr-2',
                   smallMenu ? ICON_MIN_WIDTH : '',
                 ].join(' ')}
               >
                 <Photo
                   className='w-8 h-8'
-                  image='/images/logo.svg'
+                  image='/images/logo.png'
                   noIMG_URL
                 />
               </span>
@@ -276,7 +267,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'group/menu my_effect w-full overflow-auto bg-white py-2 mt-1',
+              'group/menu linear_effect w-full overflow-auto bg-white py-2 mt-1',
               smallMenu
                 ? 'hover:w-[280px] rounded-r-2xl hover:shadow-[0_0_24px_0_#0E0E0E1F]'
                 : '',
@@ -293,7 +284,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
           <div
             className={[
-              'group/footer my_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
+              'group/footer linear_effect absolute bottom-0 w-full flex flex-col justify-center bg-white rounded-b-3xl',
               showPackageChecker() ? 'h-[160px]' : 'h-[120px]',
               smallMenu
                 ? 'px-4 hover:w-[280px] hover:shadow-[0_0_24px_0_#0E0E0E1F] hover:rounded-tr-2xl'
@@ -314,7 +305,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
               >
                 <span
                   className={[
-                    'my_effect flex justify-center',
+                    'linear_effect flex justify-center',
                     ICON_MIN_WIDTH,
                     smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                   ].join(' ')}
@@ -327,7 +318,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                   />
                 </span>
 
-                <span className='font-light'>Багцын мэдээлэл</span>
+                <span className='font-light'>Миний багц</span>
               </Link>
             )}
 
@@ -337,7 +328,7 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
             >
               <span
                 className={[
-                  'my_effect flex justify-center',
+                  'linear_effect flex justify-center',
                   ICON_MIN_WIDTH,
                   smallMenu ? 'mr-4 group-hover/footer:mr-0' : '',
                 ].join(' ')}
@@ -352,12 +343,12 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
 
             <Link
               className='flex justify-between items-center text-nowrap overflow-hidden mt-1'
-              href='/profile'
+              href='/my-info'
             >
               <div className='flex items-center gap-2 text-sm rounded-lg hover:bg-white'>
                 <span
                   className={[
-                    'my_effect flex justify-center hover:opacity-65',
+                    'linear_effect flex justify-center hover:opacity-65',
                     smallMenu ? 'mr-4 group-hover/footer:mr-2' : '',
                   ].join(' ')}
                 >
@@ -369,8 +360,8 @@ const Sidebar = ({ smallMenu, smallMenuHandler }) => {
                     />
 
                     {smallMenu && (
-                      <div className='absolute -bottom-1 -right-1 bg-gray-400 rounded-full'>
-                        {renderUserLevel(18)}
+                      <div className='absolute -bottom-1 -right-1'>
+                        {renderUserLevel(20)}
                       </div>
                     )}
                   </div>

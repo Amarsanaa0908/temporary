@@ -1,23 +1,58 @@
+import moment from 'moment';
 import { apiList, callGet } from '@/axios/api';
 import { filterActions } from './constants';
 import { getToken } from './auth';
 import { Notification } from '@/ui';
 
 const SMALL_MENU_KEY = 'SMALL_MENU';
+const TIP_EMPLOYEE_KEY = 'SEE_TIP_ADD_EMPLOYEE';
 
-export const unauthPages = [
+export const UNAUTH_PAGES = [
   '/',
+  '/guest',
+  '/guest/employees',
+  '/guest/services',
+  '/guest/time',
+  '/guest/confirm',
+  '/thanks',
   '/login',
   '/register',
   '/reset-password',
+  '/profile',
   '/dan',
   '/welcome-free',
   '/welcome-free/info',
-  '/about',
+  '/introduction',
   '/terms',
   '/privacy',
   '/TATAX',
+  '/zzz',
 ];
+
+export const checkAuthPage = () => {
+  // const unauth_pages = ['/garnet', '/guest/*'];
+  // const pathname = '/guest/asd';
+
+  // const isUnauthPage = (pathname) => {
+  //   return unauth_pages.some((route) => {
+  //     if (route.endsWith('/*')) {
+  //       const baseRoute = route.replace('/*', '');
+  //       return pathname === baseRoute || pathname.startsWith(baseRoute + '/');
+  //     }
+
+  //     return pathname === route;
+  //   });
+  // };
+  // console.log(isUnauthPage('/guest'));
+
+  const pathname = window.location.pathname;
+
+  if (getToken() || UNAUTH_PAGES.includes(pathname)) {
+    return true;
+  } else {
+    return false;
+  }
+};
 
 export const createUUID = () => {
   return 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
@@ -26,23 +61,37 @@ export const createUUID = () => {
 
     return res.toString(16);
   });
-
-  // return crypto.randomUUID();
 };
 
-export const checkAuthPage = () => {
-  const pathname = window.location.pathname;
+export const phoneOnChange = (e, onChange) => {
+  let newValue = e.target.value;
 
-  if (getToken() || unauthPages.includes(pathname)) {
-    return true;
+  newValue = newValue.replace(/\D/g, '');
+
+  if (String(newValue).length <= 8 && onChange) {
+    e.target.value = newValue;
+
+    onChange(e);
+    return;
   } else {
-    return false;
+    e.target.value = String(newValue).slice(0, 8);
+
+    return e;
   }
 };
 
-export const copyClipboard = (value) => {
-  navigator.clipboard.writeText(value);
-  Notification.success({ title: 'Амжилттай хуулагдлаа' });
+export const copyClipboard = async (value, errorMsg = '') => {
+  if (value) {
+    try {
+      await navigator.clipboard.writeText(value);
+
+      Notification.success({ title: 'Амжилттай хуулагдлаа' });
+    } catch (err) {
+      Notification.error({ title: 'Хуулахад алдаа гарлаа' });
+    }
+  } else {
+    errorMsg && Notification.error({ title: errorMsg });
+  }
 };
 
 export const getIfEmpty = (value, enableNull = false) => {
@@ -54,6 +103,18 @@ export const getIfEmpty = (value, enableNull = false) => {
     }
   } else {
     return value;
+  }
+};
+
+export const formatMinutesToTime = (minutes) => {
+  if (minutes) {
+    const hrs = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    const hourStr = hrs > 0 ? `${hrs} цаг` : '';
+    const minStr = mins > 0 ? `${mins} мин` : '';
+
+    return [hourStr, minStr].filter(Boolean).join(' ');
   }
 };
 
@@ -87,6 +148,18 @@ export const enableSmallMenu = () => {
 
 export const disableSmallMenu = () => {
   localStorage.removeItem(SMALL_MENU_KEY);
+};
+
+export const getTipAddEmployee = () => {
+  return localStorage.getItem(TIP_EMPLOYEE_KEY);
+};
+
+export const enableTipAddEmployee = () => {
+  localStorage.setItem(TIP_EMPLOYEE_KEY, 'YES');
+};
+
+export const disableTipAddEmployee = () => {
+  localStorage.removeItem(TIP_EMPLOYEE_KEY);
 };
 
 export const fetchMenu = async (setMenu) => {
@@ -190,24 +263,55 @@ export const getParamsTable = ({
 
 /* ============ CALENDAR API ============================================================ */
 export const weekToMGL = ({ day, isShort = false }) => {
-  switch (day) {
-    case 'Monday':
+  switch (String(day).toLowerCase()) {
+    case 'monday':
       return isShort ? 'Да' : 'Даваа';
-    case 'Tuesday':
+    case 'tuesday':
       return isShort ? 'Мя' : 'Мягмар';
-    case 'Wednesday':
+    case 'wednesday':
       return isShort ? 'Лх' : 'Лхагва';
-    case 'Thursday':
+    case 'thursday':
       return isShort ? 'Пү' : 'Пүрэв';
-    case 'Friday':
+    case 'friday':
       return isShort ? 'Ба' : 'Баасан';
-    case 'Saturday':
+    case 'saturday':
       return isShort ? 'Бя' : 'Бямба';
-    case 'Sunday':
+    case 'sunday':
       return isShort ? 'Ня' : 'Ням';
     default:
       return '';
   }
+};
+
+export const generatePlanbyWeeks = (date) => {
+  const _date = moment(date);
+  const daysInMonth = moment(date).daysInMonth();
+
+  const weeks = {};
+  const intervals = {};
+
+  let weekIndex = 1;
+
+  /* daysInMonth хүртэл явж, 7 хоногийн дараалал бүрдүүлнэ */
+  for (let day = 0; day < daysInMonth; day += 7) {
+    const weekDays = []; // 7 хоногийн өдөр (дугаар) хадгалах массив
+
+    /* 7 хоногт байх өдөр бүрийг нэмж, "day + i" нь тухайн 7 хоногийн өдөр */
+    for (let i = 0; i < 7 && day + i < daysInMonth; i++) {
+      weekDays.push(String(day + i + 1).padStart(2, '0')); // хоногийн дугаар
+    }
+
+    const weekStart = _date.clone().set({ date: 1 }).add(day, 'days');
+    const weekEnd = weekStart.clone().add(weekDays.length - 1, 'days');
+
+    weeks[weekIndex] = weekDays;
+    intervals[weekIndex] =
+      weekStart.format('MM/DD') + ' ~ ' + weekEnd.format('MM/DD');
+
+    weekIndex++;
+  }
+
+  return { weeks, intervals };
 };
 
 const getCalendarNormalAPI = (mainAPI, defaultFilter, onTable) => {

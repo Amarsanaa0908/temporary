@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { AiOutlineEye } from 'react-icons/ai';
-import { FiPlusCircle } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
+import { PiIdentificationCardLight } from 'react-icons/pi';
 import { Modal, Table } from '@/ui';
+import { getTipAddEmployee } from '@/lib/helper';
 import { employeeC } from '@/lib/TableColumns/Admin/User/employeeC';
 import { apiList, callDelete } from '@/axios/api';
 import Info from '@/components/Modals/Settings/EmployeeList/Info';
@@ -16,9 +16,20 @@ const List = () => {
   const [openInfo, setOpenInfo] = useState(false);
   const [actionType, setActionType] = useState('');
   const [shownAction, setShownAction] = useState(false);
+  const [neverTip, setNeverTip] = useState(false);
   const [tipStep, setTipStep] = useState(0);
   const [openTip, setOpenTip] = useState(false);
   const [openAction, setOpenAction] = useState(false);
+
+  useEffect(() => {
+    if (getTipAddEmployee() === 'YES') {
+      setNeverTip(true);
+      setIsLoading(false);
+    } else {
+      setNeverTip(false);
+      setIsLoading(false);
+    }
+  }, [isLoading]);
 
   const showTip = (action) => {
     setShownAction(action);
@@ -29,9 +40,13 @@ const List = () => {
 
   const createHandler = () => {
     setData('');
-    setActionType('нэмэх');
+    setActionType('add');
 
-    showTip(true);
+    if (neverTip) {
+      setOpenAction(true);
+    } else {
+      showTip(true);
+    }
   };
 
   const actionsHandler = (key, data) => {
@@ -51,7 +66,7 @@ const List = () => {
         const DATA = { ...data, services };
         setData(DATA);
 
-        setActionType('засах');
+        setActionType('settings');
         setOpenAction(true);
         break;
 
@@ -81,14 +96,16 @@ const List = () => {
         step={tipStep}
         open={openTip}
         shownAction={shownAction}
+        setIsLoading={setIsLoading}
         setOpen={setOpenTip}
         setStep={setTipStep}
-        showAction={() => setOpenAction(true)}
+        showActionHandler={() => setOpenAction(true)}
       />
 
       <Action
         data={data}
         type={actionType}
+        isLoading={isLoading}
         open={openAction}
         setIsLoading={setIsLoading}
         setOpen={setOpenAction}
@@ -100,32 +117,29 @@ const List = () => {
         setOpen={setOpenInfo}
       />
 
-      <span className='flex gap-3'>
-        <button
-          className='gap-1'
-          onClick={createHandler}
-        >
-          <FiPlusCircle size={16} /> Нэмэх
-        </button>
-
-        <button
-          className='normal_btn'
-          onClick={() => showTip(false)}
-        >
-          Заавар
-        </button>
-      </span>
-
       <Table
         api='/employee/list'
         columns={employeeC(setIsLoading)}
         loading={isLoading}
         actions={[
-          { key: 'INFO', icon: <AiOutlineEye />, label: 'Ажилтны мэдээлэл' },
-          { key: 'EDIT' },
+          {
+            key: 'INFO',
+            icon: (
+              <PiIdentificationCardLight
+                className='-m-[2px]'
+                size={22}
+              />
+            ),
+            label: 'Мэдээлэл харах',
+          },
+          { key: 'EDIT', label: 'Тохиргоо' },
           { key: 'DELETE' },
         ]}
         actionsHandler={actionsHandler}
+        createHandler={createHandler}
+        otherButtons={[
+          { text: 'Заавар', outline: true, onClick: () => showTip(false) },
+        ]}
       />
     </>
   );

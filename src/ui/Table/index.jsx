@@ -14,7 +14,6 @@ import Pagination from 'react-responsive-pagination';
 import moment from 'moment';
 import { dateFormats } from '@/lib/constants';
 import { createUUID, getIfEmpty, getParamsTable } from '@/lib/helper';
-// import { ChevronArrow } from '@/utils/icons';
 import { callGetExcelInstance, callGetList } from '@/axios/api';
 import { GetColumns } from './columns';
 import Filters from './Filters';
@@ -25,7 +24,7 @@ const Table = ({
   customQuery = '',
   data,
   columns = [],
-  /* ===== columns =====================
+  /* ======== columns ==================
     - accessorKey !* REQUIRED *!
     - accessorFilterKey
     - header !* REQUIRED *!
@@ -35,10 +34,17 @@ const Table = ({
     - hideFromTable
     - filterType !* DEFAULT IS TEXT *!
     - optionAPI || optionItems 
-  =================================== */
+  ====================================== */
   loading,
   actionHeader = 'Үйлдэл',
   downloadTitle = null,
+  otherButtons = [],
+  /* ======== otherButtons =========================================
+    [
+      { text: any, outline: boolean (not required), onClick: func },
+       ...
+    ]
+  ================================================================== */
   createButtonText = (
     <>
       <FiPlusCircle size={16} /> Нэмэх
@@ -49,7 +55,7 @@ const Table = ({
     - key
     - icon
     - label 
-   ==================== */
+  ======================== */
   rowCount = 50,
   noParams = false,
   noFilter = false,
@@ -68,6 +74,10 @@ const Table = ({
   const [pageSize, setPageSize] = useState(rowCount);
   const [totalCount, setTotalCount] = useState(null);
   const [totalPages, setTotalPages] = useState(null);
+  const [pinnedColumns, setPinnedColumns] = useState({
+    left: [''],
+    right: [''],
+  });
 
   const fetchList = useCallback(async () => {
     if (data) {
@@ -127,6 +137,32 @@ const Table = ({
     rowOnClick,
   });
 
+  useEffect(() => {
+    const _pinnedColumns = { left: [], right: [] };
+
+    COLUMNS.map((col) => {
+      if (col?.pinningSide === 'right') {
+        _pinnedColumns.right.push(col.accessorKey);
+      }
+
+      if (col?.pinningSide === 'left') {
+        _pinnedColumns.left.push(col.accessorKey);
+      }
+    });
+
+    setPinnedColumns(_pinnedColumns);
+  }, []);
+
+  const isPinnedColumn = (cell) => {
+    if (cell?.id && pinnedColumns.left?.includes(cell.id)) {
+      return 'sticky left-0 drop-shadow-tbl_right border-l-0';
+    }
+
+    if (cell?.id && pinnedColumns.right?.includes(cell.id)) {
+      return 'sticky right-0 drop-shadow-tbl_left border-l-0';
+    }
+  };
+
   const FOR_FILTER = useReactTable({ data: DATA, columns });
 
   const TABLE = useReactTable({
@@ -135,6 +171,7 @@ const Table = ({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     state: {
+      columnPinning: pinnedColumns,
       sorting: dataSorting,
     },
     onSortingChange: setDataSorting,
@@ -180,6 +217,7 @@ const Table = ({
             const blob = new Blob([res.data], {
               type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             });
+
             saveAs(
               blob,
               `${downloadTitle} (${moment().format(
@@ -219,6 +257,7 @@ const Table = ({
         noFilter={noFilter}
         createButtonText={createButtonText}
         downloadTitle={downloadTitle}
+        otherButtons={otherButtons}
         setFilterMap={setFilterMap}
         downloadHandler={downloadHandler}
         createHandler={createHandler}
@@ -226,7 +265,7 @@ const Table = ({
 
       <div className='relative rounded-4.5'>
         {loading && (
-          <div className='absolute w-full h-full flex justify-center items-center rounded-4.5 bg-gray-400/20 backdrop-blur-[1px]'>
+          <div className='absolute z-10 w-full h-full flex justify-center items-center rounded-4.5 bg-gray-400/20 backdrop-blur-[1px]'>
             <span className='load_spinner w-6' />
           </div>
         )}
@@ -238,13 +277,17 @@ const Table = ({
           ].join(' ')}
         >
           <table className='w-full border-collapse text-small'>
-            <thead className='bg-primary/10'>
+            <thead>
               {TABLE.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
                       key={createUUID()}
-                      className='font-medium border-r last-of-type:border-r-0 p-2'
+                      className={[
+                        'bg-[#e0d2fc] border-l first-of-type:border-l-0 font-medium p-2',
+                        `min-w-[${header.getSize()}px] w-[${header.getSize()}px]`,
+                        isPinnedColumn(header.column),
+                      ].join(' ')}
                       colSpan={header.colSpan}
                     >
                       <button
@@ -297,22 +340,17 @@ const Table = ({
               {TABLE.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
-                  className={[
-                    'group border-b last-of-type:border-b-0',
-                    rowOnClick
-                      ? 'cursor-pointer active:text-white hover:bg-primary/10'
-                      : 'cursor-default hover:bg-gray-100/65',
-                  ].join(' ')}
+                  className='group bg-white border-b last-of-type:border-b-0'
                 >
                   {row.getVisibleCells().map((cell) => (
                     <td
                       key={cell.id}
                       className={[
-                        'text-nowrap border-r last-of-type:border-r-0 p-2',
-                        cell.column.id === 'number' ? 'w-12 text-center' : '',
-                        cell.column.id === 'action'
-                          ? 'group-hover:bg-gray-100/65'
-                          : '',
+                        'bg-white first:text-nowrap border-l first-of-type:border-l-0 p-2',
+                        isPinnedColumn(cell.column),
+                        rowOnClick
+                          ? 'cursor-pointer group-active:text-white group-hover:bg-[#e8e4f6]'
+                          : 'cursor-default group-hover:bg-gray-100',
                       ].join(' ')}
                       onClick={() =>
                         rowOnClickHandler(row.original, cell.column.id)
@@ -329,6 +367,7 @@ const Table = ({
             </tbody>
           </table>
         </div>
+
         {DATA?.length > 0 || (
           <center className='border rounded-b-4.5 text-sm p-2'>
             {getIfEmpty()}
@@ -347,8 +386,6 @@ const Table = ({
                 total={totalPages}
                 onPageChange={setCurrentPage}
                 maxWidth={100}
-                // previousLabel={<ChevronArrow rotate='left' />}
-                // nextLabel={<ChevronArrow />}
                 previousLabel='Өмнөх'
                 nextLabel='Дараах'
               />

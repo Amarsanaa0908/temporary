@@ -1,129 +1,150 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Epg, Layout, useEpg } from '@nessprim/planby-pro';
+import { Epg, Layout } from '@nessprim/planby-pro';
 import moment from 'moment';
 import { PLANBY_DEFAULT_SIZE } from '@/lib/constants';
+import { usePlanbyOptions } from '@/lib/hook/planbyOptions';
+import { generatePlanbyWeeks, weekToMGL } from '@/lib/helper';
+import { callGet } from '@/axios/api';
+import { useOrderContext } from '@/context/OrderContext';
 import ChannelsItem from '../Planby/ChannelsItem';
 import GridCell from '../Planby/GridCell';
 import ProgramsItem from '../Planby/ProgramsItem';
 import CurrentTime from '../Planby/CurentTime';
-import ActionDrawer from '@/components/Modals/Order/ActionDrawer';
-
-const ITEM_WIDTH = 200;
 
 const OrdersByDay = ({
-  isLoading,
-  planbySize,
-  employees,
-  orders,
-  startDate,
-  setIsLoading,
+  isByWeek,
+  ceoSelectedWeek,
   showMemoModal,
+  showAddCeoMeet,
 }) => {
   const containerRef = useRef();
 
-  const [openAction, setOpenAction] = useState(false);
-  const [gridData, setGridData] = useState();
-  const [itemWidth, setItemWidth] = useState(ITEM_WIDTH);
+  const [timetable, setTimetable] = useState([]);
+
+  const {
+    states: { isCEO, isLoading, employees, orders, selectedMonth, planbySize },
+    setters: { setIsLoading, setDndPending, setPlanbyCellData },
+    handlers: { handleVisibleActionDrawer },
+  } = useOrderContext();
+
+  const getTempDate = (date, fallbackTime = '00:00:00') => {
+    const time = date ? moment(date).format('HH:mm:ss') : fallbackTime;
+
+    return moment(`2000-01-01T${time}`).toISOString();
+  };
+
+  const getDayChannelsItem = (day) => {
+    const date = moment(selectedMonth).format(`YYYY-MM-${day}`);
+
+    return {
+      uuid: `CEOORDER${date}`,
+      day: moment(new Date(date)).format('MM/DD'),
+      dayCode: weekToMGL({ day: moment(new Date(date)).format('dddd') }),
+      timetable,
+    };
+  };
+
+  const channels = useMemo(() => {
+    let channels = employees;
+
+    if (isCEO) {
+      const { weeks } = generatePlanbyWeeks(selectedMonth);
+      let days;
+
+      if (isByWeek) {
+        days = weeks[ceoSelectedWeek].map((day) => getDayChannelsItem(day));
+      } else {
+        const daysInMonth = moment(selectedMonth).daysInMonth();
+
+        days = Array.from({ length: daysInMonth }, (_, idx) =>
+          getDayChannelsItem(idx + 1)
+        );
+      }
+
+      channels = days;
+    }
+
+    return channels;
+  }, [isCEO, isByWeek, selectedMonth, ceoSelectedWeek, timetable, employees]);
+
+  const contents = useMemo(() => {
+    let contents = orders;
+
+    if (isCEO) {
+      contents = orders.map((item) => ({
+        ...item,
+        channelUuid: `CEOORDER${moment(item.since).format('YYYY-MM-DD')}`,
+        since: getTempDate(item.since),
+        till: getTempDate(item.till),
+      }));
+    }
+
+    return contents;
+  }, [isCEO, orders]);
+
+  const openAddDrawer = () => {
+    if (isCEO) {
+      showAddCeoMeet();
+    } else {
+      handleVisibleActionDrawer('add');
+    }
+  };
+
+  const { getEpgProps, getLayoutProps } = usePlanbyOptions({
+    isCEO,
+    isByWeek,
+    ref: containerRef,
+    size: planbySize,
+    startDate: isCEO ? getTempDate() : selectedMonth,
+    channels,
+    contents,
+    setDndPending,
+    setPlanbyCellData,
+    shownAction: openAddDrawer,
+  });
+
+  const ceoGenerateNowPosition = () => {
+    const layout = document.querySelector('.planby-layout'); // className-ээр элемент олох
+    const times = document.querySelectorAll('.planby-timeline-box'); // Тухайн className-тэй бүх элементүүдийг олох
+
+    let topPosition = 0;
+
+    const wrapperH = containerRef?.current.clientHeight;
+    const nowTime = moment().format('HH:00');
+
+    Array.from(times).forEach((time) => {
+      if (time.innerText === nowTime) {
+        const rect = time.getBoundingClientRect(); // Элементийн байрлалыг авах
+
+        topPosition = rect.top - wrapperH;
+      }
+    });
+
+    layout && (layout.scrollTop = topPosition);
+  };
 
   useEffect(() => {
-    if (containerRef.current) {
-      const itemMaxCount = containerRef.current.clientWidth / ITEM_WIDTH;
-      const employeesCount = employees?.length > 0 ? employees.length : 1;
-      const _width = (containerRef.current.clientWidth - 64) / employeesCount;
+    if (isCEO) {
+      ceoGenerateNowPosition();
 
-      const width =
-        employeesCount >= itemMaxCount ? ITEM_WIDTH : parseInt(_width);
-
-      setItemWidth(width);
+      callGet('/timetable').then((res) => {
+        if (res?.items?.length > 0) {
+          setTimetable(res.items);
+        }
+      });
     }
-  }, [containerRef, employees]);
-
-  const channelsData = useMemo(() => employees, [employees]);
-  const epgData = useMemo(() => orders, [orders]);
-
-  const { getEpgProps, getLayoutProps } = useEpg({
-    channels: channelsData,
-    epg: epgData,
-    startDate: startDate
-      ? moment(startDate).format('YYYY-MM-DDT00:00:00')
-      : moment().format('YYYY-MM-DDT00:00:00'),
-    itemHeight: itemWidth,
-    dayWidth: planbySize,
-    isCurrentTime: true,
-    isVerticalMode: true,
-    grid: {
-      enabled: true,
-      onGridItemClick: (props) => {
-        const DATA = {
-          employeeId: props.channelUuid,
-          startDate: props.date,
-          orderTime:
-            String(props.since).split(':')[0] +
-            ':' +
-            String(props.since).split(':')[1],
-        };
-
-        setGridData(DATA);
-        setOpenAction(true);
-      },
-    },
-    dnd: {
-      enabled: true,
-      mode: 'multi-rows',
-      onDnDMouseUp: async (event) => {
-        // Event object contains new since and till values of the dragged program
-        // event = { id, since, till, targetChannelUuid, data }
-        console.log('onDnDMouseUp', event);
-
-        return true; // true or false
-      },
-      onDnDSuccess: (event) => {
-        // event = { channelUuid, id, index, title, description, since, till, image, channelIndex, channelPosition }
-        console.log('onDnDSuccess', event);
-      },
-    },
-    theme: {
-      primary: {
-        600: 'white',
-        900: 'white',
-      },
-      grey: { 300: 'black' },
-      gradient: {
-        blue: {
-          300: '',
-          600: '',
-          900: '',
-        },
-      },
-      text: {
-        grey: {
-          300: 'gray',
-          500: 'gray',
-        },
-      },
-    },
-  });
+  }, [isCEO]);
 
   return (
     <div
       ref={containerRef}
       className={[
-        'border-t',
+        'h-[calc(100vh-196px)] border-t',
         planbySize < PLANBY_DEFAULT_SIZE ? 'small_planby' : '',
       ].join(' ')}
-      style={{ height: 'calc(100vh - 196px)' }}
     >
-      <ActionDrawer
-        open={openAction}
-        isLoading={isLoading}
-        gridData={gridData}
-        employees={employees}
-        setIsLoading={setIsLoading}
-        onClose={() => setOpenAction(false)}
-      />
-
       <Epg
         {...getEpgProps()}
         className='!p-0'
@@ -139,7 +160,8 @@ const OrdersByDay = ({
           renderCurrentTime={(props) => <CurrentTime {...props} />}
           renderChannel={({ channel, ...rest }) => (
             <ChannelsItem
-              key={channel.id}
+              key={channel.uuid}
+              isCEO={isCEO}
               channel={channel}
               {...rest}
             />
@@ -147,14 +169,13 @@ const OrdersByDay = ({
           renderGridCell={({ id, ...rest }) => (
             <GridCell
               key={id}
-              startDate={startDate}
+              selectedMonth={selectedMonth}
               {...rest}
             />
           )}
           renderProgram={({ program, ...rest }) => (
             <ProgramsItem
               key={program.data.id}
-              employees={employees}
               program={program}
               handleIsLoading={setIsLoading}
               handleShowMemoModal={showMemoModal}

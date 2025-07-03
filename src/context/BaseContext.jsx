@@ -2,18 +2,28 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { callGet } from '@/axios/api';
 
 const BaseContext = createContext();
 
 export const BaseProvider = ({ children }) => {
   const pathname = usePathname();
 
+  const [authPages, setAuthPages] = useState([]);
   const [isUser, setIsUser] = useState();
+
+  useEffect(() => {
+    callGet('/sys/pages').then((res) => {
+      if (res?.status) {
+        setAuthPages(res.data);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     if (pathname === '/login' || pathname === '/register') {
       setIsUser(false);
-    } else if (pathname === '/') {
+    } else {
       setIsUser(true);
     }
   }, [pathname]);
@@ -40,11 +50,8 @@ export const BaseProvider = ({ children }) => {
   return (
     <BaseContext.Provider
       value={useMemo(
-        () => ({
-          isUser,
-          setIsUser,
-        }),
-        [isUser, setIsUser]
+        () => ({ authPages, isUser, setIsUser }),
+        [authPages, isUser, setIsUser]
       )}
     >
       {renderChildren()}

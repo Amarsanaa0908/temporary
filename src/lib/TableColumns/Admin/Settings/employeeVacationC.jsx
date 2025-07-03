@@ -9,7 +9,7 @@ export const employeeVacationC = [
     cell: ({ row: { original: data } }) => (
       <div className='flex items-center gap-2'>
         <Photo
-          className='w-10 h-10'
+          className='min-w-10 w-10 h-10'
           image={data?.profile_img}
           avatar
         />

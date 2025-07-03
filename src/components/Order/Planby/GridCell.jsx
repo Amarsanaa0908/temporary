@@ -4,7 +4,7 @@ import moment from 'moment';
 
 const GridCell = ({
   index: gridIdx,
-  startDate,
+  selectedMonth,
   isDayMode,
   item,
   timelineDividerArray,
@@ -13,7 +13,7 @@ const GridCell = ({
 }) => {
   const router = useRouter();
 
-  const { onItemClick, ...dividerProps } = gridDividerProps.props;
+  const { onItemClick, onItemDrop, ...dividerProps } = gridDividerProps.props;
   const { left, ...styles } = gridDividerProps.styles;
 
   const navigationHandler = () => {
@@ -58,10 +58,10 @@ const GridCell = ({
   const checkWorkingTime = (minute_idx) => {
     const times = item.channel?.timetable;
 
-    if (startDate && times?.length > 0) {
+    if (selectedMonth && times?.length > 0) {
       const cell_time = convertToTime(minute_idx);
 
-      const day = String(moment(startDate).format('dddd')).toUpperCase();
+      const day = String(moment(selectedMonth).format('dddd')).toUpperCase();
       const findTable = times.find((item) => item.dayCode === day);
 
       const openTime = findTable?.startTime;
@@ -85,6 +85,7 @@ const GridCell = ({
 
   return (
     <GridItem
+      className='linear_effect'
       style={{ border: 'none' }}
       isDayMode={isDayMode}
       {...item.position}
@@ -111,6 +112,7 @@ const GridCell = ({
               onClick={
                 checkWorkingTime(index) ? onItemClick(item, index) : () => {}
               }
+              onDrop={onItemDrop(item, index)}
             />
           ))
         ))}

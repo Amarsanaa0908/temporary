@@ -39,10 +39,16 @@ const Footer = () => {
 
           <ul className='flex flex-col gap-1 text-nowrap mt-2'>
             <li>
-              <Link href='/about'>Системийн танилцуулга</Link>
+              <Link href='/introduction'>Системийн танилцуулга</Link>
             </li>
             <li>
-              <Link href='#'>Заавар</Link>
+              <a
+                href='https://www.youtube.com/@timex.mn-Booking'
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                Заавар
+              </a>
             </li>
             <li>
               <Link href='/terms'>Үйлчилгээний нөхцөл</Link>
@@ -114,9 +120,10 @@ const Footer = () => {
             />
 
             <div className='flex flex-col justify-between'>
-              <Link
+              <a
                 href='https://play.google.com/store/apps/details?id=mn.timex.timex'
                 target='_blank'
+                rel='noopener noreferrer'
               >
                 <Image
                   className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px] object-contain'
@@ -126,11 +133,12 @@ const Footer = () => {
                   height={500}
                   priority
                 />
-              </Link>
+              </a>
 
-              <Link
+              <a
                 href='https://apps.apple.com/mn/app/timex-mn/id6470434425'
                 target='_blank'
+                rel='noopener noreferrer'
               >
                 <Image
                   className='w-[148px] h-[36px] lg:w-[320px] xl:w-[148px] object-contain'
@@ -140,7 +148,7 @@ const Footer = () => {
                   height={500}
                   priority
                 />
-              </Link>
+              </a>
             </div>
           </div>
         </li>
@@ -148,35 +156,37 @@ const Footer = () => {
 
       <div className='flex flex-col md:flex-row justify-between items-center border-t mt-4.5 py-4.5'>
         <p className='text-zinc-600 text-sm mb-4 md:mb-0'>
-          &copy; {1900 + new Date().getYear()} Timex from Digital Finex
+          &copy;{1900 + new Date().getYear()} Timex from Digital Finex
         </p>
 
         <div className='flex flex-col md:flex-row items-center gap-1 md:gap-2'>
           <p className='text-zinc-600 text-sm'>Биднийг дагаарай</p>
 
           <div className='flex gap-4 md:gap-2'>
-            <Link
+            <a
               className='w-[34px] h-[34px] grid place-content-center bg-[#1877F2] text-white rounded-full hover:text-white hover:opacity-80'
               href='https://www.facebook.com/timex.mn'
               target='_blank'
+              rel='noopener noreferrer'
             >
               <SiFacebook size={20} />
-            </Link>
+            </a>
 
-            <Link
+            <a
               className='w-[34px] h-[34px] grid place-content-center text-white rounded-full hover:text-white hover:opacity-80'
               style={{
                 background:
                   'radial-gradient(92.18% 99.11% at 26.56% 107.7%,#fd5 0%,#fd5 10%,#ff543e 50%,#c837ab 100%),#fff',
               }}
-              href='https://www.instagram.com/timex.mn'
+              href='https://www.instagram.com/timex.platform'
               target='_blank'
+              rel='noopener noreferrer'
             >
               <SiInstagram
                 className='mt-[2px]'
                 size={20}
               />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

@@ -1,10 +1,22 @@
+.rmdp_only_month .rmdp-day {
+  height: unset !important;
+}
+.rmdp_only_month .rmdp-day span {
+  position: unset !important;
+}
+
 .rmdp-container {
+  user-select: none;
   width: 100%;
 }
 
 .rmdp-container input {
   cursor: pointer;
   width: 100%;
+}
+
+.rmdp-disabled {
+  cursor: not-allowed !important;
 }
 
 .rmdp-week-day {
@@ -68,7 +80,32 @@
   margin-block: 6px;
 }
 
-/* ================================================================= */
+/* ======== WEEKEND STYLES [start]================================= */
+.rmdp-week *:nth-child(6),
+.rmdp-week *:nth-child(7) {
+  background-color: rgba(108, 48, 237, 0.038);
+}
+
+.rmdp-week:first-child *:nth-child(6) {
+  border-top-left-radius: 8px;
+}
+.rmdp-week:first-child *:nth-child(7) {
+  border-top-right-radius: 8px;
+}
+
+.rmdp-week:last-child *:nth-child(6) {
+  border-bottom-left-radius: 8px;
+}
+.rmdp-week:last-child *:nth-child(7) {
+  border-bottom-right-radius: 8px;
+}
+/* ======== WEEKEND STYLES [end]=================================== */
+
+/* ======== ONLY CALENDAR STYLES [start]=========================== */
+.only_calendar .rmdp-day-picker {
+  margin-top: 6px;
+}
+
 .only_calendar .rmdp-day-picker div {
   width: 300px;
 }
@@ -108,3 +145,4 @@
   width: 28px;
   margin-inline: auto;
 }
+/* ======== ONLY CALENDAR STYLES [end]============================= */

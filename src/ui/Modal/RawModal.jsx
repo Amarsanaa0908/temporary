@@ -41,7 +41,7 @@ export const RawModal = (props) => {
   const Wrapper = enableForm ? 'form' : 'div';
 
   const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
+    if (!isLoading && e.target === e.currentTarget) {
       closeHandler();
     }
   };
@@ -101,6 +101,7 @@ export const RawModal = (props) => {
               {noCloseIcon || (
                 <button
                   className='normal_btn group absolute right-0 h-auto p-1 rounded-full !outline-none'
+                  type='button'
                   onClick={closeHandler}
                 >
                   <CloseIcon styles='!fill-dark group-hover:!fill-red-500' />
@@ -127,7 +128,7 @@ export const RawModal = (props) => {
                   {onCancel && (
                     <button
                       className={[
-                        'normal_btn',
+                        'normal_btn  h-fit px-2 py-[2px]',
                         confirmModal || warningModal || errorModal
                           ? ''
                           : 'w-full',
@@ -142,6 +143,7 @@ export const RawModal = (props) => {
                           : '',
                       ].join(' ')}
                       type='button'
+                      disabled={isLoading}
                       onClick={onCancel}
                     >
                       {cancelText}
@@ -152,7 +154,7 @@ export const RawModal = (props) => {
                     <button
                       className={[
                         confirmModal || warningModal || errorModal
-                          ? 'normal_btn text-white px-2'
+                          ? 'normal_btn h-fit text-white px-2 py-[2px]'
                           : 'w-full',
                         confirmModal
                           ? 'bg-green-500 hover:outline-green-500 hover:text-green-500'

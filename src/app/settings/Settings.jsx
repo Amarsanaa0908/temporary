@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-// import { useSearchParams } from 'next/navigation';
-import { USER_STATUS } from '@/lib/constants';
+import { USER_ROLES, USER_STATUS } from '@/lib/constants';
+import { getUserRole } from '@/lib/auth';
 import { Steps } from '@/ui';
 import {
   CalendarIcon,
@@ -10,11 +10,14 @@ import {
   TimeSettingsIcon,
   InfoIcon,
   ListOutline,
+  WorkBagIcon,
 } from '@/utils/icons';
 import Box from '@/utils/Box';
 import { useMainContext } from '@/context/MainContext';
 import AdminLayout from '@/layouts/AdminLayout';
-import OrgaInfo from '@/components/Settings/OrgaInfo';
+import CeoInfo from '@/components/Settings/Info/CeoInfo';
+import OrgaInfo from '@/components/Settings/Info/OrgaInfo';
+import Career from '@/components/Settings/Career';
 import Services from '@/components/Settings/Services';
 import Employees from '@/components/Settings/Employees';
 import Timetable from '@/components/Settings/Timetable';
@@ -22,23 +25,21 @@ import TimeOrder from '@/components/Settings/TimeOrder';
 
 const Settings = ({ title }) => {
   const { userStatus } = useMainContext();
-
-  // const searchParams = useSearchParams();
-  // const fromAnotherPage = searchParams.get('from');
+  const IS_CEO = getUserRole() === USER_ROLES.individual;
 
   const [currentStep, setCurrentStep] = useState(0);
 
-  const initialSteps = [
+  let initialSteps = [
     {
       icon: (color) => <InfoIcon color={color} />,
-      title: 'Ажлын газар',
-      content: <OrgaInfo />,
+      title: IS_CEO ? 'Танилцуулга' : 'Ажлын газар',
+      content: IS_CEO ? <CeoInfo /> : <OrgaInfo />,
       isDone: false,
     },
     {
       icon: (color) => <ListOutline color={color} />,
       title: 'Үйлчилгээнүүд',
-      content: <Services />,
+      content: <Services isCEO={IS_CEO} />,
       isDone: false,
     },
     {
@@ -50,7 +51,7 @@ const Settings = ({ title }) => {
     {
       icon: (color) => <CalendarIcon color={color} />,
       title: 'Цагийн хуваарь',
-      content: <Timetable />,
+      content: <Timetable isCEO={IS_CEO} />,
       isDone: false,
     },
     {
@@ -61,12 +62,29 @@ const Settings = ({ title }) => {
     },
   ];
 
+  if (IS_CEO) {
+    initialSteps.splice(2, 1);
+
+    initialSteps.splice(1, 0, {
+      icon: (color) => (
+        <WorkBagIcon
+          color={color}
+          size={22}
+        />
+      ),
+      title: 'Карьер',
+      content: <Career />,
+      isDone: false,
+    });
+  }
+
   const [steps, setSteps] = useState(initialSteps);
-  const [openedStep, setOpenedStep] = useState(0);
+  const [enableStep, setEnableStep] = useState(0);
 
   useEffect(() => {
     if (
       userStatus === USER_STATUS.info ||
+      userStatus === USER_STATUS.career ||
       userStatus === USER_STATUS.service ||
       userStatus === USER_STATUS.employee ||
       userStatus === USER_STATUS.timetable ||
@@ -78,8 +96,11 @@ const Settings = ({ title }) => {
         case USER_STATUS.info:
           stepIdx = 0;
           break;
-        case USER_STATUS.service:
+        case USER_STATUS.career:
           stepIdx = 1;
+          break;
+        case USER_STATUS.service:
+          stepIdx = IS_CEO ? 2 : 1;
           break;
         case USER_STATUS.employee:
           stepIdx = 2;
@@ -92,25 +113,19 @@ const Settings = ({ title }) => {
           break;
       }
 
-      // if (fromAnotherPage === 'order') {
-      //   stepIdx = Math.max(stepIdx, 2);
-      // } else if (fromAnotherPage === 'finish') {
-      //   stepIdx = Math.max(stepIdx, 4);
-      // }
-
       setSteps((prev) =>
         prev.map((step, idx) => ({ ...step, isDone: idx < stepIdx }))
       );
 
       setCurrentStep(stepIdx);
-      setOpenedStep(stepIdx + (steps[stepIdx].isDone ? 1 : 0));
+      setEnableStep(stepIdx + (steps[stepIdx].isDone ? 1 : 0));
     }
 
     if (userStatus === USER_STATUS.normal) {
       setSteps((prev) => prev.map((step) => ({ ...step, isDone: true })));
-      setOpenedStep(5);
+      setEnableStep(5);
     }
-  }, [userStatus]);
+  }, [IS_CEO, userStatus]);
 
   return (
     <AdminLayout>
@@ -118,7 +133,7 @@ const Settings = ({ title }) => {
         <Steps
           steps={steps}
           current={currentStep}
-          opened={openedStep}
+          enableStep={enableStep}
           normal
           setCurrent={setCurrentStep}
         />

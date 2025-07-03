@@ -66,16 +66,16 @@ const Login = ({ title }) => {
       }
 
       if (userRole === USER_ROLES.super) {
-        router.push('/admin/dashboard');
+        router.replace('/admin/dashboard');
       } else {
         switch (userStatus) {
           case USER_STATUS.register:
-            router.push('/register/info');
+            router.replace('/register/info');
             break;
 
           case USER_STATUS.file:
           case USER_STATUS.fileCheck:
-            router.push('/register/verification');
+            router.replace('/register/verification');
             break;
 
           case USER_STATUS.info:
@@ -83,11 +83,11 @@ const Login = ({ title }) => {
           case USER_STATUS.employee:
           case USER_STATUS.timetable:
           case USER_STATUS.order:
-            router.push('/settings');
+            router.replace('/settings');
             break;
 
           default:
-            router.push(url);
+            router.replace(url);
         }
       }
     }
@@ -107,7 +107,7 @@ const Login = ({ title }) => {
           const { status: userStatus } = res.data;
 
           setToken(res.data.token, res.data.exp);
-          sendUserRole(userRole);
+          sendUserRole(userRole ?? '');
 
           handleFromLogin(token, userRole, userStatus);
         } else {
@@ -157,10 +157,11 @@ const Login = ({ title }) => {
           <Link href='/reset-password'>Нууц үгээ сэргээх үү?</Link>
 
           <Link
-            className='flex items-center text-primary hover:opacity-60'
+            className='flex items-center'
             href='/register'
+            replace
           >
-            Бүртгүүлэх <HiChevronRight className='mt-[3.2px]' />
+            Бүртгүүлэх <HiChevronRight className='mt-[2px]' />
           </Link>
         </div>
 

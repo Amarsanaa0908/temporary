@@ -1,12 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createUUID } from '@/lib/helper';
 import { Modal, Photo } from '..';
 import CropperModal from './CropperModal';
-import { createUUID } from '@/lib/helper';
 
 const IMG_URL = process.env.NEXT_PUBLIC_IMG_URL;
 const NO_IMAGE = '/images/no_image.png';
+
+let IMGKEY = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+  const random = (Math.random() * 16) | 0;
+  const res = char === 'x' ? random : (random & 0x3) | 0x8;
+
+  return res.toString(16);
+});
 
 const PhotoUploader = ({
   id,
@@ -114,6 +121,7 @@ const PhotoUploader = ({
 
   return (
     <div
+      key={IMGKEY}
       id={id}
       className={[
         'w-fit flex flex-col items-center',
@@ -147,6 +155,7 @@ const PhotoUploader = ({
         id={INPUT_ID}
         accept='image/jpeg, image/png'
         onChange={onChange}
+        onClick={() => (IMGKEY = createUUID())}
       />
       <label
         className='first_btn click_effect rounded-lg py-[2px] px-2 mt-2'

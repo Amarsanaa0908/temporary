@@ -20,7 +20,7 @@ const Component = () => {
     <main className='h-screen flex flex-col justify-center items-center gap-4'>
       <Photo
         className='w-12 h-12'
-        image='/images/logo.svg'
+        image='/images/logo.png'
         noIMG_URL
       />
       <b className='text-center text-dark text-lg'>Амжилттай</b>

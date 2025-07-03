@@ -39,7 +39,8 @@ const Tops = ({ branchID }) => {
   useEffect(() => {
     fetchData('/customer/frequency', setCurFrequency);
     fetchData('/customer/income', setCurIncome);
-    fetchData('/service/income', setSerFrequency);
+
+    fetchData('/service/frequency', setSerFrequency);
     fetchData('/service/income', setSerIncome);
   }, [fetchData]);
 

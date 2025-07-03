@@ -35,6 +35,7 @@ const MenuItem = ({
 
     if (
       userStatus === USER_STATUS.info ||
+      userStatus === USER_STATUS.career ||
       userStatus === USER_STATUS.service ||
       userStatus === USER_STATUS.employee ||
       userStatus === USER_STATUS.timetable ||
@@ -59,8 +60,10 @@ const MenuItem = ({
         return parentPath === parentName;
       }
 
-      // return pathname === link;
-      return String(pathname).includes(link);
+      return (
+        String(pathname).includes(link) &&
+        String(pathname).split('/')[1] === String(link).split('/')[1]
+      );
     }
   };
 
@@ -98,7 +101,7 @@ const MenuItem = ({
           ) : (
             <span
               className={[
-                'my_effect flex justify-center',
+                'linear_effect flex justify-center',
                 ICON_MIN_WIDTH,
                 smallMenu ? 'mr-4 group-hover/menu:mr-0' : '',
               ].join(' ')}
@@ -127,7 +130,7 @@ const MenuItem = ({
       {subMenu.length > 0 && (
         <div
           className={[
-            'my_effect w-full flex-col gap-1 rounded-b-xl bg-zinc-100/60 pt-1 pb-2 pl-8',
+            'linear_effect w-full flex-col gap-1 rounded-b-xl bg-zinc-100/60 pt-1 pb-2 pl-8',
             isOpenMenu
               ? `${smallMenu ? 'hidden group-hover/menu:flex' : 'flex'}`
               : 'hidden',
