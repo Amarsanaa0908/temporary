@@ -97,14 +97,16 @@ const Booking = () => {
       {info?.phoneNumber && (
         <li className='flex items-center gap-2'>
           <CallingPhoneIcon />
-          {info.phoneNumber}
+
+          <a href={`tel:${info.phoneNumber}`}>{info.phoneNumber}</a>
         </li>
       )}
 
       {info?.additionalPhone && (
         <li className='flex items-center gap-2'>
           <CallingPhoneIcon />
-          {info.additionalPhone}
+
+          <a href={`tel:${info.phoneNumber}`}>{info.additionalPhone}</a>
         </li>
       )}
 
@@ -153,7 +155,8 @@ const Booking = () => {
           <span className='mt-[4px]'>
             <LocationIcon size={20} />
           </span>
-          {info.address}
+
+          <b className='font-medium'>{info.address}</b>
         </li>
       )}
 
@@ -162,7 +165,8 @@ const Booking = () => {
           <span className='mt-[4px]'>
             <LocationIcon size={20} />
           </span>
-          {info.address2}
+
+          <b className='font-medium'>{info.address2}</b>
         </li>
       )}
 
@@ -336,8 +340,8 @@ const Booking = () => {
                             <div className='min-w-16 w-16 h-16 grid place-content-center bg-gray-200 font-semibold rounded-full'>
                               {review.nickname
                                 ? String(review.nickname)
-                                    .slice(0, 1)
-                                    .toUpperCase()
+                                  .slice(0, 1)
+                                  .toUpperCase()
                                 : 'U'}
                             </div>
                           )}
