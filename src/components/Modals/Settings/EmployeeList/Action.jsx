@@ -68,6 +68,11 @@ const Action = ({ data, type, isLoading, open, setIsLoading, setOpen }) => {
           label: 'Цагийн хуваарь',
           value: data?.timetablePermission,
         },
+        {
+          code: 'order',
+          label: 'Захиалга нэмэх',
+          value: data?.orderPermission,
+        }
       ];
 
       setPermissions(PERMISSIONS);

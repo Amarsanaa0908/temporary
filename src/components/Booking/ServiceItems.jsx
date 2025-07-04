@@ -166,15 +166,15 @@ const ServiceItems = ({ onOrder = false }) => {
         >
           {serviceTypes.map((type) => (
             <button
-              key={type.code}
+              key={type.subCategoryCode}
               className={[
                 'normal_btn !shadow-none h-auto rounded-full py-1 m-1',
-                chosenSerType === type.code
+                chosenSerType === type.subCategoryCode
                   ? '!bg-dark !text-white'
                   : 'bg-gray-200 text-dark',
               ].join(' ')}
               onClick={() =>
-                setChosenSerType(chosenSerType === type.code ? '' : type.code)
+                setChosenSerType(chosenSerType === type.subCategoryCode ? '' : type.subCategoryCode)
               }
             >
               {type.name}
